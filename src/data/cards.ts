@@ -23,10 +23,7 @@ export interface CreditCard {
   spendRatio?: number; // ₹ spent per point (only for reward cards)
   // Exclusions
   excludedCategories?: string[];
-  // Milestones
   milestone?: Milestone;
-  // Owned by user
-  owned?: boolean;
 }
 
 export const categories = [
