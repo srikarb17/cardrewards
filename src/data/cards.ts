@@ -401,16 +401,18 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government'],
   },
+  // Axis Ace: 5% on bill payments via Google Pay (cap ₹500/month), 4% on Swiggy/Zomato/Ola,
+  // 1.5% flat uncapped on all other spends. Excluded: rent, insurance, EMI, fuel surcharge.
   {
     id: 'axis-ace',
     name: 'Axis Ace',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 499,
-    categoryRates: { online: 5, utilities: 5, telecom: 5 },
-    defaultRate: 1,
-    cashbackCap: 2000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    categoryRates: { utilities: 5, telecom: 5, dining: 4 },
+    defaultRate: 1.5,
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'insurance'],
   },
   {
     id: 'axis-flipkart',
