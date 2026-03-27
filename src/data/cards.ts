@@ -1252,6 +1252,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── HSBC ──────────────────────
+  // HSBC Cashback: 1.5% base, 3% on online/dining/telecom. Cap ₹1500/month.
   {
     id: 'hsbc-cashback',
     name: 'HSBC Cashback',
