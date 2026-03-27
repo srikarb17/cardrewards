@@ -13,6 +13,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <ThemeToggle />
+      <Toaster />
       <Sonner />
       <BrowserRouter>
         <Routes>

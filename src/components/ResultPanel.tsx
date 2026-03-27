@@ -172,6 +172,11 @@ const ResultPanel = ({ result }: Props) => {
           )}
         </div>
       )}
+
+      {/* Disclaimer */}
+      <p className="text-[10px] text-muted-foreground/60 text-center mt-4 leading-relaxed">
+        Reward rates are indicative and may change. Please verify with your card issuer for the latest terms.
+      </p>
     </div>
   );
 };
