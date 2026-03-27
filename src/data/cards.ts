@@ -266,7 +266,9 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── ICICI BANK ──────────────────────
-  // Amazon Pay ICICI: 5% on Amazon (Prime), 2% on Amazon Pay partners, 1% elsewhere. Uncapped.
+  // Amazon Pay ICICI (Official: icicibank.com)
+  // 5 pts/₹100 Amazon (Prime), 3 pts/₹100 Amazon (non-Prime), 2 pts/₹100 partners, 1 pt/₹100 all.
+  // Points = Amazon Pay balance (1pt = ₹1). UNLIMITED, no cap. Forex: 1.99%.
   {
     id: 'icici-amazon-pay',
     name: 'Amazon Pay ICICI',
@@ -275,7 +277,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 5, groceries: 2, dining: 2, fuel: 1 },
     defaultRate: 1,
-    excludedCategories: ['insurance', 'rent', 'upi'],
+    excludedCategories: ['rent'],
   },
   {
     id: 'icici-emeralde',
