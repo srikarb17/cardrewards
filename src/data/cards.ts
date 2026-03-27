@@ -115,17 +115,18 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
   },
+  // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
     id: 'hdfc-diners-privilege',
     name: 'HDFC Diners Club Privilege',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 2500,
-    categoryRates: { dining: 100, travel: 100 },
-    defaultRate: 150,
+    categoryRates: {},
+    defaultRate: 37.5,
     pointConversion: 0.30,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
   },
   {
     id: 'hdfc-regalia',
