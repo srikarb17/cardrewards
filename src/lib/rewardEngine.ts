@@ -1,16 +1,6 @@
 import { CreditCard, Category, allCards, categoryLabels } from '@/data/cards';
-import { getBestTransferValue, transferPartnerMap } from '@/data/transferPartners';
 
 // ─── TYPES ───────────────────────────────────────────────
-export interface TransferRedemption {
-  partnerName: string;
-  ratio: [number, number];
-  valuePerPoint: number;
-  totalValue: number;
-  tip: string;
-  bestFor: string;
-}
-
 export interface RewardBreakdown {
   baseReward: number;
   baseExplanation: string;
@@ -18,7 +8,6 @@ export interface RewardBreakdown {
   travelExplanation?: string;
   milestoneBonus?: number;
   milestoneExplanation?: string;
-  transferRedemption?: TransferRedemption;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
 }
@@ -154,31 +143,6 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
     totalValue += milestoneBonus;
   }
 
-  // ── E. Transfer Partner Redemption ──
-  let transferRedemption: TransferRedemption | undefined;
-  if (card.type !== 'cashback') {
-    const bestTransfer = getBestTransferValue(card.id);
-    if (bestTransfer) {
-      // Calculate points earned from this spend
-      const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-      const points = amount / spendRatio;
-      const transferValue = Math.round(points * bestTransfer.valuePerPoint);
-
-      if (transferValue > totalValue) {
-        transferRedemption = {
-          partnerName: bestTransfer.partner.program,
-          ratio: bestTransfer.partner.ratio,
-          valuePerPoint: bestTransfer.valuePerPoint,
-          totalValue: transferValue,
-          tip: bestTransfer.tip,
-          bestFor: bestTransfer.partner.bestFor,
-        };
-        // Update total to reflect best possible value
-        totalValue = transferValue + (milestoneBonus ?? 0);
-      }
-    }
-  }
-
   return {
     card,
     rewardValue: totalValue,
@@ -190,7 +154,6 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       travelExplanation,
       milestoneBonus,
       milestoneExplanation,
-      transferRedemption,
       totalValue,
       redeemViaTravelBetter,
     },

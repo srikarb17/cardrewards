@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Award, Ban, Plane, Target, ArrowRight } from 'lucide-react';
+import { Zap, TrendingUp, AlertTriangle, ChevronDown, Award, Ban, Plane, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
@@ -82,37 +82,8 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
                 </div>
               )}
 
-              {/* Transfer Partner Redemption */}
-              {breakdown.transferRedemption && (
-                <div className="bg-emerald/5 border border-emerald/20 rounded-xl p-3">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <Plane className="w-3.5 h-3.5 text-emerald" />
-                    <p className="text-[12px] font-medium text-emerald">
-                      Best: Transfer to Partners
-                    </p>
-                    <span className="ml-auto font-mono font-semibold text-emerald">
-                      ₹{breakdown.transferRedemption.totalValue.toLocaleString('en-IN')}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 text-[11px] text-muted-foreground mb-1.5">
-                    <span>Points</span>
-                    <ArrowRight className="w-3 h-3" />
-                    <span className="text-foreground font-medium">{breakdown.transferRedemption.partnerName}</span>
-                    <span className="ml-1 px-1.5 py-0.5 rounded-md bg-secondary text-[9px] font-mono">
-                      {breakdown.transferRedemption.ratio[0]}:{breakdown.transferRedemption.ratio[1]}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    {breakdown.transferRedemption.tip}
-                  </p>
-                  <p className="text-[10px] text-muted-foreground/70 mt-1 italic">
-                    Best for: {breakdown.transferRedemption.bestFor}
-                  </p>
-                </div>
-              )}
-
               {/* Total */}
-              {!excluded && (breakdown.travelValue !== undefined || breakdown.milestoneBonus !== undefined || breakdown.transferRedemption) && (
+              {!excluded && (breakdown.travelValue !== undefined || breakdown.milestoneBonus !== undefined) && (
                 <div className="pt-2 border-t border-border flex justify-between items-center">
                   <span className="text-[11px] text-muted-foreground">Total Effective Value</span>
                   <span className="font-mono font-bold text-emerald">₹{rewardValue.toLocaleString('en-IN')}</span>
