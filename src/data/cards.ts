@@ -509,16 +509,18 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
+  // SBI Cashback: 5% on online spends, 1% offline. Cap ₹5000/month.
+  // Excluded: rent, insurance, UPI, fuel, utilities, wallet loads, EMI.
   {
     id: 'sbi-cashback',
     name: 'SBI Cashback',
     issuer: 'SBI',
     type: 'cashback',
     annualFee: 999,
-    categoryRates: { online: 5, dining: 1, groceries: 1 },
+    categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
   },
   {
     id: 'sbi-elite',
