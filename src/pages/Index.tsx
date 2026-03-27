@@ -44,7 +44,7 @@ const Index = () => {
         className="text-center mb-8"
       >
         <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
-          CardStack
+          SpendSmart
         </h1>
         <p className="text-muted-foreground mt-1.5 text-sm max-w-sm mx-auto">
           Find the best card for every transaction
