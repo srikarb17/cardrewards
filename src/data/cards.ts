@@ -104,7 +104,6 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
   },
-  },
   {
     id: 'axis-atlas',
     name: 'Axis Atlas',
@@ -118,7 +117,6 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
-  },
   {
     id: 'au-lit',
     name: 'AU LIT',
@@ -130,7 +128,6 @@ export const allCards: CreditCard[] = [
     cashbackCap: 10000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
-  },
   {
     id: 'onecard',
     name: 'OneCard',
@@ -141,7 +138,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance'],
-  },
   },
   {
     id: 'idfc-select',
@@ -156,6 +152,5 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 200000, benefit: 2500, period: 'monthly' },
-    },
   },
 ];
