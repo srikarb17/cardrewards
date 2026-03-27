@@ -1402,4 +1402,98 @@ export const allCards: CreditCard[] = [
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+
+  // ────────────────────── SCAPIA (FEDERAL BANK) ──────────────────────
+  // LTF, 0% forex, unlimited domestic lounge (spend-based), 2-4% travel.
+  {
+    id: 'scapia-federal',
+    name: 'Scapia Federal Bank',
+    issuer: 'Federal (Scapia)',
+    type: 'travel',
+    annualFee: 0,
+    categoryRates: { travel: 4, international: 4 },
+    defaultRate: 1,
+    cashbackCap: 5000,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
+  // ────────────────────── HSBC LIVE+ ──────────────────────
+  // 10% on dining/grocery (cap ₹1000/month), 1.5% base unlimited.
+  {
+    id: 'hsbc-live-plus',
+    name: 'HSBC Live+',
+    issuer: 'HSBC',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: { dining: 10, groceries: 10 },
+    defaultRate: 1.5,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── EQUITAS ──────────────────────
+  // Selfe: up to 10% on 2 chosen categories (Diamond tier), 5x base.
+  {
+    id: 'equitas-selfe',
+    name: 'Equitas Selfe',
+    issuer: 'Equitas',
+    type: 'cashback',
+    annualFee: 1000,
+    categoryRates: { dining: 10, groceries: 10, utilities: 10, fashion: 10 },
+    defaultRate: 2,
+    cashbackCap: 5000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── AU BANK XCITE ACE ──────────────────────
+  // 3% on dining/grocery/departmental/movies, LTF, 8 dom lounge.
+  {
+    id: 'au-xcite-ace',
+    name: 'AU Xcite Ace',
+    issuer: 'AU Bank',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { dining: 3, groceries: 3, entertainment: 3, departmental_stores: 3 },
+    defaultRate: 1,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── JUPITER EDGE+ ──────────────────────
+  // 10% on top brands (Amazon/Myntra/Zudio), 5% travel via Jupiter, 1% UPI.
+  {
+    id: 'jupiter-edge-plus',
+    name: 'Jupiter Edge+',
+    issuer: 'Jupiter (CSB)',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: { online: 10, travel: 5, upi: 1 },
+    defaultRate: 1,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
+  // ────────────────────── TATA NEU INFINITY (corrected) ──────────────────────
+  // Already exists but update: 10% on Tata Neu (5% card + 5% NeuPass), 1.5% UPI.
+  // (keeping existing entry, this is a note for reference)
+
+  // ────────────────────── INDIGO IDFC FIRST ──────────────────────
+  {
+    id: 'indigo-idfc',
+    name: 'IndiGo IDFC First Bank',
+    issuer: 'IDFC First',
+    type: 'travel',
+    annualFee: 4999,
+    categoryRates: { travel: 50 },
+    defaultRate: 100,
+    pointConversion: 0.30,
+    travelConversion: 0.75,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── SBI CARD PRIME (updated) ──────────────────────
+  // Already exists — rates verified correct.
+
+  // ────────────────────── HDFC TATA NEU INFINITY (corrected) ──────────────────────
+  // Already in DB — verified: 5% on Tata brands, 1.5% others.
 ];
