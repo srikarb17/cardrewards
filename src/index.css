@@ -6,6 +6,57 @@
 
 @layer base {
   :root {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+    --card-elevated: 220 10% 96%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+
+    --primary: 160 60% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 10% 93%;
+    --secondary-foreground: 220 16% 35%;
+
+    --muted: 220 10% 93%;
+    --muted-foreground: 215 12% 45%;
+
+    --accent: 160 60% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 160 60% 38%;
+
+    --radius: 0.75rem;
+
+    --glow-primary: 160 60% 38%;
+    --surface-glass: 0 0% 100% / 0.8;
+    --reward-gold: 42 90% 48%;
+    --insight-blue: 210 80% 50%;
+    --loss-red: 0 70% 50%;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 220 20% 12%;
+    --sidebar-primary: 160 60% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 93%;
+    --sidebar-accent-foreground: 220 20% 12%;
+    --sidebar-border: 220 10% 88%;
+    --sidebar-ring: 160 60% 38%;
+
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
     --background: 220 20% 4%;
     --foreground: 210 20% 92%;
 
@@ -35,8 +86,6 @@
     --input: 220 14% 16%;
     --ring: 160 60% 45%;
 
-    --radius: 0.75rem;
-
     --glow-primary: 160 60% 45%;
     --surface-glass: 220 16% 8% / 0.8;
     --reward-gold: 42 90% 55%;
@@ -51,9 +100,6 @@
     --sidebar-accent-foreground: 210 20% 92%;
     --sidebar-border: 220 14% 16%;
     --sidebar-ring: 160 60% 45%;
-
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
   }
 }
 
