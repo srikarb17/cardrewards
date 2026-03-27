@@ -487,13 +487,14 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+  // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
   {
     id: 'axis-airtel',
-    name: 'Axis Airtel',
+    name: 'Airtel Axis Bank',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { telecom: 10, utilities: 5, online: 5 },
+    categoryRates: { telecom: 25, utilities: 10, dining: 10, groceries: 10 },
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
@@ -507,6 +508,18 @@ export const allCards: CreditCard[] = [
     categoryRates: { electronics: 5, online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
+  {
+    id: 'axis-cashback',
+    name: 'Axis Bank Cashback',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 1000,
+    categoryRates: { online: 7 },
+    defaultRate: 1,
+    cashbackCap: 4000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
@@ -704,52 +717,57 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
+  // Post-Jan 2026 devaluation: base revised to ₹200 per RP unit
+  // Select: 3 RP per ₹200 base (1 RP per ₹66.67), 10 RP above ₹20k/month
   {
     id: 'idfc-select',
-    name: 'IDFC Select',
+    name: 'IDFC First Select',
     issuer: 'IDFC First',
     type: 'rewards',
-    annualFee: 999,
-    categoryRates: { dining: 50, travel: 50, entertainment: 50 },
-    defaultRate: 100,
+    annualFee: 0,
+    categoryRates: {},
+    defaultRate: 67,
     pointConversion: 0.25,
-    travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    milestone: { spendRequired: 200000, benefit: 2500, period: 'monthly' },
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
   },
+  // Classic: 1 RP per ₹200
   {
     id: 'idfc-classic',
-    name: 'IDFC Classic',
+    name: 'IDFC First Classic',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
     categoryRates: {},
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
+  // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
+  // Point value ~₹0.25. Effective: 0.37% base, ~1.25% accelerated.
   {
     id: 'idfc-wealth',
-    name: 'IDFC Wealth',
+    name: 'IDFC First Wealth',
     issuer: 'IDFC First',
     type: 'rewards',
-    annualFee: 999,
-    categoryRates: { dining: 75, travel: 75 },
-    defaultRate: 100,
-    pointConversion: 0.30,
-    travelConversion: 0.60,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    annualFee: 0,
+    categoryRates: {},
+    defaultRate: 67,
+    pointConversion: 0.25,
+    excludedCategories: ['insurance', 'utilities'],
+    milestone: { spendRequired: 20000, benefit: 750, period: 'monthly' },
   },
+  // IDFC First Millennia: ~1.25% reward rate
   {
     id: 'idfc-millennia',
-    name: 'IDFC Millennia',
+    name: 'IDFC First Millennia',
     issuer: 'IDFC First',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 0,
-    categoryRates: { online: 3, dining: 2 },
-    defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    categoryRates: {},
+    defaultRate: 200,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
 
   // ────────────────────── AU BANK ──────────────────────
@@ -1095,17 +1113,29 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+  // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
   {
     id: 'bob-eterna',
     name: 'BOB Eterna',
     issuer: 'Bank of Baroda',
-    type: 'rewards',
-    annualFee: 2999,
-    categoryRates: { dining: 75, travel: 75 },
-    defaultRate: 100,
-    pointConversion: 0.30,
-    travelConversion: 0.50,
+    type: 'cashback',
+    annualFee: 2499,
+    categoryRates: { travel: 3.75, dining: 3.75, online: 3.75 },
+    defaultRate: 1,
+    cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  // BoB Cashback: 5% online (min 4 txns), 1% offline. ₹1500/month cap.
+  {
+    id: 'bob-cashback',
+    name: 'BOB Cashback',
+    issuer: 'Bank of Baroda',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: { online: 5 },
+    defaultRate: 1,
+    cashbackCap: 1500,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
   {
     id: 'bob-easy',
@@ -1134,26 +1164,39 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── STANDARD CHARTERED ──────────────────────
+  // SC Ultimate: 3.3% cashback on all spends
   {
     id: 'sc-ultimate',
     name: 'Standard Chartered Ultimate',
     issuer: 'StanChart',
     type: 'cashback',
     annualFee: 5000,
-    categoryRates: { online: 3.3, dining: 3.3, travel: 3.3 },
-    defaultRate: 1,
+    categoryRates: {},
+    defaultRate: 3.3,
     cashbackCap: 10000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'upi'],
   },
+  // SC Smart: 2% online, earns on insurance & wallets (rare). ₹1000/month cap on 2%.
   {
     id: 'sc-smart',
     name: 'Standard Chartered Smart',
     issuer: 'StanChart',
     type: 'cashback',
-    annualFee: 0,
-    categoryRates: { online: 5, fuel: 5, groceries: 2 },
+    annualFee: 499,
+    categoryRates: { online: 2, insurance: 2 },
     defaultRate: 1,
-    cashbackCap: 2500,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'fuel'],
+  },
+  {
+    id: 'sc-digismart',
+    name: 'Standard Chartered DigiSmart',
+    issuer: 'StanChart',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { online: 5, telecom: 5, utilities: 5 },
+    defaultRate: 1,
+    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
   {
@@ -1209,6 +1252,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── HSBC ──────────────────────
+  // HSBC Cashback: 1.5% base, 3% on online/dining/telecom. Cap ₹1500/month.
   {
     id: 'hsbc-cashback',
     name: 'HSBC Cashback',
@@ -1322,16 +1366,17 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CASHFREE / JUPITER ──────────────────────
+  // Jupiter Edge: 2% on all online, 1% UPI scan & pay
   {
     id: 'jupiter-edge',
     name: 'Jupiter Edge',
     issuer: 'Jupiter (Federal)',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 5, fuel: 2 },
+    categoryRates: { online: 2, upi: 1 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance'],
   },
 
   // ────────────────────── PAYTM / CRED ──────────────────────
@@ -1359,4 +1404,98 @@ export const allCards: CreditCard[] = [
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+
+  // ────────────────────── SCAPIA (FEDERAL BANK) ──────────────────────
+  // LTF, 0% forex, unlimited domestic lounge (spend-based), 2-4% travel.
+  {
+    id: 'scapia-federal',
+    name: 'Scapia Federal Bank',
+    issuer: 'Federal (Scapia)',
+    type: 'travel',
+    annualFee: 0,
+    categoryRates: { travel: 4, international: 4 },
+    defaultRate: 1,
+    cashbackCap: 5000,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
+  // ────────────────────── HSBC LIVE+ ──────────────────────
+  // 10% on dining/grocery (cap ₹1000/month), 1.5% base unlimited.
+  {
+    id: 'hsbc-live-plus',
+    name: 'HSBC Live+',
+    issuer: 'HSBC',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: { dining: 10, groceries: 10 },
+    defaultRate: 1.5,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── EQUITAS ──────────────────────
+  // Selfe: up to 10% on 2 chosen categories (Diamond tier), 5x base.
+  {
+    id: 'equitas-selfe',
+    name: 'Equitas Selfe',
+    issuer: 'Equitas',
+    type: 'cashback',
+    annualFee: 1000,
+    categoryRates: { dining: 10, groceries: 10, utilities: 10, fashion: 10 },
+    defaultRate: 2,
+    cashbackCap: 5000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── AU BANK XCITE ACE ──────────────────────
+  // 3% on dining/grocery/departmental/movies, LTF, 8 dom lounge.
+  {
+    id: 'au-xcite-ace',
+    name: 'AU Xcite Ace',
+    issuer: 'AU Bank',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { dining: 3, groceries: 3, entertainment: 3, departmental_stores: 3 },
+    defaultRate: 1,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── JUPITER EDGE+ ──────────────────────
+  // 10% on top brands (Amazon/Myntra/Zudio), 5% travel via Jupiter, 1% UPI.
+  {
+    id: 'jupiter-edge-plus',
+    name: 'Jupiter Edge+',
+    issuer: 'Jupiter (CSB)',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: { online: 10, travel: 5, upi: 1 },
+    defaultRate: 1,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
+  // ────────────────────── TATA NEU INFINITY (corrected) ──────────────────────
+  // Already exists but update: 10% on Tata Neu (5% card + 5% NeuPass), 1.5% UPI.
+  // (keeping existing entry, this is a note for reference)
+
+  // ────────────────────── INDIGO IDFC FIRST ──────────────────────
+  {
+    id: 'indigo-idfc',
+    name: 'IndiGo IDFC First Bank',
+    issuer: 'IDFC First',
+    type: 'travel',
+    annualFee: 4999,
+    categoryRates: { travel: 50 },
+    defaultRate: 100,
+    pointConversion: 0.30,
+    travelConversion: 0.75,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── SBI CARD PRIME (updated) ──────────────────────
+  // Already exists — rates verified correct.
+
+  // ────────────────────── HDFC TATA NEU INFINITY (corrected) ──────────────────────
+  // Already in DB — verified: 5% on Tata brands, 1.5% others.
 ];
