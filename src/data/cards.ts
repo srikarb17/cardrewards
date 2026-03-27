@@ -60,6 +60,8 @@ export const categoryLabels: Record<Category, string> = {
 
 export const allCards: CreditCard[] = [
   // ────────────────────── HDFC BANK ──────────────────────
+  // HDFC Infinia: 5 RP per ₹150 = 1 RP per ₹30. ₹0.50/pt general, ₹1.00/pt travel.
+  // Effective: 3.33% travel, 1.67% general. Excluded: rent, insurance, govt, fuel, wallets, education.
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
@@ -67,10 +69,10 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 12500,
     categoryRates: {},
-    defaultRate: 100,
+    defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government'],
+    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
   },
   {
@@ -80,10 +82,10 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 12500,
     categoryRates: {},
-    defaultRate: 100,
+    defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government'],
+    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
   },
   {
