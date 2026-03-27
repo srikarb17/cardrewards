@@ -155,16 +155,17 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
+  // HDFC Millennia: 5% on Amazon/Flipkart/Swiggy etc, 1% all other. Cap ₹750/month on 5% tier.
   {
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 5, dining: 1, groceries: 1 },
+    categoryRates: { online: 5, dining: 2.5 },
     defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    cashbackCap: 750,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
   {
     id: 'hdfc-swiggy',
