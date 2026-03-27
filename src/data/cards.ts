@@ -1217,17 +1217,6 @@ export const allCards: CreditCard[] = [
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
-  {
-    id: 'sc-digismart',
-    name: 'Standard Chartered DigiSmart',
-    issuer: 'StanChart',
-    type: 'cashback',
-    annualFee: 0,
-    categoryRates: { online: 5, telecom: 5, utilities: 5 },
-    defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-  },
 
   // ────────────────────── CITI → AXIS MIGRATION ──────────────────────
   {
