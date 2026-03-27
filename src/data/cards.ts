@@ -487,13 +487,14 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+  // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
   {
     id: 'axis-airtel',
-    name: 'Axis Airtel',
+    name: 'Airtel Axis Bank',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { telecom: 10, utilities: 5, online: 5 },
+    categoryRates: { telecom: 25, utilities: 10, dining: 10, groceries: 10 },
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
@@ -507,6 +508,18 @@ export const allCards: CreditCard[] = [
     categoryRates: { electronics: 5, online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
+  {
+    id: 'axis-cashback',
+    name: 'Axis Bank Cashback',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 1000,
+    categoryRates: { online: 7 },
+    defaultRate: 1,
+    cashbackCap: 4000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
