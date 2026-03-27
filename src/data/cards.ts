@@ -117,7 +117,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.75,
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    owned: false,
+  },
   },
   {
     id: 'au-lit',
