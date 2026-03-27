@@ -1,16 +1,17 @@
 import { useState, useMemo } from 'react';
 import { allCards } from '@/data/cards';
-import { CreditCard as CreditCardIcon, Check, Plus, Search } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { CreditCard as CreditCardIcon, Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
   selectedIds: Set<string>;
   onToggle: (id: string) => void;
+  onClearAll: () => void;
 }
 
 const issuers = [...new Set(allCards.map(c => c.issuer))].sort();
 
-const CardSelector = ({ selectedIds, onToggle }: Props) => {
+const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
   const [search, setSearch] = useState('');
   const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
 
@@ -24,13 +25,54 @@ const CardSelector = ({ selectedIds, onToggle }: Props) => {
     });
   }, [search, issuerFilter]);
 
+  const selectedCards = useMemo(() => {
+    return allCards.filter(c => selectedIds.has(c.id));
+  }, [selectedIds]);
+
   return (
     <div>
       <div className="flex items-center gap-2 mb-4">
         <CreditCardIcon className="w-4 h-4 text-primary" />
         <span className="text-xs uppercase tracking-widest text-muted-foreground">Your Cards</span>
         <span className="ml-auto text-xs text-muted-foreground font-mono">{selectedIds.size} selected</span>
+        {selectedIds.size > 0 && (
+          <button
+            onClick={onClearAll}
+            className="flex items-center gap-1 text-xs text-loss hover:text-loss/80 transition-colors ml-2"
+          >
+            <Trash2 className="w-3 h-3" />
+            Clear
+          </button>
+        )}
       </div>
+
+      {/* Selected cards strip */}
+      <AnimatePresence>
+        {selectedCards.length > 0 && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden mb-3"
+          >
+            <div className="flex flex-wrap gap-1.5 p-3 bg-primary/5 border border-primary/20 rounded-lg">
+              {selectedCards.map(card => (
+                <motion.button
+                  key={card.id}
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.8, opacity: 0 }}
+                  onClick={() => onToggle(card.id)}
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/15 border border-primary/30 text-xs font-medium text-foreground hover:bg-primary/25 transition-all group"
+                >
+                  <span className="truncate max-w-[120px]">{card.name}</span>
+                  <X className="w-3 h-3 text-muted-foreground group-hover:text-loss flex-shrink-0" />
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Search */}
       <div className="relative mb-3">

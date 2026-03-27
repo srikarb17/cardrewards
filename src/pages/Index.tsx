@@ -20,6 +20,11 @@ const Index = () => {
     });
   };
 
+  const clearAll = () => {
+    setOwnedIds(new Set());
+    setResult(null);
+  };
+
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
@@ -73,7 +78,7 @@ const Index = () => {
             exit={{ opacity: 0, x: -20 }}
             className="w-full max-w-lg glass-card p-6 md:p-8"
           >
-            <CardSelector selectedIds={ownedIds} onToggle={toggleCard} />
+            <CardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={clearAll} />
             <button
               onClick={() => setStep('evaluate')}
               disabled={ownedIds.size === 0}
