@@ -1365,16 +1365,17 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CASHFREE / JUPITER ──────────────────────
+  // Jupiter Edge: 2% on all online, 1% UPI scan & pay
   {
     id: 'jupiter-edge',
     name: 'Jupiter Edge',
     issuer: 'Jupiter (Federal)',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 5, fuel: 2 },
+    categoryRates: { online: 2, upi: 1 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance'],
   },
 
   // ────────────────────── PAYTM / CRED ──────────────────────
