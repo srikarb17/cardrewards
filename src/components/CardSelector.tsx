@@ -1,5 +1,6 @@
+import { useState, useMemo } from 'react';
 import { allCards } from '@/data/cards';
-import { CreditCard as CreditCardIcon, Check, Plus } from 'lucide-react';
+import { CreditCard as CreditCardIcon, Check, Plus, Search } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface Props {
@@ -7,7 +8,22 @@ interface Props {
   onToggle: (id: string) => void;
 }
 
+const issuers = [...new Set(allCards.map(c => c.issuer))].sort();
+
 const CardSelector = ({ selectedIds, onToggle }: Props) => {
+  const [search, setSearch] = useState('');
+  const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    return allCards.filter(card => {
+      const matchesSearch = !search ||
+        card.name.toLowerCase().includes(search.toLowerCase()) ||
+        card.issuer.toLowerCase().includes(search.toLowerCase());
+      const matchesIssuer = !issuerFilter || card.issuer === issuerFilter;
+      return matchesSearch && matchesIssuer;
+    });
+  }, [search, issuerFilter]);
+
   return (
     <div>
       <div className="flex items-center gap-2 mb-4">
@@ -15,8 +31,45 @@ const CardSelector = ({ selectedIds, onToggle }: Props) => {
         <span className="text-xs uppercase tracking-widest text-muted-foreground">Your Cards</span>
         <span className="ml-auto text-xs text-muted-foreground font-mono">{selectedIds.size} selected</span>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {allCards.map((card) => {
+
+      {/* Search */}
+      <div className="relative mb-3">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search cards..."
+          className="w-full bg-secondary rounded-lg pl-9 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+        />
+      </div>
+
+      {/* Issuer filter */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        <button
+          onClick={() => setIssuerFilter(null)}
+          className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+            !issuerFilter ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:text-foreground'
+          }`}
+        >
+          All
+        </button>
+        {issuers.map(issuer => (
+          <button
+            key={issuer}
+            onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
+            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+              issuerFilter === issuer ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {issuer}
+          </button>
+        ))}
+      </div>
+
+      {/* Card list */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[360px] overflow-y-auto pr-1">
+        {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           return (
             <motion.button
@@ -42,7 +95,7 @@ const CardSelector = ({ selectedIds, onToggle }: Props) => {
                 <p className={`text-sm font-medium truncate ${selected ? 'text-foreground' : 'text-secondary-foreground'}`}>
                   {card.name}
                 </p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-muted-foreground truncate">
                   {card.issuer} • {card.type} • {card.annualFee === 0 ? 'Free' : `₹${card.annualFee}/yr`}
                 </p>
               </div>
@@ -50,6 +103,10 @@ const CardSelector = ({ selectedIds, onToggle }: Props) => {
           );
         })}
       </div>
+
+      {filtered.length === 0 && (
+        <p className="text-sm text-muted-foreground text-center py-8">No cards match your search.</p>
+      )}
     </div>
   );
 };
