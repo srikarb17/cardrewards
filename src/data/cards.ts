@@ -414,16 +414,17 @@ export const allCards: CreditCard[] = [
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance'],
   },
+  // Axis Flipkart: 5% on Flipkart/Myntra (7.5% Myntra), 4% on Swiggy/Uber/PVR, 1.5% others.
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { online: 5, groceries: 4, dining: 4 },
+    categoryRates: { online: 5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
-    cashbackCap: 2000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    cashbackCap: 4000,
+    excludedCategories: ['rent', 'insurance'],
   },
   {
     id: 'axis-myzone',
