@@ -103,7 +103,7 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    owned: false,
+  },
   },
   {
     id: 'axis-atlas',
