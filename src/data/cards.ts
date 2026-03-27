@@ -170,17 +170,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel', 'government'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
   },
-  // HDFC Swiggy: 10% on Swiggy (food/Instamart/Dineout), 5% online shopping, 1% others.
+  // HDFC Swiggy (Official: hdfcbank.com)
+  // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
+  // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 10, online: 5, groceries: 5 },
+    categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'government'],
   },
   {
     id: 'hdfc-tata-neu-infinity',
