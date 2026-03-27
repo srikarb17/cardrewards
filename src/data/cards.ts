@@ -129,7 +129,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    owned: false,
+  },
   },
   {
     id: 'onecard',
