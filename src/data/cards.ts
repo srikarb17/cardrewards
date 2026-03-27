@@ -141,7 +141,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance'],
-    owned: false,
+  },
   },
   {
     id: 'idfc-select',
