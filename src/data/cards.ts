@@ -374,17 +374,21 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── AXIS BANK ──────────────────────
+  // Axis Atlas (Official: axisbank.com)
+  // 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on travel (TRAVEL EDGE portal, airlines, hotels)
+  // 1 EDGE Mile = ₹1. Effective: 2% base, 5% travel.
+  // Excluded from rewards: rent, wallet, govt, insurance, fuel, utilities, telecom
   {
     id: 'axis-atlas',
     name: 'Axis Atlas',
     issuer: 'Axis',
     type: 'travel',
     annualFee: 5000,
-    categoryRates: { travel: 50, dining: 100, online: 100 },
-    defaultRate: 100,
-    pointConversion: 0.50,
-    travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    categoryRates: { travel: 20 },
+    defaultRate: 50,
+    pointConversion: 1.00,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
   },
   {
     id: 'axis-magnus',
