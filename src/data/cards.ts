@@ -374,17 +374,21 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── AXIS BANK ──────────────────────
+  // Axis Atlas (Official: axisbank.com)
+  // 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on travel (TRAVEL EDGE portal, airlines, hotels)
+  // 1 EDGE Mile = ₹1. Effective: 2% base, 5% travel.
+  // Excluded from rewards: rent, wallet, govt, insurance, fuel, utilities, telecom
   {
     id: 'axis-atlas',
     name: 'Axis Atlas',
     issuer: 'Axis',
     type: 'travel',
     annualFee: 5000,
-    categoryRates: { travel: 50, dining: 100, online: 100 },
-    defaultRate: 100,
-    pointConversion: 0.50,
-    travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    categoryRates: { travel: 20 },
+    defaultRate: 50,
+    pointConversion: 1.00,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
   },
   {
     id: 'axis-magnus',
@@ -765,7 +769,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['insurance', 'utilities'],
+    excludedCategories: ['rent', 'insurance', 'fuel', 'government'],
     milestone: { spendRequired: 20000, benefit: 750, period: 'monthly' },
   },
   // IDFC First Millennia: ~1.25% reward rate
@@ -922,16 +926,19 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── INDUSIND ──────────────────────
+  // IndusInd Legend (Official: indusind.com)
+  // 2 RP per ₹100 on weekends, 1 RP per ₹100 on weekdays. 1 RP ≈ ₹0.70.
+  // Effective ~0.7% base, ~1.4% weekends. 1.8% forex markup.
   {
     id: 'indusind-legend',
     name: 'IndusInd Legend',
     issuer: 'IndusInd',
     type: 'rewards',
     annualFee: 3000,
-    categoryRates: { dining: 75, travel: 75, online: 100 },
-    defaultRate: 150,
-    pointConversion: 0.30,
-    travelConversion: 0.60,
+    categoryRates: {},
+    defaultRate: 100,
+    pointConversion: 0.70,
+    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
   {
@@ -1198,17 +1205,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel'],
-  },
-  {
-    id: 'sc-digismart',
-    name: 'Standard Chartered DigiSmart',
-    issuer: 'StanChart',
-    type: 'cashback',
-    annualFee: 0,
-    categoryRates: { online: 5, telecom: 5, utilities: 5 },
-    defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
   },
   {
     id: 'sc-digismart',
