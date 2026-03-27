@@ -1,6 +1,16 @@
 import { CreditCard, Category, allCards, categoryLabels } from '@/data/cards';
+import { getBestTransferValue, transferPartnerMap } from '@/data/transferPartners';
 
 // ─── TYPES ───────────────────────────────────────────────
+export interface TransferRedemption {
+  partnerName: string;
+  ratio: [number, number];
+  valuePerPoint: number;
+  totalValue: number;
+  tip: string;
+  bestFor: string;
+}
+
 export interface RewardBreakdown {
   baseReward: number;
   baseExplanation: string;
@@ -8,6 +18,7 @@ export interface RewardBreakdown {
   travelExplanation?: string;
   milestoneBonus?: number;
   milestoneExplanation?: string;
+  transferRedemption?: TransferRedemption;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
 }
