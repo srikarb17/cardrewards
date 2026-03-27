@@ -156,6 +156,6 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 200000, benefit: 2500, period: 'monthly' },
-    owned: false,
+    },
   },
 ];
