@@ -769,7 +769,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['insurance', 'utilities'],
+    excludedCategories: ['rent', 'insurance', 'fuel', 'government'],
     milestone: { spendRequired: 20000, benefit: 750, period: 'monthly' },
   },
   // IDFC First Millennia: ~1.25% reward rate
