@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { allCards } from '@/data/cards';
-import { Check, Search, X } from 'lucide-react';
+import { CreditCard as CreditCardIcon, Check, Plus, Search, X, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
@@ -31,42 +31,42 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
 
   return (
     <div>
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-[13px] font-medium text-muted-foreground">
-          {selectedIds.size} selected
-        </span>
+      <div className="flex items-center gap-2 mb-4">
+        <CreditCardIcon className="w-4 h-4 text-primary" />
+        <span className="text-xs uppercase tracking-widest text-muted-foreground">Your Cards</span>
+        <span className="ml-auto text-xs text-muted-foreground font-mono">{selectedIds.size} selected</span>
         {selectedIds.size > 0 && (
           <button
             onClick={onClearAll}
-            className="text-[13px] text-muted-foreground hover:text-foreground transition-colors"
+            className="flex items-center gap-1 text-xs text-loss hover:text-loss/80 transition-colors ml-2"
           >
-            Clear all
+            <Trash2 className="w-3 h-3" />
+            Clear
           </button>
         )}
       </div>
 
-      {/* Selected chips */}
+      {/* Selected cards strip */}
       <AnimatePresence>
         {selectedCards.length > 0 && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden mb-4"
+            className="overflow-hidden mb-3"
           >
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 p-3 bg-primary/5 border border-primary/20 rounded-lg">
               {selectedCards.map(card => (
                 <motion.button
                   key={card.id}
-                  initial={{ scale: 0.9, opacity: 0 }}
+                  initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.9, opacity: 0 }}
+                  exit={{ scale: 0.8, opacity: 0 }}
                   onClick={() => onToggle(card.id)}
-                  className="flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-full bg-foreground/8 text-[12px] font-medium text-foreground hover:bg-foreground/12 transition-colors group"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/15 border border-primary/30 text-xs font-medium text-foreground hover:bg-primary/25 transition-all group"
                 >
-                  <span className="truncate max-w-[100px]">{card.name}</span>
-                  <X className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0" />
+                  <span className="truncate max-w-[120px]">{card.name}</span>
+                  <X className="w-3 h-3 text-muted-foreground group-hover:text-loss flex-shrink-0" />
                 </motion.button>
               ))}
             </div>
@@ -76,24 +76,22 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
 
       {/* Search */}
       <div className="relative mb-3">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search cards..."
-          className="w-full apple-input pl-10 py-2.5 text-[14px]"
+          className="w-full bg-secondary rounded-lg pl-9 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
         />
       </div>
 
-      {/* Issuer pills */}
-      <div className="flex gap-1.5 mb-4 overflow-x-auto pb-1 scrollbar-hide">
+      {/* Issuer filter */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
         <button
           onClick={() => setIssuerFilter(null)}
-          className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition-all duration-200 ${
-            !issuerFilter
-              ? 'bg-foreground text-background'
-              : 'bg-secondary text-muted-foreground hover:text-foreground'
+          className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+            !issuerFilter ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:text-foreground'
           }`}
         >
           All
@@ -102,10 +100,8 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           <button
             key={issuer}
             onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
-            className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition-all duration-200 ${
-              issuerFilter === issuer
-                ? 'bg-foreground text-background'
-                : 'bg-secondary text-muted-foreground hover:text-foreground'
+            className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
+              issuerFilter === issuer ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:text-foreground'
             }`}
           >
             {issuer}
@@ -114,37 +110,44 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       </div>
 
       {/* Card list */}
-      <div className="space-y-1 max-h-[320px] overflow-y-auto pr-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[360px] overflow-y-auto pr-1">
         {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           return (
-            <button
+            <motion.button
               key={card.id}
+              whileTap={{ scale: 0.97 }}
               onClick={() => onToggle(card.id)}
-              className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-150 ${
+              className={`flex items-center gap-3 p-3 rounded-lg text-left transition-all ${
                 selected
-                  ? 'bg-foreground/6'
-                  : 'hover:bg-secondary'
+                  ? 'bg-primary/10 border border-primary/40'
+                  : 'bg-secondary border border-transparent hover:border-border'
               }`}
             >
-              <div className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                selected ? 'bg-foreground' : 'border-2 border-border'
+              <div className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 transition-all ${
+                selected ? 'bg-primary' : 'bg-muted'
               }`}>
-                {selected && <Check className="w-3 h-3 text-background" />}
+                {selected ? (
+                  <Check className="w-3.5 h-3.5 text-primary-foreground" />
+                ) : (
+                  <Plus className="w-3.5 h-3.5 text-muted-foreground" />
+                )}
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-medium text-foreground truncate">{card.name}</p>
-                <p className="text-[12px] text-muted-foreground truncate">
-                  {card.issuer} · {card.type} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}`}
+              <div className="min-w-0">
+                <p className={`text-sm font-medium truncate ${selected ? 'text-foreground' : 'text-secondary-foreground'}`}>
+                  {card.name}
+                </p>
+                <p className="text-xs text-muted-foreground truncate">
+                  {card.issuer} • {card.type} • {card.annualFee === 0 ? 'Free' : `₹${card.annualFee}/yr`}
                 </p>
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-[14px] text-muted-foreground text-center py-8">No cards found.</p>
+        <p className="text-sm text-muted-foreground text-center py-8">No cards match your search.</p>
       )}
     </div>
   );
