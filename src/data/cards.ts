@@ -23,10 +23,7 @@ export interface CreditCard {
   spendRatio?: number; // ₹ spent per point (only for reward cards)
   // Exclusions
   excludedCategories?: string[];
-  // Milestones
   milestone?: Milestone;
-  // Owned by user
-  owned?: boolean;
 }
 
 export const categories = [
@@ -54,7 +51,6 @@ export const categoryLabels: Record<Category, string> = {
 };
 
 export const allCards: CreditCard[] = [
-  // --- User's owned cards ---
   {
     id: 'amazon-icici',
     name: 'Amazon Pay ICICI',
@@ -65,7 +61,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['insurance', 'rent', 'upi'],
-    owned: true,
   },
   {
     id: 'hdfc-regalia',
@@ -80,7 +75,6 @@ export const allCards: CreditCard[] = [
     spendRatio: 150,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    owned: true,
   },
   {
     id: 'sbi-cashback',
@@ -92,9 +86,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    owned: true,
   },
-  // --- Market cards (not owned) ---
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
@@ -108,7 +100,6 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    owned: false,
   },
   {
     id: 'axis-atlas',
@@ -122,7 +113,6 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.75,
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    owned: false,
   },
   {
     id: 'au-lit',
@@ -134,7 +124,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    owned: false,
   },
   {
     id: 'onecard',
@@ -146,7 +135,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance'],
-    owned: false,
   },
   {
     id: 'idfc-select',
@@ -161,6 +149,5 @@ export const allCards: CreditCard[] = [
     spendRatio: 100,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 200000, benefit: 2500, period: 'monthly' },
-    owned: false,
   },
 ];
