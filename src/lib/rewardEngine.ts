@@ -1,67 +1,112 @@
-import { CreditCard, Category, allCards } from '@/data/cards';
+import { CreditCard, Category, allCards, categoryLabels } from '@/data/cards';
+
+export interface RewardBreakdown {
+  baseReward: number;
+  baseExplanation: string;
+  travelValue?: number;
+  travelExplanation?: string;
+  milestoneBonus?: number;
+  milestoneExplanation?: string;
+  totalValue: number;
+}
 
 export interface CardResult {
   card: CreditCard;
   rewardValue: number;
-  reason: string;
-  travelValue?: number;
-  milestoneBonus?: number;
+  breakdown: RewardBreakdown;
+  excluded: boolean;
 }
 
 export interface EngineOutput {
-  bestOwned: CardResult | null;
+  allOwned: CardResult[];
   bestMarket: CardResult | null;
   insight: string;
 }
 
-function calculateReward(card: CreditCard, amount: number, category: Category): CardResult | null {
-  if (card.excludedCategories?.includes(category)) return null;
+function calculateReward(card: CreditCard, amount: number, category: Category): CardResult {
+  const catLabel = categoryLabels[category];
 
-  let rewardValue = 0;
+  if (card.excludedCategories?.includes(category)) {
+    return {
+      card,
+      rewardValue: 0,
+      excluded: true,
+      breakdown: {
+        baseReward: 0,
+        baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
+        totalValue: 0,
+      },
+    };
+  }
+
+  let baseReward = 0;
+  let baseExplanation = '';
   let travelValue: number | undefined;
+  let travelExplanation: string | undefined;
   let milestoneBonus: number | undefined;
-  let reason = '';
+  let milestoneExplanation: string | undefined;
 
   if (card.type === 'cashback') {
     const rate = card.categoryRates[category] ?? card.defaultRate;
-    rewardValue = amount * (rate / 100);
-    if (card.cashbackCap && rewardValue > card.cashbackCap) rewardValue = card.cashbackCap;
-    reason = `${rate}% cashback on ${category}`;
+    baseReward = amount * (rate / 100);
+    const capped = card.cashbackCap && baseReward > card.cashbackCap;
+    if (capped) baseReward = card.cashbackCap!;
+    baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(amount * rate / 100).toLocaleString('en-IN')} cashback on ${catLabel}`;
+    if (capped) baseExplanation += ` (capped at ₹${card.cashbackCap!.toLocaleString('en-IN')}/month)`;
   } else {
     const spendRatio = card.categoryRates[category] ?? card.defaultRate;
     const points = amount / spendRatio;
-    rewardValue = points * (card.pointConversion ?? 0.25);
-    reason = `${points.toFixed(0)} pts (₹${spendRatio}/pt)`;
+    const conversionRate = card.pointConversion ?? 0.25;
+    baseReward = points * conversionRate;
+    baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio} per point = ${Math.round(points).toLocaleString('en-IN')} reward points × ₹${conversionRate}/pt = ₹${Math.round(baseReward).toLocaleString('en-IN')}`;
+
     if (card.travelConversion) {
       travelValue = points * card.travelConversion;
-      if (travelValue > rewardValue) reason += ` • ₹${travelValue.toFixed(0)} via travel`;
+      travelExplanation = `${Math.round(points).toLocaleString('en-IN')} points × ₹${card.travelConversion}/pt (travel redemption) = ₹${Math.round(travelValue).toLocaleString('en-IN')}`;
+      if (travelValue > baseReward) {
+        travelExplanation += ` — worth ₹${Math.round(travelValue - baseReward).toLocaleString('en-IN')} more than cashback redemption`;
+      }
     }
   }
+
+  let totalValue = Math.round(baseReward);
 
   if (card.milestone) {
-    const monthlySpend = card.milestone.period === 'quarterly'
-      ? card.milestone.spendRequired / 3 : card.milestone.spendRequired;
-    milestoneBonus = Math.round(card.milestone.benefit * (amount / monthlySpend));
-    if (milestoneBonus > 0) {
-      rewardValue += milestoneBonus;
-      reason += ` + ₹${milestoneBonus} milestone`;
-    }
+    const periodLabel = card.milestone.period === 'quarterly' ? 'quarter' : card.milestone.period === 'yearly' ? 'year' : 'month';
+    const periodMonths = card.milestone.period === 'quarterly' ? 3 : card.milestone.period === 'yearly' ? 12 : 1;
+    const monthlyTarget = card.milestone.spendRequired / periodMonths;
+    milestoneBonus = Math.round(card.milestone.benefit * (amount / card.milestone.spendRequired));
+    milestoneExplanation = `Spend ₹${card.milestone.spendRequired.toLocaleString('en-IN')}/${periodLabel} to earn ₹${card.milestone.benefit.toLocaleString('en-IN')} bonus. This ₹${amount.toLocaleString('en-IN')} transaction contributes ${((amount / card.milestone.spendRequired) * 100).toFixed(1)}% toward the milestone → pro-rated bonus ≈ ₹${milestoneBonus.toLocaleString('en-IN')}`;
+    totalValue += milestoneBonus;
   }
 
-  return { card, rewardValue: Math.round(rewardValue), reason, travelValue, milestoneBonus };
+  return {
+    card,
+    rewardValue: totalValue,
+    excluded: false,
+    breakdown: {
+      baseReward: Math.round(baseReward),
+      baseExplanation,
+      travelValue: travelValue ? Math.round(travelValue) : undefined,
+      travelExplanation,
+      milestoneBonus,
+      milestoneExplanation,
+      totalValue,
+    },
+  };
 }
 
 export function evaluate(amount: number, category: Category, ownedIds: Set<string>): EngineOutput {
   const ownedCards = allCards.filter(c => ownedIds.has(c.id));
   const marketCards = allCards.filter(c => !ownedIds.has(c.id));
 
-  const ownedResults = ownedCards.map(c => calculateReward(c, amount, category)).filter(Boolean) as CardResult[];
-  const marketResults = marketCards.map(c => calculateReward(c, amount, category)).filter(Boolean) as CardResult[];
+  const allOwned = ownedCards.map(c => calculateReward(c, amount, category));
+  allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  ownedResults.sort((a, b) => b.rewardValue - a.rewardValue);
+  const marketResults = marketCards.map(c => calculateReward(c, amount, category)).filter(r => !r.excluded);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  const bestOwned = ownedResults[0] ?? null;
+  const bestOwned = allOwned.find(r => !r.excluded) ?? null;
   let bestMarket: CardResult | null = null;
 
   if (marketResults[0] && bestOwned) {
@@ -73,16 +118,14 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   let insight = '';
   if (bestMarket && bestOwned) {
     const loss = bestMarket.rewardValue - bestOwned.rewardValue;
-    insight = `You're leaving ₹${loss} on the table with this transaction.`;
-    if (bestMarket.travelValue && bestMarket.travelValue > bestMarket.rewardValue)
-      insight += ` The ${bestMarket.card.name} gives even more value via travel redemption.`;
-  } else if (bestOwned?.travelValue && bestOwned.travelValue > bestOwned.rewardValue * 1.2) {
-    insight = `Tip: Redeem points via travel for ₹${Math.round(bestOwned.travelValue)} instead of ₹${bestOwned.rewardValue}.`;
+    insight = `You're leaving ₹${loss.toLocaleString('en-IN')} on the table. The ${bestMarket.card.name} would earn significantly more on this transaction.`;
+  } else if (bestOwned?.breakdown.travelValue && bestOwned.breakdown.travelValue > bestOwned.breakdown.baseReward * 1.2) {
+    insight = `Tip: Redeem your points via travel partners for ₹${bestOwned.breakdown.travelValue.toLocaleString('en-IN')} instead of ₹${bestOwned.breakdown.baseReward.toLocaleString('en-IN')} as cashback.`;
   } else if (bestOwned) {
-    insight = `${bestOwned.card.name} is your best bet here. You're maximizing rewards.`;
+    insight = `${bestOwned.card.name} is your best bet. You're maximizing rewards on this transaction.`;
   } else {
-    insight = `None of your cards earn rewards on this category. Consider a card that covers ${category}.`;
+    insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
   }
 
-  return { bestOwned, bestMarket, insight };
+  return { allOwned, bestMarket, insight };
 }
