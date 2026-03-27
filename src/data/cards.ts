@@ -155,29 +155,34 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
-  // HDFC Millennia: 5% on Amazon/Flipkart/Swiggy etc, 1% all other. Cap ₹750/month on 5% tier.
+  // HDFC Millennia (Official: hdfcbank.com)
+  // 5% on Amazon, Flipkart, Myntra, Swiggy, Zomato and more. 1% on other spends.
+  // ₹1000 gift voucher on ₹1L/quarter. Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   {
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 5, dining: 2.5 },
+    categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'government'],
+    milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
   },
-  // HDFC Swiggy: 10% on Swiggy (food/Instamart/Dineout), 5% online shopping, 1% others.
+  // HDFC Swiggy (Official: hdfcbank.com)
+  // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
+  // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 10, online: 5, groceries: 5 },
+    categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'government'],
   },
   {
     id: 'hdfc-tata-neu-infinity',
@@ -261,7 +266,9 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── ICICI BANK ──────────────────────
-  // Amazon Pay ICICI: 5% on Amazon (Prime), 2% on Amazon Pay partners, 1% elsewhere. Uncapped.
+  // Amazon Pay ICICI (Official: icicibank.com)
+  // 5 pts/₹100 Amazon (Prime), 3 pts/₹100 Amazon (non-Prime), 2 pts/₹100 partners, 1 pt/₹100 all.
+  // Points = Amazon Pay balance (1pt = ₹1). UNLIMITED, no cap. Forex: 1.99%.
   {
     id: 'icici-amazon-pay',
     name: 'Amazon Pay ICICI',
@@ -270,7 +277,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 5, groceries: 2, dining: 2, fuel: 1 },
     defaultRate: 1,
-    excludedCategories: ['insurance', 'rent', 'upi'],
+    excludedCategories: ['rent'],
   },
   {
     id: 'icici-emeralde',
@@ -404,8 +411,11 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government'],
   },
-  // Axis Ace: 5% on bill payments via Google Pay (cap ₹500/month), 4% on Swiggy/Zomato/Ola,
-  // 1.5% flat uncapped on all other spends. Excluded: rent, insurance, EMI, fuel surcharge.
+  // Axis Ace (Official: axisbank.com)
+  // 5% on utility bills & recharges via Google Pay (cap ₹500/statement)
+  // 4% on Swiggy, Zomato, Ola (cap ₹500/statement)
+  // 1.5% on ALL other spends — UNCAPPED (no cashback cap on base rate)
+  // Excluded from cashback: fuel, rent, EMI, wallet loads
   {
     id: 'axis-ace',
     name: 'Axis Ace',
@@ -414,20 +424,21 @@ export const allCards: CreditCard[] = [
     annualFee: 499,
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'fuel'],
   },
-  // Axis Flipkart: 5% on Flipkart/Myntra (7.5% Myntra), 4% on Swiggy/Uber/PVR, 1.5% others.
+  // Axis Flipkart (Official: axisbank.com)
+  // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
+  // 4% on Swiggy, Uber, PVR (uncapped), 1.5% on all other spends (uncapped)
+  // Excluded: fuel, rent, wallet loads, EMI
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { online: 5, dining: 4, entertainment: 4 },
+    categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
-    cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'fuel'],
   },
   {
     id: 'axis-myzone',
@@ -524,8 +535,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
-  // SBI Cashback: 5% on online spends, 1% offline. Cap ₹5000/month.
-  // Excluded: rent, insurance, UPI, fuel, utilities, wallet loads, EMI.
+  // SBI Cashback (Official: sbicard.com) — effective April 2026: cap ₹4000/statement
+  // 5% on online spends, 1% offline. Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
   {
     id: 'sbi-cashback',
     name: 'SBI Cashback',
@@ -534,8 +545,8 @@ export const allCards: CreditCard[] = [
     annualFee: 999,
     categoryRates: { online: 5 },
     defaultRate: 1,
-    cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
+    cashbackCap: 4000,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
   },
   {
     id: 'sbi-elite',
