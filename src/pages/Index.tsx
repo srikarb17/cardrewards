@@ -4,6 +4,7 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import ResultPanel from '@/components/ResultPanel';
 import CardSelector from '@/components/CardSelector';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 const Index = () => {
   const [amount, setAmount] = useState('');
@@ -34,38 +35,50 @@ const Index = () => {
   const isValid = parseFloat(amount) > 0 && category !== '';
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center px-4 py-12 md:py-20">
+    <div className="min-h-screen bg-background flex flex-col items-center px-4 sm:px-6 py-10 md:py-16">
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-10"
+        transition={{ duration: 0.4 }}
+        className="text-center mb-8"
       >
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-display">
-          <span className="text-gradient-primary">CardStack</span>
+        <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
+          CardStack
         </h1>
-        <p className="text-muted-foreground mt-2 text-sm md:text-base max-w-md">
-          Find the best card for every transaction. Stop leaving rewards on the table.
+        <p className="text-muted-foreground mt-1.5 text-sm max-w-sm mx-auto">
+          Find the best card for every transaction
         </p>
       </motion.div>
 
-      {/* Step Tabs */}
-      <div className="flex gap-1 mb-6 bg-secondary rounded-lg p-1">
+      {/* Step Indicator */}
+      <div className="flex items-center gap-3 mb-8">
         <button
           onClick={() => setStep('cards')}
-          className={`px-4 py-2 rounded-md text-xs font-medium transition-all ${
-            step === 'cards' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+          className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 ${
+            step === 'cards'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
           }`}
         >
-          1. Select Cards
+          <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold ${
+            step === 'cards' ? 'bg-background/20' : 'bg-secondary'
+          }`}>1</span>
+          Select Cards
         </button>
+        <div className="w-6 h-px bg-border" />
         <button
           onClick={() => setStep('evaluate')}
-          className={`px-4 py-2 rounded-md text-xs font-medium transition-all ${
-            step === 'evaluate' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+          className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 ${
+            step === 'evaluate'
+              ? 'bg-foreground text-background shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
           }`}
         >
-          2. Evaluate
+          <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold ${
+            step === 'evaluate' ? 'bg-background/20' : 'bg-secondary'
+          }`}>2</span>
+          Evaluate
         </button>
       </div>
 
@@ -73,56 +86,65 @@ const Index = () => {
         {step === 'cards' ? (
           <motion.div
             key="cards"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="w-full max-w-lg glass-card p-6 md:p-8"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="w-full max-w-lg"
           >
-            <CardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={clearAll} />
-            <button
-              onClick={() => setStep('evaluate')}
-              disabled={ownedIds.size === 0}
-              className="w-full mt-6 py-3.5 rounded-lg font-semibold text-sm transition-all bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-              Continue with {ownedIds.size} card{ownedIds.size !== 1 ? 's' : ''}
-            </button>
+            <div className="glass-card-elevated p-5 md:p-7">
+              <CardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={clearAll} />
+              <button
+                onClick={() => setStep('evaluate')}
+                disabled={ownedIds.size === 0}
+                className="w-full mt-5 py-3 rounded-xl font-medium text-sm transition-all duration-200 bg-foreground text-background hover:opacity-90 disabled:opacity-20 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                Continue with {ownedIds.size} card{ownedIds.size !== 1 ? 's' : ''}
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </motion.div>
         ) : (
           <motion.div
             key="evaluate"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
             className="w-full max-w-lg"
           >
-            <div className="glass-card p-6 md:p-8 glow-accent">
+            <div className="glass-card-elevated p-5 md:p-7">
               {/* Amount */}
-              <div className="mb-6">
-                <label className="text-xs uppercase tracking-widest text-muted-foreground mb-2 block">Amount</label>
+              <div className="mb-5">
+                <label className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2 block font-medium">
+                  Amount
+                </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg">₹</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-base">₹</span>
                   <input
                     type="number"
                     value={amount}
                     onChange={(e) => { setAmount(e.target.value); setResult(null); }}
                     placeholder="0"
-                    className="w-full bg-secondary border-none rounded-lg pl-10 pr-4 py-4 text-2xl font-mono font-semibold text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                    className="w-full bg-secondary/60 border border-border rounded-xl pl-9 pr-4 py-3.5 text-xl font-mono font-semibold text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-2 focus:ring-foreground/10 focus:border-foreground/20 transition-all"
                   />
                 </div>
               </div>
 
               {/* Category */}
-              <div className="mb-6">
-                <label className="text-xs uppercase tracking-widest text-muted-foreground mb-3 block">Category</label>
-                <div className="flex flex-wrap gap-2">
+              <div className="mb-5">
+                <label className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2.5 block font-medium">
+                  Category
+                </label>
+                <div className="flex flex-wrap gap-1.5">
                   {categories.map((cat) => (
                     <button
                       key={cat}
                       onClick={() => { setCategory(cat); setResult(null); }}
-                      className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
                         category === cat
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                          ? 'bg-foreground text-background'
+                          : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
                       }`}
                     >
                       {categoryLabels[cat]}
@@ -134,8 +156,9 @@ const Index = () => {
               <button
                 onClick={handleEvaluate}
                 disabled={!isValid}
-                className="w-full py-3.5 rounded-lg font-semibold text-sm transition-all bg-primary text-primary-foreground hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="w-full py-3 rounded-xl font-medium text-sm transition-all duration-200 bg-foreground text-background hover:opacity-90 disabled:opacity-20 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
+                <Sparkles className="w-3.5 h-3.5" />
                 Find Best Card
               </button>
             </div>
@@ -145,11 +168,11 @@ const Index = () => {
               {result && (
                 <motion.div
                   key={`${amount}-${category}`}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.35 }}
-                  className="mt-6"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-4"
                 >
                   <ResultPanel result={result} />
                 </motion.div>
