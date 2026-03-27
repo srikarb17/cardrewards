@@ -1412,18 +1412,21 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
-  // ────────────────────── SCAPIA (FEDERAL BANK) ──────────────────────
-  // LTF, 0% forex, unlimited domestic lounge (spend-based), 2-4% travel.
+  // ────────────────────── SCAPIA (FEDERAL BANK / BOB) ──────────────────────
+  // LTF, 0% forex. Earns Scapia Coins: 10 coins/₹100 base (2%), 20 coins/₹100 travel via Scapia App (4%).
+  // 5 Coins = ₹1. 100% redemption on flights/hotels via Scapia App.
+  // Excluded: utilities, insurance, fuel (as of Feb 2026). Rent/wallet: 1% + GST fee.
   {
     id: 'scapia-federal',
     name: 'Scapia Federal Bank',
     issuer: 'Federal (Scapia)',
     type: 'travel',
     annualFee: 0,
-    categoryRates: { travel: 4, international: 4 },
-    defaultRate: 1,
-    cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance'],
+    categoryRates: { travel: 50 },
+    defaultRate: 100,
+    pointConversion: 0.20,
+    travelConversion: 0.20,
+    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
   },
 
   // ────────────────────── HSBC LIVE+ ──────────────────────
