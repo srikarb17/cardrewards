@@ -926,16 +926,19 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── INDUSIND ──────────────────────
+  // IndusInd Legend (Official: indusind.com)
+  // 2 RP per ₹100 on weekends, 1 RP per ₹100 on weekdays. 1 RP ≈ ₹0.70.
+  // Effective ~0.7% base, ~1.4% weekends. 1.8% forex markup.
   {
     id: 'indusind-legend',
     name: 'IndusInd Legend',
     issuer: 'IndusInd',
     type: 'rewards',
     annualFee: 3000,
-    categoryRates: { dining: 75, travel: 75, online: 100 },
-    defaultRate: 150,
-    pointConversion: 0.30,
-    travelConversion: 0.60,
+    categoryRates: {},
+    defaultRate: 100,
+    pointConversion: 0.70,
+    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
   {
