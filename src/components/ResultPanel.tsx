@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Award, Ban, Plane, Target } from 'lucide-react';
+import { Zap, TrendingUp, AlertTriangle, ChevronDown, Award, Ban, Plane, Target, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
