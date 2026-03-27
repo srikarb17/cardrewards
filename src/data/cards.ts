@@ -1139,26 +1139,39 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── STANDARD CHARTERED ──────────────────────
+  // SC Ultimate: 3.3% cashback on all spends
   {
     id: 'sc-ultimate',
     name: 'Standard Chartered Ultimate',
     issuer: 'StanChart',
     type: 'cashback',
     annualFee: 5000,
-    categoryRates: { online: 3.3, dining: 3.3, travel: 3.3 },
-    defaultRate: 1,
+    categoryRates: {},
+    defaultRate: 3.3,
     cashbackCap: 10000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'upi'],
   },
+  // SC Smart: 2% online, earns on insurance & wallets (rare). ₹1000/month cap on 2%.
   {
     id: 'sc-smart',
     name: 'Standard Chartered Smart',
     issuer: 'StanChart',
     type: 'cashback',
-    annualFee: 0,
-    categoryRates: { online: 5, fuel: 5, groceries: 2 },
+    annualFee: 499,
+    categoryRates: { online: 2, insurance: 2 },
     defaultRate: 1,
-    cashbackCap: 2500,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'fuel'],
+  },
+  {
+    id: 'sc-digismart',
+    name: 'Standard Chartered DigiSmart',
+    issuer: 'StanChart',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { online: 5, telecom: 5, utilities: 5 },
+    defaultRate: 1,
+    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
   {
