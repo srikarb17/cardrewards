@@ -20,6 +20,11 @@ const Index = () => {
     });
   };
 
+  const clearAll = () => {
+    setOwnedIds(new Set());
+    setResult(null);
+  };
+
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
