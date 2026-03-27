@@ -107,7 +107,9 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
 };
 
 const ResultPanel = ({ result }: Props) => {
-  const { allOwned, bestMarket, insight } = result;
+  const allOwned = result.allOwned ?? [];
+  const bestMarket = result.bestMarket ?? null;
+  const insight = result.insight ?? '';
 
   const isLossInsight = insight.includes('leaving') || insight.includes('losing');
   const isTipInsight = insight.includes('Tip');
