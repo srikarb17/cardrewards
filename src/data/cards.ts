@@ -155,17 +155,20 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
-  // HDFC Millennia: 5% on Amazon/Flipkart/Swiggy etc, 1% all other. Cap ₹750/month on 5% tier.
+  // HDFC Millennia (Official: hdfcbank.com)
+  // 5% on Amazon, Flipkart, Myntra, Swiggy, Zomato and more. 1% on other spends.
+  // ₹1000 gift voucher on ₹1L/quarter. Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   {
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 5, dining: 2.5 },
+    categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'government'],
+    milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
   },
   // HDFC Swiggy: 10% on Swiggy (food/Instamart/Dineout), 5% online shopping, 1% others.
   {
