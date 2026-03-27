@@ -167,13 +167,14 @@ export const allCards: CreditCard[] = [
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
+  // HDFC Swiggy: 10% on Swiggy (food/Instamart/Dineout), 5% online shopping, 1% others.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 10, online: 5, groceries: 2 },
+    categoryRates: { dining: 10, online: 5, groceries: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
