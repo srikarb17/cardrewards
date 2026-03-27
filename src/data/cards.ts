@@ -373,6 +373,27 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
+  // Times Black ICICI (Official: timesblack.com / icicibank.com)
+  // 2% reward points on domestic (incl. insurance, utilities, education, govt)
+  // 2.5% on international. Up to 6X on flights/vouchers via iShop.
+  // 1 reward point = ₹1. Annual fee ₹5000 (waived on ₹5L spend). No cap.
+  {
+    id: 'icici-times-black',
+    name: 'ICICI Times Black',
+    issuer: 'ICICI',
+    type: 'cashback',
+    annualFee: 5000,
+    categoryRates: {
+      online: 2, dining: 2, groceries: 2, travel: 2,
+      utilities: 2, insurance: 2, education: 2, government: 2,
+      fuel: 2, entertainment: 2, fashion: 2, electronics: 2,
+      pharmacy: 2, telecom: 2, departmental_stores: 2,
+      international: 2.5,
+    },
+    defaultRate: 2,
+    excludedCategories: ['rent', 'upi'],
+  },
+
   // ────────────────────── AXIS BANK ──────────────────────
   // Axis Atlas (Official: axisbank.com)
   // 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on travel (TRAVEL EDGE portal, airlines, hotels)
