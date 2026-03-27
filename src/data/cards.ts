@@ -54,7 +54,6 @@ export const categoryLabels: Record<Category, string> = {
 };
 
 export const allCards: CreditCard[] = [
-  // --- User's owned cards ---
   {
     id: 'amazon-icici',
     name: 'Amazon Pay ICICI',
@@ -65,7 +64,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['insurance', 'rent', 'upi'],
-    owned: true,
   },
   {
     id: 'hdfc-regalia',
@@ -80,7 +78,6 @@ export const allCards: CreditCard[] = [
     spendRatio: 150,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    owned: true,
   },
   {
     id: 'sbi-cashback',
@@ -92,9 +89,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    owned: true,
   },
-  // --- Market cards (not owned) ---
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
