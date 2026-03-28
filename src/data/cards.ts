@@ -793,10 +793,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     travelConversion: 0.33,
-    milestone: { spendRequired: 20000, benefit: 1167, period: 'monthly' },
-    // 10X on incremental above ₹20k → extra 7X = 7*₹0.25*100pts = ₹175 per ₹20k
-    // Effective: spend ₹20k → 10X gives 1000pts = ₹250 bonus vs 3X 300pts=₹75, delta=₹175*multiplier
-    // Simplified: 10X on ₹20k = 1000pts×₹0.25 = ₹250 extra effective per ₹20k milestone
+    milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
+    // 10X on incremental above ₹20k → extra 7X over 3X base
+    // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
   },
   // IDFC First Millennia: ~1.25% reward rate
   {
