@@ -780,18 +780,23 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
   // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
-  // Point value ~₹0.25. Effective: 0.37% base, ~1.25% accelerated.
+  // 3X RP base (₹200/3 ≈ ₹66.67/pt), 1X on insurance/utilities (₹200/pt)
+  // 10X RP on spends above ₹20k/cycle. 1 RP = ₹0.25.
+  // 33% bonus on hotel, 13% on flights via travel portal.
   {
     id: 'idfc-wealth',
     name: 'IDFC First Wealth',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
+    categoryRates: { insurance: 200, utilities: 200 },
     defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'fuel', 'government'],
-    milestone: { spendRequired: 20000, benefit: 750, period: 'monthly' },
+    travelConversion: 0.33,
+    milestone: { spendRequired: 20000, benefit: 1167, period: 'monthly' },
+    // 10X on incremental above ₹20k → extra 7X = 7*₹0.25*100pts = ₹175 per ₹20k
+    // Effective: spend ₹20k → 10X gives 1000pts = ₹250 bonus vs 3X 300pts=₹75, delta=₹175*multiplier
+    // Simplified: 10X on ₹20k = 1000pts×₹0.25 = ₹250 extra effective per ₹20k milestone
   },
   // IDFC First Millennia: ~1.25% reward rate
   {
