@@ -232,7 +232,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-select', options: axisMidOptions },
 
   // SBI Premium
-  { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI's best card for redemption value — ₹1/pt on travel.' },
+  { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI\'s best card for redemption value — ₹1/pt on travel.' },
   { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite points are worth ₹0.50/pt via travel partners.' },
   { cardId: 'sbi-miles-elite', options: sbiPremiumOptions, notes: 'Miles Elite points transfer well to airline partners.' },
   // SBI Basic
