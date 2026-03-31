@@ -4,7 +4,8 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import ResultPanel from '@/components/ResultPanel';
 import CardSelector from '@/components/CardSelector';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Coins } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Index = () => {
   const [amount, setAmount] = useState('');
@@ -49,6 +50,13 @@ const Index = () => {
         <p className="text-muted-foreground mt-1.5 text-sm max-w-sm mx-auto">
           Find the best card for every transaction
         </p>
+        <Link
+          to="/redeem"
+          className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full text-xs font-medium bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+        >
+          <Coins className="w-3 h-3" />
+          Redeem Points
+        </Link>
       </motion.div>
 
       {/* Step Indicator */}
