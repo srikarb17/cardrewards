@@ -146,13 +146,19 @@ const Redeem = () => {
             </div>
           </div>
 
-          {/* No redemption data message */}
-          {selectedCardId && !redemption && (
+          {/* Cashback / no redemption data message */}
+          {selectedCardId && selectedCard?.type === 'cashback' && (
+            <div className="glass-card p-4 text-center space-y-1">
+              <p className="text-sm font-medium text-foreground">💳 This is a cashback card</p>
+              <p className="text-[12px] text-muted-foreground leading-relaxed">
+                Cashback is automatically credited to your statement — no points to redeem! Your rewards are already applied.
+              </p>
+            </div>
+          )}
+          {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
             <div className="glass-card p-4 text-center">
               <p className="text-sm text-muted-foreground">
-                {selectedCard?.type === 'cashback'
-                  ? 'Cashback cards auto-credit to your account — no points to redeem!'
-                  : 'Redemption data not available for this card yet.'}
+                Redemption data not available for this card yet.
               </p>
             </div>
           )}
