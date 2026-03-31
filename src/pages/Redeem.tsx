@@ -21,11 +21,8 @@ const Redeem = () => {
   const [showCardDropdown, setShowCardDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Only show reward/travel cards (cashback cards don't have points)
-  const redeemableCards = useMemo(() =>
-    allCards.filter(c => c.type === 'rewards' || c.type === 'travel'),
-    []
-  );
+  // Show all cards — cashback cards will get an explanatory message
+  const redeemableCards = useMemo(() => allCards, []);
 
   const filteredCards = useMemo(() =>
     redeemableCards.filter(c =>
@@ -119,7 +116,12 @@ const Redeem = () => {
                           }`}
                         >
                           <span>{card.name}</span>
-                          <span className="text-[11px] text-muted-foreground">{card.issuer}</span>
+                          <div className="flex items-center gap-1.5">
+                            {card.type === 'cashback' && (
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground font-medium">Cashback</span>
+                            )}
+                            <span className="text-[11px] text-muted-foreground">{card.issuer}</span>
+                          </div>
                         </button>
                       ))}
                       {filteredCards.length === 0 && (
@@ -149,13 +151,19 @@ const Redeem = () => {
             </div>
           </div>
 
-          {/* No redemption data message */}
-          {selectedCardId && !redemption && (
+          {/* Cashback / no redemption data message */}
+          {selectedCardId && selectedCard?.type === 'cashback' && (
+            <div className="glass-card p-4 text-center space-y-1">
+              <p className="text-sm font-medium text-foreground">💳 This is a cashback card</p>
+              <p className="text-[12px] text-muted-foreground leading-relaxed">
+                Cashback is automatically credited to your statement — no points to redeem! Your rewards are already applied.
+              </p>
+            </div>
+          )}
+          {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
             <div className="glass-card p-4 text-center">
               <p className="text-sm text-muted-foreground">
-                {selectedCard?.type === 'cashback'
-                  ? 'Cashback cards auto-credit to your account — no points to redeem!'
-                  : 'Redemption data not available for this card yet.'}
+                Redemption data not available for this card yet.
               </p>
             </div>
           )}
