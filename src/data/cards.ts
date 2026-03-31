@@ -285,11 +285,11 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'rewards',
     annualFee: 12000,
-    categoryRates: {},
-    defaultRate: 100,
+    categoryRates: { utilities: 100, insurance: 100 },
+    defaultRate: 25,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
   },
   {
@@ -374,23 +374,17 @@ export const allCards: CreditCard[] = [
   },
 
   // Times Black ICICI (Official: timesblack.com / icicibank.com)
-  // 2% reward points on domestic (incl. insurance, utilities, education, govt)
-  // 2.5% on international. Up to 6X on flights/vouchers via iShop.
-  // 1 reward point = ₹1. Annual fee ₹5000 (waived on ₹5L spend). No cap.
+  // 2 RP per ₹100 domestic, 2.5 RP per ₹100 international. 1 RP = up to ₹1 (gift cards), ₹0.40 (statement credit).
+  // Annual fee ₹20,000 (waived on ₹25L spend). 1% fuel surcharge waiver.
   {
     id: 'icici-times-black',
     name: 'ICICI Times Black',
     issuer: 'ICICI',
     type: 'rewards',
     annualFee: 20000,
-    categoryRates: {
-      online: 2, dining: 2, groceries: 2, travel: 2,
-      utilities: 2, insurance: 2, education: 2, government: 2,
-      fuel: 2, entertainment: 2, fashion: 2, electronics: 2,
-      pharmacy: 2, telecom: 2, departmental_stores: 2,
-      international: 2.5,
-    },
-    defaultRate: 2,
+    categoryRates: { international: 40 },
+    defaultRate: 50,
+    pointConversion: 1.00,
     excludedCategories: ['rent', 'upi'],
   },
 
@@ -593,12 +587,12 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 4999,
-    categoryRates: { dining: 50, groceries: 50, travel: 50, entertainment: 50 },
-    defaultRate: 100,
+    categoryRates: { dining: 10, groceries: 10, departmental_stores: 10 },
+    defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    milestone: { spendRequired: 1000000, benefit: 5000, period: 'yearly' },
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
   },
   {
     id: 'sbi-prime',
@@ -746,7 +740,7 @@ export const allCards: CreditCard[] = [
     name: 'Amex Platinum Charge',
     issuer: 'Amex',
     type: 'rewards',
-    annualFee: 60000,
+    annualFee: 66000,
     categoryRates: {},
     defaultRate: 50,
     pointConversion: 1.00,

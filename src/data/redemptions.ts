@@ -36,7 +36,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
 const hdfcMidOptions: RedemptionOption[] = [
   { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'SmartBuy gives the best bang for your points.',
     steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search for flights or hotels', 'At checkout, select "Pay with Reward Points"', 'Points deducted at ₹0.50/pt'] },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.30, icon: 'gift',
+  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.35, icon: 'gift',
     steps: ['Go to SmartBuy → Gift Vouchers', 'Select brand and denomination', 'Pay with reward points', 'Voucher code sent via email'] },
   { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
     steps: ['HDFC NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm'] },
