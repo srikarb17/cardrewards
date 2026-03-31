@@ -740,7 +740,7 @@ export const allCards: CreditCard[] = [
     name: 'Amex Platinum Charge',
     issuer: 'Amex',
     type: 'rewards',
-    annualFee: 60000,
+    annualFee: 66000,
     categoryRates: {},
     defaultRate: 50,
     pointConversion: 1.00,
