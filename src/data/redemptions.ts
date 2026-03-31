@@ -9,6 +9,7 @@ export interface RedemptionOption {
   icon: 'gift' | 'plane' | 'shopping' | 'credit-card' | 'hotel' | 'transfer' | 'coins';
   tip?: string;
   isBest?: boolean;
+  steps?: string[];
 }
 
 export interface CardRedemption {
@@ -20,177 +21,273 @@ export interface CardRedemption {
 // ── Issuer-level templates ──────────────────────────────────
 
 const hdfcPremiumOptions: RedemptionOption[] = [
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal. Best value for premium cards.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Use for flights on SmartBuy to get ₹1/pt — the highest value.' },
-  { method: 'Transfer to Airlines', description: 'Transfer to InterMiles, Singapore Airlines KrisFlyer, or Marriott Bonvoy at 1:1 ratio.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Best for international premium cabin redemptions (business/first class).' },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards via SmartBuy catalog.', valuePerPoint: 0.50, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Convert points to statement credit directly.', valuePerPoint: 0.30, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem for products from the HDFC rewards catalog.', valuePerPoint: 0.20, icon: 'shopping', tip: 'Worst value — avoid unless no other option.' },
+  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal. Best value for premium cards.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Use for flights on SmartBuy to get ₹1/pt — the highest value.',
+    steps: ['Log in to HDFC NetBanking or HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Go to SmartBuy → Flights or Hotels', 'Search & select your booking', 'At checkout, choose "Pay with Reward Points"', 'Points will be deducted at ₹1/pt value'] },
+  { method: 'Transfer to Airlines', description: 'Transfer to InterMiles, Singapore Airlines KrisFlyer, or Marriott Bonvoy at 1:1 ratio.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Best for international premium cabin redemptions (business/first class).',
+    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Click "Transfer Points" and select airline partner (InterMiles/KrisFlyer/Marriott)', 'Enter your airline loyalty program membership number', 'Choose number of points to transfer (1:1 ratio)', 'Points appear in airline account within 2-5 business days', 'Book award flights on the airline\'s website using transferred points'] },
+  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards via SmartBuy catalog.', valuePerPoint: 0.50, icon: 'gift',
+    steps: ['Go to SmartBuy → Gift Vouchers/Cards section', 'Select Amazon/Flipkart/other brand', 'Choose voucher denomination', 'Pay with reward points at checkout', 'Voucher code will be sent to your registered email'] },
+  { method: 'Statement Credit', description: 'Convert points to statement credit directly.', valuePerPoint: 0.30, icon: 'credit-card',
+    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Select "Redeem for Statement Credit"', 'Enter number of points to redeem', 'Credit will appear on your next statement'] },
+  { method: 'Product Catalog', description: 'Redeem for products from the HDFC rewards catalog.', valuePerPoint: 0.20, icon: 'shopping', tip: 'Worst value — avoid unless no other option.',
+    steps: ['Log in to HDFC NetBanking → Cards → Reward Points → Catalog', 'Browse products and select item', 'Confirm redemption — product ships in 7-15 days'] },
 ];
 
 const hdfcMidOptions: RedemptionOption[] = [
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'SmartBuy gives the best bang for your points.' },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.30, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'SmartBuy gives the best bang for your points.',
+    steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search for flights or hotels', 'At checkout, select "Pay with Reward Points"', 'Points deducted at ₹0.50/pt'] },
+  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.30, icon: 'gift',
+    steps: ['Go to SmartBuy → Gift Vouchers', 'Select brand and denomination', 'Pay with reward points', 'Voucher code sent via email'] },
+  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['HDFC NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select product', 'Confirm — ships in 7-15 days'] },
 ];
 
 const hdfcBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers.', valuePerPoint: 0.25, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem for products from HDFC catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['HDFC NetBanking → Cards → Reward Points', 'Go to Gift Vouchers section', 'Select brand and denomination', 'Redeem — voucher code sent via email'] },
+  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem for products from HDFC catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select', 'Confirm — ships in 7-15 days'] },
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  { method: 'iShop Travel Redemption', description: 'Book flights and hotels via ICICI iShop portal for max value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'iShop travel gives up to 6X value on flights.' },
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel' },
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem via ICICI rewards catalog.', valuePerPoint: 0.20, icon: 'shopping' },
+  { method: 'iShop Travel Redemption', description: 'Book flights and hotels via ICICI iShop portal for max value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'iShop travel gives up to 6X value on flights.',
+    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Select Flights or Hotels', 'Search and book your travel', 'Pay using reward points at checkout (₹1/pt)'] },
+  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel',
+    steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
+  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift',
+    steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
+  { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
+    steps: ['Internet Banking → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem via ICICI rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
+    steps: ['Internet Banking → Cards → Rewards → Catalog', 'Browse and select item', 'Confirm — product delivered in 10-15 days'] },
 ];
 
 const iciciMidOptions: RedemptionOption[] = [
-  { method: 'iShop Travel', description: 'Book travel via ICICI iShop.', valuePerPoint: 0.50, icon: 'plane', isBest: true },
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'iShop Travel', description: 'Book travel via ICICI iShop.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
+    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Search flights/hotels', 'Pay with reward points at checkout'] },
+  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['iMobile → Cards → Rewards → Amazon Pay', 'Enter points to convert', 'Balance added to Amazon account'] },
+  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['Internet Banking → Cards → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['Internet Banking → Rewards → Catalog', 'Select item and confirm'] },
 ];
 
 const axisPremiumOptions: RedemptionOption[] = [
-  { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE. EDGE Miles = ₹1 each.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'EDGE Miles are worth ₹1 each on the travel portal — use them here.' },
-  { method: 'Transfer to Airlines', description: 'Transfer to Vistara Club Vistara, InterMiles, or Singapore Airlines.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Great for premium cabin awards.' },
-  { method: 'Gift Vouchers', description: 'Convert to Amazon, Flipkart, or brand vouchers.', valuePerPoint: 0.50, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Adjust against card statement.', valuePerPoint: 0.30, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Axis eDGE rewards catalog.', valuePerPoint: 0.20, icon: 'shopping' },
+  { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE. EDGE Miles = ₹1 each.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'EDGE Miles are worth ₹1 each on the travel portal — use them here.',
+    steps: ['Visit traveledge.axisbank.com or use Axis Mobile app', 'Log in with your Axis credentials', 'Search for flights or hotels', 'At payment, select "Pay with EDGE Miles"', 'Each EDGE Mile = ₹1 value'] },
+  { method: 'Transfer to Airlines', description: 'Transfer to Vistara Club Vistara, InterMiles, or Singapore Airlines.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Great for premium cabin awards.',
+    steps: ['Axis Mobile app → Cards → EDGE Rewards', 'Select "Transfer to Partner"', 'Choose airline (Vistara/InterMiles/Singapore Airlines)', 'Enter your loyalty program ID', 'Select points to transfer', 'Points credited within 3-7 business days', 'Book award flights on the airline website'] },
+  { method: 'Gift Vouchers', description: 'Convert to Amazon, Flipkart, or brand vouchers.', valuePerPoint: 0.50, icon: 'gift',
+    steps: ['Axis Mobile → Cards → EDGE Rewards → Gift Cards', 'Select brand and amount', 'Redeem with EDGE points', 'Voucher code sent via email/SMS'] },
+  { method: 'Statement Credit', description: 'Adjust against card statement.', valuePerPoint: 0.30, icon: 'credit-card',
+    steps: ['Axis Mobile → Cards → EDGE Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Axis eDGE rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
+    steps: ['EDGE Rewards portal → Catalog', 'Browse and select product', 'Confirm — ships in 7-15 days'] },
 ];
 
 const axisMidOptions: RedemptionOption[] = [
-  { method: 'TRAVEL EDGE Portal', description: 'Book travel via TRAVEL EDGE.', valuePerPoint: 0.50, icon: 'plane', isBest: true },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'eDGE Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'TRAVEL EDGE Portal', description: 'Book travel via TRAVEL EDGE.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
+    steps: ['Visit traveledge.axisbank.com', 'Search flights/hotels', 'Pay with EDGE points at checkout'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['Axis Mobile → EDGE Rewards → Gift Cards', 'Select brand, redeem with points'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['Axis Mobile → EDGE Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'eDGE Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['EDGE Rewards → Catalog → Select item → Confirm'] },
 ];
 
 const sbiPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel via Yatra/Partners', description: 'Book flights and hotels via SBI Card partner portals for max value.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'Use for flight bookings to maximize value.' },
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz at 2:1.', valuePerPoint: 0.40, icon: 'hotel' },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'SBI rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Travel via Yatra/Partners', description: 'Book flights and hotels via SBI Card partner portals for max value.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'Use for flight bookings to maximize value.',
+    steps: ['Log in to sbicard.com → Rewards → Travel', 'Or visit Yatra.com and link your SBI Card', 'Search and book travel', 'Pay with reward points at checkout'] },
+  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz at 2:1.', valuePerPoint: 0.40, icon: 'hotel',
+    steps: ['sbicard.com → Rewards → Transfer Points', 'Select ITC WelcomRewardz', 'Enter your ITC membership ID', 'Transfer at 2:1 ratio', 'Book free nights at ITC Hotels'] },
+  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['sbicard.com → Rewards → Gift Cards', 'Select Amazon/Flipkart', 'Choose denomination and redeem', 'Voucher sent via email'] },
+  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
+    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'SBI rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['sbicard.com → Rewards → Catalog', 'Browse and redeem'] },
 ];
 
 const sbiAurumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book premium travel via SBI Card portal. Aurum cardholders get enhanced value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Aurum points are worth ₹1/pt for travel — always use this.' },
-  { method: 'Transfer to Airlines', description: 'Transfer to Air India, Vistara, or InterMiles.', valuePerPoint: 0.70, icon: 'transfer' },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Tanishq, and more.', valuePerPoint: 0.50, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.50, icon: 'credit-card' },
+  { method: 'Travel Redemption', description: 'Book premium travel via SBI Card portal. Aurum cardholders get enhanced value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Aurum points are worth ₹1/pt for travel — always use this.',
+    steps: ['Log in to sbicard.com → Rewards', 'Select "Book Travel" option', 'Search flights or hotels', 'Pay with Aurum reward points (₹1/pt)', 'Booking confirmation sent via email'] },
+  { method: 'Transfer to Airlines', description: 'Transfer to Air India, Vistara, or InterMiles.', valuePerPoint: 0.70, icon: 'transfer',
+    steps: ['sbicard.com → Rewards → Transfer Points', 'Select airline partner', 'Enter your frequent flyer number', 'Choose points to transfer', 'Points credited in 3-7 days', 'Book award flights on airline website'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Tanishq, and more.', valuePerPoint: 0.50, icon: 'gift',
+    steps: ['sbicard.com → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.50, icon: 'credit-card',
+    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const sbiBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers via SBI rewards catalog.', valuePerPoint: 0.25, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem for merchandise.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers via SBI rewards catalog.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['Log in to sbicard.com → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points — voucher sent via email'] },
+  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
+    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem for merchandise.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['sbicard.com → Rewards → Catalog', 'Browse, select, and confirm'] },
 ];
 
 const amexPremiumOptions: RedemptionOption[] = [
-  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles at 1:1.', valuePerPoint: 2.00, icon: 'transfer', isBest: true, tip: 'Best for business/first class redemptions. Transfer to airlines for up to ₹2+/pt value.' },
-  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott at 1:1. 3 Marriott pts for free night certificates.', valuePerPoint: 1.50, icon: 'hotel', tip: 'Good for luxury hotel stays.' },
-  { method: 'Amex Travel Online', description: 'Book flights and hotels via Amex portal.', valuePerPoint: 1.00, icon: 'plane' },
-  { method: 'Statement Credit', description: 'Pay With Points against statement.', valuePerPoint: 0.50, icon: 'credit-card' },
-  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift' },
+  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles at 1:1.', valuePerPoint: 2.00, icon: 'transfer', isBest: true, tip: 'Best for business/first class redemptions. Transfer to airlines for up to ₹2+/pt value.',
+    steps: ['Log in to americanexpress.com/india → Membership Rewards', 'Click "Transfer Points" → Select airline partner', 'Available partners: Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles', 'Enter your airline frequent flyer membership number', 'Select number of MR points to transfer (1 MR = 1 airline mile)', 'Points transfer within 1-3 business days', 'Go to the airline\'s website → search for award flights', 'Book using your transferred miles (business/first class gives best ₹/pt value)'] },
+  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott at 1:1. 3 Marriott pts for free night certificates.', valuePerPoint: 1.50, icon: 'hotel', tip: 'Good for luxury hotel stays.',
+    steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select "Marriott Bonvoy" as partner', 'Enter your Marriott Bonvoy membership number', 'Transfer at 1:1 ratio (1 MR = 1 Marriott point)', 'Points appear in Marriott account in 2-5 days', 'Search for award nights on marriott.com', 'Book free nights — off-peak nights give best value'] },
+  { method: 'Amex Travel Online', description: 'Book flights and hotels via Amex portal.', valuePerPoint: 1.00, icon: 'plane',
+    steps: ['americanexpress.com/india → Travel → Book Travel', 'Search for flights or hotels', 'At checkout, select "Pay with Membership Rewards"', 'Points redeemed at ₹1/pt value'] },
+  { method: 'Statement Credit', description: 'Pay With Points against statement.', valuePerPoint: 0.50, icon: 'credit-card',
+    steps: ['americanexpress.com/india → Membership Rewards', 'Select "Pay With Points"', 'Choose eligible transactions to offset', 'Points deducted at ₹0.50/pt'] },
+  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
+    steps: ['Membership Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
 ];
 
 const amexMidOptions: RedemptionOption[] = [
-  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India, Singapore Airlines at favorable ratios.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Transfer to airline programs for best value.' },
-  { method: 'Amex Travel Portal', description: 'Book travel via Amex.', valuePerPoint: 0.40, icon: 'plane' },
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.30, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Pay with points.', valuePerPoint: 0.25, icon: 'credit-card' },
+  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India, Singapore Airlines at favorable ratios.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Transfer to airline programs for best value.',
+    steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select airline partner (Air India/Singapore Airlines)', 'Enter frequent flyer number', 'Transfer points — credited in 1-3 days', 'Book award flights on airline website'] },
+  { method: 'Amex Travel Portal', description: 'Book travel via Amex.', valuePerPoint: 0.40, icon: 'plane',
+    steps: ['Amex Travel → Search flights/hotels', 'Pay with MR points at checkout'] },
+  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.30, icon: 'gift',
+    steps: ['Membership Rewards → Amazon Pay', 'Link Amazon account and convert points'] },
+  { method: 'Statement Credit', description: 'Pay with points.', valuePerPoint: 0.25, icon: 'credit-card',
+    steps: ['Membership Rewards → Pay With Points', 'Select transactions and confirm'] },
 ];
 
 const idfcOptions: RedemptionOption[] = [
-  { method: 'Travel Portal (Hotels)', description: 'Book hotels via IDFC First travel portal with 33% bonus value.', valuePerPoint: 0.33, icon: 'hotel', isBest: true, tip: 'Hotels on the travel portal give 33% bonus — best value for your points.' },
-  { method: 'Travel Portal (Flights)', description: 'Book flights via IDFC First portal with 13% bonus.', valuePerPoint: 0.28, icon: 'plane', tip: '13% bonus on flights is decent, but hotels are better.' },
-  { method: 'Gift Vouchers', description: 'Redeem for Amazon, Flipkart, and other gift cards.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.25, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'IDFC First rewards catalog products.', valuePerPoint: 0.20, icon: 'shopping' },
+  { method: 'Travel Portal (Hotels)', description: 'Book hotels via IDFC First travel portal with 33% bonus value.', valuePerPoint: 0.33, icon: 'hotel', isBest: true, tip: 'Hotels on the travel portal give 33% bonus — best value for your points.',
+    steps: ['Log in to IDFC FIRST Bank app or my.idfcfirstbank.com', 'Go to Cards → Rewards → Travel Portal', 'Select "Hotels" tab', 'Search for your destination and dates', 'Select hotel and room type', 'At checkout, pay with reward points (33% bonus applied automatically)', 'Booking confirmation sent via email'] },
+  { method: 'Travel Portal (Flights)', description: 'Book flights via IDFC First portal with 13% bonus.', valuePerPoint: 0.28, icon: 'plane', tip: '13% bonus on flights is decent, but hotels are better.',
+    steps: ['IDFC FIRST app → Cards → Rewards → Travel Portal', 'Select "Flights" tab', 'Search flights and select', 'Pay with reward points (13% bonus applied)', 'E-ticket sent via email'] },
+  { method: 'Gift Vouchers', description: 'Redeem for Amazon, Flipkart, and other gift cards.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['IDFC FIRST app → Cards → Rewards → Gift Cards', 'Select brand (Amazon/Flipkart/others)', 'Choose denomination', 'Redeem with points — voucher code sent via email/SMS'] },
+  { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.25, icon: 'credit-card',
+    steps: ['IDFC FIRST app → Cards → Rewards', 'Select "Statement Credit"', 'Enter number of points', 'Credit applied to next billing cycle'] },
+  { method: 'Product Catalog', description: 'IDFC First rewards catalog products.', valuePerPoint: 0.20, icon: 'shopping',
+    steps: ['IDFC FIRST app → Cards → Rewards → Catalog', 'Browse products', 'Select and confirm — shipped in 10-15 days'] },
 ];
 
 const idfcBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart gift cards.', valuePerPoint: 0.25, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart gift cards.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['IDFC FIRST app → Cards → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['IDFC FIRST app → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['Rewards → Catalog → Browse and redeem'] },
 ];
 
 const indusindPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book flights/hotels via IndusInd travel portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'IndusInd premium cards offer ₹1/pt on travel.' },
-  { method: 'Transfer to InterMiles', description: 'Transfer to InterMiles for airline redemptions.', valuePerPoint: 0.70, icon: 'transfer' },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Myntra, etc.', valuePerPoint: 0.50, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.30, icon: 'credit-card' },
+  { method: 'Travel Redemption', description: 'Book flights/hotels via IndusInd travel portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'IndusInd premium cards offer ₹1/pt on travel.',
+    steps: ['Log in to IndusInd Bank website → Cards → Rewards', 'Select "Travel" option', 'Search and book flights/hotels', 'Pay with reward points (₹1/pt)'] },
+  { method: 'Transfer to InterMiles', description: 'Transfer to InterMiles for airline redemptions.', valuePerPoint: 0.70, icon: 'transfer',
+    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select InterMiles as partner', 'Enter InterMiles membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on InterMiles.com'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Myntra, etc.', valuePerPoint: 0.50, icon: 'gift',
+    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points'] },
+  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.30, icon: 'credit-card',
+    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const indusindMidOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['IndusInd → Rewards → Catalog → Browse and redeem'] },
 ];
 
 const kotakOptions: RedemptionOption[] = [
-  { method: 'Travel via SmartBuy/Portal', description: 'Kotak travel redemption portal.', valuePerPoint: 0.40, icon: 'plane', isBest: true },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Kotak rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Travel via SmartBuy/Portal', description: 'Kotak travel redemption portal.', valuePerPoint: 0.40, icon: 'plane', isBest: true,
+    steps: ['Log in to Kotak Net Banking → Cards → Rewards', 'Select "Travel Redemption"', 'Search flights/hotels and book', 'Pay with reward points'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['Kotak Net Banking → Rewards → Gift Cards', 'Select brand, denomination, and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['Kotak → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Kotak rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['Rewards → Catalog → Browse and redeem'] },
 ];
 
 const kotakBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
+    steps: ['Kotak → Rewards → Gift Cards', 'Select brand and redeem with points'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
+    steps: ['Kotak → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping',
+    steps: ['Rewards → Catalog → Browse and redeem'] },
 ];
 
 const genericRewardOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Redeem for brand gift cards (Amazon, Flipkart, etc.).', valuePerPoint: 0.25, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Redeem from rewards catalog.', valuePerPoint: 0.15, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Redeem for brand gift cards (Amazon, Flipkart, etc.).', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['Log in to your bank\'s website or app', 'Navigate to Cards → Rewards/Points', 'Select Gift Vouchers section', 'Choose brand and denomination', 'Redeem — voucher code sent via email'] },
+  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['Bank website/app → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Redeem from rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
+    steps: ['Bank website/app → Cards → Rewards → Catalog', 'Browse products and redeem'] },
 ];
 
 const yesPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book travel via Yes Bank portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.50, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.30, icon: 'credit-card' },
+  { method: 'Travel Redemption', description: 'Book travel via Yes Bank portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true,
+    steps: ['Log in to Yes Bank Net Banking → Cards → Rewards', 'Select "Travel" and search flights/hotels', 'Pay with reward points (₹1/pt)'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.50, icon: 'gift',
+    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand, denomination, and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.30, icon: 'credit-card',
+    steps: ['Yes Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const yesMidOptions: RedemptionOption[] = [
-  { method: 'Travel Portal', description: 'Yes Bank travel redemption.', valuePerPoint: 0.50, icon: 'plane', isBest: true },
-  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.25, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
+  { method: 'Travel Portal', description: 'Yes Bank travel redemption.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
+    steps: ['Yes Bank → Rewards → Travel', 'Search and book travel with points'] },
+  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.25, icon: 'gift',
+    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['Yes Bank → Rewards → Statement Credit', 'Confirm redemption'] },
 ];
 
 const yesBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card' },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping' },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
+    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
+    steps: ['Yes Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping',
+    steps: ['Yes Bank → Rewards → Catalog → Browse and redeem'] },
 ];
 
 const rblOptions: RedemptionOption[] = [
-  { method: 'Travel Portal', description: 'Book travel via RBL portal.', valuePerPoint: 0.60, icon: 'plane', isBest: true },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
+  { method: 'Travel Portal', description: 'Book travel via RBL portal.', valuePerPoint: 0.60, icon: 'plane', isBest: true,
+    steps: ['Log in to RBL Bank website → Cards → Rewards', 'Select Travel section', 'Search flights/hotels and book with points'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
+    steps: ['RBL → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['RBL → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const rblBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card' },
+  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
+    steps: ['RBL → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
+    steps: ['RBL → Rewards → Statement Credit', 'Confirm redemption'] },
 ];
 
 const hdfcMarriottOptions: RedemptionOption[] = [
-  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott Bonvoy for free night awards at luxury properties. Best value on off-peak nights.', valuePerPoint: 0.75, icon: 'hotel', isBest: true, tip: 'Transfer to Marriott for free nights — best value for stays at ITC/Marriott properties.' },
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy.', valuePerPoint: 0.50, icon: 'plane' },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift' },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card' },
+  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott Bonvoy for free night awards at luxury properties. Best value on off-peak nights.', valuePerPoint: 0.75, icon: 'hotel', isBest: true, tip: 'Transfer to Marriott for free nights — best value for stays at ITC/Marriott properties.',
+    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Select "Transfer to Marriott Bonvoy"', 'Enter your Marriott Bonvoy membership number', 'Choose points to transfer', 'Points credited to Marriott in 3-5 days', 'Search for award nights on marriott.com', 'Book free nights — off-peak dates give best value'] },
+  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy.', valuePerPoint: 0.50, icon: 'plane',
+    steps: ['SmartBuy (smartbuy.hdfcbank.com) → Flights/Hotels', 'Search and book', 'Pay with reward points'] },
+  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
+    steps: ['SmartBuy → Gift Vouchers', 'Select brand and redeem with points'] },
+  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['NetBanking → Reward Points → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const scapiaOptions: RedemptionOption[] = [
-  { method: 'Scapia App Travel', description: 'Book flights and hotels via Scapia App. 100% value redemption.', valuePerPoint: 0.20, icon: 'plane', isBest: true, tip: 'Only redeem on Scapia App for full value. 5 coins = ₹1.' },
-  { method: 'Statement Credit', description: 'Not recommended — low value.', valuePerPoint: 0.10, icon: 'credit-card' },
+  { method: 'Scapia App Travel', description: 'Book flights and hotels via Scapia App. 100% value redemption.', valuePerPoint: 0.20, icon: 'plane', isBest: true, tip: 'Only redeem on Scapia App for full value. 5 coins = ₹1.',
+    steps: ['Open the Scapia App on your phone', 'Go to Travel section', 'Search for flights or hotels', 'At checkout, pay with Scapia Coins (5 coins = ₹1)', 'Booking confirmation sent via app and email'] },
+  { method: 'Statement Credit', description: 'Not recommended — low value.', valuePerPoint: 0.10, icon: 'credit-card',
+    steps: ['Scapia App → Rewards → Statement Credit', 'Enter coins to convert (very low value — avoid)'] },
 ];
 
 // ── Master mapping ──────────────────────────────────────────

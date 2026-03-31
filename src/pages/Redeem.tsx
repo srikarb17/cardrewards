@@ -289,8 +289,23 @@ const RedemptionOptionCard = ({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="px-3.5 pb-3.5 space-y-2 border-t border-border pt-3">
+            <div className="px-3.5 pb-3.5 space-y-2.5 border-t border-border pt-3">
               <p className="text-[12px] text-muted-foreground leading-relaxed">{option.description}</p>
+              {option.steps && option.steps.length > 0 && (
+                <div className="bg-secondary/40 rounded-xl p-3">
+                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium mb-2">How to redeem</p>
+                  <ol className="space-y-1.5">
+                    {option.steps.map((step, si) => (
+                      <li key={si} className="flex items-start gap-2 text-[11px] leading-relaxed text-foreground/80">
+                        <span className="w-4 h-4 rounded-full bg-foreground/10 flex items-center justify-center flex-shrink-0 text-[9px] font-bold font-mono text-muted-foreground mt-0.5">
+                          {si + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
               {option.tip && (
                 <div className="bg-secondary/50 rounded-xl p-3">
                   <p className="text-[11px] leading-relaxed flex items-start gap-1.5">
