@@ -316,6 +316,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-platinum', options: iciciMidOptions },
   { cardId: 'icici-makemytrip', options: iciciMidOptions, notes: 'MakeMyTrip card points are best used via the MMT platform.' },
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
+  { cardId: 'icici-times-black', options: iciciPremiumOptions, notes: 'Times Black earns 2% value on all spends. Redeem via iShop Travel for maximum ₹1/pt value.' },
 
   // Axis Premium
   { cardId: 'axis-atlas', options: axisPremiumOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE. No devaluation risk as they are ₹-denominated.' },

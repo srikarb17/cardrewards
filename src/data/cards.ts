@@ -381,7 +381,7 @@ export const allCards: CreditCard[] = [
     id: 'icici-times-black',
     name: 'ICICI Times Black',
     issuer: 'ICICI',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 20000,
     categoryRates: {
       online: 2, dining: 2, groceries: 2, travel: 2,
