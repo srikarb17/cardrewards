@@ -328,7 +328,16 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara card points can be transferred to Club Vistara for flight awards.' },
   { cardId: 'axis-privilege', options: axisMidOptions },
   { cardId: 'axis-select', options: axisMidOptions },
-  { cardId: 'axis-lic-signature', options: axisMidOptions, notes: 'LIC Signature earns 2X on LIC premiums & international. Redeem via EDGE Rewards for best value.' },
+  { cardId: 'axis-lic-signature', options: [
+    { method: 'Gift Cards (Amazon/Flipkart)', description: 'Redeem reward points for Amazon, Flipkart, or Axis Bank gift cards at 1:1 value (1000 pts = ₹1000).', valuePerPoint: 1.00, icon: 'gift', isBest: true, tip: '1 point = ₹1 on gift cards — this is the best and simplest redemption.',
+      steps: ['Call Axis Bank customer care at 1800 419 0064', 'Request reward points redemption for e-vouchers/gift cards', 'Choose Amazon/Flipkart/Axis Bank gift card', 'Provide denomination (1000 pts = ₹1000)', 'Gift card code sent via email/SMS within 3-5 days'] },
+    { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE portal.', valuePerPoint: 0.50, icon: 'plane',
+      steps: ['Visit traveledge.axisbank.com', 'Log in with Axis credentials', 'Search flights/hotels', 'Pay with reward points at checkout'] },
+    { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.30, icon: 'credit-card',
+      steps: ['Call Axis Bank at 1800 419 0064', 'Request statement credit redemption', 'Points deducted at ₹0.30/pt'] },
+    { method: 'Product Catalog', description: 'Redeem from LIC rewards catalog (electronics, appliances, etc.).', valuePerPoint: 0.50, icon: 'shopping',
+      steps: ['Call Axis Bank customer care', 'Ask for LIC rewards catalog', 'Select product and confirm', 'Product shipped in 10-15 days'] },
+  ], notes: 'LIC Signature gives 1:1 value on gift cards (1000 pts = ₹1000 Amazon). Always redeem for gift cards.' },
 
   { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI\'s best card for redemption value — ₹1/pt on travel.' },
   { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite points are worth ₹0.50/pt via travel partners.' },
