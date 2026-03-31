@@ -21,11 +21,8 @@ const Redeem = () => {
   const [showCardDropdown, setShowCardDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Only show reward/travel cards (cashback cards don't have points)
-  const redeemableCards = useMemo(() =>
-    allCards.filter(c => c.type === 'rewards' || c.type === 'travel'),
-    []
-  );
+  // Show all cards — cashback cards will get an explanatory message
+  const redeemableCards = useMemo(() => allCards, []);
 
   const filteredCards = useMemo(() =>
     redeemableCards.filter(c =>
