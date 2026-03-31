@@ -116,7 +116,12 @@ const Redeem = () => {
                           }`}
                         >
                           <span>{card.name}</span>
-                          <span className="text-[11px] text-muted-foreground">{card.issuer}</span>
+                          <div className="flex items-center gap-1.5">
+                            {card.type === 'cashback' && (
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground font-medium">Cashback</span>
+                            )}
+                            <span className="text-[11px] text-muted-foreground">{card.issuer}</span>
+                          </div>
                         </button>
                       ))}
                       {filteredCards.length === 0 && (
