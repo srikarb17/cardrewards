@@ -810,6 +810,20 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
   },
 
+  // IDFC First Power+: 6.5% value on HPCL fuel, 5% on groceries/utilities/FASTag, 1% others.
+  // Annual fee ₹499. Fuel surcharge waiver included.
+  {
+    id: 'idfc-power-plus',
+    name: 'IDFC First Power+',
+    issuer: 'IDFC First',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: { fuel: 6.5, groceries: 5, utilities: 5 },
+    defaultRate: 1,
+    cashbackCap: 18500,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
   // ────────────────────── AU BANK ──────────────────────
   {
     id: 'au-lit',
