@@ -328,8 +328,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara card points can be transferred to Club Vistara for flight awards.' },
   { cardId: 'axis-privilege', options: axisMidOptions },
   { cardId: 'axis-select', options: axisMidOptions },
+  { cardId: 'axis-lic-signature', options: axisMidOptions, notes: 'LIC Signature earns 2X on LIC premiums & international. Redeem via EDGE Rewards for best value.' },
 
-  // SBI Premium
   { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI\'s best card for redemption value — ₹1/pt on travel.' },
   { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite points are worth ₹0.50/pt via travel partners.' },
   { cardId: 'sbi-miles-elite', options: sbiPremiumOptions, notes: 'Miles Elite points transfer well to airline partners.' },
