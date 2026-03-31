@@ -523,6 +523,20 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+  // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
+  // 1 RP = ₹1 (Signature tier). Excluded: fuel, wallet, EMI. Annual fee ₹0 (LTF).
+  // 8 domestic lounge visits/year.
+  {
+    id: 'axis-lic-signature',
+    name: 'LIC Axis Bank Signature',
+    issuer: 'Axis',
+    type: 'rewards',
+    annualFee: 0,
+    categoryRates: { insurance: 50, international: 50 },
+    defaultRate: 100,
+    pointConversion: 1.00,
+    excludedCategories: ['rent', 'fuel', 'upi'],
+  },
   // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
   {
     id: 'axis-airtel',
