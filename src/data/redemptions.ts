@@ -409,6 +409,17 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'kotak-insignia', options: kotakOptions, notes: 'Insignia offers top-tier Kotak redemption value via travel portal.' },
   { cardId: 'sbi-irctc', options: sbiBasicOptions, notes: 'IRCTC points are best used for train bookings on the IRCTC portal.' },
   { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions, notes: 'Pioneer Heritage points transfer to airline partners for premium value.' },
+
+  // Niche / co-branded additions
+  { cardId: 'icici-emeralde-private', options: iciciPremiumOptions, notes: 'Same premium redemption as Emeralde — iShop travel for ₹1/pt.' },
+  { cardId: 'axis-myzone-kp', options: axisMidOptions },
+  { cardId: 'hdfc-bizpower', options: hdfcBasicOptions },
+  { cardId: 'sbi-simply-save-rupay', options: sbiBasicOptions },
+  { cardId: 'axis-flipkart-super-elite', options: axisMidOptions },
+  { cardId: 'kotak-white-reserve', options: kotakOptions, notes: 'White Reserve points are best redeemed for travel with 0% forex.' },
+  { cardId: 'indusind-duo', options: indusindMidOptions },
+  { cardId: 'sbi-irctc-premier', options: sbiPremiumOptions, notes: 'Premier version offers 10% value on IRCTC train bookings.' },
+  { cardId: 'bob-irctc', options: genericRewardOptions },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {

@@ -1706,4 +1706,255 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
+
+  // ────────────────────── NICHE / CO-BRANDED CARDS ──────────────────────
+
+  // HDFC UPI RuPay: 1% UPI cashback, 0.5% others. LTF.
+  {
+    id: 'hdfc-upi-rupay',
+    name: 'HDFC UPI RuPay Credit Card',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { upi: 1 },
+    defaultRate: 0.5,
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
+  // ICICI Amazon Pay Business: 2% on Amazon Business, 1% others. LTF.
+  {
+    id: 'icici-amazon-business',
+    name: 'Amazon Pay ICICI Business',
+    issuer: 'ICICI',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { online: 2 },
+    defaultRate: 1,
+    excludedCategories: ['rent'],
+  },
+
+  // Axis MyZone KP (Korean Pop edition) — same benefits as MyZone
+  {
+    id: 'axis-myzone-kp',
+    name: 'Axis MY Zone KP',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { dining: 4, entertainment: 4 },
+    defaultRate: 1,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // HDFC Pixel Play: 5% on OTT/gaming platforms, 3% online, 1% others.
+  {
+    id: 'hdfc-pixel-play',
+    name: 'HDFC Pixel Play',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { entertainment: 5, online: 3 },
+    defaultRate: 1,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+  },
+
+  // HDFC Pixel Go: 5% on travel via EaseMyTrip, 2% dining, 1% others.
+  {
+    id: 'hdfc-pixel-go',
+    name: 'HDFC Pixel Go',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { travel: 5, dining: 2 },
+    defaultRate: 1,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+  },
+
+  // SBI Ola Money: 7% on Ola, 5% online, 1% others
+  {
+    id: 'sbi-ola',
+    name: 'SBI Ola Money',
+    issuer: 'SBI',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: { travel: 7, online: 5 },
+    defaultRate: 1,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // Flipkart Axis Bank Super Elite: 12% on Flipkart, 5% on partners, 2% others
+  {
+    id: 'axis-flipkart-super-elite',
+    name: 'Flipkart Axis Bank Super Elite',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 3000,
+    categoryRates: { online: 12, fashion: 5, dining: 4 },
+    defaultRate: 2,
+    cashbackCap: 5000,
+    excludedCategories: ['rent', 'fuel'],
+  },
+
+  // ICICI Emeralde Private Metal: Super premium 4% on all
+  {
+    id: 'icici-emeralde-private',
+    name: 'ICICI Emeralde Private Metal',
+    issuer: 'ICICI',
+    type: 'rewards',
+    annualFee: 12000,
+    categoryRates: {},
+    defaultRate: 25,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'fuel'],
+    milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
+  },
+
+  // SBI Simply Save RuPay: 10x on groceries/dining/dept stores, 1x others
+  {
+    id: 'sbi-simply-save-rupay',
+    name: 'SBI SimplySAVE RuPay',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 499,
+    categoryRates: { groceries: 10, dining: 10, departmental_stores: 10 },
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // Axis INDIAN OIL: 4% fuel surcharge waiver + RP on fuel/groceries
+  {
+    id: 'axis-indian-oil',
+    name: 'Axis Indian Oil',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { fuel: 4, groceries: 2 },
+    defaultRate: 1,
+    cashbackCap: 600,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // HDFC BizPower: 2 RP per ₹150 on business categories, 1 RP per ₹150 others
+  {
+    id: 'hdfc-bizpower',
+    name: 'HDFC BizPower',
+    issuer: 'HDFC',
+    type: 'rewards',
+    annualFee: 1000,
+    categoryRates: { online: 75, utilities: 75, telecom: 75 },
+    defaultRate: 150,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // RBL Zomato Edition: 10% on Zomato, 5% dining, 1% others
+  {
+    id: 'rbl-zomato',
+    name: 'RBL Zomato Edition',
+    issuer: 'RBL',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { dining: 10, online: 2 },
+    defaultRate: 1,
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // Kotak WhiteReserve: 5% on domestic/intl travel, 2% others. 0% forex.
+  {
+    id: 'kotak-white-reserve',
+    name: 'Kotak White Reserve',
+    issuer: 'Kotak',
+    type: 'travel',
+    annualFee: 10000,
+    categoryRates: { travel: 20, international: 20 },
+    defaultRate: 50,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // IndusInd Duo: Twin cards (Visa+Amex), 2% base, 4% international.
+  {
+    id: 'indusind-duo',
+    name: 'IndusInd Duo',
+    issuer: 'IndusInd',
+    type: 'rewards',
+    annualFee: 1499,
+    categoryRates: { international: 50 },
+    defaultRate: 100,
+    pointConversion: 0.40,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ICICI HPCL Coral: fuel-focused
+  {
+    id: 'icici-hpcl-coral',
+    name: 'ICICI HPCL Coral',
+    issuer: 'ICICI',
+    type: 'cashback',
+    annualFee: 199,
+    categoryRates: { fuel: 4, groceries: 2 },
+    defaultRate: 1,
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // SBI IRCTC Premier: 10% value on IRCTC, 2.5% others
+  {
+    id: 'sbi-irctc-premier',
+    name: 'SBI IRCTC Premier',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 1499,
+    categoryRates: { travel: 10 },
+    defaultRate: 50,
+    pointConversion: 0.50,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // HDFC BizGrow: 2.5% on business categories
+  {
+    id: 'hdfc-bizgrow',
+    name: 'HDFC BizGrow',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 750,
+    categoryRates: { online: 2.5, utilities: 2.5, telecom: 2.5 },
+    defaultRate: 1,
+    cashbackCap: 1500,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // Yes Bank Ace: 2% on all categories, capped at ₹2000/month
+  {
+    id: 'yes-ace',
+    name: 'Yes Ace',
+    issuer: 'Yes Bank',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: {},
+    defaultRate: 2,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // Bank of Baroda IRCTC: 2x on IRCTC
+  {
+    id: 'bob-irctc',
+    name: 'BOB IRCTC',
+    issuer: 'Bank of Baroda',
+    type: 'rewards',
+    annualFee: 500,
+    categoryRates: { travel: 50 },
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
 ];
