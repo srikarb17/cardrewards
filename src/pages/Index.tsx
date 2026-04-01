@@ -184,6 +184,11 @@ const Index = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Redemption Insight Card — shown after card selection */}
+      <AnimatePresence>
+        {ownedIds.size > 0 && <RedemptionInsightCard selectedIds={ownedIds} />}
+      </AnimatePresence>
     </div>
   );
 };
