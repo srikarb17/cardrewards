@@ -34,7 +34,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Your Cards</h2>
+          <h2 className="font-display text-lg text-foreground">Your Cards</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             {selectedIds.size === 0 ? 'Select the cards you own' : `${selectedIds.size} card${selectedIds.size !== 1 ? 's' : ''} selected`}
           </p>
@@ -60,7 +60,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
             transition={{ duration: 0.2 }}
             className="overflow-hidden mb-3"
           >
-            <div className="flex flex-wrap gap-1.5 p-2.5 bg-secondary/50 border border-border rounded-xl">
+            <div className="flex flex-wrap gap-1.5 p-2.5 bg-secondary/40 border border-border rounded-lg">
               {selectedCards.map(card => (
                 <motion.button
                   key={card.id}
@@ -68,7 +68,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.9, opacity: 0 }}
                   onClick={() => onToggle(card.id)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] font-medium text-foreground hover:border-foreground/20 transition-all group"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-card border border-border text-[11px] font-medium text-foreground hover:border-foreground/20 transition-all group"
                 >
                   <span className="truncate max-w-[110px]">{card.name}</span>
                   <X className="w-2.5 h-2.5 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
@@ -87,7 +87,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search cards..."
-          className="w-full bg-secondary/60 border border-border rounded-xl pl-9 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/40 focus:outline-none focus:ring-2 focus:ring-foreground/10 focus:border-foreground/20 transition-all"
+          className="w-full bg-secondary/50 border border-border rounded-lg pl-9 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/35 focus:outline-none focus:ring-2 focus:ring-foreground/8 focus:border-foreground/15 transition-all"
         />
       </div>
 
@@ -95,7 +95,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       <div className="flex flex-wrap gap-1 mb-3">
         <button
           onClick={() => setIssuerFilter(null)}
-          className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all duration-150 ${
+          className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all duration-150 ${
             !issuerFilter ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
           }`}
         >
@@ -105,7 +105,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           <button
             key={issuer}
             onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all duration-150 ${
+            className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all duration-150 ${
               issuerFilter === issuer ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
             }`}
           >
@@ -115,7 +115,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       </div>
 
       {/* Card list */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[340px] overflow-y-auto custom-scroll pr-0.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-[340px] overflow-y-auto custom-scroll pr-0.5">
         {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           return (
@@ -123,13 +123,13 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
               key={card.id}
               whileTap={{ scale: 0.98 }}
               onClick={() => onToggle(card.id)}
-              className={`flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-all duration-150 ${
+              className={`flex items-center gap-2.5 p-2.5 rounded-lg text-left transition-all duration-150 ${
                 selected
                   ? 'bg-foreground/[0.04] border border-foreground/15'
-                  : 'border border-transparent hover:bg-secondary/60 hover:border-border'
+                  : 'border border-transparent hover:bg-secondary/50 hover:border-border'
               }`}
             >
-              <div className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 transition-all duration-150 ${
+              <div className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 transition-all duration-150 ${
                 selected ? 'bg-foreground' : 'bg-secondary border border-border'
               }`}>
                 {selected ? (
