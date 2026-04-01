@@ -17,7 +17,7 @@ const ThemeToggle = () => {
   return (
     <button
       onClick={() => setDark(!dark)}
-      className="fixed top-4 right-4 z-50 p-2 rounded-xl bg-card border border-border hover:bg-secondary transition-all duration-200"
+      className="p-2 rounded-lg hover:bg-secondary transition-colors duration-200"
       aria-label="Toggle theme"
     >
       {dark ? <Sun className="w-4 h-4 text-foreground" /> : <Moon className="w-4 h-4 text-foreground" />}
