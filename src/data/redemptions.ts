@@ -406,9 +406,9 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hsbc-premier', options: genericRewardOptions, notes: 'Premier points transfer to multiple airline & hotel partners at good rates.' },
   { cardId: 'axis-aura', options: axisMidOptions },
   { cardId: 'axis-rewards', options: axisMidOptions },
-  { cardId: 'kotak-insignia', options: kotakPremiumOptions, notes: 'Insignia offers top-tier Kotak redemption value via travel portal.' },
+  { cardId: 'kotak-insignia', options: kotakOptions, notes: 'Insignia offers top-tier Kotak redemption value via travel portal.' },
   { cardId: 'sbi-irctc', options: sbiBasicOptions, notes: 'IRCTC points are best used for train bookings on the IRCTC portal.' },
-  { cardId: 'indusind-pioneer-heritage', options: indusindOptions, notes: 'Pioneer Heritage points transfer to airline partners for premium value.' },
+  { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions, notes: 'Pioneer Heritage points transfer to airline partners for premium value.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
