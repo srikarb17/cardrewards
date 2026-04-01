@@ -397,6 +397,18 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
   { cardId: 'scapia-federal', options: scapiaOptions, notes: 'Only redeem via Scapia App travel. 5 Scapia Coins = ₹1.' },
+
+  // New additions
+  { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards are best used for IndiGo flight bookings — 5% value on IndiGo, 3% on dining/groceries.' },
+  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack offers ₹1/pt via SmartBuy — ideal for business expense optimization.' },
+  { cardId: 'idfc-mayura', options: idfcOptions, notes: 'Mayura points are worth ₹0.50/pt. Use travel portal for best value.' },
+  { cardId: 'hsbc-travelone', options: genericRewardOptions, notes: 'Transfer points to airline/hotel partners for best travel value.' },
+  { cardId: 'hsbc-premier', options: genericRewardOptions, notes: 'Premier points transfer to multiple airline & hotel partners at good rates.' },
+  { cardId: 'axis-aura', options: axisMidOptions },
+  { cardId: 'axis-rewards', options: axisMidOptions },
+  { cardId: 'kotak-insignia', options: kotakPremiumOptions, notes: 'Insignia offers top-tier Kotak redemption value via travel portal.' },
+  { cardId: 'sbi-irctc', options: sbiBasicOptions, notes: 'IRCTC points are best used for train bookings on the IRCTC portal.' },
+  { cardId: 'indusind-pioneer-heritage', options: indusindOptions, notes: 'Pioneer Heritage points transfer to airline partners for premium value.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
