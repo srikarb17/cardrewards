@@ -41,9 +41,9 @@ const Index = () => {
       {/* Top-right Redeem link */}
       <Link
         to="/redeem"
-        className="fixed top-4 right-4 z-50 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm"
+        className="fixed top-4 right-4 z-50 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-foreground text-background hover:opacity-90 transition-all shadow-md"
       >
-        <Coins className="w-3 h-3" />
+        <Coins className="w-3.5 h-3.5" />
         Redeem Reward Points
       </Link>
 
