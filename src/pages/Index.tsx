@@ -4,8 +4,8 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import ResultPanel from '@/components/ResultPanel';
 import CardSelector from '@/components/CardSelector';
-import { ArrowRight, Sparkles, Coins } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import RedemptionInsightCard from '@/components/RedemptionInsightCard';
 
 const Index = () => {
   const [amount, setAmount] = useState('');
