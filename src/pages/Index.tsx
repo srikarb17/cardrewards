@@ -39,13 +39,6 @@ const Index = () => {
     <div className="min-h-screen bg-background flex flex-col items-center px-4 sm:px-6 py-10 md:py-16">
       {/* Header */}
       {/* Top-right Redeem link */}
-      <Link
-        to="/redeem"
-        className="fixed top-4 right-4 z-50 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-foreground text-background hover:opacity-90 transition-all shadow-md"
-      >
-        <Coins className="w-3.5 h-3.5" />
-        Redeem Reward Points
-      </Link>
 
       <motion.div
         initial={{ opacity: 0, y: -12 }}
