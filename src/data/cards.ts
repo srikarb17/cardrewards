@@ -1341,6 +1341,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
+  // ────────────────────── UNI (YES BANK) ──────────────────────
+  {
+    id: 'uni-credit-card',
+    name: 'Uni Credit Card',
+    issuer: 'Uni (YES Bank)',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: {},
+    defaultRate: 100,
+    cashbackRate: 1,
+    excludedCategories: ['rent', 'insurance'],
+  },
+
   // ────────────────────── UNION BANK ──────────────────────
   {
     id: 'union-regalia',
