@@ -1563,9 +1563,147 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
   },
 
-  // ────────────────────── SBI CARD PRIME (updated) ──────────────────────
-  // Already exists — rates verified correct.
+  // ────────────────────── HDFC (additional) ──────────────────────
+  {
+    id: 'hdfc-6e-rewards-xl',
+    name: 'HDFC 6E Rewards XL IndiGo',
+    issuer: 'HDFC',
+    type: 'travel',
+    annualFee: 1500,
+    categoryRates: { travel: 20, dining: 33, entertainment: 33, groceries: 33 },
+    defaultRate: 50,
+    pointConversion: 1.0,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  {
+    id: 'hdfc-diners-bizblack',
+    name: 'HDFC Diners Club BizBlack',
+    issuer: 'HDFC',
+    type: 'rewards',
+    annualFee: 10000,
+    categoryRates: {},
+    defaultRate: 30,
+    pointConversion: 1.0,
+    travelConversion: 1.0,
+    excludedCategories: ['rent', 'upi'],
+    milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+  },
+  {
+    id: 'hdfc-swiggy-ornge',
+    name: 'Swiggy Ornge HDFC',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 500,
+    categoryRates: { dining: 20, online: 20, groceries: 20 },
+    defaultRate: 100,
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
 
-  // ────────────────────── HDFC TATA NEU INFINITY (corrected) ──────────────────────
-  // Already in DB — verified: 5% on Tata brands, 1.5% others.
+  // ────────────────────── IDFC FIRST (additional) ──────────────────────
+  {
+    id: 'idfc-mayura',
+    name: 'IDFC First Mayura',
+    issuer: 'IDFC First',
+    type: 'rewards',
+    annualFee: 2999,
+    categoryRates: {},
+    defaultRate: 200,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['insurance', 'utilities'],
+    milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
+  },
+
+  // ────────────────────── HSBC (additional) ──────────────────────
+  {
+    id: 'hsbc-travelone',
+    name: 'HSBC TravelOne',
+    issuer: 'HSBC',
+    type: 'travel',
+    annualFee: 2999,
+    categoryRates: { travel: 25, international: 25 },
+    defaultRate: 50,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  {
+    id: 'hsbc-premier',
+    name: 'HSBC Premier',
+    issuer: 'HSBC',
+    type: 'rewards',
+    annualFee: 0,
+    categoryRates: { travel: 25, dining: 25, international: 25 },
+    defaultRate: 50,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── AXIS (additional) ──────────────────────
+  {
+    id: 'axis-aura',
+    name: 'Axis Aura',
+    issuer: 'Axis',
+    type: 'rewards',
+    annualFee: 749,
+    categoryRates: {},
+    defaultRate: 50,
+    pointConversion: 0.20,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+  {
+    id: 'axis-rewards',
+    name: 'Axis Rewards',
+    issuer: 'Axis',
+    type: 'rewards',
+    annualFee: 250,
+    categoryRates: {},
+    defaultRate: 50,
+    pointConversion: 0.20,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── KOTAK (additional) ──────────────────────
+  {
+    id: 'kotak-insignia',
+    name: 'Kotak Insignia',
+    issuer: 'Kotak',
+    type: 'rewards',
+    annualFee: 10000,
+    categoryRates: { travel: 18, dining: 18, international: 18 },
+    defaultRate: 25,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+    milestone: { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
+  },
+
+  // ────────────────────── SBI (additional) ──────────────────────
+  {
+    id: 'sbi-irctc',
+    name: 'SBI IRCTC Platinum',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 500,
+    categoryRates: { travel: 20 },
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
+
+  // ────────────────────── INDUSIND (additional) ──────────────────────
+  {
+    id: 'indusind-pioneer-heritage',
+    name: 'IndusInd Pioneer Heritage',
+    issuer: 'IndusInd',
+    type: 'rewards',
+    annualFee: 2499,
+    categoryRates: { dining: 25, travel: 25, entertainment: 25 },
+    defaultRate: 50,
+    pointConversion: 0.50,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+  },
 ];
