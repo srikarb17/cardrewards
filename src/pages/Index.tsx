@@ -38,6 +38,15 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center px-4 sm:px-6 py-10 md:py-16">
       {/* Header */}
+      {/* Top-right Redeem link */}
+      <Link
+        to="/redeem"
+        className="fixed top-4 right-4 z-50 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent transition-all shadow-sm"
+      >
+        <Coins className="w-3 h-3" />
+        Redeem Reward Points
+      </Link>
+
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -50,13 +59,6 @@ const Index = () => {
         <p className="text-muted-foreground mt-1.5 text-sm max-w-sm mx-auto">
           Find the best card for every transaction
         </p>
-        <Link
-          to="/redeem"
-          className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full text-xs font-medium bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
-        >
-          <Coins className="w-3 h-3" />
-          Redeem Points
-        </Link>
       </motion.div>
 
       {/* Step Indicator */}
