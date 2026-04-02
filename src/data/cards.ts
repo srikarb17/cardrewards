@@ -1349,7 +1349,7 @@ export const allCards: CreditCard[] = [
     type: 'cashback',
     annualFee: 0,
     categoryRates: {},
-    defaultRate: 100,
+    defaultRate: 1,
     
     excludedCategories: ['rent', 'insurance'],
   },
