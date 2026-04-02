@@ -4,9 +4,10 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import TopNav from "@/components/TopNav";
-import Index from "./pages/Index.tsx";
-import Redeem from "./pages/Redeem.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import Home from "./pages/Home";
+import SpendFlow from "./pages/SpendFlow";
+import RedeemFlow from "./pages/RedeemFlow";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -18,8 +19,9 @@ const App = () => (
       <BrowserRouter>
         <TopNav />
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/redeem" element={<Redeem />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/spend" element={<SpendFlow />} />
+          <Route path="/redeem" element={<RedeemFlow />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

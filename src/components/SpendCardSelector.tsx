@@ -1,0 +1,161 @@
+import { useState, useMemo } from 'react';
+import { allCards } from '@/data/cards';
+import { Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface Props {
+  selectedIds: Set<string>;
+  onToggle: (id: string) => void;
+  onClearAll: () => void;
+}
+
+const issuers = [...new Set(allCards.map(c => c.issuer))].sort();
+
+const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
+  const [search, setSearch] = useState('');
+  const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    return allCards.filter(card => {
+      const matchesSearch = !search ||
+        card.name.toLowerCase().includes(search.toLowerCase()) ||
+        card.issuer.toLowerCase().includes(search.toLowerCase());
+      const matchesIssuer = !issuerFilter || card.issuer === issuerFilter;
+      return matchesSearch && matchesIssuer;
+    });
+  }, [search, issuerFilter]);
+
+  const selectedCards = useMemo(() => {
+    return allCards.filter(c => selectedIds.has(c.id));
+  }, [selectedIds]);
+
+  return (
+    <div>
+      {/* Header */}
+      <div className="flex items-center justify-between mb-5">
+        <div>
+          <h2 className="font-display text-lg text-foreground">Your Cards</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {selectedIds.size === 0 ? 'Select the cards you own' : `${selectedIds.size} card${selectedIds.size !== 1 ? 's' : ''} selected`}
+          </p>
+        </div>
+        {selectedIds.size > 0 && (
+          <button
+            onClick={onClearAll}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            Clear
+          </button>
+        )}
+      </div>
+
+      {/* Selected cards strip */}
+      <AnimatePresence>
+        {selectedCards.length > 0 && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden mb-4"
+          >
+            <div className="flex flex-wrap gap-2 p-3 bg-secondary/30 border border-border rounded-xl">
+              {selectedCards.map(card => (
+                <motion.button
+                  key={card.id}
+                  initial={{ scale: 0.9, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.9, opacity: 0 }}
+                  onClick={() => onToggle(card.id)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-foreground/20 transition-all group"
+                >
+                  <span className="truncate max-w-[120px]">{card.name}</span>
+                  <X className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Search */}
+      <div className="relative mb-4">
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search cards..."
+          className="premium-input pl-10 text-sm"
+        />
+      </div>
+
+      {/* Issuer filter */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        <button
+          onClick={() => setIssuerFilter(null)}
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+            !issuerFilter ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+          }`}
+        >
+          All
+        </button>
+        {issuers.map(issuer => (
+          <button
+            key={issuer}
+            onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+              issuerFilter === issuer ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+            }`}
+          >
+            {issuer}
+          </button>
+        ))}
+      </div>
+
+      {/* Card list */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[400px] overflow-y-auto custom-scroll pr-0.5">
+        {filtered.map((card) => {
+          const selected = selectedIds.has(card.id);
+          return (
+            <motion.button
+              key={card.id}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onToggle(card.id)}
+              className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-150 min-h-[52px] ${
+                selected
+                  ? 'bg-foreground/[0.04] border border-foreground/15'
+                  : 'border border-transparent hover:bg-secondary/50 hover:border-border'
+              }`}
+            >
+              <div className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 transition-all duration-150 ${
+                selected ? 'bg-foreground' : 'bg-secondary border border-border'
+              }`}>
+                {selected ? (
+                  <Check className="w-3 h-3 text-background" />
+                ) : (
+                  <Plus className="w-3 h-3 text-muted-foreground" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className={`text-sm font-medium truncate ${selected ? 'text-foreground' : 'text-foreground/80'}`}>
+                  {card.name}
+                </p>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
+                </p>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {filtered.length === 0 && (
+        <p className="text-sm text-muted-foreground text-center py-10">No cards found</p>
+      )}
+    </div>
+  );
+};
+
+export default SpendCardSelector;
