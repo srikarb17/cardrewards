@@ -1344,13 +1344,12 @@ export const allCards: CreditCard[] = [
   // ────────────────────── UNI (YES BANK) ──────────────────────
   {
     id: 'uni-credit-card',
-    name: 'Uni Credit Card',
+    name: 'Uni GoldX Credit Card',
     issuer: 'Uni (YES Bank)',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: {},
+    categoryRates: { travel: 7, upi: 1 },
     defaultRate: 1,
-    
     excludedCategories: ['rent', 'insurance'],
   },
 
