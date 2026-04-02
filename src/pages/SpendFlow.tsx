@@ -1,0 +1,221 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { categories, categoryLabels, Category } from '@/data/cards';
+import { evaluate, EngineOutput } from '@/lib/rewardEngine';
+import SpendResultPanel from '@/components/SpendResultPanel';
+import SpendCardSelector from '@/components/SpendCardSelector';
+import { ArrowRight, Sparkles, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const amountPresets = [500, 2000, 5000, 10000];
+
+const SpendFlow = () => {
+  const [amount, setAmount] = useState('');
+  const [category, setCategory] = useState<Category | ''>('');
+  const [result, setResult] = useState<EngineOutput | null>(null);
+  const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
+  const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
+
+  const toggleCard = (id: string) => {
+    setOwnedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+
+  const clearAll = () => {
+    setOwnedIds(new Set());
+    setResult(null);
+  };
+
+  const handleEvaluate = () => {
+    const num = parseFloat(amount);
+    if (!num || num <= 0 || !category) return;
+    setResult(evaluate(num, category, ownedIds));
+  };
+
+  const isValid = parseFloat(amount) > 0 && category !== '';
+  const amountNum = parseFloat(amount) || 0;
+
+  return (
+    <div className="min-h-screen bg-background pt-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-12">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mb-8 md:mb-12"
+        >
+          <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mb-4">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Home
+          </Link>
+          <h1 className="font-display text-3xl sm:text-4xl text-foreground tracking-tight leading-tight">
+            The right card, every time.
+          </h1>
+          <p className="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed max-w-lg">
+            Compare the cards you already hold and instantly see which one gives you the best return on this purchase.
+          </p>
+        </motion.div>
+
+        {/* Steps indicator */}
+        <div className="flex items-center gap-4 mb-8">
+          {(['cards', 'evaluate'] as const).map((s, i) => (
+            <button
+              key={s}
+              onClick={() => setStep(s)}
+              className="flex items-center gap-2.5 group"
+            >
+              <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
+                step === s
+                  ? 'bg-foreground text-background'
+                  : 'bg-secondary text-muted-foreground group-hover:bg-accent'
+              }`}>
+                {i + 1}
+              </span>
+              <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
+                step === s ? 'text-foreground' : 'text-muted-foreground'
+              }`}>
+                {s === 'cards' ? 'Select Cards' : 'Evaluate'}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          {step === 'cards' ? (
+            <motion.div
+              key="cards"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="max-w-2xl"
+            >
+              <div className="premium-card-elevated p-5 sm:p-7">
+                <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={clearAll} />
+                <button
+                  onClick={() => setStep('evaluate')}
+                  disabled={ownedIds.size === 0}
+                  className="premium-btn w-full mt-6 py-3.5"
+                >
+                  Continue with {ownedIds.size} card{ownedIds.size !== 1 ? 's' : ''}
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="evaluate"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              {/* Desktop: split layout. Mobile: stacked */}
+              <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 lg:items-start">
+                {/* Input panel */}
+                <div className="w-full lg:w-[420px] lg:flex-shrink-0">
+                  <div className="premium-card-elevated p-5 sm:p-7">
+                    {/* Amount */}
+                    <div className="mb-6">
+                      <label className="section-label mb-3 block">Amount</label>
+                      <div className="relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg">₹</span>
+                        <input
+                          type="number"
+                          value={amount}
+                          onChange={(e) => { setAmount(e.target.value); setResult(null); }}
+                          placeholder="0"
+                          className="premium-input pl-10 text-2xl font-mono font-semibold"
+                        />
+                      </div>
+                      {/* Presets */}
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {amountPresets.map(preset => (
+                          <button
+                            key={preset}
+                            onClick={() => { setAmount(String(preset)); setResult(null); }}
+                            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all duration-150 ${
+                              amount === String(preset)
+                                ? 'bg-foreground text-background'
+                                : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
+                            }`}
+                          >
+                            ₹{preset.toLocaleString('en-IN')}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Category */}
+                    <div className="mb-6">
+                      <label className="section-label mb-3 block">Category</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {categories.map((cat) => (
+                          <button
+                            key={cat}
+                            onClick={() => { setCategory(cat); setResult(null); }}
+                            className={`px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 text-left ${
+                              category === cat
+                                ? 'bg-foreground text-background'
+                                : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
+                            }`}
+                          >
+                            {categoryLabels[cat]}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={handleEvaluate}
+                      disabled={!isValid}
+                      className="premium-btn w-full py-3.5"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      Reveal best card
+                    </button>
+                  </div>
+                </div>
+
+                {/* Results panel */}
+                <div className="flex-1 min-w-0">
+                  <AnimatePresence mode="wait">
+                    {result ? (
+                      <motion.div
+                        key={`${amount}-${category}`}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.3, delay: 0.05 }}
+                        className="lg:sticky lg:top-20"
+                      >
+                        <SpendResultPanel result={result} amount={amountNum} />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="empty"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="premium-card p-8 sm:p-12 text-center hidden lg:block"
+                      >
+                        <p className="text-muted-foreground/40 text-sm">
+                          Enter a transaction amount and category, then click "Reveal best card" to see your results.
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
+
+export default SpendFlow;

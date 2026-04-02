@@ -1,0 +1,88 @@
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { CreditCard, Gift, ArrowRight } from 'lucide-react';
+
+const Home = () => {
+  return (
+    <div className="min-h-screen bg-background flex flex-col pt-14">
+      {/* Hero */}
+      <div className="flex-1 flex flex-col items-center justify-center px-5 sm:px-8 py-16 md:py-24">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="text-center max-w-2xl mx-auto mb-12 md:mb-16"
+        >
+          <p className="section-label mb-4 md:mb-5">Smart rewards, made simple</p>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground tracking-tight leading-[1.1] mb-5 md:mb-6">
+            Make every spend<br />
+            <span className="italic text-muted-foreground">and every point</span> count.
+          </h1>
+          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
+            Choose the right card when you pay, and the smartest redemption when you're ready to use your rewards.
+          </p>
+        </motion.div>
+
+        {/* Mode Cards */}
+        <div className="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <ModeCard
+            to="/spend"
+            icon={<CreditCard className="w-5 h-5" />}
+            title="Use a card now"
+            description="Compare the cards you already hold and instantly see which one gives the best return for this purchase."
+            cta="Start spend analysis"
+            delay={0.15}
+          />
+          <ModeCard
+            to="/redeem"
+            icon={<Gift className="w-5 h-5" />}
+            title="Redeem rewards"
+            description="See which redemption path gives your points, miles, or cashback the highest real value."
+            cta="Start redemption analysis"
+            delay={0.25}
+          />
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="px-5 sm:px-8 py-6 text-center">
+        <p className="text-[11px] text-muted-foreground/40">
+          Reward rates are indicative. Always verify with your card issuer.
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+const ModeCard = ({
+  to, icon, title, description, cta, delay
+}: {
+  to: string; icon: React.ReactNode; title: string; description: string; cta: string; delay: number;
+}) => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.5, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+  >
+    <Link
+      to={to}
+      className="block premium-card-interactive p-6 sm:p-8 group h-full"
+    >
+      <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground mb-5">
+        {icon}
+      </div>
+      <h2 className="font-display text-xl sm:text-2xl text-foreground mb-2.5 tracking-tight">
+        {title}
+      </h2>
+      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+        {description}
+      </p>
+      <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:gap-3 transition-all duration-200">
+        {cta}
+        <ArrowRight className="w-4 h-4" />
+      </span>
+    </Link>
+  </motion.div>
+);
+
+export default Home;
