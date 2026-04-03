@@ -133,7 +133,7 @@ const RedeemFlow = () => {
               <div className="mb-6">
                 <label className="section-label mb-3 block">Your Reward Points</label>
                 <div className="relative">
-                  <Coins className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
+                  <Coins className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
                   <input
                     type="text"
                     inputMode="numeric"
