@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { allCards } from '@/data/cards';
-import { Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
@@ -142,9 +142,16 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                 <p className={`text-sm font-medium truncate ${selected ? 'text-foreground' : 'text-foreground/80'}`}>
                   {card.name}
                 </p>
-                <p className="text-[11px] text-muted-foreground truncate">
-                  {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
-                </p>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <p className="text-[11px] text-muted-foreground truncate">
+                    {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
+                  </p>
+                  {card.lastVerified && (
+                    <span className="flex items-center gap-0.5 text-[10px] text-emerald/70 flex-shrink-0" title={`Data verified ${new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}>
+                      <ShieldCheck className="w-3 h-3" />
+                    </span>
+                  )}
+                </div>
               </div>
             </motion.button>
           );

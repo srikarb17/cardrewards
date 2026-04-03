@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy } from 'lucide-react';
+import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
@@ -203,7 +203,13 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       )}
 
-      <p className="text-[10px] text-muted-foreground/40 text-center pt-2 leading-relaxed">
+      {bestOwned?.card.lastVerified && (
+        <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/50 pt-2">
+          <ShieldCheck className="w-3 h-3" />
+          <span>Data verified {new Date(bestOwned.card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+        </div>
+      )}
+      <p className="text-[10px] text-muted-foreground/40 text-center pt-1 leading-relaxed">
         Reward rates are indicative and may change. Verify with your card issuer.
       </p>
     </div>

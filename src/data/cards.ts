@@ -20,6 +20,7 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
 export const categories = [
@@ -74,6 +75,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -87,6 +89,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   // HDFC Diners Black: 5 RP per ₹150 = 1 RP per ₹30. 3.33% value-back.
   {
@@ -101,6 +104,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -114,6 +118,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -127,6 +132,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   // HDFC Regalia: 4 RP per ₹150 = 1 RP per ₹37.5. 20 RP on partner outlets.
   {
@@ -141,6 +147,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   // HDFC Regalia Gold: 4 RP per ₹150 = 1 RP per ₹37.5.
   {
@@ -154,6 +161,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   // HDFC Millennia (Official: hdfcbank.com)
   // 5% on Amazon, Flipkart, Myntra, Swiggy, Zomato and more. 1% on other spends.
@@ -169,6 +177,7 @@ export const allCards: CreditCard[] = [
     cashbackCap: 750,
     excludedCategories: ['rent', 'fuel', 'government'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
+    lastVerified: '2026-04-01',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
@@ -183,6 +192,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-tata-neu-infinity',
@@ -194,6 +204,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-tata-neu-plus',
@@ -205,6 +216,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-moneyback-plus',
@@ -216,6 +228,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-indianoil',
@@ -227,6 +240,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-freedom',
@@ -238,6 +252,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // HDFC Shoppers Stop: 2 RP per ₹150 on Shoppers Stop, 1 RP per ₹150 elsewhere.
   {
@@ -250,6 +265,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // HDFC Marriott Bonvoy: 4 RP per ₹150. Transfer to Marriott Bonvoy.
   {
@@ -263,6 +279,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── ICICI BANK ──────────────────────
@@ -278,6 +295,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, groceries: 2, dining: 2, fuel: 1 },
     defaultRate: 1,
     excludedCategories: ['rent'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-emeralde',
@@ -291,6 +309,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-sapphiro',
@@ -303,6 +322,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-rubyx',
@@ -315,6 +335,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-coral',
@@ -326,6 +347,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-platinum',
@@ -337,6 +359,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-makemytrip',
@@ -349,6 +372,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-hpcl-super-saver',
@@ -360,6 +384,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-manchester-united',
@@ -371,6 +396,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Times Black ICICI (Official: timesblack.com / icicibank.com)
@@ -386,6 +412,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── AXIS BANK ──────────────────────
@@ -404,6 +431,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-magnus',
@@ -417,6 +445,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-reserve',
@@ -429,6 +458,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government'],
+    lastVerified: '2026-04-01',
   },
   // Axis Ace (Official: axisbank.com)
   // 5% on utility bills & recharges via Google Pay (cap ₹500/statement)
@@ -444,6 +474,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   // Axis Flipkart (Official: axisbank.com)
   // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
@@ -458,6 +489,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-myzone',
@@ -469,6 +501,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-neo',
@@ -480,6 +513,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-vistara',
@@ -492,6 +526,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-privilege',
@@ -504,6 +539,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-select',
@@ -516,6 +552,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
   // 1 RP = ₹1 (Signature tier). Excluded: fuel, wallet, EMI. Annual fee ₹0 (LTF).
@@ -530,6 +567,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'fuel', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
   {
@@ -542,6 +580,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-samsung',
@@ -553,6 +592,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
   {
@@ -565,6 +605,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 4000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
@@ -580,6 +621,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 4000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-elite',
@@ -593,6 +635,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-prime',
@@ -604,6 +647,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-simply-click',
@@ -615,6 +659,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-simply-save',
@@ -626,6 +671,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-bpcl',
@@ -637,6 +683,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-yatra',
@@ -649,6 +696,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-pulse',
@@ -660,6 +708,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-aurum',
@@ -673,6 +722,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 1000000, benefit: 10000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-miles-elite',
@@ -685,6 +735,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.80,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── AMEX ──────────────────────
@@ -699,6 +750,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-mrcc',
@@ -711,6 +763,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-gold',
@@ -723,6 +776,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-smartearn',
@@ -734,6 +788,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-platinum-charge',
@@ -746,6 +801,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 2.00,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-plat-reserve',
@@ -758,6 +814,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
@@ -774,6 +831,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
+    lastVerified: '2026-04-01',
   },
   // Classic: 1 RP per ₹200
   {
@@ -786,6 +844,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
   // 3X RP base (₹200/3 ≈ ₹66.67/pt), 1X on insurance/utilities (₹200/pt)
@@ -804,6 +863,7 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
     // 10X on incremental above ₹20k → extra 7X over 3X base
     // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
+    lastVerified: '2026-04-01',
   },
   // IDFC First Millennia: ~1.25% reward rate
   {
@@ -816,6 +876,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
 
   // IDFC First Power+: 6.5% value on HPCL fuel, 5% on groceries/utilities/FASTag, 1% others.
@@ -830,6 +891,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 18500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── AU BANK ──────────────────────
@@ -843,6 +905,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'au-vetta',
@@ -854,6 +917,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 3000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'au-altura',
@@ -865,6 +929,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'au-altura-plus',
@@ -876,6 +941,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'au-zenith',
@@ -887,6 +953,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 15000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── KOTAK MAHINDRA ──────────────────────
@@ -900,6 +967,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'kotak-league-platinum',
@@ -911,6 +979,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'kotak-royale-signature',
@@ -923,6 +992,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'kotak-privy-league',
@@ -935,6 +1005,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.60,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'kotak-zen',
@@ -946,6 +1017,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'kotak-veer',
@@ -957,6 +1029,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── ONECARD ──────────────────────
@@ -970,6 +1043,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── INDUSIND ──────────────────────
@@ -987,6 +1061,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.70,
     travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'indusind-pinnacle',
@@ -1000,6 +1075,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 1600000, benefit: 10000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'indusind-nexxt',
@@ -1011,6 +1087,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'indusind-platinum-aura',
@@ -1022,6 +1099,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'indusind-tiger',
@@ -1033,6 +1111,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'indusind-eazy-diner',
@@ -1044,6 +1123,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── RBL BANK ──────────────────────
@@ -1057,6 +1137,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'rbl-world-safari',
@@ -1069,6 +1150,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.60,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'rbl-fun-plus',
@@ -1080,6 +1162,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'rbl-movies-more',
@@ -1091,6 +1174,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'rbl-icon',
@@ -1103,6 +1187,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── YES BANK ──────────────────────
@@ -1117,6 +1202,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'yes-premia',
@@ -1129,6 +1215,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.35,
     travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'yes-first-preferred',
@@ -1140,6 +1227,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'yes-first-exclusive',
@@ -1153,6 +1241,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 2000000, benefit: 10000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'yes-prosperity-edge',
@@ -1164,6 +1253,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── BOB (BANK OF BARODA) ──────────────────────
@@ -1177,6 +1267,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
   {
@@ -1189,6 +1280,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // BoB Cashback: 5% online (min 4 txns), 1% offline. ₹1500/month cap.
   {
@@ -1201,6 +1293,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'bob-easy',
@@ -1212,6 +1305,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── CANARA BANK ──────────────────────
@@ -1226,6 +1320,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── STANDARD CHARTERED ──────────────────────
@@ -1240,6 +1335,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 3.3,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'upi'],
+    lastVerified: '2026-04-01',
   },
   // SC Smart: 2% online, earns on insurance & wallets (rare). ₹1000/month cap on 2%.
   {
@@ -1252,6 +1348,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sc-digismart',
@@ -1263,6 +1360,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── CITI → AXIS MIGRATION ──────────────────────
@@ -1278,6 +1376,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 2000000, benefit: 20000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── FEDERAL BANK ──────────────────────
@@ -1292,6 +1391,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'federal-imperio',
@@ -1303,6 +1403,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── HSBC ──────────────────────
@@ -1317,6 +1418,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hsbc-visa-platinum',
@@ -1328,6 +1430,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hsbc-smart-value',
@@ -1339,6 +1442,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── UNI (YES BANK) ──────────────────────
@@ -1351,6 +1455,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 7, upi: 1 },
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── UNION BANK ──────────────────────
@@ -1364,6 +1469,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── PNB ──────────────────────
@@ -1377,6 +1483,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── INDIAN BANK ──────────────────────
@@ -1390,6 +1497,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── SLICE / FI ──────────────────────
@@ -1403,6 +1511,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── NIYO ──────────────────────
@@ -1416,6 +1525,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── KIWI ──────────────────────
@@ -1429,6 +1539,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── CASHFREE / JUPITER ──────────────────────
@@ -1443,6 +1554,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── PAYTM / CRED ──────────────────────
@@ -1456,6 +1568,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── BAJAJ FINSERV ──────────────────────
@@ -1469,6 +1582,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── SCAPIA (FEDERAL BANK / BOB) ──────────────────────
@@ -1486,6 +1600,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── HSBC LIVE+ ──────────────────────
@@ -1500,6 +1615,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
@@ -1514,6 +1630,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── AU BANK XCITE ACE ──────────────────────
@@ -1528,6 +1645,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── JUPITER EDGE+ ──────────────────────
@@ -1542,6 +1660,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── TATA NEU INFINITY (corrected) ──────────────────────
@@ -1560,6 +1679,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── HDFC (additional) ──────────────────────
@@ -1573,6 +1693,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-diners-bizblack',
@@ -1586,6 +1707,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.0,
     excludedCategories: ['rent', 'upi'],
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-swiggy-ornge',
@@ -1597,6 +1719,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
@@ -1612,6 +1735,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['insurance', 'utilities'],
     milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
@@ -1626,6 +1750,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hsbc-premier',
@@ -1638,6 +1763,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
@@ -1651,6 +1777,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-rewards',
@@ -1662,6 +1789,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── KOTAK (additional) ──────────────────────
@@ -1677,6 +1805,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── SBI (additional) ──────────────────────
@@ -1690,6 +1819,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── INDUSIND (additional) ──────────────────────
@@ -1704,6 +1834,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── NICHE / CO-BRANDED CARDS ──────────────────────
@@ -1719,6 +1850,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 0.5,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-01',
   },
 
   // ICICI Amazon Pay Business: 2% on Amazon Business, 1% others. LTF.
@@ -1731,6 +1863,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2 },
     defaultRate: 1,
     excludedCategories: ['rent'],
+    lastVerified: '2026-04-01',
   },
 
   // Axis MyZone KP (Korean Pop edition) — same benefits as MyZone
@@ -1744,6 +1877,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // HDFC Pixel Play: 5% on OTT/gaming platforms, 3% online, 1% others.
@@ -1757,6 +1891,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
 
   // HDFC Pixel Go: 5% on travel via EaseMyTrip, 2% dining, 1% others.
@@ -1770,6 +1905,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    lastVerified: '2026-04-01',
   },
 
   // SBI Ola Money: 7% on Ola, 5% online, 1% others
@@ -1783,6 +1919,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Flipkart Axis Bank Super Elite: 12% on Flipkart, 5% on partners, 2% others
@@ -1796,6 +1933,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-01',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
@@ -1811,6 +1949,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
 
   // SBI Simply Save RuPay: 10x on groceries/dining/dept stores, 1x others
@@ -1824,6 +1963,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Axis INDIAN OIL: 4% fuel surcharge waiver + RP on fuel/groceries
@@ -1837,6 +1977,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // HDFC BizPower: 2 RP per ₹150 on business categories, 1 RP per ₹150 others
@@ -1850,6 +1991,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // RBL Zomato Edition: 10% on Zomato, 5% dining, 1% others
@@ -1863,6 +2005,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Kotak WhiteReserve: 5% on domestic/intl travel, 2% others. 0% forex.
@@ -1877,6 +2020,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // IndusInd Duo: Twin cards (Visa+Amex), 2% base, 4% international.
@@ -1890,6 +2034,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ICICI HPCL Coral: fuel-focused
@@ -1903,6 +2048,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // SBI IRCTC Premier: 10% value on IRCTC, 2.5% others
@@ -1916,6 +2062,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // HDFC BizGrow: 2.5% on business categories
@@ -1929,6 +2076,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Yes Bank Ace: 2% on all categories, capped at ₹2000/month
@@ -1942,6 +2090,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // Bank of Baroda IRCTC: 2x on IRCTC
@@ -1955,5 +2104,6 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 ];
