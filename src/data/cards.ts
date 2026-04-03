@@ -20,6 +20,7 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
 export const categories = [
