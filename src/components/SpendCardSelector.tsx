@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { allCards } from '@/data/cards';
-import { Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
