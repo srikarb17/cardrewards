@@ -135,11 +135,15 @@ const RedeemFlow = () => {
                 <div className="relative">
                   <Coins className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-muted-foreground" />
                   <input
-                    type="number"
-                    value={points}
-                    onChange={(e) => setPoints(e.target.value)}
-                    placeholder="e.g. 100,000"
-                    className="premium-input pl-11 text-2xl font-mono font-semibold"
+                    type="text"
+                    inputMode="numeric"
+                    value={points ? Number(points).toLocaleString('en-IN') : ''}
+                    onChange={(e) => {
+                      const raw = e.target.value.replace(/[^0-9]/g, '');
+                      setPoints(raw);
+                    }}
+                    placeholder="e.g. 1,00,000"
+                    className="premium-input pl-11 text-base font-mono font-semibold tabular-nums"
                   />
                 </div>
               </div>
