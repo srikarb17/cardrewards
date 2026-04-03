@@ -143,7 +143,7 @@ const RedeemFlow = () => {
                       setPoints(raw);
                     }}
                     placeholder="e.g. 1,00,000"
-                    className="premium-input pl-11 text-base font-mono font-semibold tabular-nums"
+                    className="premium-input pl-4 pr-11 text-base font-mono font-semibold tabular-nums"
                   />
                 </div>
               </div>
