@@ -372,8 +372,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'indigo-idfc', options: idfcOptions, notes: 'IndiGo IDFC points can be used for IndiGo flight bookings at enhanced value.' },
 
   // IndusInd
-  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Pinnacle offers ₹1/pt on travel — strong redemption value.' },
-  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend points are worth ₹0.70/pt — decent for a mid-tier card.' },
+  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Pinnacle offers ₹1/pt on travel. KrisFlyer is the transfer partner (InterMiles removed). ₹149+GST redemption fee per transaction.' },
+  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend has been devalued. KrisFlyer transfer available. Cash credit capped at 50% of balance. ₹149+GST fee per redemption.' },
   { cardId: 'indusind-platinum-aura', options: indusindMidOptions },
   { cardId: 'indusind-tiger', options: indusindMidOptions },
 
