@@ -314,7 +314,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'Marriott Bonvoy transfer is the primary value driver for this card.' },
 
   // ICICI Premium
-  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde points are worth ₹1/pt via iShop travel. Transfer to ITC Hotels for luxury stays.' },
+  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde earns 3% base rewards. Use ICICI iShop portal for ₹1/pt on travel. Merchant checkout (e.g. Apple iShop) gives only ₹0.25/pt.' },
   { cardId: 'icici-sapphiro', options: iciciPremiumOptions },
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
