@@ -54,12 +54,12 @@ const hdfcBasicOptions: RedemptionOption[] = [
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  { method: 'iShop Travel Redemption', description: 'Book flights and hotels via ICICI iShop portal for max value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'iShop travel gives up to 6X value on flights.',
-    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Select Flights or Hotels', 'Search and book your travel', 'Pay using reward points at checkout (₹1/pt)'] },
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel',
+  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio. Best value for hotel stays.', valuePerPoint: 0.50, icon: 'hotel', isBest: true, tip: 'ITC hotel transfers give the best per-point value for ICICI cards.',
     steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
+  { method: 'iShop Product/Travel Redemption', description: 'Use points at checkout on iShop for products or travel. Each point = ₹0.25.', valuePerPoint: 0.25, icon: 'shopping', tip: 'iShop gives ₹0.25/pt — decent for convenience, but ITC/Amazon are better value.',
+    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Browse products or travel options', 'At checkout, choose "Redeem Points"', 'Use slider to select how many points to redeem (₹0.25/pt)', 'OTP will be sent to your ICICI registered mobile number to confirm'] },
   { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
     steps: ['Internet Banking → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
   { method: 'Product Catalog', description: 'Redeem via ICICI rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
