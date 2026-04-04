@@ -189,21 +189,21 @@ const idfcBasicOptions: RedemptionOption[] = [
 const indusindPremiumOptions: RedemptionOption[] = [
   { method: 'Travel Redemption', description: 'Book flights/hotels via IndusInd travel portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'IndusInd premium cards offer ₹1/pt on travel.',
     steps: ['Log in to IndusInd Bank website → Cards → Rewards', 'Select "Travel" option', 'Search and book flights/hotels', 'Pay with reward points (₹1/pt)'] },
-  { method: 'Transfer to InterMiles', description: 'Transfer to InterMiles for airline redemptions.', valuePerPoint: 0.70, icon: 'transfer',
-    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select InterMiles as partner', 'Enter InterMiles membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on InterMiles.com'] },
+  { method: 'Transfer to KrisFlyer', description: 'Transfer to Singapore Airlines KrisFlyer miles.', valuePerPoint: 0.70, icon: 'transfer', tip: 'KrisFlyer replaced InterMiles as the transfer partner.',
+    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select KrisFlyer as partner', 'Enter your KrisFlyer membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on singaporeair.com'] },
   { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Myntra, etc.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points'] },
-  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.30, icon: 'credit-card',
-    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
+    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points', 'Note: ₹149 + GST redemption fee applies per transaction'] },
+  { method: 'Cash Credit', description: 'Convert to cash credit (capped at 50% of balance).', valuePerPoint: 0.30, icon: 'credit-card', tip: 'Cash credit capped at 50% of your total points balance.',
+    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance)', 'Credit applied to next statement', '₹149 + GST redemption fee applies'] },
 ];
 
 const indusindMidOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd IndusMoments portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem', '₹149 + GST redemption fee applies'] },
+  { method: 'Cash Credit', description: 'Cash credit (capped at 50% of balance).', valuePerPoint: 0.20, icon: 'credit-card', tip: 'Cash credit limited to 50% of your points balance.',
+    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance) and confirm', '₹149 + GST fee applies'] },
   { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['IndusInd → Rewards → Catalog → Browse and redeem'] },
+    steps: ['IndusInd → Rewards → Catalog → Browse and redeem', '₹149 + GST fee applies'] },
 ];
 
 const kotakOptions: RedemptionOption[] = [
