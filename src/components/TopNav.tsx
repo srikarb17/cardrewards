@@ -22,7 +22,7 @@ const TopNav = () => {
             }`}
           >
             <Coins className="w-3.5 h-3.5" />
-            Redeem Points
+            View Best Redemption Options
           </Link>
           <ThemeToggle />
         </div>
