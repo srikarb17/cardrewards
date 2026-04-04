@@ -71,14 +71,16 @@ const iciciPremiumOptions: RedemptionOption[] = [
 ];
 
 const iciciMidOptions: RedemptionOption[] = [
-  { method: 'iShop Travel', description: 'Book travel via ICICI iShop.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
-    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Search flights/hotels', 'Pay with reward points at checkout'] },
+  { method: 'iShop Travel (Flights/Hotels)', description: 'Book travel via ICICI iShop portal at ₹1/pt.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Always use the ICICI iShop portal — not merchant checkout — for ₹1/pt value.',
+    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Search flights/hotels', 'Pay with reward points at checkout (₹1/pt)'] },
+  { method: 'iShop eVouchers', description: 'Amazon Pay, Flipkart vouchers via iShop at ₹0.60/pt.', valuePerPoint: 0.60, icon: 'gift',
+    steps: ['iShop portal → eVouchers', 'Select brand and denomination', 'Redeem with points (₹0.60/pt)'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.25, icon: 'gift',
     steps: ['iMobile → Cards → Rewards → Amazon Pay', 'Enter points to convert', 'Balance added to Amazon account'] },
+  { method: 'Merchant Checkout', description: 'Points at merchant checkout (₹0.25/pt).', valuePerPoint: 0.25, icon: 'shopping', tip: 'Avoid — use iShop portal for 4X better value.',
+    steps: ['At merchant checkout → Select "Redeem Points"', 'Use slider for point amount (₹0.25/pt)', 'OTP confirmation required'] },
   { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.20, icon: 'credit-card',
     steps: ['Internet Banking → Cards → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['Internet Banking → Rewards → Catalog', 'Select item and confirm'] },
 ];
 
 const axisPremiumOptions: RedemptionOption[] = [
