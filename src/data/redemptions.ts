@@ -149,7 +149,7 @@ const amexPremiumOptions: RedemptionOption[] = [
     steps: ['americanexpress.com/india → Travel → Book Travel', 'Search for flights or hotels', 'At checkout, select "Pay with Membership Rewards"', 'Points redeemed at ₹1/pt value'] },
   { method: 'Statement Credit', description: 'Pay With Points against statement.', valuePerPoint: 0.50, icon: 'credit-card',
     steps: ['americanexpress.com/india → Membership Rewards', 'Select "Pay With Points"', 'Choose eligible transactions to offset', 'Points deducted at ₹0.50/pt'] },
-  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
+  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['Membership Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
 ];
 
