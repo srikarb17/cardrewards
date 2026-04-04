@@ -54,16 +54,20 @@ const hdfcBasicOptions: RedemptionOption[] = [
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio. Best value for hotel stays.', valuePerPoint: 0.50, icon: 'hotel', isBest: true, tip: 'ITC hotel transfers give the best per-point value for ICICI cards.',
+  { method: 'iShop Travel (Flights/Hotels)', description: 'Book flights and hotels via ICICI iShop portal. Points redeemed at ₹1/pt.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'iShop portal gives ₹1/pt on flights (95% points) and hotels (90% points) — always use this for travel.',
+    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Select Flights or Hotels', 'Search and book your travel', 'Pay using reward points at checkout (₹1/pt)', 'Note: Merchant checkout (e.g. Apple iShop) uses standard ₹0.25/pt — use the ICICI iShop portal instead'] },
+  { method: 'iShop eVouchers', description: 'Redeem for Amazon Pay, Flipkart and other vouchers via iShop portal at ₹0.60/pt.', valuePerPoint: 0.60, icon: 'gift', tip: 'iShop vouchers give ₹0.60/pt — better than statement credit but worse than travel.',
+    steps: ['ICICI iShop portal → eVouchers section', 'Select Amazon Pay, Flipkart, or other brand', 'Choose denomination', 'Pay with reward points (₹0.60/pt value)', 'Voucher code sent via email/SMS'] },
+  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel',
     steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
+  { method: 'Transfer to Air India', description: 'Transfer points to Air India Maharaja Club at 1:1 ratio.', valuePerPoint: 0.50, icon: 'transfer',
+    steps: ['ICICI regular rewards portal → Transfer Points', 'Select Air India Maharaja Club', 'Enter your frequent flyer number', 'Transfer at 1:1 ratio', 'Points credited in 3-7 days'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
-  { method: 'iShop Product/Travel Redemption', description: 'Use points at checkout on iShop for products or travel. Each point = ₹0.25.', valuePerPoint: 0.25, icon: 'shopping', tip: 'iShop gives ₹0.25/pt — decent for convenience, but ITC/Amazon are better value.',
-    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Browse products or travel options', 'At checkout, choose "Redeem Points"', 'Use slider to select how many points to redeem (₹0.25/pt)', 'OTP will be sent to your ICICI registered mobile number to confirm'] },
+  { method: 'Merchant Checkout', description: 'Use points at merchant checkout (e.g. Apple iShop, online stores). Standard ₹0.25/pt.', valuePerPoint: 0.25, icon: 'shopping', tip: 'Merchant checkout gives only ₹0.25/pt — avoid if possible. Use ICICI iShop portal for 4X better value.',
+    steps: ['At any ICICI-partnered merchant checkout', 'Select "Redeem Points" option', 'Use slider to choose how many points to redeem (₹0.25/pt)', 'OTP sent to ICICI registered mobile to confirm'] },
   { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
     steps: ['Internet Banking → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem via ICICI rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
-    steps: ['Internet Banking → Cards → Rewards → Catalog', 'Browse and select item', 'Confirm — product delivered in 10-15 days'] },
 ];
 
 const iciciMidOptions: RedemptionOption[] = [
