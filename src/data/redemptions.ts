@@ -54,27 +54,33 @@ const hdfcBasicOptions: RedemptionOption[] = [
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio. Best value for hotel stays.', valuePerPoint: 0.50, icon: 'hotel', isBest: true, tip: 'ITC hotel transfers give the best per-point value for ICICI cards.',
+  { method: 'iShop Travel (Flights/Hotels)', description: 'Book flights and hotels via ICICI iShop portal. Points redeemed at ₹1/pt.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'iShop portal gives ₹1/pt on flights (95% points) and hotels (90% points) — always use this for travel.',
+    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Select Flights or Hotels', 'Search and book your travel', 'Pay using reward points at checkout (₹1/pt)', 'Note: Merchant checkout (e.g. Apple iShop) uses standard ₹0.25/pt — use the ICICI iShop portal instead'] },
+  { method: 'iShop eVouchers', description: 'Redeem for Amazon Pay, Flipkart and other vouchers via iShop portal at ₹0.60/pt.', valuePerPoint: 0.60, icon: 'gift', tip: 'iShop vouchers give ₹0.60/pt — better than statement credit but worse than travel.',
+    steps: ['ICICI iShop portal → eVouchers section', 'Select Amazon Pay, Flipkart, or other brand', 'Choose denomination', 'Pay with reward points (₹0.60/pt value)', 'Voucher code sent via email/SMS'] },
+  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel',
     steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
+  { method: 'Transfer to Air India', description: 'Transfer points to Air India Maharaja Club at 1:1 ratio.', valuePerPoint: 0.50, icon: 'transfer',
+    steps: ['ICICI regular rewards portal → Transfer Points', 'Select Air India Maharaja Club', 'Enter your frequent flyer number', 'Transfer at 1:1 ratio', 'Points credited in 3-7 days'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
-  { method: 'iShop Product/Travel Redemption', description: 'Use points at checkout on iShop for products or travel. Each point = ₹0.25.', valuePerPoint: 0.25, icon: 'shopping', tip: 'iShop gives ₹0.25/pt — decent for convenience, but ITC/Amazon are better value.',
-    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Browse products or travel options', 'At checkout, choose "Redeem Points"', 'Use slider to select how many points to redeem (₹0.25/pt)', 'OTP will be sent to your ICICI registered mobile number to confirm'] },
+  { method: 'Merchant Checkout', description: 'Use points at merchant checkout (e.g. Apple iShop, online stores). Standard ₹0.25/pt.', valuePerPoint: 0.25, icon: 'shopping', tip: 'Merchant checkout gives only ₹0.25/pt — avoid if possible. Use ICICI iShop portal for 4X better value.',
+    steps: ['At any ICICI-partnered merchant checkout', 'Select "Redeem Points" option', 'Use slider to choose how many points to redeem (₹0.25/pt)', 'OTP sent to ICICI registered mobile to confirm'] },
   { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
     steps: ['Internet Banking → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem via ICICI rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
-    steps: ['Internet Banking → Cards → Rewards → Catalog', 'Browse and select item', 'Confirm — product delivered in 10-15 days'] },
 ];
 
 const iciciMidOptions: RedemptionOption[] = [
-  { method: 'iShop Travel', description: 'Book travel via ICICI iShop.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
-    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Search flights/hotels', 'Pay with reward points at checkout'] },
+  { method: 'iShop Travel (Flights/Hotels)', description: 'Book travel via ICICI iShop portal at ₹1/pt.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Always use the ICICI iShop portal — not merchant checkout — for ₹1/pt value.',
+    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Search flights/hotels', 'Pay with reward points at checkout (₹1/pt)'] },
+  { method: 'iShop eVouchers', description: 'Amazon Pay, Flipkart vouchers via iShop at ₹0.60/pt.', valuePerPoint: 0.60, icon: 'gift',
+    steps: ['iShop portal → eVouchers', 'Select brand and denomination', 'Redeem with points (₹0.60/pt)'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.25, icon: 'gift',
     steps: ['iMobile → Cards → Rewards → Amazon Pay', 'Enter points to convert', 'Balance added to Amazon account'] },
+  { method: 'Merchant Checkout', description: 'Points at merchant checkout (₹0.25/pt).', valuePerPoint: 0.25, icon: 'shopping', tip: 'Avoid — use iShop portal for 4X better value.',
+    steps: ['At merchant checkout → Select "Redeem Points"', 'Use slider for point amount (₹0.25/pt)', 'OTP confirmation required'] },
   { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.20, icon: 'credit-card',
     steps: ['Internet Banking → Cards → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['Internet Banking → Rewards → Catalog', 'Select item and confirm'] },
 ];
 
 const axisPremiumOptions: RedemptionOption[] = [
@@ -143,7 +149,7 @@ const amexPremiumOptions: RedemptionOption[] = [
     steps: ['americanexpress.com/india → Travel → Book Travel', 'Search for flights or hotels', 'At checkout, select "Pay with Membership Rewards"', 'Points redeemed at ₹1/pt value'] },
   { method: 'Statement Credit', description: 'Pay With Points against statement.', valuePerPoint: 0.50, icon: 'credit-card',
     steps: ['americanexpress.com/india → Membership Rewards', 'Select "Pay With Points"', 'Choose eligible transactions to offset', 'Points deducted at ₹0.50/pt'] },
-  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
+  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['Membership Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
 ];
 
@@ -183,21 +189,21 @@ const idfcBasicOptions: RedemptionOption[] = [
 const indusindPremiumOptions: RedemptionOption[] = [
   { method: 'Travel Redemption', description: 'Book flights/hotels via IndusInd travel portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'IndusInd premium cards offer ₹1/pt on travel.',
     steps: ['Log in to IndusInd Bank website → Cards → Rewards', 'Select "Travel" option', 'Search and book flights/hotels', 'Pay with reward points (₹1/pt)'] },
-  { method: 'Transfer to InterMiles', description: 'Transfer to InterMiles for airline redemptions.', valuePerPoint: 0.70, icon: 'transfer',
-    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select InterMiles as partner', 'Enter InterMiles membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on InterMiles.com'] },
+  { method: 'Transfer to KrisFlyer', description: 'Transfer to Singapore Airlines KrisFlyer miles.', valuePerPoint: 0.70, icon: 'transfer', tip: 'KrisFlyer replaced InterMiles as the transfer partner.',
+    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select KrisFlyer as partner', 'Enter your KrisFlyer membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on singaporeair.com'] },
   { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Myntra, etc.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points'] },
-  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.30, icon: 'credit-card',
-    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
+    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points', 'Note: ₹149 + GST redemption fee applies per transaction'] },
+  { method: 'Cash Credit', description: 'Convert to cash credit (capped at 50% of balance).', valuePerPoint: 0.30, icon: 'credit-card', tip: 'Cash credit capped at 50% of your total points balance.',
+    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance)', 'Credit applied to next statement', '₹149 + GST redemption fee applies'] },
 ];
 
 const indusindMidOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['IndusInd → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd IndusMoments portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem', '₹149 + GST redemption fee applies'] },
+  { method: 'Cash Credit', description: 'Cash credit (capped at 50% of balance).', valuePerPoint: 0.20, icon: 'credit-card', tip: 'Cash credit limited to 50% of your points balance.',
+    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance) and confirm', '₹149 + GST fee applies'] },
   { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['IndusInd → Rewards → Catalog → Browse and redeem'] },
+    steps: ['IndusInd → Rewards → Catalog → Browse and redeem', '₹149 + GST fee applies'] },
 ];
 
 const kotakOptions: RedemptionOption[] = [
@@ -308,7 +314,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'Marriott Bonvoy transfer is the primary value driver for this card.' },
 
   // ICICI Premium
-  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde points are worth ₹1/pt via iShop travel. Transfer to ITC Hotels for luxury stays.' },
+  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde earns 3% base rewards. Use ICICI iShop portal for ₹1/pt on travel. Merchant checkout (e.g. Apple iShop) gives only ₹0.25/pt.' },
   { cardId: 'icici-sapphiro', options: iciciPremiumOptions },
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
@@ -316,7 +322,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-platinum', options: iciciMidOptions },
   { cardId: 'icici-makemytrip', options: iciciMidOptions, notes: 'MakeMyTrip card points are best used via the MMT platform.' },
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
-  { cardId: 'icici-times-black', options: iciciPremiumOptions, notes: 'Times Black earns 2% value on all spends. Redeem via iShop Travel for maximum ₹1/pt value.' },
+  { cardId: 'icici-times-black', options: iciciPremiumOptions, notes: 'Times Black earns 2% base value. iShop portal gives ₹1/pt for travel and ₹0.60/pt for vouchers. Avoid merchant checkout (₹0.25/pt).' },
 
   // Axis Premium
   { cardId: 'axis-atlas', options: axisPremiumOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE. No devaluation risk as they are ₹-denominated.' },
@@ -366,8 +372,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'indigo-idfc', options: idfcOptions, notes: 'IndiGo IDFC points can be used for IndiGo flight bookings at enhanced value.' },
 
   // IndusInd
-  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Pinnacle offers ₹1/pt on travel — strong redemption value.' },
-  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend points are worth ₹0.70/pt — decent for a mid-tier card.' },
+  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Pinnacle offers ₹1/pt on travel. KrisFlyer is the transfer partner (InterMiles removed). ₹149+GST redemption fee per transaction.' },
+  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend has been devalued. KrisFlyer transfer available. Cash credit capped at 50% of balance. ₹149+GST fee per redemption.' },
   { cardId: 'indusind-platinum-aura', options: indusindMidOptions },
   { cardId: 'indusind-tiger', options: indusindMidOptions },
 
