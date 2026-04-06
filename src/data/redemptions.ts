@@ -305,12 +305,14 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia points are worth ₹0.50/pt on SmartBuy.' },
   { cardId: 'hdfc-regalia-gold', options: hdfcMidOptions },
   // HDFC Millennia
-  { cardId: 'hdfc-millennia', options: hdfcBasicOptions.map(o =>
-    o.method === 'Gift Vouchers'
-      ? { ...o, method: 'SmartBuy Travel/Vouchers', description: 'Book flights/hotels or buy vouchers via HDFC SmartBuy. 1 point = ₹0.30.', valuePerPoint: 0.30, icon: 'plane' as const, tip: 'SmartBuy gives ₹0.30/pt — best value for Millennia. Max 50% of transaction payable via points. ₹99 + GST redemption fee per transaction.',
-        steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search flights/hotels (via Goibibo) or gift vouchers', 'At checkout, select "Pay with Reward Points"', 'Slide to choose how many points to use (max 50% of fare)', 'Note: ₹99 + GST redemption fee charged per transaction', 'Points deducted at ₹0.30/pt'] }
-      : o
-  ), notes: 'Millennia points are worth ₹0.30/pt on SmartBuy. Max 50% of transaction payable via points. ₹99 + GST fee per redemption.' },
+  { cardId: 'hdfc-millennia', options: [
+    { method: 'Statement Credit', description: 'Convert points to statement credit at 1 point = ₹1.', valuePerPoint: 1.00, icon: 'credit-card', isBest: true, tip: 'Statement credit gives full ₹1/pt — the best redemption for Millennia.',
+      steps: ['HDFC NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm', 'Credit applied to your next statement at ₹1/pt'] },
+    { method: 'SmartBuy Travel/Vouchers', description: 'Book flights/hotels or buy vouchers via HDFC SmartBuy. 1 point = ₹0.30.', valuePerPoint: 0.30, icon: 'plane', tip: 'SmartBuy gives only ₹0.30/pt. Max 50% of transaction payable via points. ₹99 + GST redemption fee.',
+      steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search flights/hotels (via Goibibo) or gift vouchers', 'At checkout, select "Pay with Reward Points"', 'Slide to choose how many points to use (max 50% of fare)', 'Note: ₹99 + GST redemption fee charged per transaction', 'Points deducted at ₹0.30/pt'] },
+    { method: 'Product Catalog', description: 'Redeem for products from HDFC catalog.', valuePerPoint: 0.15, icon: 'shopping',
+      steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select', 'Confirm — ships in 7-15 days'] },
+  ], notes: 'Millennia statement credit gives ₹1/pt — much better than SmartBuy (₹0.30/pt). Always prefer statement credit.' },
   // HDFC Basic
   { cardId: 'hdfc-shoppers-stop', options: hdfcBasicOptions },
   // HDFC Travel
