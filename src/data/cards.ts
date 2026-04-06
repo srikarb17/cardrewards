@@ -170,7 +170,7 @@ export const allCards: CreditCard[] = [
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 1000,
     categoryRates: { online: 5 },
     defaultRate: 1,
