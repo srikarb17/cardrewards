@@ -304,6 +304,13 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions },
   { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia points are worth ₹0.50/pt on SmartBuy.' },
   { cardId: 'hdfc-regalia-gold', options: hdfcMidOptions },
+  // HDFC Millennia
+  { cardId: 'hdfc-millennia', options: hdfcBasicOptions.map(o =>
+    o.method === 'Gift Vouchers'
+      ? { ...o, method: 'SmartBuy Travel/Vouchers', description: 'Book flights/hotels or buy vouchers via HDFC SmartBuy. 1 point = ₹0.30.', valuePerPoint: 0.30, icon: 'plane' as const, tip: 'SmartBuy gives ₹0.30/pt — best value for Millennia. Max 50% of transaction payable via points. ₹99 + GST redemption fee per transaction.',
+        steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search flights/hotels (via Goibibo) or gift vouchers', 'At checkout, select "Pay with Reward Points"', 'Slide to choose how many points to use (max 50% of fare)', 'Note: ₹99 + GST redemption fee charged per transaction', 'Points deducted at ₹0.30/pt'] }
+      : o
+  ), notes: 'Millennia points are worth ₹0.30/pt on SmartBuy. Max 50% of transaction payable via points. ₹99 + GST fee per redemption.' },
   // HDFC Basic
   { cardId: 'hdfc-shoppers-stop', options: hdfcBasicOptions },
   // HDFC Travel
