@@ -1189,6 +1189,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  {
+    id: 'rbl-insignia',
+    name: 'RBL Insignia',
+    issuer: 'RBL',
+    type: 'rewards',
+    annualFee: 10000,
+    categoryRates: { dining: 100, travel: 100, entertainment: 100 },
+    defaultRate: 167,
+    pointConversion: 0.30,
+    travelConversion: 0.50,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-16',
+  },
 
   // ────────────────────── YES BANK ──────────────────────
   {
