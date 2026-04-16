@@ -87,7 +87,7 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search cards..."
-          className="w-full bg-card border border-border rounded-lg pl-11 pr-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/8 focus:border-foreground/15 transition-all"
+          className="w-full bg-secondary/40 border border-border rounded-xl pl-11 pr-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
         />
       </div>
 
