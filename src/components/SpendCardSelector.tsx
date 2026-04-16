@@ -81,7 +81,7 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
 
       {/* Search */}
       <div className="relative mb-4">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10 pointer-events-none" />
         <input
           type="text"
           value={search}
