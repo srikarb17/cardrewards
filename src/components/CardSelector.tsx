@@ -81,13 +81,13 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
 
       {/* Search */}
       <div className="relative mb-3">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/50 z-10 pointer-events-none" />
+        <Search className="card-search-icon" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search cards..."
-          className="w-full bg-secondary/40 border border-border rounded-xl pl-11 pr-4 py-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
+          className="card-search-input"
         />
       </div>
 

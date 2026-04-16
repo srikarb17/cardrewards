@@ -201,6 +201,17 @@
       transition-all duration-200;
   }
 
+  .card-search-input {
+    @apply w-full bg-secondary/40 border border-border rounded-xl pr-4 py-3.5 pl-11 text-sm text-foreground
+      placeholder:text-muted-foreground
+      focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30
+      transition-all duration-200;
+  }
+
+  .card-search-icon {
+    @apply absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/50 z-10 pointer-events-none;
+  }
+
   .premium-btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl font-medium text-sm
       transition-all duration-200 
