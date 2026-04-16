@@ -123,13 +123,13 @@ const SpendFlow = () => {
                     <div className="mb-6">
                       <label className="section-label mb-3 block">Amount</label>
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg">₹</span>
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none">₹</span>
                         <input
                           type="number"
                           value={amount}
                           onChange={(e) => { setAmount(e.target.value); setResult(null); }}
                           placeholder="0"
-                          className="premium-input pl-10 text-2xl font-mono font-semibold"
+                          className="w-full bg-secondary/40 border border-border rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
                         />
                       </div>
                       {/* Presets */}
