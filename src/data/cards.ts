@@ -1190,17 +1190,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
   {
+    // RBL Insignia Preferred Banking — Source: rblbank.com/preferred-banking/insignia
+    // Annual fee ₹7,000 (waived on ₹10L spend). Base 5 RP/₹100. 1 RP = ₹0.25.
+    // Milestone: ₹8,000 vouchers on ₹8L spend.
     id: 'rbl-insignia',
     name: 'RBL Insignia',
     issuer: 'RBL',
     type: 'rewards',
-    annualFee: 10000,
-    categoryRates: { dining: 100, travel: 100, entertainment: 100 },
-    defaultRate: 167,
-    pointConversion: 0.30,
+    annualFee: 7000,
+    categoryRates: { dining: 10, travel: 10, entertainment: 10, international: 10 },
+    defaultRate: 20,
+    pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-16',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
+    lastVerified: '2026-04-29',
   },
 
   // ────────────────────── YES BANK ──────────────────────
