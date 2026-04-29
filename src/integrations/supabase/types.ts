@@ -14,16 +14,185 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      card_overrides: {
+        Row: {
+          annual_fee: number | null
+          card_id: string
+          cashback_cap: number | null
+          category_rates: Json | null
+          default_rate: number | null
+          excluded_categories: string[] | null
+          last_verified: string | null
+          milestone: Json | null
+          notes: string | null
+          point_conversion: number | null
+          travel_conversion: number | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          annual_fee?: number | null
+          card_id: string
+          cashback_cap?: number | null
+          category_rates?: Json | null
+          default_rate?: number | null
+          excluded_categories?: string[] | null
+          last_verified?: string | null
+          milestone?: Json | null
+          notes?: string | null
+          point_conversion?: number | null
+          travel_conversion?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          annual_fee?: number | null
+          card_id?: string
+          cashback_cap?: number | null
+          category_rates?: Json | null
+          default_rate?: number | null
+          excluded_categories?: string[] | null
+          last_verified?: string | null
+          milestone?: Json | null
+          notes?: string | null
+          point_conversion?: number | null
+          travel_conversion?: number | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      devaluation_reports: {
+        Row: {
+          card_id: string | null
+          card_name_raw: string | null
+          change_type: string | null
+          confidence: number | null
+          created_at: string
+          headline: string
+          id: string
+          issuer: string | null
+          published_at: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_note: string | null
+          source_name: string
+          source_url: string
+          status: string
+          suggested_changes: Json | null
+          summary: string | null
+        }
+        Insert: {
+          card_id?: string | null
+          card_name_raw?: string | null
+          change_type?: string | null
+          confidence?: number | null
+          created_at?: string
+          headline: string
+          id?: string
+          issuer?: string | null
+          published_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_note?: string | null
+          source_name: string
+          source_url: string
+          status?: string
+          suggested_changes?: Json | null
+          summary?: string | null
+        }
+        Update: {
+          card_id?: string | null
+          card_name_raw?: string | null
+          change_type?: string | null
+          confidence?: number | null
+          created_at?: string
+          headline?: string
+          id?: string
+          issuer?: string | null
+          published_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_note?: string | null
+          source_name?: string
+          source_url?: string
+          status?: string
+          suggested_changes?: Json | null
+          summary?: string | null
+        }
+        Relationships: []
+      }
+      rate_change_log: {
+        Row: {
+          applied_at: string
+          applied_by: string | null
+          card_id: string
+          changed_fields: Json
+          id: string
+          source_report_id: string | null
+        }
+        Insert: {
+          applied_at?: string
+          applied_by?: string | null
+          card_id: string
+          changed_fields: Json
+          id?: string
+          source_report_id?: string | null
+        }
+        Update: {
+          applied_at?: string
+          applied_by?: string | null
+          card_id?: string
+          changed_fields?: Json
+          id?: string
+          source_report_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rate_change_log_source_report_id_fkey"
+            columns: ["source_report_id"]
+            isOneToOne: false
+            referencedRelation: "devaluation_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +319,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
