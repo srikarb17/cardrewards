@@ -158,10 +158,13 @@ export default function Admin() {
   if (!authChecked) return <div className="p-12 text-center"><Loader2 className="animate-spin inline" /></div>;
   if (!isAdmin) return (
     <div className="min-h-screen flex items-center justify-center p-8 text-center">
-      <div>
+      <div className="space-y-4">
         <h1 className="font-serif text-3xl mb-2">Not authorised</h1>
         <p className="text-muted-foreground mb-4">Your account doesn't have admin access.</p>
-        <Button onClick={() => supabase.auth.signOut().then(() => navigate("/auth"))}>Sign out</Button>
+        <div className="flex gap-2 justify-center">
+          <Button onClick={retryCheck} variant="outline">Retry check</Button>
+          <Button onClick={() => supabase.auth.signOut().then(() => navigate("/auth"))}>Sign out</Button>
+        </div>
       </div>
     </div>
   );
