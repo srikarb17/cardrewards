@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RedemptionOption } from '@/data/redemptions';
-import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle } from 'lucide-react';
+import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ShieldCheck, TrendingUp } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
