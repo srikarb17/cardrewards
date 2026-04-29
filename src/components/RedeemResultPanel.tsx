@@ -200,6 +200,71 @@ const PARTNER_SWEET_SPOTS: PartnerSweetSpot[] = [
   },
 ];
 
+// Small inline callout urging the user to try a transfer redemption once
+// to see whether the aspirational ₹2+/pt ceiling is actually realisable for them.
+const TryThisOnceCallout = ({
+  points, guaranteedValue,
+}: { points: number; guaranteedValue: number }) => {
+  // Worked example math (kept lightweight & illustrative)
+  const aspirationalAt2 = Math.round(points * 2);
+  const upside = aspirationalAt2 - guaranteedValue;
+  const conservativeAt080 = Math.round(points * 0.8);
+
+  return (
+    <div className="rounded-xl bg-reward/5 border border-reward/20 p-4 space-y-3">
+      <div className="flex items-start gap-2.5">
+        <Sparkles className="w-4 h-4 mt-0.5 flex-shrink-0 text-reward" />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-foreground">Try this once — the upside is real</p>
+          <p className="text-[11px] text-muted-foreground leading-relaxed mt-1">
+            Our ranking uses a conservative <span className="font-mono font-semibold text-foreground">₹0.80/pt</span> for transfers
+            (≈ ₹{conservativeAt080.toLocaleString('en-IN')}) so SmartBuy at ₹1/pt wins on paper. But if you actually pull off
+            a premium-cabin award, the same {points.toLocaleString('en-IN')} points can stretch to{' '}
+            <span className="font-mono font-semibold text-reward">~₹{aspirationalAt2.toLocaleString('en-IN')}</span>.
+            Worth experimenting with one booking to see what's possible.
+          </p>
+        </div>
+      </div>
+
+      {/* Worked math */}
+      <div className="rounded-lg bg-background/60 p-3 space-y-1.5">
+        <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground">The math</p>
+        <div className="font-mono text-[11px] text-foreground/80 leading-relaxed space-y-0.5 tabular-nums">
+          <p>Business-class cash fare ≈ <span className="font-semibold">₹3,00,000</span></p>
+          <p>Award seat ≈ <span className="font-semibold">120,000 miles</span></p>
+          <p>→ ₹3,00,000 ÷ 1,20,000 = <span className="font-semibold text-reward">₹2.5/pt</span> extracted value</p>
+        </div>
+        <p className="text-[10px] text-muted-foreground/80 leading-relaxed pt-1 border-t border-border/50">
+          Caveat: this only counts if you'd actually have paid cash for that business-class seat. If you'd otherwise
+          fly economy, the real value drops to ~₹0.5/pt.
+        </p>
+      </div>
+
+      {upside > 0 && (
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <p className="text-[11px] text-muted-foreground">Potential upside vs guaranteed best:</p>
+          <p className="font-mono font-bold text-sm text-reward tabular-nums">
+            +₹{upside.toLocaleString('en-IN')}
+          </p>
+        </div>
+      )}
+
+      {/* Suggested low-risk experiment */}
+      <div className="rounded-lg bg-secondary/30 p-3">
+        <p className="text-[10px] uppercase tracking-wide font-semibold text-muted-foreground mb-1.5">
+          Low-risk first experiment
+        </p>
+        <ol className="text-[11px] text-foreground/80 leading-relaxed space-y-1 list-decimal pl-4">
+          <li>Pick one trip you'd genuinely consider flying business on (e.g. BLR→SIN, DEL→DXB).</li>
+          <li>Search award space on the airline site <span className="italic">before</span> transferring any points.</li>
+          <li>Transfer only the exact miles needed — never speculatively.</li>
+          <li>Compare the cash fare you'd actually pay vs miles + taxes. That's your real ₹/pt.</li>
+        </ol>
+      </div>
+    </div>
+  );
+};
+
 const AirlineTransferPlaybook = ({
   sortedOptions, points,
 }: { sortedOptions: RedemptionOption[]; points: number }) => {
@@ -271,6 +336,9 @@ const AirlineTransferPlaybook = ({
                   </div>
                 </div>
               </div>
+
+              {/* Try-this-once experiment callout */}
+              <TryThisOnceCallout points={points} guaranteedValue={guaranteedValue} />
 
               {/* The 5-step playbook */}
               <div>
