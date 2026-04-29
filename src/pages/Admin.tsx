@@ -93,12 +93,14 @@ export default function Admin() {
       excluded_categories: seed.excludedCategories ?? null, milestone: seed.milestone ?? null, annual_fee: seed.annualFee,
     };
 
+    const existingRates = (existing?.category_rates as Record<string, number> | null) ?? seed.categoryRates;
     const newCategoryRates = sc.category_rates
-      ? { ...(existing?.category_rates ?? seed.categoryRates), ...(sc.category_rates as Record<string, number>) }
-      : (existing?.category_rates ?? seed.categoryRates);
+      ? { ...existingRates, ...(sc.category_rates as Record<string, number>) }
+      : existingRates;
+    const existingExcluded = (existing?.excluded_categories as string[] | null) ?? seed.excludedCategories ?? [];
     const newExcluded = sc.excluded_categories_added
-      ? Array.from(new Set([...(existing?.excluded_categories ?? seed.excludedCategories ?? []), ...(sc.excluded_categories_added as string[])]))
-      : (existing?.excluded_categories ?? seed.excludedCategories ?? null);
+      ? Array.from(new Set([...existingExcluded, ...(sc.excluded_categories_added as string[])]))
+      : existingExcluded;
 
     const payload = {
       card_id: rep.card_id,
