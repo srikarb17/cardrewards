@@ -1636,18 +1636,22 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── EQUITAS ──────────────────────
-  // Selfe: up to 10% on 2 chosen categories (Diamond tier), 5x base.
+  // Equitas Selfe — Source: cardexpert.in/equitas-selfe-credit-card-review & equitasbank.com
+  // Base: 2 RP/₹100 (₹50/pt). 5X chosen categories: 10 RP/₹100 (₹10/pt).
+  // Blue tier (default): 1 RP = ₹0.35 vouchers / ₹0.15 cashback. Diamond tier (heavy spenders): 1 RP = ₹1 vouchers.
+  // Reward rate at Blue tier: 0.7% base, 3.5% on chosen categories. Renewal ₹1000 (waived on ₹2.4L).
+  // Modeling at Blue tier with voucher redemption (most realistic for typical users).
   {
     id: 'equitas-selfe',
     name: 'Equitas Selfe',
     issuer: 'Equitas',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 1000,
     categoryRates: { dining: 10, groceries: 10, utilities: 10, fashion: 10 },
-    defaultRate: 2,
-    cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    defaultRate: 50,
+    pointConversion: 0.35,
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
+    lastVerified: '2026-04-29',
   },
 
   // ────────────────────── AU BANK XCITE ACE ──────────────────────
