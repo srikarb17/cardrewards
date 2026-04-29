@@ -1202,7 +1202,6 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, travel: 10, entertainment: 10, international: 10 },
     defaultRate: 20,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
     lastVerified: '2026-04-29',
