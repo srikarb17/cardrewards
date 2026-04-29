@@ -110,23 +110,33 @@ Deno.serve(async (req) => {
     // Verify caller is admin
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      return new Response(JSON.stringify({ error: "Unauthorized: missing auth header" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const userClient = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY")!, {
+    const ANON_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+    const userClient = createClient(SUPABASE_URL, ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user } } = await userClient.auth.getUser();
-    if (!user) {
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+    const { data: userData, error: userErr } = await userClient.auth.getUser();
+    if (userErr || !userData?.user) {
+      console.error("auth.getUser failed", userErr);
+      return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "no user"}` }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    const user = userData.user;
     const adminClient = createClient(SUPABASE_URL, SERVICE_KEY);
-    const { data: roleRows } = await adminClient.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin");
+    const { data: roleRows, error: roleErr } = await adminClient
+      .from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin");
+    console.log("admin check", { userId: user.id, email: user.email, roleRows, roleErr });
+    if (roleErr) {
+      return new Response(JSON.stringify({ error: `Role lookup failed: ${roleErr.message}` }), {
+        status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     if (!roleRows || roleRows.length === 0) {
-      return new Response(JSON.stringify({ error: "Forbidden: admin only" }), {
+      return new Response(JSON.stringify({ error: `Forbidden: admin only (user ${user.email})` }), {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
