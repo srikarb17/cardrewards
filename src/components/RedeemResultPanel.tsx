@@ -272,6 +272,9 @@ const AirlineTransferPlaybook = ({
                 </div>
               </div>
 
+              {/* Try-this-once experiment callout */}
+              <TryThisOnceCallout points={points} guaranteedValue={guaranteedValue} />
+
               {/* The 5-step playbook */}
               <div>
                 <p className="section-label mb-2.5">The playbook</p>
