@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { allCards } from '@/data/cards';
 import { getRedemptionForCard } from '@/data/redemptions';
-import { Coins, ChevronDown, Search, ArrowLeft } from 'lucide-react';
+import { Coins, ChevronDown, Search, ArrowLeft, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
 
