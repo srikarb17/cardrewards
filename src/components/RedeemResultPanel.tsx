@@ -137,6 +137,11 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
       {/* Valuation Assumptions */}
       <ValuationAssumptions sortedOptions={sortedOptions} bestOption={bestOption} />
 
+      {/* Airline transfer playbook — only when card has transfer options */}
+      {sortedOptions.some(isAspirational) && (
+        <AirlineTransferPlaybook sortedOptions={sortedOptions} points={points} />
+      )}
+
       <p className="text-[10px] text-muted-foreground/40 text-center pt-2 leading-relaxed">
         Redemption values are indicative and may vary. Check your card issuer's portal for exact rates.
       </p>
@@ -148,6 +153,221 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
 const isAspirational = (option: RedemptionOption) => {
   const m = option.method.toLowerCase();
   return option.icon === 'transfer' || m.includes('transfer') || m.includes('airline') || m.includes('miles');
+};
+
+// ── Airline Transfer Playbook ──────────────────────────────
+// Deep-dive guide for users whose card has aspirational airline transfer options.
+// Shows transfer partners, sweet-spot redemptions, and a step-by-step playbook
+// to actually realise the higher per-point value (e.g. ₹2+/pt on business class).
+
+interface PartnerSweetSpot {
+  partner: string;
+  ratio: string;
+  sweetSpot: string;
+  exampleRoute: string;
+  milesNeeded: string;
+  cashFare: string;
+  effectiveValue: string;
+}
+
+const PARTNER_SWEET_SPOTS: PartnerSweetSpot[] = [
+  {
+    partner: 'Singapore Airlines KrisFlyer',
+    ratio: '1:1',
+    sweetSpot: 'Business class to SE Asia / Europe via Saver awards',
+    exampleRoute: 'BLR → Singapore (Business)',
+    milesNeeded: '~38,500 miles',
+    cashFare: '₹85,000+',
+    effectiveValue: '₹2.2/pt',
+  },
+  {
+    partner: 'Air India Maharaja Club (Star Alliance)',
+    ratio: '1:1',
+    sweetSpot: 'Business to USA / Europe; partner awards on United, Lufthansa, ANA',
+    exampleRoute: 'DEL → JFK (Business)',
+    milesNeeded: '~90,000 miles',
+    cashFare: '₹2,80,000+',
+    effectiveValue: '₹3.1/pt',
+  },
+  {
+    partner: 'Marriott Bonvoy',
+    ratio: '1:1 (then 3:1 to airlines)',
+    sweetSpot: '5-night hotel stays (5th night free) at Cat 4–6 hotels',
+    exampleRoute: '5 nights at JW Marriott Maldives',
+    milesNeeded: '~2,40,000 pts (4 nights paid)',
+    cashFare: '₹4,00,000+',
+    effectiveValue: '₹1.6/pt',
+  },
+];
+
+const AirlineTransferPlaybook = ({
+  sortedOptions, points,
+}: { sortedOptions: RedemptionOption[]; points: number }) => {
+  const [open, setOpen] = useState(false);
+  const transferOption = sortedOptions.find(isAspirational);
+  if (!transferOption) return null;
+
+  // Project an aspirational value at ₹2/pt for premium-cabin awards
+  const aspirationalValue = Math.round(points * 2);
+  const guaranteedBest = sortedOptions.find((o) => !isAspirational(o));
+  const guaranteedValue = guaranteedBest ? Math.round(guaranteedBest.valuePerPoint * points) : 0;
+
+  return (
+    <div className="premium-card overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full p-4 flex items-center gap-3 text-left"
+        aria-expanded={open}
+      >
+        <div className="w-8 h-8 rounded-lg bg-reward/10 flex items-center justify-center flex-shrink-0">
+          <Plane className="w-4 h-4 text-reward" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-medium text-foreground">Maximize airline transfers</p>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Stretch points to <span className="font-semibold text-reward">₹2+/pt</span> on premium-cabin awards
+          </p>
+        </div>
+        <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="px-4 pb-4 border-t border-border pt-4 space-y-5">
+              {/* Side-by-side: guaranteed vs aspirational */}
+              <div>
+                <p className="section-label mb-2.5">What your {points.toLocaleString('en-IN')} points could be worth</p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div className="p-3 rounded-xl bg-secondary/30">
+                    <div className="flex items-center gap-1.5 mb-1.5">
+                      <ShieldCheck className="w-3 h-3 text-emerald" />
+                      <p className="text-[10px] uppercase tracking-wide font-semibold text-emerald">Guaranteed</p>
+                    </div>
+                    <p className="font-mono font-bold text-lg text-foreground tabular-nums">
+                      ₹{guaranteedValue.toLocaleString('en-IN')}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                      {guaranteedBest?.method ?? 'Best fixed redemption'}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-reward/5 border border-reward/20">
+                    <div className="flex items-center gap-1.5 mb-1.5">
+                      <TrendingUp className="w-3 h-3 text-reward" />
+                      <p className="text-[10px] uppercase tracking-wide font-semibold text-reward">Aspirational ceiling</p>
+                    </div>
+                    <p className="font-mono font-bold text-lg text-reward tabular-nums">
+                      ~₹{aspirationalValue.toLocaleString('en-IN')}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                      Premium-cabin awards @ ~₹2/pt
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* The 5-step playbook */}
+              <div>
+                <p className="section-label mb-2.5">The playbook</p>
+                <ol className="space-y-2.5">
+                  {[
+                    {
+                      title: 'Pick the right partner',
+                      body: 'Each transfer partner has different sweet spots. Singapore KrisFlyer is best for SE Asia/Europe business; Air India (Star Alliance) opens up United/Lufthansa awards to USA.',
+                    },
+                    {
+                      title: 'Search award space FIRST',
+                      body: 'Before transferring, confirm award seats are available on your dates using the airline site or tools like seats.aero / ExpertFlyer. Transfers are one-way and irreversible.',
+                    },
+                    {
+                      title: 'Compare cash fare honestly',
+                      body: 'The ₹2+/pt value only counts if you would actually pay cash for that business-class ticket. If you would have flown economy, the real value is ~₹0.5/pt — worse than SmartBuy.',
+                    },
+                    {
+                      title: 'Transfer in batches',
+                      body: 'Transfer only what you need for one booking. Points stuck in an airline program are exposed to devaluation and lose flexibility.',
+                    },
+                    {
+                      title: 'Book immediately after transfer',
+                      body: 'Award space can disappear in hours. Have the booking ready in another tab and confirm seats the moment miles land (2–5 business days).',
+                    },
+                  ].map((s, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="w-5 h-5 rounded-md bg-foreground/5 flex items-center justify-center flex-shrink-0 text-[9px] font-bold font-mono text-muted-foreground mt-0.5">
+                        {i + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-[12px] font-semibold text-foreground">{s.title}</p>
+                        <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">{s.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* Sweet-spot examples */}
+              <div>
+                <p className="section-label mb-2.5">Sweet-spot examples</p>
+                <div className="space-y-2">
+                  {PARTNER_SWEET_SPOTS.map((p) => (
+                    <div key={p.partner} className="p-3 rounded-xl bg-secondary/30 space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <p className="text-[12px] font-semibold text-foreground">{p.partner}</p>
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-reward/10 text-reward font-semibold">
+                          {p.effectiveValue}
+                        </span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground leading-relaxed">{p.sweetSpot}</p>
+                      <div className="grid grid-cols-3 gap-2 pt-1.5 border-t border-border/50">
+                        <div>
+                          <p className="text-[9px] uppercase tracking-wide text-muted-foreground/70">Route</p>
+                          <p className="text-[10px] font-medium text-foreground mt-0.5">{p.exampleRoute}</p>
+                        </div>
+                        <div>
+                          <p className="text-[9px] uppercase tracking-wide text-muted-foreground/70">Miles</p>
+                          <p className="text-[10px] font-mono font-medium text-foreground mt-0.5 tabular-nums">{p.milesNeeded}</p>
+                        </div>
+                        <div>
+                          <p className="text-[9px] uppercase tracking-wide text-muted-foreground/70">Cash fare</p>
+                          <p className="text-[10px] font-mono font-medium text-foreground mt-0.5 tabular-nums">{p.cashFare}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Pitfalls */}
+              <div className="p-3 rounded-xl bg-loss/5 border border-loss/20">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-loss" />
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-semibold text-loss">Common pitfalls</p>
+                    <ul className="text-[10px] text-muted-foreground leading-relaxed space-y-1 list-disc pl-3.5">
+                      <li>Transferring before confirming award seats are available</li>
+                      <li>Using miles for economy redemptions (~₹0.4–0.6/pt) — vouchers/SmartBuy beat this</li>
+                      <li>Ignoring fuel surcharges (YQ) — Air India business to USA can add ₹40–60k in taxes</li>
+                      <li>Hoarding miles — programs devalue every 12–18 months on average</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[10px] text-muted-foreground/70 leading-relaxed">
+                Sweet-spot examples are illustrative based on current public award charts. Actual mileage, taxes, and award availability vary by airline and date. Always verify on the partner airline's site before transferring.
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 };
 
 const ValuationAssumptions = ({
