@@ -157,13 +157,29 @@ const RedeemFlow = () => {
                       setPoints(raw);
                     }}
                     placeholder="e.g. 1,00,000"
-                    className="premium-input pl-4 pr-11 text-base font-mono font-semibold tabular-nums"
+                    aria-invalid={!!pointsError}
+                    aria-describedby={pointsError ? 'points-error' : undefined}
+                    className={`premium-input pl-4 pr-11 text-base font-mono font-semibold tabular-nums ${
+                      pointsError ? 'border-loss/60 focus:ring-loss/20' : ''
+                    }`}
                   />
                 </div>
+                {pointsError && (
+                  <p id="points-error" className="mt-2 flex items-start gap-1.5 text-xs text-loss">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                    <span>{pointsError}</span>
+                  </p>
+                )}
+                {!selectedCardId && points !== '' && !pointsError && (
+                  <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                    <span>Pick a card above to see your redemption value.</span>
+                  </p>
+                )}
               </div>
 
               {/* CTA */}
-              {selectedCardId && selectedCard?.type !== 'cashback' && redemption && (
+              {selectedCardId && selectedCard?.type !== 'cashback' && redemption && !points && (
                 <div className="premium-card p-4 bg-secondary/20">
                   <p className="text-xs text-muted-foreground leading-relaxed text-center">
                     Enter your points balance above to see the best redemption path.
@@ -182,9 +198,13 @@ const RedeemFlow = () => {
               )}
 
               {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
-                <div className="premium-card p-5 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    Redemption data not available for this card yet.
+                <div className="premium-card p-5 text-center space-y-1.5 border-loss/20">
+                  <div className="flex items-center justify-center gap-2 text-loss">
+                    <AlertCircle className="w-4 h-4" />
+                    <p className="text-sm font-medium">Reward data unavailable</p>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    We don't have verified redemption rates for <span className="text-foreground font-medium">{selectedCard?.name}</span> yet. Try another card while we work on adding it.
                   </p>
                 </div>
               )}
