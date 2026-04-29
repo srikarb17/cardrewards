@@ -15,9 +15,13 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session) navigate("/admin");
+    });
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate("/admin");
     });
+    return () => sub.subscription.unsubscribe();
   }, [navigate]);
 
   async function handleSubmit(e: React.FormEvent) {
