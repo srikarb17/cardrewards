@@ -195,29 +195,34 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel', 'government'],
     lastVerified: '2026-04-01',
   },
+  // Tata Neu HDFC Infinity — Source: tataneu.com/creditcard
+  // 1 NeuCoin = ₹1. 10% on Tata Neu app (5% card + 5% NeuPass), 5% at partner Tata brands,
+  // 1.5% on other spends. UPI: 1.5% on Tata Neu UPI (RuPay), 0.5% on other UPI.
+  // Note: 5% grocery/online only applies at Tata brands (BigBasket, Croma, etc.), NOT all merchants.
+  // Using defaultRate 1.5% as conservative estimate for general online/grocery spends.
   {
     id: 'hdfc-tata-neu-infinity',
     name: 'HDFC Tata Neu Infinity',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1499,
-    categoryRates: { online: 5, groceries: 5, dining: 2 },
+    categoryRates: { upi: 0.5 },
     defaultRate: 1.5,
-    cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    lastVerified: '2026-04-29',
   },
+  // Tata Neu HDFC Plus — 7% on Tata Neu app (2% card + 5% NeuPass), 2% at partner Tata brands,
+  // 1% on other spends. UPI: 1% on Tata Neu UPI (RuPay), 0.25% on other UPI.
   {
     id: 'hdfc-tata-neu-plus',
     name: 'HDFC Tata Neu Plus',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 499,
-    categoryRates: { online: 5, groceries: 2 },
+    categoryRates: { upi: 0.25 },
     defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    lastVerified: '2026-04-29',
   },
   {
     id: 'hdfc-moneyback-plus',
