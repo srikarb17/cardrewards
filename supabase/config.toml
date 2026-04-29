@@ -1,1 +1,4 @@
 project_id = "amwyaxpkctzbqqdaqirh"
+
+[functions.scan-devaluations]
+verify_jwt = false
