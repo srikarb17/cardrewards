@@ -110,7 +110,7 @@ export default function Admin() {
       point_conversion: (sc.point_conversion as number) ?? existing?.point_conversion ?? seed.pointConversion ?? null,
       travel_conversion: (sc.travel_conversion as number) ?? existing?.travel_conversion ?? seed.travelConversion ?? null,
       excluded_categories: newExcluded,
-      milestone: existing?.milestone ?? seed.milestone ?? null,
+      milestone: (existing?.milestone ?? seed.milestone ?? null) as never,
       annual_fee: (sc.annual_fee as number) ?? existing?.annual_fee ?? seed.annualFee,
       last_verified: new Date().toISOString().slice(0, 10),
       updated_at: new Date().toISOString(),
