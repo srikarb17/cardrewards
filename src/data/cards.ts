@@ -163,21 +163,22 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Millennia (Official: hdfcbank.com)
-  // 5% on Amazon, Flipkart, Myntra, Swiggy, Zomato and more. 1% on other spends.
-  // ₹1000 gift voucher on ₹1L/quarter. Excluded: fuel, rent, EMI, wallet, jewellery, govt.
+  // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
+  // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
+  // 1% on other spends. Excluded: Fuel, EMI, Wallet, Rent, Govt.
+  // Cap: ₹1000 cashback per calendar month. Milestone: ₹1000 voucher on ₹1L/quarter.
   {
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
-    type: 'rewards',
+    type: 'cashback',
     annualFee: 1000,
     categoryRates: { online: 5 },
     defaultRate: 1,
-    cashbackCap: 750,
-    excludedCategories: ['rent', 'fuel', 'government'],
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-29',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
