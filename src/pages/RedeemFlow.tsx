@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { allCards } from '@/data/cards';
 import { getRedemptionForCard } from '@/data/redemptions';
-import { Coins, ChevronDown, Search, ArrowLeft } from 'lucide-react';
+import { Coins, ChevronDown, Search, ArrowLeft, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
 
@@ -22,7 +22,21 @@ const RedeemFlow = () => {
 
   const selectedCard = allCards.find(c => c.id === selectedCardId);
   const redemption = selectedCardId ? getRedemptionForCard(selectedCardId) : null;
-  const pointsNum = parseFloat(points) || 0;
+  const POINTS_MAX = 10_000_000;
+  const parsedPoints = points === '' ? null : Number(points);
+  const pointsNum = parsedPoints && Number.isFinite(parsedPoints) && parsedPoints > 0 ? parsedPoints : 0;
+
+  // Friendly validation messages
+  let pointsError: string | null = null;
+  if (points !== '') {
+    if (!Number.isFinite(parsedPoints as number)) {
+      pointsError = 'Please enter a valid number of points.';
+    } else if ((parsedPoints as number) <= 0) {
+      pointsError = 'Points must be greater than zero.';
+    } else if ((parsedPoints as number) > POINTS_MAX) {
+      pointsError = `That looks too high — try a value under ${POINTS_MAX.toLocaleString('en-IN')}.`;
+    }
+  }
 
   const sortedOptions = useMemo(() => {
     if (!redemption) return [];
@@ -32,7 +46,7 @@ const RedeemFlow = () => {
   const bestValue = sortedOptions.length > 0 ? sortedOptions[0].valuePerPoint * pointsNum : 0;
   const worstValue = sortedOptions.length > 0 ? sortedOptions[sortedOptions.length - 1].valuePerPoint * pointsNum : 0;
 
-  const hasResults = redemption && pointsNum > 0;
+  const hasResults = redemption && pointsNum > 0 && !pointsError;
 
   return (
     <div className="min-h-screen bg-background pt-14">
@@ -143,13 +157,29 @@ const RedeemFlow = () => {
                       setPoints(raw);
                     }}
                     placeholder="e.g. 1,00,000"
-                    className="premium-input pl-4 pr-11 text-base font-mono font-semibold tabular-nums"
+                    aria-invalid={!!pointsError}
+                    aria-describedby={pointsError ? 'points-error' : undefined}
+                    className={`premium-input pl-4 pr-11 text-base font-mono font-semibold tabular-nums ${
+                      pointsError ? 'border-loss/60 focus:ring-loss/20' : ''
+                    }`}
                   />
                 </div>
+                {pointsError && (
+                  <p id="points-error" className="mt-2 flex items-start gap-1.5 text-xs text-loss">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                    <span>{pointsError}</span>
+                  </p>
+                )}
+                {!selectedCardId && points !== '' && !pointsError && (
+                  <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
+                    <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                    <span>Pick a card above to see your redemption value.</span>
+                  </p>
+                )}
               </div>
 
               {/* CTA */}
-              {selectedCardId && selectedCard?.type !== 'cashback' && redemption && (
+              {selectedCardId && selectedCard?.type !== 'cashback' && redemption && !points && (
                 <div className="premium-card p-4 bg-secondary/20">
                   <p className="text-xs text-muted-foreground leading-relaxed text-center">
                     Enter your points balance above to see the best redemption path.
@@ -168,9 +198,13 @@ const RedeemFlow = () => {
               )}
 
               {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
-                <div className="premium-card p-5 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    Redemption data not available for this card yet.
+                <div className="premium-card p-5 text-center space-y-1.5 border-loss/20">
+                  <div className="flex items-center justify-center gap-2 text-loss">
+                    <AlertCircle className="w-4 h-4" />
+                    <p className="text-sm font-medium">Reward data unavailable</p>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    We don't have verified redemption rates for <span className="text-foreground font-medium">{selectedCard?.name}</span> yet. Try another card while we work on adding it.
                   </p>
                 </div>
               )}
