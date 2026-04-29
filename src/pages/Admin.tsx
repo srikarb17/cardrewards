@@ -50,9 +50,12 @@ export default function Admin() {
     if (a.data) setAudit(a.data as AuditEntry[]);
   }, []);
 
-  const checkAdmin = useCallback(async (userId: string) => {
-    const { data: ok, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
-    if (error) console.error("has_role check failed", error);
+  const checkAdmin = useCallback(async () => {
+    const { data: ok, error } = await supabase.rpc("is_admin");
+    if (error) {
+      console.error("is_admin check failed", error);
+      toast({ title: "Permission check failed", description: error.message, variant: "destructive" });
+    }
     const admin = !!ok;
     setIsAdmin(admin);
     setAuthChecked(true);
@@ -63,11 +66,11 @@ export default function Admin() {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) { setAuthChecked(true); setIsAdmin(false); navigate("/auth"); return; }
       // defer to avoid deadlock with supabase client
-      setTimeout(() => checkAdmin(session.user.id), 0);
+      setTimeout(() => checkAdmin(), 0);
     });
     supabase.auth.getSession().then(({ data }) => {
       if (!data.session) { setAuthChecked(true); navigate("/auth"); return; }
-      checkAdmin(data.session.user.id);
+      checkAdmin();
     });
     return () => sub.subscription.unsubscribe();
   }, [navigate, checkAdmin]);
@@ -76,7 +79,7 @@ export default function Admin() {
     setAuthChecked(false);
     const { data } = await supabase.auth.getSession();
     if (!data.session) { navigate("/auth"); return; }
-    await checkAdmin(data.session.user.id);
+    await checkAdmin();
   }
 
   async function runScan() {
