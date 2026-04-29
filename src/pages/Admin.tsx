@@ -174,9 +174,9 @@ export default function Admin() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-20 pb-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="font-serif text-4xl">Devaluation Inbox</h1>
-        <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h1 className="font-serif text-3xl md:text-4xl">Devaluation Inbox</h1>
+        <div className="flex gap-2 flex-wrap">
           <Button onClick={runScan} disabled={scanning} variant="default">
             {scanning ? <Loader2 className="animate-spin h-4 w-4" /> : <RefreshCw className="h-4 w-4" />}
             Scan now
