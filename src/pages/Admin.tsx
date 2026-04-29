@@ -121,7 +121,7 @@ export default function Admin() {
 
     await supabase.from("rate_change_log").insert([{
       card_id: rep.card_id,
-      changed_fields: { before, after: payload, source: rep.source_url },
+      changed_fields: { before, after: payload, source: rep.source_url } as never,
       source_report_id: rep.id,
     }]);
 
