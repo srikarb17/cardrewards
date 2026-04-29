@@ -116,14 +116,14 @@ export default function Admin() {
       updated_at: new Date().toISOString(),
     };
 
-    const { error: upErr } = await supabase.from("card_overrides").upsert(payload);
+    const { error: upErr } = await supabase.from("card_overrides").upsert([payload]);
     if (upErr) { toast({ title: "Apply failed", description: upErr.message, variant: "destructive" }); return; }
 
-    await supabase.from("rate_change_log").insert({
+    await supabase.from("rate_change_log").insert([{
       card_id: rep.card_id,
       changed_fields: { before, after: payload, source: rep.source_url },
       source_report_id: rep.id,
-    });
+    }]);
 
     await supabase.from("devaluation_reports").update({ status: "applied", reviewed_at: new Date().toISOString() }).eq("id", rep.id);
     invalidateCardCache();
