@@ -296,8 +296,8 @@ const scapiaOptions: RedemptionOption[] = [
 
 export const cardRedemptions: CardRedemption[] = [
   // HDFC Premium
-  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia points are worth ₹1/pt on SmartBuy travel. Transfer to airlines for potential ₹2+/pt on business class.' },
-  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia — use SmartBuy for best value.' },
+  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia points = ₹1/pt guaranteed on SmartBuy travel. Airline transfers can stretch further for premium-cabin awards, but only if you\'d actually pay cash for business class.' },
+  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia — SmartBuy travel gives a guaranteed ₹1/pt; airline transfers only beat it for premium-cabin awards.' },
   { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black earns 3.33% on travel via SmartBuy. ₹1/pt on flights.' },
   { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Same as Diners Black — SmartBuy travel for ₹1/pt.' },
   // HDFC Mid
