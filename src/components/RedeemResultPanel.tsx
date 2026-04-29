@@ -54,11 +54,31 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             <p className="text-xs text-muted-foreground mt-0.5">estimated value</p>
           </div>
         </div>
+        {/* Conversion breakdown */}
+        <div className="p-4 bg-secondary/30 rounded-xl mb-3">
+          <p className="section-label mb-2.5">Conversion breakdown</p>
+          <div className="flex items-center justify-between gap-2 font-mono text-sm tabular-nums flex-wrap">
+            <div className="text-center">
+              <p className="text-base sm:text-lg font-semibold text-foreground">{points.toLocaleString('en-IN')}</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">points</p>
+            </div>
+            <span className="text-muted-foreground/60 text-base">×</span>
+            <div className="text-center">
+              <p className="text-base sm:text-lg font-semibold text-foreground">₹{bestValuePerPoint}</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">per point</p>
+            </div>
+            <span className="text-muted-foreground/60 text-base">=</span>
+            <div className="text-center">
+              <p className="text-base sm:text-lg font-semibold text-emerald">₹{Math.round(bestValue).toLocaleString('en-IN')}</p>
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wide mt-0.5">value</p>
+            </div>
+          </div>
+        </div>
+
         <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-xl">
           <Trophy className="w-4 h-4 text-emerald flex-shrink-0" />
           <p className="text-sm text-foreground">
-            Redeem <span className="font-mono font-medium">{points.toLocaleString('en-IN')}</span> points via{' '}
-            <span className="font-semibold">{bestOption.method}</span>
+            Redeem via <span className="font-semibold">{bestOption.method}</span>
             {worstValue > 0 && worstValue < bestValue && (
               <span className="text-muted-foreground">
                 {' '}— saves ₹{Math.round(bestValue - worstValue).toLocaleString('en-IN')} vs worst option
