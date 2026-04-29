@@ -133,14 +133,15 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
   }
 
   // ── D. Milestone Cards ──
-  let totalValue = Math.round(baseReward);
+  // Milestones are CONDITIONAL bonuses tied to total period spend (e.g. ₹1L/quarter).
+  // We must NOT pro-rate them into a single transaction's reward — that overstates value.
+  // Surface them separately as informational context only.
+  const totalValue = Math.round(baseReward);
 
   if (card.milestone) {
     const periodLabel = card.milestone.period === 'quarterly' ? 'quarter' : card.milestone.period === 'yearly' ? 'year' : 'month';
-    const effectiveRate = card.milestone.benefit / card.milestone.spendRequired;
-    milestoneBonus = Math.round(amount * effectiveRate);
-    milestoneExplanation = `Spend ₹${card.milestone.spendRequired.toLocaleString('en-IN')}/${periodLabel} → earn ₹${card.milestone.benefit.toLocaleString('en-IN')} bonus (effective ${(effectiveRate * 100).toFixed(2)}%). Pro-rated: ₹${milestoneBonus.toLocaleString('en-IN')}`;
-    totalValue += milestoneBonus;
+    milestoneBonus = card.milestone.benefit;
+    milestoneExplanation = `Conditional: spend ₹${card.milestone.spendRequired.toLocaleString('en-IN')} this ${periodLabel} to unlock ₹${card.milestone.benefit.toLocaleString('en-IN')} bonus. Not included in this transaction's value.`;
   }
 
   return {
