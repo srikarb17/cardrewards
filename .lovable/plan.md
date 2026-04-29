@@ -1,15 +1,52 @@
-## Fix admin role check race condition
+## Problem
 
-**Root cause:** The role is correctly stored in the database (verified). The frontend runs the role check before the Supabase client has the JWT attached, so the RLS-protected query returns 0 rows.
+The `/admin` page calls `supabase.rpc("has_role", ...)` from the browser, but the `has_role(uuid, app_role)` function does not grant EXECUTE to the `authenticated` or `anon` roles (only `postgres`, `service_role`, and `sandbox_exec`). The RPC silently fails for logged-in users, so even the verified admin (`srikarbns@gmail.com`) sees "Not authorised".
 
-### Changes
+The user record and role assignment are correct — this is purely a function permission issue.
 
-**`src/pages/Admin.tsx`**
-- Set up `supabase.auth.onAuthStateChange` listener BEFORE calling `getSession()`.
-- Replace the direct `from('user_roles').select(...)` with the `has_role` RPC: `supabase.rpc('has_role', { _user_id, _role: 'admin' })` — the security-definer function bypasses RLS timing issues.
-- Add a "Retry check" button on the "Not authorised" screen so a stale check can be re-run without signing out.
+## Fix
 
-**`src/pages/Auth.tsx`**
-- Same pattern: set up `onAuthStateChange` first, then `getSession()`, redirecting to `/admin` from either path.
+### 1. Database migration
 
-No DB or migration changes — your admin role is already correctly assigned.
+Create a new SECURITY DEFINER function that checks the **current** session user only, and grant EXECUTE to `authenticated`:
+
+```sql
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.user_roles
+    where user_id = auth.uid() and role = 'admin'::public.app_role
+  )
+$$;
+
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+```
+
+This is safer than opening up the generic `has_role(uuid, role)` because callers cannot probe arbitrary user IDs or roles — they only learn whether *they themselves* are admin.
+
+The existing `has_role(_user_id, _role)` function stays as-is for use inside RLS policies (where it runs in the database context and doesn't need client EXECUTE).
+
+### 2. Frontend update — `src/pages/Admin.tsx`
+
+Replace the `has_role` RPC call with `is_admin`:
+
+```ts
+const { data: ok, error } = await supabase.rpc("is_admin");
+```
+
+Remove the `_user_id` / `_role` arguments (no longer needed). Keep the `onAuthStateChange` + `getSession` flow and the "Retry check" button. Surface the RPC error in a toast if it fails so future permission issues are visible instead of silent.
+
+## Files changed
+
+- New migration creating `public.is_admin()` with proper grants
+- `src/pages/Admin.tsx` — switch to `is_admin` RPC, improve error surfacing
+
+## After implementation
+
+You'll need to click **Publish → Update** once more, then refresh `/admin`. The admin role assignment in the database is already correct, so no re-login is required.
