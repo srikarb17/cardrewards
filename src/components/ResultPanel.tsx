@@ -70,16 +70,16 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
               )}
 
               {breakdown.milestoneBonus !== undefined && (
-                <div className="bg-secondary/40 rounded-lg p-3">
+                <div className="bg-secondary/40 rounded-lg p-3 border border-dashed border-border">
                   <p className="text-xs font-medium text-foreground mb-0.5">
-                    Milestone Bonus
-                    <span className="ml-2 font-mono text-reward">₹{breakdown.milestoneBonus.toLocaleString('en-IN')}</span>
+                    Milestone Bonus <span className="text-[10px] uppercase tracking-wide text-muted-foreground ml-1">conditional</span>
+                    <span className="ml-2 font-mono text-reward">+₹{breakdown.milestoneBonus.toLocaleString('en-IN')}</span>
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.milestoneExplanation}</p>
                 </div>
               )}
 
-              {!excluded && (breakdown.travelValue !== undefined || breakdown.milestoneBonus !== undefined) && (
+              {!excluded && breakdown.travelValue !== undefined && (
                 <div className="pt-2.5 border-t border-border flex justify-between items-center">
                   <span className="text-[11px] text-muted-foreground">Total Effective Value</span>
                   <span className="font-mono font-bold text-emerald text-base">₹{rewardValue.toLocaleString('en-IN')}</span>
