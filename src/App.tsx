@@ -7,6 +7,8 @@ import TopNav from "@/components/TopNav";
 import Home from "./pages/Home";
 import SpendFlow from "./pages/SpendFlow";
 import RedeemFlow from "./pages/RedeemFlow";
+import Auth from "./pages/Auth";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +24,8 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/spend" element={<SpendFlow />} />
           <Route path="/redeem" element={<RedeemFlow />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
