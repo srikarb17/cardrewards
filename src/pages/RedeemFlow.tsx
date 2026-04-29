@@ -22,7 +22,21 @@ const RedeemFlow = () => {
 
   const selectedCard = allCards.find(c => c.id === selectedCardId);
   const redemption = selectedCardId ? getRedemptionForCard(selectedCardId) : null;
-  const pointsNum = parseFloat(points) || 0;
+  const POINTS_MAX = 10_000_000;
+  const parsedPoints = points === '' ? null : Number(points);
+  const pointsNum = parsedPoints && Number.isFinite(parsedPoints) && parsedPoints > 0 ? parsedPoints : 0;
+
+  // Friendly validation messages
+  let pointsError: string | null = null;
+  if (points !== '') {
+    if (!Number.isFinite(parsedPoints as number)) {
+      pointsError = 'Please enter a valid number of points.';
+    } else if ((parsedPoints as number) <= 0) {
+      pointsError = 'Points must be greater than zero.';
+    } else if ((parsedPoints as number) > POINTS_MAX) {
+      pointsError = `That looks too high — try a value under ${POINTS_MAX.toLocaleString('en-IN')}.`;
+    }
+  }
 
   const sortedOptions = useMemo(() => {
     if (!redemption) return [];
@@ -32,7 +46,7 @@ const RedeemFlow = () => {
   const bestValue = sortedOptions.length > 0 ? sortedOptions[0].valuePerPoint * pointsNum : 0;
   const worstValue = sortedOptions.length > 0 ? sortedOptions[sortedOptions.length - 1].valuePerPoint * pointsNum : 0;
 
-  const hasResults = redemption && pointsNum > 0;
+  const hasResults = redemption && pointsNum > 0 && !pointsError;
 
   return (
     <div className="min-h-screen bg-background pt-14">
