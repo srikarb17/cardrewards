@@ -173,7 +173,7 @@ export default function Admin() {
   );
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-4 pt-20 pb-8">
       <div className="flex items-center justify-between mb-6">
         <h1 className="font-serif text-4xl">Devaluation Inbox</h1>
         <div className="flex gap-2">
