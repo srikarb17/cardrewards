@@ -50,16 +50,34 @@ export default function Admin() {
     if (a.data) setAudit(a.data as AuditEntry[]);
   }, []);
 
+  const checkAdmin = useCallback(async (userId: string) => {
+    const { data: ok, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+    if (error) console.error("has_role check failed", error);
+    const admin = !!ok;
+    setIsAdmin(admin);
+    setAuthChecked(true);
+    if (admin) loadAll();
+  }, [loadAll]);
+
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!data.session) { navigate("/auth"); return; }
-      const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.session.user.id).eq("role", "admin");
-      const admin = !!(roles && roles.length > 0);
-      setIsAdmin(admin);
-      setAuthChecked(true);
-      if (admin) loadAll();
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) { setAuthChecked(true); setIsAdmin(false); navigate("/auth"); return; }
+      // defer to avoid deadlock with supabase client
+      setTimeout(() => checkAdmin(session.user.id), 0);
     });
-  }, [navigate, loadAll]);
+    supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) { setAuthChecked(true); navigate("/auth"); return; }
+      checkAdmin(data.session.user.id);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [navigate, checkAdmin]);
+
+  async function retryCheck() {
+    setAuthChecked(false);
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) { navigate("/auth"); return; }
+    await checkAdmin(data.session.user.id);
+  }
 
   async function runScan() {
     setScanning(true);
