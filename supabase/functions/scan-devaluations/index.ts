@@ -1,8 +1,8 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.95.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 const FIRECRAWL = "https://api.firecrawl.dev/v2";
@@ -118,14 +118,15 @@ Deno.serve(async (req) => {
     const userClient = createClient(SUPABASE_URL, ANON_KEY, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: userData, error: userErr } = await userClient.auth.getUser();
-    if (userErr || !userData?.user) {
-      console.error("auth.getUser failed", userErr);
-      return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "no user"}` }), {
+    const token = authHeader.replace(/^Bearer\s+/i, "");
+    const { data: claimsData, error: claimsErr } = await userClient.auth.getClaims(token);
+    if (claimsErr || !claimsData?.claims?.sub) {
+      console.error("auth.getClaims failed", claimsErr);
+      return new Response(JSON.stringify({ error: `Unauthorized: ${claimsErr?.message ?? "invalid token"}` }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const user = userData.user;
+    const user = { id: claimsData.claims.sub as string, email: claimsData.claims.email as string | undefined };
     const adminClient = createClient(SUPABASE_URL, SERVICE_KEY);
     const { data: roleRows, error: roleErr } = await adminClient
       .from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin");

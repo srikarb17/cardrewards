@@ -89,10 +89,12 @@ export default function Admin() {
         body: { knownCards: allCards.map((c) => ({ id: c.id, name: c.name })) },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
       toast({ title: "Scan complete", description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
       await loadAll();
     } catch (e) {
-      toast({ title: "Scan failed", description: e instanceof Error ? e.message : "Error", variant: "destructive" });
+      console.error("Scan failed", e);
+      toast({ title: "Scan failed", description: e instanceof Error ? e.message : "Unable to scan right now", variant: "destructive" });
     } finally {
       setScanning(false);
     }
