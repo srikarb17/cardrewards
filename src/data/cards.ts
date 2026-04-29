@@ -163,21 +163,22 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Millennia (Official: hdfcbank.com)
-  // 5% on Amazon, Flipkart, Myntra, Swiggy, Zomato and more. 1% on other spends.
-  // ₹1000 gift voucher on ₹1L/quarter. Excluded: fuel, rent, EMI, wallet, jewellery, govt.
+  // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
+  // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
+  // 1% on other spends. Excluded: Fuel, EMI, Wallet, Rent, Govt.
+  // Cap: ₹1000 cashback per calendar month. Milestone: ₹1000 voucher on ₹1L/quarter.
   {
     id: 'hdfc-millennia',
     name: 'HDFC Millennia',
     issuer: 'HDFC',
-    type: 'rewards',
+    type: 'cashback',
     annualFee: 1000,
     categoryRates: { online: 5 },
     defaultRate: 1,
-    cashbackCap: 750,
-    excludedCategories: ['rent', 'fuel', 'government'],
+    cashbackCap: 1000,
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-29',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
@@ -1190,17 +1191,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
   {
+    // RBL Insignia Preferred Banking — Source: rblbank.com/preferred-banking/insignia
+    // Annual fee ₹7,000 (waived on ₹10L spend). Base 5 RP/₹100. 1 RP = ₹0.25.
+    // Milestone: ₹8,000 vouchers on ₹8L spend.
     id: 'rbl-insignia',
     name: 'RBL Insignia',
     issuer: 'RBL',
     type: 'rewards',
-    annualFee: 10000,
-    categoryRates: { dining: 100, travel: 100, entertainment: 100 },
-    defaultRate: 167,
-    pointConversion: 0.30,
+    annualFee: 7000,
+    categoryRates: { dining: 10, travel: 10, entertainment: 10, international: 10 },
+    defaultRate: 20,
+    pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-16',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
+    lastVerified: '2026-04-29',
   },
 
   // ────────────────────── YES BANK ──────────────────────
@@ -1632,18 +1637,22 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── EQUITAS ──────────────────────
-  // Selfe: up to 10% on 2 chosen categories (Diamond tier), 5x base.
+  // Equitas Selfe — Source: cardexpert.in/equitas-selfe-credit-card-review & equitasbank.com
+  // Base: 2 RP/₹100 (₹50/pt). 5X chosen categories: 10 RP/₹100 (₹10/pt).
+  // Blue tier (default): 1 RP = ₹0.35 vouchers / ₹0.15 cashback. Diamond tier (heavy spenders): 1 RP = ₹1 vouchers.
+  // Reward rate at Blue tier: 0.7% base, 3.5% on chosen categories. Renewal ₹1000 (waived on ₹2.4L).
+  // Modeling at Blue tier with voucher redemption (most realistic for typical users).
   {
     id: 'equitas-selfe',
     name: 'Equitas Selfe',
     issuer: 'Equitas',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 1000,
     categoryRates: { dining: 10, groceries: 10, utilities: 10, fashion: 10 },
-    defaultRate: 2,
-    cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    defaultRate: 50,
+    pointConversion: 0.35,
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
+    lastVerified: '2026-04-29',
   },
 
   // ────────────────────── AU BANK XCITE ACE ──────────────────────
