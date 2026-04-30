@@ -292,20 +292,16 @@ export const allCards: CreditCard[] = [
   // Amazon Pay ICICI (Official: icicibank.com)
   // 5 pts/₹100 Amazon (Prime), 3 pts/₹100 Amazon (non-Prime), 2 pts/₹100 partners, 1 pt/₹100 all.
   // Points = Amazon Pay balance (1pt = ₹1). UNLIMITED, no cap. Forex: 1.99%.
-  // Amazon Pay ICICI (Official: icicibank.com)
-  // 5% on Amazon (Prime members), 3% on Amazon (non-Prime), 2% on partner brands, 1% all other.
-  // Points = Amazon Pay balance (1 pt = ₹1). Uncapped. Note: 5%/3% are Amazon-only — for general
-  // 'online' merchants (Flipkart, Myntra, etc.) the rate is 1%. Forex 1.99%.
   {
     id: 'icici-amazon-pay',
     name: 'Amazon Pay ICICI',
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: {},
+    categoryRates: { online: 5, groceries: 2, dining: 2, fuel: 1 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'utilities', 'insurance', 'government'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'icici-emeralde',
@@ -443,22 +439,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     lastVerified: '2026-04-01',
   },
-  // Axis Magnus (post-2024 devaluation): 12 EDGE Reward Points per ₹200 = 1 RP/₹16.67
-  // 1 RP ≈ ₹0.20 base, ₹1.00 on partner airline transfers. Effective ~1.2% base, 6% travel transfer.
-  // Excluded: rent, wallet, fuel, insurance, govt, utilities, education
   {
     id: 'axis-magnus',
     name: 'Axis Magnus',
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 12500,
-    categoryRates: {},
-    defaultRate: 16.67,
-    pointConversion: 0.20,
+    categoryRates: { travel: 50, dining: 75, online: 75 },
+    defaultRate: 100,
+    pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'education'],
-    milestone: { spendRequired: 1500000, benefit: 25000, period: 'yearly' },
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'insurance', 'upi', 'government'],
+    milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-reserve',
@@ -491,9 +484,9 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // 7.5% on Myntra (cap ₹4000/quarter), 5% on Flipkart & Cleartrip (cap ₹4000/quarter combined)
-  // 4% on Swiggy, Uber, PVR (cap ₹4000/quarter), 1.5% on all other spends (uncapped)
-  // Excluded: fuel, rent, wallet loads, EMI, govt, insurance
+  // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
+  // 4% on Swiggy, Uber, PVR (uncapped), 1.5% on all other spends (uncapped)
+  // Excluded: fuel, rent, wallet loads, EMI
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
@@ -502,9 +495,8 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
-    cashbackCap: 4000,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-myzone',
@@ -638,21 +630,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
     lastVerified: '2026-04-01',
   },
-  // SBI Card Elite — 5X RP on dining, groceries, dept stores, entertainment (5 RP/₹100 = ₹20/pt)
-  // 2 RP per ₹100 base (₹50/pt). 1 RP = ₹0.25. Effective: 1.25% base, 6.25% on 5X.
   {
     id: 'sbi-elite',
     name: 'SBI Card Elite',
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 4999,
-    categoryRates: { dining: 20, groceries: 20, departmental_stores: 20, entertainment: 20 },
+    categoryRates: { dining: 10, groceries: 10, departmental_stores: 10 },
     defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'sbi-prime',
@@ -769,35 +759,31 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
-  // Amex MRCC — 1 MR per ₹50 spent (₹50/pt). 1 MR ≈ ₹0.25 (gift) — effective ~0.5%.
-  // 1000 bonus MR on 4 transactions of ₹1500+/month. Excluded: fuel, insurance, utilities, cash, EMI.
   {
     id: 'amex-mrcc',
     name: 'Amex MRCC (Membership Rewards)',
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: {},
-    defaultRate: 50,
-    pointConversion: 0.25,
+    categoryRates: { online: 100, dining: 100 },
+    defaultRate: 150,
+    pointConversion: 0.30,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
-  // Amex Gold Charge — 1 MR per ₹50 base; accelerated MRs at select merchants.
-  // 1 MR ≈ ₹0.25 (gift). Effective ~0.5% base.
   {
     id: 'amex-gold',
     name: 'Amex Gold',
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: {},
-    defaultRate: 50,
+    categoryRates: { dining: 100, travel: 100, online: 100 },
+    defaultRate: 200,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
   {
     id: 'amex-smartearn',
@@ -1750,19 +1736,17 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
-  // Swiggy HDFC (Ornge) — 10% on Swiggy app (food/Instamart/Dineout), 5% on online merchants
-  // (Amazon, Flipkart, Myntra, etc.), 1% all other. Cap ₹1500/month. Excludes fuel/rent/wallet/govt.
   {
     id: 'hdfc-swiggy-ornge',
     name: 'Swiggy Ornge HDFC',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 10, online: 5 },
-    defaultRate: 1,
-    cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'government'],
-    lastVerified: '2026-04-30',
+    categoryRates: { dining: 20, online: 20, groceries: 20 },
+    defaultRate: 100,
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'insurance', 'upi'],
+    lastVerified: '2026-04-01',
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
