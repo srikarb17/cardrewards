@@ -677,8 +677,10 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: { dining: 10, entertainment: 10, travel: 10 }, // 10X = 10 RP/₹100
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
+    // ChatGPT: drop generic travel=10; add dining/groceries/dept_stores=10 (10X = 10 RP/₹100)
+    // and standing-instruction utilities=5 (20 RP/₹100). Base 2 RP/₹100 stays.
+    categoryRates: { dining: 10, groceries: 10, departmental_stores: 10, entertainment: 10, utilities: 5 },
+    defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
