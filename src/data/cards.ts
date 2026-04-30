@@ -79,6 +79,8 @@ export const allCards: CreditCard[] = [
   // ────────────────────── HDFC BANK ──────────────────────
   // HDFC Infinia: 5 RP per ₹150 = 1 RP per ₹30. ₹0.50/pt general, ₹1.00/pt travel.
   // Effective: 3.33% travel, 1.67% general. Excluded: rent, insurance, govt, fuel, wallets, education.
+  // HDFC Infinia/Infinia Metal — ChatGPT: insurance is CAPPED (10k RP/mo), not blanket-excluded.
+  // Utilities & telecom also have HDFC MITC caps.
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
@@ -89,9 +91,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -103,11 +110,16 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // HDFC Diners Black: 5 RP per ₹150 = 1 RP per ₹30. 3.33% value-back.
+  // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
   {
     id: 'hdfc-diners-black',
     name: 'HDFC Diners Club Black',
@@ -118,9 +130,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -132,9 +149,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
