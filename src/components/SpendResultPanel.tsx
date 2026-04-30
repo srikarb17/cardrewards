@@ -29,7 +29,9 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           {excluded ? (
-            <span className="text-[11px] text-muted-foreground italic">Excluded</span>
+            <span className="px-2 py-1 rounded-md bg-loss/10 text-loss text-[10px] font-bold uppercase tracking-wide">
+              ₹0 · Excluded
+            </span>
           ) : (
             <span className={`font-mono font-semibold text-lg tabular-nums ${isBest ? 'text-emerald' : 'text-foreground'}`}>
               ₹{rewardValue.toLocaleString('en-IN')}
