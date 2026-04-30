@@ -45,9 +45,10 @@ export function normalizeCategory(input: string): Category {
   return 'online'; // safe fallback
 }
 
-// ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
-function calculateReward(card: CreditCard, amount: number, category: Category): CardResult {
 // ─── Fuel surcharge waiver helper ───────────────────────
+// Surcharge waiver is INDEPENDENT of reward points. It reverses the 1% fuel
+// surcharge levied at the pump for txns within the eligible band, capped monthly.
+// We surface it as a separate line item — not folded into baseReward.
 // Surcharge waiver is INDEPENDENT of reward points. It reverses the 1% fuel
 // surcharge levied at the pump for txns within the eligible band, capped monthly.
 // We surface it as a separate line item — not folded into baseReward.
