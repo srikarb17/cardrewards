@@ -128,7 +128,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    welcomeBonus: { description: '10,000 bonus reward points (₹10,000 travel value) on ₹1.5L spend in 90 days', value: 10000, spendRequired: 150000, windowDays: 90 },
+    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹10,000 renewal fee' },
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -142,7 +144,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    welcomeBonus: { description: '10,000 bonus reward points (₹10,000 travel value) on ₹1.5L spend in 90 days', value: 10000, spendRequired: 150000, windowDays: 90 },
+    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹10,000 renewal fee' },
+    lastVerified: '2026-04-30',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
