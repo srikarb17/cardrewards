@@ -1,0 +1,1 @@
+ALTER TABLE public.card_overrides ADD COLUMN IF NOT EXISTS warning_note text;
