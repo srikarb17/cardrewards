@@ -146,6 +146,25 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
     milestoneExplanation = `Conditional: spend ₹${card.milestone.spendRequired.toLocaleString('en-IN')} this ${periodLabel} to unlock ₹${card.milestone.benefit.toLocaleString('en-IN')} bonus. Not included in this transaction's value.`;
   }
 
+  // ── E. Welcome Bonus ── one-time, surfaced for first-year context (not added to txn reward).
+  let welcomeBonus: number | undefined;
+  let welcomeExplanation: string | undefined;
+  if (card.welcomeBonus) {
+    welcomeBonus = card.welcomeBonus.value;
+    welcomeExplanation = card.welcomeBonus.description;
+  }
+
+  // ── F. Fee Waiver ── conditional; we show the hint and assume waiver met for first-year math.
+  let feeWaiverHint: string | undefined;
+  let effectiveAnnualFee = card.annualFee;
+  if (card.feeWaiver && card.annualFee > 0) {
+    feeWaiverHint = card.feeWaiver.description;
+    effectiveAnnualFee = 0;
+  }
+
+  // ── G. First-Year Value (informational) ── welcome bonus minus net annual fee.
+  const firstYearValue = (welcomeBonus ?? 0) - (card.feeWaiver ? 0 : card.annualFee);
+
   return {
     card,
     rewardValue: totalValue,
@@ -157,6 +176,11 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       travelExplanation,
       milestoneBonus,
       milestoneExplanation,
+      welcomeBonus,
+      welcomeExplanation,
+      feeWaiverHint,
+      effectiveAnnualFee,
+      firstYearValue: Math.round(firstYearValue),
       totalValue,
       redeemViaTravelBetter,
     },
