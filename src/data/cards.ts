@@ -579,14 +579,12 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education'],
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
       { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
     ],
-    needsLiveMITCFetch: true,
-    warningNote: 'Merchant-specific tiers — verify with issuer',
     lastVerified: '2026-04-30',
   },
   {
