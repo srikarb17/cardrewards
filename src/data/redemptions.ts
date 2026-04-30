@@ -309,22 +309,21 @@ const rblBasicOptions: RedemptionOption[] = [
     steps: ['RBL → Rewards → Statement Credit', 'Confirm redemption'] },
 ];
 
+// HDFC Marriott Bonvoy: card earns Marriott Bonvoy points DIRECTLY (not HDFC Reward Points).
+// Therefore SmartBuy/vouchers/statement credit do NOT apply.
 const hdfcMarriottOptions: RedemptionOption[] = [
-  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott Bonvoy for free night awards at luxury properties. Best value on off-peak nights.', valuePerPoint: 0.75, icon: 'hotel', isBest: true, tip: 'Transfer to Marriott for free nights — best value for stays at ITC/Marriott properties.',
-    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Select "Transfer to Marriott Bonvoy"', 'Enter your Marriott Bonvoy membership number', 'Choose points to transfer', 'Points credited to Marriott in 3-5 days', 'Search for award nights on marriott.com', 'Book free nights — off-peak dates give best value'] },
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy.', valuePerPoint: 0.50, icon: 'plane',
-    steps: ['SmartBuy (smartbuy.hdfcbank.com) → Flights/Hotels', 'Search and book', 'Pay with reward points'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
-    steps: ['SmartBuy → Gift Vouchers', 'Select brand and redeem with points'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['NetBanking → Reward Points → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Marriott Bonvoy Free Nights', description: 'Use Marriott Bonvoy points (earned directly on the card) for free award nights at Marriott properties worldwide.', valuePerPoint: 0.75, icon: 'hotel', isBest: true, tip: 'Off-peak award nights and Cat 4-5 properties typically give the best ₹/pt value.',
+    warning: 'Estimate only. Free-night rupee value depends on hotel, date, category and Marriott devaluation. Card earns Marriott Bonvoy points directly — these are NOT HDFC Reward Points.',
+    steps: ['Log in to your Marriott Bonvoy account on marriott.com or the Bonvoy app', 'Search for award nights at your destination', 'Filter by points-only or Cash + Points', 'Book your award night using the points earned on this card'] },
+  { method: 'Hotel + Air Package', description: 'Combine Marriott Bonvoy points for a hotel stay + airline transfer to a frequent flyer program.', valuePerPoint: 0.50, icon: 'transfer',
+    warning: 'Estimate only. Bonvoy → airline transfer ratios and award seat availability vary by partner.',
+    steps: ['Log in to your Marriott Bonvoy account', 'Choose "Hotel + Air Package" or "Transfer Points to Airline"', 'Select your airline partner and enter membership number', 'Transfer at the published Bonvoy ratio'] },
 ];
 
+// Scapia — only Scapia App travel; no verified statement-credit route.
 const scapiaOptions: RedemptionOption[] = [
-  { method: 'Scapia App Travel', description: 'Book flights and hotels via Scapia App. 100% value redemption.', valuePerPoint: 0.20, icon: 'plane', isBest: true, tip: 'Only redeem on Scapia App for full value. 5 coins = ₹1.',
+  { method: 'Scapia App Travel', description: 'Book flights and hotels via Scapia App. 5 Scapia Coins = ₹1.', valuePerPoint: 0.20, icon: 'plane', isBest: true, tip: 'Only redeem on Scapia App for full value. 5 coins = ₹1.',
     steps: ['Open the Scapia App on your phone', 'Go to Travel section', 'Search for flights or hotels', 'At checkout, pay with Scapia Coins (5 coins = ₹1)', 'Booking confirmation sent via app and email'] },
-  { method: 'Statement Credit', description: 'Not recommended — low value.', valuePerPoint: 0.10, icon: 'credit-card',
-    steps: ['Scapia App → Rewards → Statement Credit', 'Enter coins to convert (very low value — avoid)'] },
 ];
 
 // ── Master mapping ──────────────────────────────────────────
