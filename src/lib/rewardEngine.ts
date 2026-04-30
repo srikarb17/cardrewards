@@ -8,6 +8,8 @@ export interface RewardBreakdown {
   travelExplanation?: string;
   milestoneBonus?: number;
   milestoneExplanation?: string;
+  fuelSurchargeWaiver?: number;
+  fuelSurchargeExplanation?: string;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
 }
