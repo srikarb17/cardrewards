@@ -40,6 +40,14 @@ type SupabaseActionError = {
   hint?: string | null;
 };
 
+type ClearOverrideRpcRow = {
+  success: boolean;
+  error_message: string | null;
+};
+
+const OVERRIDE_TABLE = "public.card_overrides";
+const TEST_CARD_ID = "hdfc-swiggy";
+
 function cleanErrorText(value?: string | null) {
   return value?.replace(/\s*Retrying\.?\s*$/i, "").trim() || "—";
 }
@@ -47,11 +55,18 @@ function cleanErrorText(value?: string | null) {
 function formatSupabaseError(action: string, error: SupabaseActionError) {
   return [
     `${action} failed`,
+    `table: ${OVERRIDE_TABLE}`,
+    `match: card_id = '${TEST_CARD_ID}'`,
     `code: ${error.code ?? "—"}`,
     `message: ${cleanErrorText(error.message)}`,
     `details: ${cleanErrorText(error.details)}`,
     `hint: ${cleanErrorText(error.hint)}`,
   ].join(" | ");
+}
+
+function getRpcResult(data: unknown): ClearOverrideRpcRow | null {
+  if (Array.isArray(data)) return (data[0] as ClearOverrideRpcRow | undefined) ?? null;
+  return (data as ClearOverrideRpcRow | null) ?? null;
 }
 
 export default function Admin() {
@@ -287,30 +302,42 @@ export default function Admin() {
       const { error: deleteError } = await supabase
         .from("card_overrides")
         .delete()
-        .eq("card_id", "hdfc-swiggy");
+        .eq("card_id", TEST_CARD_ID);
 
       let removalMode = "deleted";
       if (deleteError) {
         console.error("Delete test override failed", deleteError);
         const clearPayload = {
-        category_rates: null,
-        warning_note: null,
-        updated_at: new Date().toISOString(),
-        updated_by: sessionData.session.user.id,
+          category_rates: null,
+          warning_note: null,
+          updated_at: new Date().toISOString(),
         };
         const { error: clearError } = await supabase
           .from("card_overrides")
           .update(clearPayload)
-          .eq("card_id", "hdfc-swiggy");
+          .eq("card_id", TEST_CARD_ID);
 
         if (clearError) {
           console.error("Clear test override failed", { deleteError, clearError });
-          const msg = `${formatSupabaseError("Delete", deleteError)}\n${formatSupabaseError("Clear fallback", clearError)}`;
-          setLastAction(msg);
-          toast({ title: "Failed", description: msg, variant: "destructive" });
-          return;
+          const { data: rpcData, error: rpcError } = await (supabase.rpc as unknown as (fn: string) => Promise<{ data: unknown; error: SupabaseActionError | null }>)
+            ("clear_test_override_hdfc_swiggy");
+          const rpcResult = getRpcResult(rpcData);
+          if (rpcError || !rpcResult?.success) {
+            const msg = [
+              formatSupabaseError("Delete", deleteError),
+              formatSupabaseError("Clear fallback", clearError),
+              rpcError
+                ? formatSupabaseError("Emergency RPC", rpcError)
+                : `Emergency RPC failed | function: clear_test_override_hdfc_swiggy | message: ${rpcResult?.error_message ?? "No response"}`,
+            ].join("\n");
+            setLastAction(msg);
+            toast({ title: "Failed", description: msg, variant: "destructive" });
+            return;
+          }
+          removalMode = `cleared by emergency RPC (${rpcResult.error_message ?? "success"})`;
+        } else {
+          removalMode = "cleared after delete fallback";
         }
-        removalMode = "cleared after delete fallback";
       }
       try {
         await invalidateCardCache();
@@ -321,6 +348,45 @@ export default function Admin() {
       }
       await refreshOverrideRow();
       const success = `Test override removed. HDFC Swiggy should be back to 5% online cashback. (${removalMode})`;
+      setLastAction(success);
+      toast({ title: "Test override removed", description: "HDFC Swiggy should be back to 5% online cashback." });
+    } finally {
+      setOverrideBusy(false);
+    }
+  }
+
+  async function forceClearTestOverride() {
+    setOverrideBusy(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        const msg = "Not signed in.";
+        setLastAction(msg);
+        toast({ title: "Not signed in", description: msg, variant: "destructive" });
+        return;
+      }
+      if (!isAdmin) {
+        const msg = "Your account is not an admin.";
+        setLastAction(msg);
+        toast({ title: "Not admin", description: msg, variant: "destructive" });
+        return;
+      }
+
+      const { data, error } = await (supabase.rpc as unknown as (fn: string) => Promise<{ data: unknown; error: SupabaseActionError | null }>)
+        ("clear_test_override_hdfc_swiggy");
+      const result = getRpcResult(data);
+      if (error || !result?.success) {
+        const msg = error
+          ? formatSupabaseError("Emergency RPC", error)
+          : `Emergency RPC failed | function: clear_test_override_hdfc_swiggy | message: ${result?.error_message ?? "No response"}`;
+        setLastAction(msg);
+        toast({ title: "Force clear failed", description: msg, variant: "destructive" });
+        return;
+      }
+
+      await invalidateCardCache();
+      await refreshOverrideRow();
+      const success = `Test override removed. HDFC Swiggy should be back to 5% online cashback. (${result.error_message ?? "RPC success"})`;
       setLastAction(success);
       toast({ title: "Test override removed", description: "HDFC Swiggy should be back to 5% online cashback." });
     } finally {
@@ -371,6 +437,9 @@ export default function Admin() {
             </Button>
             <Button size="sm" variant="outline" onClick={removeTestOverride} disabled={overrideBusy}>
               Remove Test Override
+            </Button>
+            <Button size="sm" variant="secondary" onClick={forceClearTestOverride} disabled={overrideBusy}>
+              Force Clear Test Override
             </Button>
             <Button size="sm" variant="ghost" onClick={refreshOverrideRow}>
               Refresh
