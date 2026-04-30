@@ -195,6 +195,7 @@ const RedeemFlow = () => {
                     bestValue={bestValue}
                     worstValue={worstValue}
                     notes={redemption?.notes}
+                    warning={redemption?.warning}
                   />
                 </motion.div>
               ) : (
