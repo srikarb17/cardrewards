@@ -180,8 +180,14 @@ const RedemptionOptionCard = ({
           <div className="flex items-center gap-1.5">
             <IconComp className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
             <p className="font-medium text-sm text-foreground truncate">{option.method}</p>
+            {(option.valueType === 'estimated' || option.valueType === 'partial' || option.valueType === 'needs_verification') && (
+              <AlertTriangle className="w-3 h-3 text-amber-500 flex-shrink-0" aria-label="Not a fixed verified value" />
+            )}
           </div>
-          <p className="text-[11px] text-muted-foreground">₹{option.valuePerPoint}/pt</p>
+          <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+            <p className="text-[11px] text-muted-foreground">₹{option.valuePerPoint}/pt</p>
+            <ValueTypeBadge type={option.valueType} />
+          </div>
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           <div>
