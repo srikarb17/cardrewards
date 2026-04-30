@@ -638,19 +638,21 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
     lastVerified: '2026-04-01',
   },
+  // SBI Card Elite — 5X RP on dining, groceries, dept stores, entertainment (5 RP/₹100 = ₹20/pt)
+  // 2 RP per ₹100 base (₹50/pt). 1 RP = ₹0.25. Effective: 1.25% base, 6.25% on 5X.
   {
     id: 'sbi-elite',
     name: 'SBI Card Elite',
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 4999,
-    categoryRates: { dining: 10, groceries: 10, departmental_stores: 10 },
+    categoryRates: { dining: 20, groceries: 20, departmental_stores: 20, entertainment: 20 },
     defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-prime',
