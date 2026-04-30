@@ -34,6 +34,7 @@ function applyOverride(card: CreditCard, ov: CardOverride): CreditCard {
 
 let cached: CreditCard[] | null = null;
 let cachePromise: Promise<CreditCard[]> | null = null;
+const listeners = new Set<(cards: CreditCard[]) => void>();
 
 async function loadMerged(): Promise<CreditCard[]> {
   try {
@@ -51,19 +52,37 @@ export function useMergedCards(): { cards: CreditCard[]; loading: boolean } {
   const [loading, setLoading] = useState(!cached);
 
   useEffect(() => {
-    if (cached) return;
-    if (!cachePromise) cachePromise = loadMerged();
-    cachePromise.then((merged) => {
-      cached = merged;
-      setCards(merged);
-      setLoading(false);
-    });
+    let mounted = true;
+    const listener = (next: CreditCard[]) => {
+      if (mounted) setCards(next);
+    };
+    listeners.add(listener);
+
+    if (!cached) {
+      if (!cachePromise) cachePromise = loadMerged();
+      cachePromise.then((merged) => {
+        cached = merged;
+        if (mounted) {
+          setCards(merged);
+          setLoading(false);
+        }
+      });
+    }
+
+    return () => {
+      mounted = false;
+      listeners.delete(listener);
+    };
   }, []);
 
   return { cards, loading };
 }
 
-export function invalidateCardCache() {
+export async function invalidateCardCache() {
   cached = null;
-  cachePromise = null;
+  cachePromise = loadMerged();
+  const merged = await cachePromise;
+  cached = merged;
+  listeners.forEach((l) => l(merged));
+  return merged;
 }
