@@ -33,6 +33,27 @@ interface AuditEntry {
   applied_at: string;
 }
 
+type SupabaseActionError = {
+  code?: string;
+  message?: string;
+  details?: string | null;
+  hint?: string | null;
+};
+
+function cleanErrorText(value?: string | null) {
+  return value?.replace(/\s*Retrying\.?\s*$/i, "").trim() || "—";
+}
+
+function formatSupabaseError(action: string, error: SupabaseActionError) {
+  return [
+    `${action} failed`,
+    `code: ${error.code ?? "—"}`,
+    `message: ${cleanErrorText(error.message)}`,
+    `details: ${cleanErrorText(error.details)}`,
+    `hint: ${cleanErrorText(error.hint)}`,
+  ].join(" | ");
+}
+
 export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
@@ -263,33 +284,33 @@ export default function Admin() {
         toast({ title: "Not admin", description: msg, variant: "destructive" });
         return;
       }
-      const resetPayload = {
-        card_id: "hdfc-swiggy",
+      const { error: deleteError } = await supabase
+        .from("card_overrides")
+        .delete()
+        .eq("card_id", "hdfc-swiggy");
+
+      let removalMode = "deleted";
+      if (deleteError) {
+        console.error("Delete test override failed", deleteError);
+        const clearPayload = {
         category_rates: null,
-        default_rate: null,
-        cashback_cap: null,
-        point_conversion: null,
-        travel_conversion: null,
-        excluded_categories: null,
-        milestone: null,
-        annual_fee: null,
         warning_note: null,
-        last_verified: null,
-        notes: null,
         updated_at: new Date().toISOString(),
         updated_by: sessionData.session.user.id,
-      };
-      const { error } = await supabase
-        .from("card_overrides")
-        .upsert([resetPayload], { onConflict: "card_id" });
-      if (error) {
-        const isRls = /row-level security|permission|denied/i.test(error.message);
-        const msg = isRls
-          ? `RLS denied: ${error.message}.`
-          : `Database restore failed: ${error.message}`;
-        setLastAction(msg);
-        toast({ title: "Failed", description: msg, variant: "destructive" });
-        return;
+        };
+        const { error: clearError } = await supabase
+          .from("card_overrides")
+          .update(clearPayload)
+          .eq("card_id", "hdfc-swiggy");
+
+        if (clearError) {
+          console.error("Clear test override failed", { deleteError, clearError });
+          const msg = `${formatSupabaseError("Delete", deleteError)}\n${formatSupabaseError("Clear fallback", clearError)}`;
+          setLastAction(msg);
+          toast({ title: "Failed", description: msg, variant: "destructive" });
+          return;
+        }
+        removalMode = "cleared after delete fallback";
       }
       try {
         await invalidateCardCache();
@@ -299,8 +320,9 @@ export default function Admin() {
         toast({ title: "Cache warning", description: msg, variant: "destructive" });
       }
       await refreshOverrideRow();
-      setLastAction("Removed test values. HDFC Swiggy restored to seed values.");
-      toast({ title: "Test override removed", description: "HDFC Swiggy restored to seed values." });
+      const success = `Test override removed. HDFC Swiggy should be back to 5% online cashback. (${removalMode})`;
+      setLastAction(success);
+      toast({ title: "Test override removed", description: "HDFC Swiggy should be back to 5% online cashback." });
     } finally {
       setOverrideBusy(false);
     }
