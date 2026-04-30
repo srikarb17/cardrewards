@@ -888,7 +888,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'emi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'emi', 'fuel'], // fuel excluded effective 12 Jun 2025
+    categoryCaps: [
+      { category: 'utilities', cap: 10000, period: 'monthly', unit: 'points', note: 'utilities still earn but capped 10k MR/mo' },
+    ],
     milestones: [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
     ],
