@@ -1698,8 +1698,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10 },
     defaultRate: 1.5,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    // ChatGPT: utilities should earn 0, not 1.5%.
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
