@@ -468,7 +468,9 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
-    lastVerified: '2026-04-01',
+    welcomeBonus: { description: '2,500 EDGE Miles (₹2,500 travel value) on first transaction within 30 days', value: 2500, windowDays: 30 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹5,000 renewal fee' },
+    lastVerified: '2026-04-30',
   },
   {
     id: 'axis-magnus',
@@ -482,7 +484,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    welcomeBonus: { description: '12,500 EDGE Reward points (~₹12,500 travel value) on fee payment', value: 12500 },
+    feeWaiver: { spendRequired: 2500000, description: 'Spend ₹25L in a year to waive the ₹12,500 renewal fee' },
+    lastVerified: '2026-04-30',
   },
   {
     id: 'axis-reserve',
