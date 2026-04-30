@@ -467,10 +467,10 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
   // Axis Ace (Official: axisbank.com)
-  // 5% on utility bills & recharges via Google Pay (cap ₹500/statement)
-  // 4% on Swiggy, Zomato, Ola (cap ₹500/statement)
-  // 1.5% on ALL other spends — UNCAPPED (no cashback cap on base rate)
-  // Excluded from cashback: fuel, rent, EMI, wallet loads
+  // 5% on utility bills & recharges via Google Pay only (cap ₹500/statement)
+  // 4% on Swiggy, Zomato, Ola via partner apps (cap ₹500/statement)
+  // 1.5% on ALL other spends — uncapped
+  // Excluded from cashback: fuel, rent, EMI, wallet loads, govt, insurance
   {
     id: 'axis-ace',
     name: 'Axis Ace',
@@ -479,8 +479,9 @@ export const allCards: CreditCard[] = [
     annualFee: 499,
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
-    excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    cashbackCap: 500,
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
   // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
