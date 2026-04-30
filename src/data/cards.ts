@@ -1185,6 +1185,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // RBL Icon: 8 RP/₹100 base, 10 RP/₹100 dining/travel; 1 RP = ₹0.30. Flat point value.
   {
     id: 'rbl-icon',
     name: 'RBL Icon',
@@ -1194,9 +1195,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 125,
     pointConversion: 0.30,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     // RBL Insignia Preferred Banking — Source: rblbank.com/preferred-banking/insignia
