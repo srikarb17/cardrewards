@@ -34,3 +34,28 @@ For cashback cards, they are cashback percentages.
 ```
 
 That will prevent the same false-premise audit error next time.
+---
+
+## v3 reconciliation (2026-04-30)
+
+ChatGPT's v2 audit was based on a false premise: it assumed `defaultRate` had been changed to "points per ₹100", but the schema in `src/data/cards.ts` (line 75 header, plus engine `points = amount / spendRatio`) is and always has been **₹ per point** for rewards/travel cards. The "STILL WRONG (Tier A)" global rewrite would have inflated yields by ~5×; rejected entirely.
+
+Strengthened the schema header comment so future audit prompts can't misread it.
+
+Applied 9 genuine fixes:
+
+1. icici-amazon-pay → exclusions: +fuel, +utilities, +insurance
+2. axis-flipkart → exclusions: +utilities, +telecom, +insurance, +government, +education; dropped needsLiveMITCFetch (T&C is public)
+3. axis-vistara → updated warningNote with Maharaja Points (2/4/6 per ₹200 across Base/Sig/Inf); kept needsLiveMITCFetch
+4. amex-gold → +fuel exclusion (Jun 2025); +utilities cap 10k MR/mo
+5. amex-platinum-travel / amex-platinum-charge / amex-plat-reserve → warningNote for Travel With Points pause (27 Jan 2026)
+6. hdfc-swiggy → warningNote for 1% other-spend ₹500/mo cap (no `other` category in taxonomy, kept as note per user feedback)
+7. hdfc-infinia / hdfc-infinia-metal / hdfc-diners-black / hdfc-diners-black-metal → +grocery cap 2k pts/mo
+8. hdfc-regalia / hdfc-regalia-gold → +insurance/utilities/telecom/groceries caps (2k pts/mo each)
+9. hdfc-tata-neu-infinity → +grocery/insurance/utilities/telecom caps (2k NeuCoins/mo each)
+   idfc-select / idfc-wealth / idfc-millennia → removed misleading ₹20k "milestone" entries (it's a tier flip, not a bonus); replaced with warningNote so users understand engine models the lower 3X tier.
+
+Items deferred (out of scope for this pass):
+- Adding axis-vistara-signature, axis-vistara-infinite, idfc-wow rows
+- New `tieredEarn` schema field + engine logic (would more accurately model IDFC ₹20k threshold)
+- Splitting education into `education_third_party_apps` (requires Category enum + UI changes)
