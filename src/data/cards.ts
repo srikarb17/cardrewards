@@ -888,19 +888,22 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // IDFC First Power+: 6.5% value on HPCL fuel, 5% on groceries/utilities/FASTag, 1% others.
-  // Annual fee ₹499. Fuel surcharge waiver included.
+  // IDFC First Power+ (HPCL co-branded): 30 RP per ₹150 (5%) on HPCL fuel, capped ₹12,000 spend/cycle.
+  // 30 RP per ₹150 (5%) on grocery & utility, capped at just ₹2,000 spend/cycle (₹100 reward).
+  // Base: 3 RP per ₹150 = 0.5%. UPI: 0.5% (excludes fuel/grocery/utility/insurance).
+  // 1 RP = ₹0.25. Extra 1.5% on fuel only via HP Pay App (not modeled — separate Happy Coins wallet).
+  // Annual fee ₹499.
   {
     id: 'idfc-power-plus',
     name: 'IDFC First Power+',
     issuer: 'IDFC First',
     type: 'cashback',
     annualFee: 499,
-    categoryRates: { fuel: 6.5, groceries: 5, utilities: 5 },
-    defaultRate: 1,
-    cashbackCap: 18500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    categoryRates: { fuel: 5, groceries: 5, utilities: 5, upi: 0.5 },
+    defaultRate: 0.5,
+    cashbackCap: 600,
+    excludedCategories: ['rent', 'insurance'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── AU BANK ──────────────────────
