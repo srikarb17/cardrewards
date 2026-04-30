@@ -47,3 +47,34 @@ I recommend **B** (remove milestone, add warningNote). I'll proceed with B unles
 - `.lovable/plan.md` — append v4 reconciliation notes
 
 No engine, schema, or UI changes.
+
+---
+
+## v4 reconciliation (2026-04-30)
+
+ChatGPT v3 audit triaged into 3 tiers; applied 13 changes to `src/data/cards.ts`:
+
+**Tier A — high-impact corrections:**
+1. hdfc-diners-black / hdfc-diners-black-metal — milestone ₹8L→₹4L quarterly (HDFC overstated 2×)
+2. hdfc-infinia / hdfc-infinia-metal — removed unverified ₹10L quarterly milestone, added warningNote
+3. hdfc-tata-neu-plus — removed `insurance` exclusion (it's capped, not zero); added groceries 1k + insurance/utilities/telecom 2k caps
+4. axis-vistara — defaultRate 200→100 (post-migration: 2 MP / ₹200 = ₹100/pt)
+5. hdfc-swiggy — added `jewellery` to exclusions
+6. rbl-shoprite — added utilities/education/government/wallet exclusions
+7. scapia-federal — added cash/moneyTransfer/forex/giftCards/creditCardRepayment/cryptoDigitalAssets exclusions
+
+**Tier B — documentation/transparency:**
+8. icici-amazon-pay — swapped `insurance` for `international` in exclusions (insurance unverified)
+9. sbi-prime — added `wallet` exclusion + warningNote on 10X/SI/birthday caps
+10. sbi-simply-save / sbi-simply-save-rupay — warningNote on 5k pts/mo accelerated cap
+11. hdfc-diners-privilege — added utilities/telecom/groceries 2k pts/mo caps
+12. axis-flipkart — added wallet/financialInstitutions/jewellery exclusion strings + warningNote on merchant-specific rates
+13. hdfc-tata-neu-infinity — warningNote clarifying 5% applies only to Tata partner brands
+
+**Tier C — rejected:**
+- Merchant-keyed `categoryRates` rewrites for axis-flipkart and hdfc-tata-neu-infinity (would require new merchant taxonomy outside the 18-value Category enum; current bucketing is closest approximation; warningNotes added for transparency)
+- axis-vistara variable pointConversion (already gated by needsLiveMITCFetch)
+- hdfc-infinia/diners-black education exclusion removal (conservative model is correct for typical user txns)
+- hsbc-live-plus extra cap entry (already covered by existing cashbackCap: 1000)
+
+**Engine constraint documented:** `Category` enum is fixed at 18 values; non-enum strings in `excludedCategories`/`categoryCaps` compile but never match runtime transactions. They serve as documentation only.

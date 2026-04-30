@@ -2164,6 +2164,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹150 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    warningNote: 'Accelerated category points capped at 5,000 pts/month per SBI Card terms.',
     lastVerified: '2026-04-30',
   },
 
