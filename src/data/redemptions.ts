@@ -166,8 +166,10 @@ const sbiMilesOptions: RedemptionOption[] = [
 
 const amexPremiumOptions: RedemptionOption[] = [
   { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles at 1:1.', valuePerPoint: 2.00, icon: 'transfer', isBest: true, tip: 'Best for business/first class redemptions. Transfer to airlines for up to ₹2+/pt value.',
+    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability and rupee value with Amex before transferring. Award value depends on availability, taxes and route.',
     steps: ['Log in to americanexpress.com/india → Membership Rewards', 'Click "Transfer Points" → Select airline partner', 'Available partners: Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles', 'Enter your airline frequent flyer membership number', 'Select number of MR points to transfer (1 MR = 1 airline mile)', 'Points transfer within 1-3 business days', 'Go to the airline\'s website → search for award flights', 'Book using your transferred miles (business/first class gives best ₹/pt value)'] },
   { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott at 1:1. 3 Marriott pts for free night certificates.', valuePerPoint: 1.50, icon: 'hotel', tip: 'Good for luxury hotel stays.',
+    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability before transferring. Free-night value depends on hotel, date and category.',
     steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select "Marriott Bonvoy" as partner', 'Enter your Marriott Bonvoy membership number', 'Transfer at 1:1 ratio (1 MR = 1 Marriott point)', 'Points appear in Marriott account in 2-5 days', 'Search for award nights on marriott.com', 'Book free nights — off-peak nights give best value'] },
   { method: 'Amex Travel Online', description: 'Book flights and hotels via Amex portal.', valuePerPoint: 1.00, icon: 'plane',
     steps: ['americanexpress.com/india → Travel → Book Travel', 'Search for flights or hotels', 'At checkout, select "Pay with Membership Rewards"', 'Points redeemed at ₹1/pt value'] },
@@ -179,6 +181,7 @@ const amexPremiumOptions: RedemptionOption[] = [
 
 const amexMidOptions: RedemptionOption[] = [
   { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India, Singapore Airlines at favorable ratios.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Transfer to airline programs for best value.',
+    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability before transferring. Rupee value depends on award availability and route.',
     steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select airline partner (Air India/Singapore Airlines)', 'Enter frequent flyer number', 'Transfer points — credited in 1-3 days', 'Book award flights on airline website'] },
   { method: 'Amex Travel Portal', description: 'Book travel via Amex.', valuePerPoint: 0.40, icon: 'plane',
     steps: ['Amex Travel → Search flights/hotels', 'Pay with MR points at checkout'] },
