@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
-import { allCards } from '@/data/cards';
-import { Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useMergedCards } from '@/hooks/useCardOverrides';
 
 interface Props {
   selectedIds: Set<string>;
@@ -9,25 +9,29 @@ interface Props {
   onClearAll: () => void;
 }
 
-const issuers = [...new Set(allCards.map(c => c.issuer))].sort();
-
 const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
   const [search, setSearch] = useState('');
   const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
+  const { cards, loading } = useMergedCards();
+
+  const issuers = useMemo(
+    () => [...new Set(cards.map(c => c.issuer))].sort(),
+    [cards]
+  );
 
   const filtered = useMemo(() => {
-    return allCards.filter(card => {
+    return cards.filter(card => {
       const matchesSearch = !search ||
         card.name.toLowerCase().includes(search.toLowerCase()) ||
         card.issuer.toLowerCase().includes(search.toLowerCase());
       const matchesIssuer = !issuerFilter || card.issuer === issuerFilter;
       return matchesSearch && matchesIssuer;
     });
-  }, [search, issuerFilter]);
+  }, [search, issuerFilter, cards]);
 
   const selectedCards = useMemo(() => {
-    return allCards.filter(c => selectedIds.has(c.id));
-  }, [selectedIds]);
+    return cards.filter(c => selectedIds.has(c.id));
+  }, [selectedIds, cards]);
 
   return (
     <div>
