@@ -10,12 +10,14 @@ export interface RedemptionOption {
   tip?: string;
   isBest?: boolean;
   steps?: string[];
+  warning?: string; // method-level caveat (estimate, capped, paused, etc.)
 }
 
 export interface CardRedemption {
   cardId: string;
   options: RedemptionOption[];
   notes?: string;
+  warning?: string; // card/group-level caveat shown prominently
 }
 
 // ── Issuer-level templates ──────────────────────────────────
