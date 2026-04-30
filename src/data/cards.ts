@@ -986,7 +986,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.33,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
   // IDFC First Millennia — ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
