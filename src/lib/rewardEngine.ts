@@ -1,4 +1,4 @@
-import { CreditCard, Category, allCards, categoryLabels } from '@/data/cards';
+import { CreditCard, Category, categoryLabels } from '@/data/cards';
 
 // ─── TYPES ───────────────────────────────────────────────
 export interface RewardBreakdown {
@@ -192,9 +192,9 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
 }
 
 // ─── STEP 5–7: EVALUATE & RANK ──────────────────────────
-export function evaluate(amount: number, category: Category, ownedIds: Set<string>): EngineOutput {
-  const ownedCards = allCards.filter(c => ownedIds.has(c.id));
-  const marketCards = allCards.filter(c => !ownedIds.has(c.id));
+export function evaluate(amount: number, category: Category, ownedIds: Set<string>, cards: CreditCard[]): EngineOutput {
+  const ownedCards = cards.filter(c => ownedIds.has(c.id));
+  const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
   const allOwned = ownedCards.map(c => calculateReward(c, amount, category));

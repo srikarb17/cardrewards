@@ -34,10 +34,14 @@ let cached: CreditCard[] | null = null;
 let cachePromise: Promise<CreditCard[]> | null = null;
 
 async function loadMerged(): Promise<CreditCard[]> {
-  const { data, error } = await supabase.from("card_overrides").select("*");
-  if (error || !data) return seedCards;
-  const map = new Map(data.map((o) => [o.card_id, o as unknown as CardOverride]));
-  return seedCards.map((c) => (map.has(c.id) ? applyOverride(c, map.get(c.id)!) : c));
+  try {
+    const { data, error } = await supabase.from("card_overrides").select("*");
+    if (error || !data) return seedCards;
+    const map = new Map(data.map((o) => [o.card_id, o as unknown as CardOverride]));
+    return seedCards.map((c) => (map.has(c.id) ? applyOverride(c, map.get(c.id)!) : c));
+  } catch {
+    return seedCards;
+  }
 }
 
 export function useMergedCards(): { cards: CreditCard[]; loading: boolean } {

@@ -4,8 +4,9 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useMergedCards } from '@/hooks/useCardOverrides';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -15,6 +16,7 @@ const SpendFlow = () => {
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
+  const { cards, loading: cardsLoading } = useMergedCards();
 
   const toggleCard = (id: string) => {
     setOwnedIds(prev => {
@@ -32,7 +34,7 @@ const SpendFlow = () => {
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds));
+    setResult(evaluate(num, category, ownedIds, cards));
   };
 
   const isValid = parseFloat(amount) > 0 && category !== '';
