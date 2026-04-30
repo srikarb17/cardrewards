@@ -956,16 +956,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
   {
+    // AU Zenith+: 2 RP per ₹100 on dining/travel/international; 1 RP per ₹100 on other retail spends.
+    // 1 RP ≈ ₹0.20 (AU rewards catalog). Milestone: 1,000 RP on ₹75k spend/statement cycle.
+    // Annual fee ₹4,999 + GST. Excludes rent, insurance, fuel, wallet loads, govt., utilities, EMI.
     id: 'au-zenith',
     name: 'AU Zenith+',
     issuer: 'AU Bank',
-    type: 'cashback',
-    annualFee: 7999,
-    categoryRates: { online: 4, groceries: 4, dining: 4, entertainment: 4, travel: 4, international: 4 },
-    defaultRate: 2,
-    cashbackCap: 15000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    type: 'rewards',
+    annualFee: 4999,
+    // spend ratio = ₹ per 1 RP. 2 RP/₹100 → ₹50/pt; 1 RP/₹100 → ₹100/pt
+    categoryRates: { dining: 50, travel: 50, international: 50 },
+    defaultRate: 100,
+    pointConversion: 0.20,
+    excludedCategories: ['rent', 'insurance', 'fuel', 'upi', 'utilities'],
+    milestone: { spendRequired: 75000, benefit: 200, period: 'monthly' }, // 1000 RP × ₹0.20
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── KOTAK MAHINDRA ──────────────────────
