@@ -215,14 +215,59 @@ const RedemptionOptionCard = ({
           >
             <div className="px-4 pb-4 space-y-2.5 border-t border-border pt-3">
               <p className="text-xs text-muted-foreground leading-relaxed">{option.description}</p>
-              {option.warning && (
-                <div className="rounded-xl p-3 border border-loss/20 bg-loss/5">
-                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-loss">
+
+              {/* Verified vs estimated value summary */}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                {option.officialVpp !== null && (
+                  <span className="text-emerald">
+                    Bank-confirmed: <span className="font-mono font-semibold">₹{option.officialVpp}</span>/pt
+                  </span>
+                )}
+                {option.estimatedVpp !== null && option.estimatedVpp !== option.officialVpp && (
+                  <span className="text-amber-600 dark:text-amber-400">
+                    Best-use estimate: <span className="font-mono font-semibold">₹{option.estimatedVpp}</span>/pt
+                  </span>
+                )}
+                <span className="text-muted-foreground">
+                  Confidence: <span className="font-medium text-foreground/80 capitalize">{option.confidence}</span>
+                </span>
+              </div>
+
+              {option.conditions && option.conditions.length > 0 && (
+                <div className="bg-secondary/20 rounded-xl p-3.5">
+                  <p className="section-label mb-2">Conditions</p>
+                  <ul className="space-y-1.5">
+                    {option.conditions.map((c, ci) => (
+                      <li key={ci} className="text-[11px] leading-relaxed text-foreground/80 flex items-start gap-2">
+                        <span className="w-1 h-1 rounded-full bg-muted-foreground mt-1.5 flex-shrink-0" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {option.warningNote && (
+                <div className="rounded-xl p-3 border border-amber-500/30 bg-amber-500/5">
+                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
                     <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                    <span>{option.warning}</span>
+                    <span>{option.warningNote}</span>
                   </p>
                 </div>
               )}
+
+              {option.sourceUrl && (
+                <a
+                  href={option.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  Source: {option.sourceLabel || 'Official page'}
+                </a>
+              )}
+
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
                   <p className="section-label mb-2">How to redeem</p>
