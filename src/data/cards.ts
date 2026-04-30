@@ -1673,6 +1673,7 @@ export const allCards: CreditCard[] = [
   // LTF, 0% forex. Earns Scapia Coins: 10 coins/₹100 base (2%), 20 coins/₹100 travel via Scapia App (4%).
   // 5 Coins = ₹1. 100% redemption on flights/hotels via Scapia App.
   // Excluded: utilities, insurance, fuel (as of Feb 2026). Rent/wallet: 1% + GST fee.
+  // Scapia Federal — ChatGPT: from 27 Feb 2026, insurance/utility/telecom/cable + many others earn 0.
   {
     id: 'scapia-federal',
     name: 'Scapia Federal Bank',
@@ -1680,10 +1681,10 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 0,
     categoryRates: { travel: 5 }, // 20 coins/₹100 via Scapia App = 4% effective
-    defaultRate: 10, // Verified 2026-04-30 via dual LLM audit: 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
-    pointConversion: 0.20, // 1 coin = ₹0.20 (5 coins = ₹1)
+    defaultRate: 10, // 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
+    pointConversion: 0.20,
     travelConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi'],
     lastVerified: '2026-04-30',
   },
 
