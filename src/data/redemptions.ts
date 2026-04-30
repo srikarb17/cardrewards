@@ -363,16 +363,17 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
   { cardId: 'icici-times-black', options: iciciPremiumOptions, notes: 'Times Black earns 2% base value. iShop portal gives ₹1/pt for travel and ₹0.60/pt for vouchers. Avoid merchant checkout (₹0.25/pt).' },
 
-  // Axis Premium
-  { cardId: 'axis-atlas', options: axisPremiumOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE. No devaluation risk as they are ₹-denominated.' },
-  { cardId: 'axis-magnus', options: axisPremiumOptions, notes: 'Magnus points can be transferred to airlines for premium cabin redemptions.' },
-  { cardId: 'axis-reserve', options: axisPremiumOptions, notes: 'Reserve offers ₹1.20/pt travel value — among the best in India.' },
-  { cardId: 'axis-citi-prestige', options: axisPremiumOptions },
+  // Axis EDGE Miles cards (rupee-denominated miles, NOT EDGE Reward Points)
+  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE. No devaluation risk as they are ₹-denominated. Mechanics differ from EDGE Reward cards (Magnus/Reserve/Privilege/Select).' },
+  // Axis EDGE Rewards cards (traditional points, transfer to partners)
+  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024 — verify current transfer ratios in Axis Mobile.' },
+  { cardId: 'axis-reserve', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Travel value depends on the partner you transfer to and award availability.' },
+  { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points (post Citi-Axis migration).' },
   // Axis Mid
   { cardId: 'axis-neo', options: axisMidOptions },
-  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara card points can be transferred to Club Vistara for flight awards.' },
-  { cardId: 'axis-privilege', options: axisMidOptions },
-  { cardId: 'axis-select', options: axisMidOptions },
+  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara has merged into Air India (12 Nov 2024). Club Vistara points migrated to Air India Maharaja Club — redeem there.' },
+  { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
+  { cardId: 'axis-select', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
   { cardId: 'axis-lic-signature', options: [
     { method: 'Gift Cards (Amazon/Flipkart)', description: 'Redeem reward points for Amazon, Flipkart, or Axis Bank gift cards at 1:1 value (1000 pts = ₹1000).', valuePerPoint: 1.00, icon: 'gift', isBest: true, tip: '1 point = ₹1 on gift cards — this is the best and simplest redemption.',
       steps: ['Call Axis Bank customer care at 1800 419 0064', 'Request reward points redemption for e-vouchers/gift cards', 'Choose Amazon/Flipkart/Axis Bank gift card', 'Provide denomination (1000 pts = ₹1000)', 'Gift card code sent via email/SMS within 3-5 days'] },
@@ -385,8 +386,8 @@ export const cardRedemptions: CardRedemption[] = [
   ], notes: 'LIC Signature gives 1:1 value on gift cards (1000 pts = ₹1000 Amazon). Always redeem for gift cards.' },
 
   { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI\'s best card for redemption value — ₹1/pt on travel.' },
-  { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite points are worth ₹0.50/pt via travel partners.' },
-  { cardId: 'sbi-miles-elite', options: sbiPremiumOptions, notes: 'Miles Elite points transfer well to airline partners.' },
+  { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite earns standard SBI Reward Points — ₹0.50/pt via travel partners. Different mechanics from the SBI MILES family.' },
+  { cardId: 'sbi-miles-elite', options: sbiMilesOptions, notes: 'SBI MILES family uses Travel Credits, NOT standard SBI Reward Points. 1 Travel Credit = ₹1, redeemable only against eligible travel transactions on the SBI Card portal.' },
   // SBI Basic
   { cardId: 'sbi-prime', options: sbiBasicOptions },
   { cardId: 'sbi-simply-click', options: sbiBasicOptions },
