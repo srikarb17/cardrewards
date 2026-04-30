@@ -29,6 +29,7 @@ export type Database = {
           travel_conversion: number | null
           updated_at: string
           updated_by: string | null
+          warning_note: string | null
         }
         Insert: {
           annual_fee?: number | null
@@ -44,6 +45,7 @@ export type Database = {
           travel_conversion?: number | null
           updated_at?: string
           updated_by?: string | null
+          warning_note?: string | null
         }
         Update: {
           annual_fee?: number | null
@@ -59,6 +61,7 @@ export type Database = {
           travel_conversion?: number | null
           updated_at?: string
           updated_by?: string | null
+          warning_note?: string | null
         }
         Relationships: []
       }
