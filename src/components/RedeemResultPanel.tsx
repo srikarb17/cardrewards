@@ -189,6 +189,14 @@ const RedemptionOptionCard = ({
           >
             <div className="px-4 pb-4 space-y-2.5 border-t border-border pt-3">
               <p className="text-xs text-muted-foreground leading-relaxed">{option.description}</p>
+              {option.warning && (
+                <div className="rounded-xl p-3 border border-loss/20 bg-loss/5">
+                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-loss">
+                    <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                    <span>{option.warning}</span>
+                  </p>
+                </div>
+              )}
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
                   <p className="section-label mb-2">How to redeem</p>
