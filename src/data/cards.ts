@@ -89,9 +89,9 @@ export const categoryLabels: Record<Category, string> = {
 export const allCards: CreditCard[] = [
   // ────────────────────── HDFC BANK ──────────────────────
   // HDFC Infinia: 5 RP per ₹150 = 1 RP per ₹30. ₹0.50/pt general, ₹1.00/pt travel.
-  // Effective: 3.33% travel, 1.67% general. Excluded: rent, insurance, govt, fuel, wallets, education.
-  // HDFC Infinia/Infinia Metal — ChatGPT: insurance is CAPPED (10k RP/mo), not blanket-excluded.
-  // Utilities & telecom also have HDFC MITC caps.
+  // Effective: 3.33% travel, 1.67% general.
+  // Per official HDFC page (verified 2026-04-30): "Earn 5 RP on every ₹150 retail spends INCLUDING Insurance, Utilities and Education."
+  // Education therefore removed from exclusions. Caps on insurance/utilities/telecom/groceries retained per MITC.
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
@@ -102,15 +102,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel'],
     categoryCaps: [
       { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    // v3 audit: quarterly milestone (15k RP @ ₹10L) could not be verified from current MITC. Removed pending live fetch.
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified.',
+    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page.',
     lastVerified: '2026-04-30',
   },
   {
@@ -123,15 +122,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel'],
     categoryCaps: [
       { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    // v3 audit: quarterly milestone (15k RP @ ₹10L) could not be verified from current MITC. Removed pending live fetch.
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified.',
+    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page.',
     lastVerified: '2026-04-30',
   },
   // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
