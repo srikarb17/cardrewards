@@ -1001,7 +1001,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 350, period: 'monthly', note: '10X above ₹20k/cycle' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
 
