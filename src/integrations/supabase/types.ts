@@ -186,6 +186,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      clear_test_override_hdfc_swiggy: {
+        Args: never
+        Returns: {
+          error_message: string
+          success: boolean
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
