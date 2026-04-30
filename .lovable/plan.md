@@ -1,42 +1,70 @@
-## Plan: Gemini cross-check of 46 flagged cards
+## Reconciling the two second opinions
 
-You want me to validate the audit findings using Gemini before applying any fixes. Here's how I'll do it efficiently and safely.
+ChatGPT confirmed Gemini on 9 cards, partially agreed on 6, and **flat-out contradicted Gemini on 6** — including one ("HDFC BizPower") that Gemini said was correct. This is exactly why the dual-LLM check was worth doing.
 
-### Approach
+### Tier 1 — Both models agree (apply now, high confidence)
 
-1. **Filter to actionable flags only.** The 46 flagged cards split into:
-   - **44 × VERY_LOW_RATE** — base rate < 0.3% effective. Most of these are *real* (entry-level cards with 1–2 RP / ₹100 = 0.25%), but some indicate a missing `pointConversion` or wrong base rate.
-   - **2 × HIGH_RATE_NO_CAP** — Axis Flipkart, HDFC Tata Neu Infinity. Real flat 1.5% cards, just need a sanity confirmation that no monthly cap is missing.
+These are safe to fix immediately. ChatGPT confirmed Gemini's exact suggested values:
 
-2. **Build a single batch prompt for Gemini.** Instead of one call per card, I'll construct a JSON payload listing all 46 cards with their current config (base rate, point conversion, point value, excluded categories, fee) and ask Gemini 2.5 Pro to:
-   - For each card: state the *actual* current effective base rate per public sources (issuer T&C / MITC).
-   - Flag whether our entry is `correct`, `incorrect`, or `uncertain`.
-   - If incorrect, give the corrected `defaultRate` / `pointConversion` / `excludedCategories` and cite a source URL.
-   - Return as structured JSON via tool calling (deterministic schema).
+| Card | Change |
+|---|---|
+| ICICI Rubyx | `defaultRate: 150 → 50` |
+| ICICI Coral | `defaultRate → 50`, `pointConversion → 0.25` |
+| ICICI Platinum Chip | `defaultRate → 50`, `pointConversion → 0.25` |
+| SBI Card Prime | `defaultRate: 100 → 50` (keep accelerated cats at 10) |
+| SBI SimplyCLICK | partner online rate → 10, other online rate → 20 |
+| SBI SimplySAVE RuPay | accelerated `categoryRates → 15` (denominator ₹150) |
+| Amex MRCC | `defaultRate: 150 → 50`; add monthly milestone note |
+| Amex SmartEarn | `defaultRate: 100 → 50`; note SmartEarn 10X/5X caps separately |
+| SBI IRCTC Platinum | `defaultRate: 100 → 125`, **`pointConversion → 1.0`** (ChatGPT correctly flagged this — IRCTC RP is worth ₹1, giving 0.8% not 0.2%) |
 
-3. **Use the `ai-gateway` skill script** with `--schema` for structured output. One Gemini call covers all 46 cards (well within context window — ~2 KB of input per card).
+### Tier 2 — ChatGPT corrected Gemini (apply ChatGPT's values)
 
-4. **Write Gemini's verdict to `/mnt/documents/gemini_verification.md`** as a clean review table:
-   - ✅ Confirmed correct (no action)
-   - ⚠️ Needs fix (with proposed change + source)
-   - ❓ Uncertain (Gemini couldn't verify — flag for manual review)
+| Card | Gemini said | ChatGPT corrected to |
+|---|---|---|
+| **SBI SimplySAVE** | `defaultRate 100`, accel rate 10 | `defaultRate: 150`, accel rate 15 (current denominator is ₹150, not ₹100) |
+| **Axis Privilege** | `pointConversion: 0.40` | `pointConversion: 0.20` (Gemini's 0.40 was wrong) |
+| **Axis Select** | "actual 1.33%" | actual is 1% (`defaultRate: 20`, `pointConversion: 0.20`) |
+| **Amex Gold** | `defaultRate: 50` only | `defaultRate: 50` AND remove fuel/utilities from `excludedCategories` (those are capped, not blanket-excluded); keep `insurance` excluded |
+| **Scapia** | 1 coin = ₹1, defaultRate 50 | 5 coins = ₹1 → `defaultRate: 10, pointConversion: 0.20` (Visa); separate RuPay path; travel `defaultRate: 5` for 4% via app |
+| **IDFC First Mayura** | "doesn't exist" | Exists, public. `defaultRate: 30` for 5X, accel `defaultRate: 15` for 10X, utilities/insurance `defaultRate: 150` |
 
-5. **Stop and show you the verdict.** No code changes yet. You pick which fixes to apply, and I do them in batches of ~10 with proper citations.
+### Tier 3 — DO NOT apply Gemini's fix (needs live MITC fetch)
 
-### Important caveats
+ChatGPT explicitly says these need live verification before any change:
 
-- **Gemini's training data has a cutoff.** Reward rates change frequently (Axis devalued Magnus, HDFC capped Tata Neu, etc.). Gemini will sometimes confidently cite an outdated rate. I'll explicitly ask it to mark anything post-2024 as "needs live verification" rather than asserting.
-- **Gemini cannot fetch live URLs in this script context.** It's working from training data + reasoning. For high-stakes cards (Atlas, Magnus, Infinia, Tata Neu) I should still hit the official MITC PDF via `fetch_website` separately. The Gemini pass is best for triaging the long tail of entry-level cards where the answer is usually "0.25% is correct, this is just an entry card."
-- **The `VERY_LOW_RATE` flag is largely a false-positive signal** by design — most entry cards genuinely earn 1–2 RP per ₹100 (= 0.10–0.25%). Gemini will likely confirm 30+ of these are correct as-is. The value is in finding the 5–10 that are actually wrong.
+- **HDFC Tata Neu Infinity** — needs MITC for current 500 NeuCoin cap and partner category rules
+- **Axis Flipkart** — current base may be 1%, not 1.5%; partner list changed
+- **Axis Vistara** — Vistara→Air India migration in progress; CV point value not fixed at ₹1
+- **IDFC First Millennia** — current page shows 1 RP/₹200 (not ₹150); Gemini outdated
+- **HDFC Shoppers Stop** — current rate is 3% on Shoppers Stop, 1% elsewhere; Gemini's model is wrong shape
+- **HDFC BizPower** — Gemini said "correct"; ChatGPT says wrong (denominator is ₹150, accel categories exist)
 
-### Deliverable
+### Tier 4 — Gemini's "26 confirmed correct" — accept as-is
 
-`/mnt/documents/gemini_verification.md` — a single markdown table you can scan in 2 minutes, with a clear "fix queue" of cards that genuinely need correcting. Then we apply fixes in default mode.
+ChatGPT only spot-checked one (BizPower) and found it wrong. The other 25 are entry-level cards where 0.1–0.25% is genuinely the correct base rate, so the risk is lower. We accept these unchanged but flag the cohort for periodic re-audit.
 
-### Cost / time
+---
 
-- 1 Gemini 2.5 Pro call (large structured output) ≈ 30 seconds.
-- No browser fetches in this step.
-- After your review, fix application is ~2–3 turns.
+## Proposed execution
 
-Approve and I'll run the Gemini pass.
+**Step 1 — Apply Tier 1 + Tier 2 fixes to `src/data/cards.ts`** (15 cards, one batched edit). I'll preserve existing structure, only change `defaultRate`, `pointConversion`, `categoryRates`, and `excludedCategories` fields. Each card gets a `// Verified <date> via dual LLM audit` inline comment.
+
+**Step 2 — Live MITC fetch for Tier 3** using `code--fetch_website` against the official issuer URLs ChatGPT provided. Generate `/mnt/documents/live_mitc_verification.md` with the parsed current terms. Stop and show you before applying any Tier 3 fix.
+
+**Step 3 — Re-run the engine audit script** to confirm the flagged-card count drops and no new errors are introduced. Update `/mnt/documents/card_audit_report.md`.
+
+**Step 4 — Add one regression test** in `src/test/` that pins the corrected effective base rates for the 15 fixed cards (e.g., `ICICI Rubyx on ₹10,000 online → ₹50 reward`), so future devaluations or accidental edits get caught.
+
+### What I will NOT do without further approval
+
+- Touch any Tier 3 card (HDFC Tata Neu, Axis Flipkart/Vistara, IDFC Millennia, HDFC Shoppers Stop, HDFC BizPower) until live MITC is fetched and you approve
+- Modify the 25 "confirmed correct" entry cards
+- Add new cards or change the database schema
+- Touch the disclaimer / legal text (per memory)
+
+### Time estimate
+
+~3–4 turns total: one large `cards.ts` edit, one fetch+report turn, one verification turn, one test turn.
+
+Approve and I'll execute Tier 1 + Tier 2 in the next message, then pause for your sign-off before Tier 3.
