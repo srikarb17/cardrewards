@@ -264,6 +264,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
