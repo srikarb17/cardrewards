@@ -131,17 +131,46 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
     }
   }
 
-  // ── D. Milestone Cards ──
+  // ── D. Per-category caps (HDFC insurance, Swiggy 10%, Tata Neu UPI, etc.) ──
+  // Apply AFTER computing baseReward but BEFORE milestone surfacing. We can only enforce
+  // the cap on this single transaction's contribution; the cap itself is monthly/quarterly,
+  // so we surface a note when the per-txn reward already exceeds the cap.
+  let capApplied: string | undefined;
+  const matchingCap = card.categoryCaps?.find(c => c.category === category);
+  if (matchingCap) {
+    // Convert cap to rupees for comparison.
+    const pointVal = card.pointConversion ?? 0.25;
+    const capInRupees = matchingCap.unit === 'points' ? matchingCap.cap * pointVal : matchingCap.cap;
+    if (baseReward > capInRupees) {
+      const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
+      capApplied = `Capped at ${matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`}/${periodLabel} on ${catLabel}`;
+      baseReward = capInRupees;
+      baseExplanation += ` · ${capApplied}`;
+    }
+  }
+
+  // ── E. Milestone Cards ──
   // Milestones are CONDITIONAL bonuses tied to total period spend (e.g. ₹1L/quarter).
   // We must NOT pro-rate them into a single transaction's reward — that overstates value.
   // Surface them separately as informational context only.
   const totalValue = Math.round(baseReward);
 
-  if (card.milestone) {
-    const periodLabel = card.milestone.period === 'quarterly' ? 'quarter' : card.milestone.period === 'yearly' ? 'year' : 'month';
-    milestoneBonus = card.milestone.benefit;
-    milestoneExplanation = `Conditional: spend ₹${card.milestone.spendRequired.toLocaleString('en-IN')} this ${periodLabel} to unlock ₹${card.milestone.benefit.toLocaleString('en-IN')} bonus. Not included in this transaction's value.`;
+  // Prefer milestones[] (multi-tier) when present; fall back to legacy single milestone.
+  const milestoneList: typeof card.milestones = card.milestones ?? (card.milestone ? [card.milestone] : undefined);
+  if (milestoneList && milestoneList.length > 0) {
+    milestoneBonus = milestoneList.reduce((sum, m) => sum + m.benefit, 0);
+    milestoneExplanation = milestoneList.map(m => {
+      const periodLabel = m.period === 'quarterly' ? 'quarter' : m.period === 'yearly' ? 'year' : 'month';
+      const benefitLabel = m.benefit > 0 ? `₹${m.benefit.toLocaleString('en-IN')}` : 'voucher';
+      const note = m.note ? ` (${m.note})` : '';
+      return `Spend ₹${m.spendRequired.toLocaleString('en-IN')} this ${periodLabel} → ${benefitLabel}${note}`;
+    }).join(' · ') + '. Not included in this transaction\'s value.';
   }
+
+  // ── F. Card-level warnings (discontinued / pending live MITC) ──
+  let warning: string | undefined;
+  if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
+  else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
 
   return {
     card,
@@ -156,6 +185,8 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       milestoneExplanation,
       totalValue,
       redeemViaTravelBetter,
+      warning,
+      capApplied,
     },
   };
 }
