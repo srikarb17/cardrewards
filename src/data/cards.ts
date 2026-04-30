@@ -6,6 +6,24 @@ export interface Milestone {
   period: 'monthly' | 'quarterly' | 'yearly';
 }
 
+export interface WelcomeBonus {
+  // Plain-language description shown to user
+  description: string;
+  // Indicative ₹ value of the bonus (vouchers, points × conversion, etc.) for first-year math
+  value: number;
+  // Optional gating spend (₹) within first N days
+  spendRequired?: number;
+  // Window in days to meet spendRequired (defaults to 90 if spendRequired set)
+  windowDays?: number;
+}
+
+export interface FeeWaiver {
+  // Annual spend (₹) at which the next year's annual fee is waived
+  spendRequired: number;
+  // Plain-language description e.g. "Spend ₹3L/yr to waive ₹2,500"
+  description: string;
+}
+
 export interface CreditCard {
   id: string;
   name: string;
@@ -20,6 +38,8 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  welcomeBonus?: WelcomeBonus;
+  feeWaiver?: FeeWaiver;
   lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
