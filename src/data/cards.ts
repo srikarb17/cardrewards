@@ -1238,6 +1238,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: [],
     milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
+    fuelSurchargeWaiver: { rate: 0.01, minTxn: 500, maxTxn: 4000, monthlyCap: 500, minSurcharge: 10 },
     lastVerified: '2026-04-30',
   },
 
