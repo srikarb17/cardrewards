@@ -233,7 +233,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -257,7 +257,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 5, telecom: 5 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // HDFC Shoppers Stop: 2 RP per ₹150 on Shoppers Stop, 1 RP per ₹150 elsewhere.
@@ -270,7 +270,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { fashion: 75, departmental_stores: 75 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // HDFC Marriott Bonvoy: 4 RP per ₹150. Transfer to Marriott Bonvoy.
@@ -284,7 +284,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 37.5,
     pointConversion: 0.30,
     travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -328,7 +328,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75 },
     defaultRate: 100,
     pointConversion: 0.40,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
@@ -341,7 +341,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   {
@@ -353,7 +353,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -365,7 +365,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -378,7 +378,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -402,7 +402,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { entertainment: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -418,7 +418,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { international: 40 },
     defaultRate: 50,
     pointConversion: 1.00,
-    excludedCategories: ['rent', 'upi'],
+    excludedCategories: ['rent', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -450,7 +450,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -464,7 +464,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.20,
-    excludedCategories: ['rent', 'insurance', 'government'],
+    excludedCategories: ['rent', 'insurance', 'government', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // Axis Ace (Official: axisbank.com)
@@ -508,7 +508,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 4, entertainment: 4 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -520,7 +520,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 100, dining: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -533,7 +533,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
@@ -546,7 +546,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, travel: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   // Axis Select: 10 EDGE pts/₹200 base; 1 pt = ₹0.30 statement value (Axis EDGE catalog).
@@ -559,7 +559,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 150,
     pointConversion: 0.30,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
@@ -587,7 +587,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { telecom: 25, utilities: 10, dining: 10, groceries: 10 },
     defaultRate: 1,
     cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -599,7 +599,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { electronics: 5, online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
@@ -612,7 +612,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 7 },
     defaultRate: 1,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -655,7 +655,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100, travel: 100 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -667,7 +667,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 50, entertainment: 50 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -679,7 +679,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { groceries: 50, dining: 50, entertainment: 50 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -704,7 +704,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -716,7 +716,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { pharmacy: 50, groceries: 50 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -729,7 +729,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 1000000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -743,7 +743,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.40,
     travelConversion: 0.80,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -758,7 +758,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -771,7 +771,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.30,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -784,7 +784,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -809,7 +809,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.00,
     travelConversion: 2.00,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -822,7 +822,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -916,7 +916,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3.5, groceries: 3.5, dining: 3.5, entertainment: 3.5, travel: 3.5 },
     defaultRate: 1.5,
     cashbackCap: 10000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -928,7 +928,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2, groceries: 2, dining: 2 },
     defaultRate: 1,
     cashbackCap: 3000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -940,7 +940,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 1.5, groceries: 1.5 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -952,7 +952,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2, groceries: 2, dining: 2, travel: 2 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -983,7 +983,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -995,7 +995,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 150,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // Kotak Royale Signature: 4 RP/₹150; 1 RP = ₹0.25 (Kotak rewards catalog).
@@ -1008,7 +1008,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   {
@@ -1021,7 +1021,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.30,
     travelConversion: 0.60,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1033,7 +1033,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2.5, dining: 2.5, groceries: 2.5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1045,7 +1045,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 150,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1059,7 +1059,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1077,7 +1077,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.70,
     travelConversion: 0.70,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1090,7 +1090,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 1600000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -1115,7 +1115,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { groceries: 100, utilities: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1127,7 +1127,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1139,7 +1139,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 5, online: 2 },
     defaultRate: 1,
     cashbackCap: 2500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1153,7 +1153,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { groceries: 5, online: 2 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1166,7 +1166,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.30,
     travelConversion: 0.60,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1178,7 +1178,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { entertainment: 5, dining: 3, online: 3 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1190,7 +1190,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { entertainment: 5, dining: 2 },
     defaultRate: 1,
     cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // RBL Icon: 8 RP/₹100 base, 10 RP/₹100 dining/travel; 1 RP = ₹0.30. Flat point value.
@@ -1203,7 +1203,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 125,
     pointConversion: 0.30,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   {
@@ -1234,7 +1234,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, entertainment: 75 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   // Yes Premia: 6 RP/₹100 base; 1 RP = ₹0.35 (Yes Rewardz). Flat value.
@@ -1247,7 +1247,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 60, dining: 60, online: 75 },
     defaultRate: 100,
     pointConversion: 0.35,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   {
@@ -1259,7 +1259,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1272,7 +1272,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 2000000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -1299,7 +1299,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, online: 100, travel: 100 },
     defaultRate: 150,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
@@ -1312,7 +1312,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 3.75, dining: 3.75, online: 3.75 },
     defaultRate: 1,
     cashbackCap: 5000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // BoB Cashback: 5% online (min 4 txns), 1% offline. ₹1500/month cap.
@@ -1337,7 +1337,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1352,7 +1352,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
 
@@ -1367,7 +1367,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 3.3,
     cashbackCap: 10000,
-    excludedCategories: ['rent', 'upi'],
+    excludedCategories: ['rent', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   // SC Smart: 2% online, earns on insurance & wallets (rare). ₹1000/month cap on 2%.
@@ -1392,7 +1392,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, telecom: 5, utilities: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1408,7 +1408,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 50, international: 50, dining: 75 },
     defaultRate: 100,
     pointConversion: 0.50,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 2000000, benefit: 20000, period: 'yearly' },
     lastVerified: '2026-04-30',
   },
@@ -1424,7 +1424,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
   {
@@ -1436,7 +1436,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, online: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1451,7 +1451,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3, telecom: 3, dining: 3 },
     defaultRate: 1.5,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1463,7 +1463,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, online: 100, travel: 100 },
     defaultRate: 150,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1488,7 +1488,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { travel: 7, upi: 1 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1502,7 +1502,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1516,7 +1516,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, travel: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1530,7 +1530,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 200,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1544,7 +1544,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3, dining: 3, groceries: 2 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1558,7 +1558,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { international: 0 }, // zero forex markup is the value here
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1572,7 +1572,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 1 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1587,7 +1587,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2, upi: 1 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1601,7 +1601,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, utilities: 2 },
     defaultRate: 1,
     cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1615,7 +1615,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { electronics: 2, online: 2 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1648,7 +1648,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10 },
     defaultRate: 1.5,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1682,7 +1682,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 3, groceries: 3, entertainment: 3, departmental_stores: 3 },
     defaultRate: 1,
     cashbackCap: 2000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1697,7 +1697,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 10, travel: 5, upi: 1 },
     defaultRate: 1,
     cashbackCap: 2000,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1716,7 +1716,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.30,
     travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1730,7 +1730,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 20, dining: 33, entertainment: 33, groceries: 33 },
     defaultRate: 50,
     pointConversion: 1.0,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1743,7 +1743,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 1.0,
     travelConversion: 1.0,
-    excludedCategories: ['rent', 'upi'],
+    excludedCategories: ['rent', 'upi', 'fuel'],
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -1756,7 +1756,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 20, online: 20, groceries: 20 },
     defaultRate: 100,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1771,7 +1771,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['insurance', 'utilities'],
+    excludedCategories: ['insurance', 'utilities', 'fuel'],
     milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
@@ -1787,7 +1787,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1800,7 +1800,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1814,7 +1814,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 50,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
   {
@@ -1826,7 +1826,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 50,
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1842,7 +1842,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 18, dining: 18, international: 18 },
     defaultRate: 25,
     pointConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
     lastVerified: '2026-04-30',
   },
@@ -1857,7 +1857,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 20 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1872,7 +1872,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1888,7 +1888,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 1 },
     defaultRate: 0.5,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance'],
+    excludedCategories: ['rent', 'insurance', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1901,7 +1901,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 2 },
     defaultRate: 1,
-    excludedCategories: ['rent'],
+    excludedCategories: ['rent', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1915,7 +1915,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 4, entertainment: 4 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -1957,7 +1957,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 7, online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2001,7 +2001,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { groceries: 10, dining: 10, departmental_stores: 10 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2029,7 +2029,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 75, utilities: 75, telecom: 75 },
     defaultRate: 150,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2043,7 +2043,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 2 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2058,7 +2058,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2072,7 +2072,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { international: 50 },
     defaultRate: 100,
     pointConversion: 0.40,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2100,7 +2100,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 10 },
     defaultRate: 50,
     pointConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2114,7 +2114,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2.5, utilities: 2.5, telecom: 2.5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2128,7 +2128,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 2,
     cashbackCap: 2000,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 
@@ -2142,7 +2142,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 50 },
     defaultRate: 100,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
 ];
