@@ -536,6 +536,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
     id: 'axis-privilege',
     name: 'Axis Privilege',
@@ -545,10 +546,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, travel: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // Axis Select: 10 EDGE pts/₹200 base; 1 pt = ₹0.30 statement value (Axis EDGE catalog).
   {
     id: 'axis-select',
     name: 'Axis Select',
@@ -558,9 +559,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 150,
     pointConversion: 0.30,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
   // 1 RP = ₹1 (Signature tier). Excluded: fuel, wallet, EMI. Annual fee ₹0 (LTF).
