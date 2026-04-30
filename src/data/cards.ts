@@ -150,7 +150,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Regalia: 4 RP per ₹150 = 1 RP per ₹37.5. 20 RP on partner outlets.
+  // HDFC Regalia: 4 RP per ₹150. ChatGPT: pointConversion 0.30→0.20 per Nov-2025 cashback redemption update.
+  // Multi-tier annual milestones (₹5L → 10k RP, ₹8L → 15k RP).
   {
     id: 'hdfc-regalia',
     name: 'HDFC Regalia',
@@ -159,13 +160,16 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 37.5,
-    pointConversion: 0.30,
+    pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'upi', 'fuel'], // ChatGPT: insurance is capped, not blanket-excluded
+    milestones: [
+      { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+      { spendRequired: 800000, benefit: 15000, period: 'yearly' },
+    ],
+    lastVerified: '2026-04-30',
   },
-  // HDFC Regalia Gold: 4 RP per ₹150 = 1 RP per ₹37.5.
+  // HDFC Regalia Gold: 4 RP per ₹150. pointConversion 0.30→0.20 per HDFC Nov-2025 update.
   {
     id: 'hdfc-regalia-gold',
     name: 'HDFC Regalia Gold',
@@ -174,10 +178,10 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 37.5,
-    pointConversion: 0.30,
+    pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
+    lastVerified: '2026-04-30',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
