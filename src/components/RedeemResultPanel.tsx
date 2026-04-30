@@ -1,8 +1,27 @@
 import { useState } from 'react';
-import { RedemptionOption } from '@/data/redemptions';
-import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle } from 'lucide-react';
+import { RedemptionOption, ValueType } from '@/data/redemptions';
+import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ExternalLink, ShieldCheck, Clock, HelpCircle, Ban } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
+  verified:           { label: 'Verified by issuer',         cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
+  estimated:          { label: 'Estimated best-use value',   cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: AlertTriangle },
+  partial:            { label: 'Partially verified',         cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: Clock },
+  needs_verification: { label: 'Needs verification',         cls: 'bg-secondary text-muted-foreground border-border',  Icon: HelpCircle },
+  unavailable:        { label: 'Paused / unavailable',       cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
+};
+
+const ValueTypeBadge = ({ type }: { type: ValueType }) => {
+  const b = valueTypeBadge[type];
+  const I = b.Icon;
+  return (
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium ${b.cls}`}>
+      <I className="w-3 h-3" />
+      {b.label}
+    </span>
+  );
+};
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   gift: Gift,
@@ -44,9 +63,10 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight">
               {bestOption.method}
             </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              ₹{bestValuePerPoint}/point
-            </p>
+            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+              <p className="text-sm text-muted-foreground">₹{bestValuePerPoint}/point</p>
+              <ValueTypeBadge type={bestOption.valueType} />
+            </div>
           </div>
           <div className="text-right flex-shrink-0">
             <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
@@ -160,8 +180,14 @@ const RedemptionOptionCard = ({
           <div className="flex items-center gap-1.5">
             <IconComp className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
             <p className="font-medium text-sm text-foreground truncate">{option.method}</p>
+            {(option.valueType === 'estimated' || option.valueType === 'partial' || option.valueType === 'needs_verification') && (
+              <AlertTriangle className="w-3 h-3 text-amber-500 flex-shrink-0" aria-label="Not a fixed verified value" />
+            )}
           </div>
-          <p className="text-[11px] text-muted-foreground">₹{option.valuePerPoint}/pt</p>
+          <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+            <p className="text-[11px] text-muted-foreground">₹{option.valuePerPoint}/pt</p>
+            <ValueTypeBadge type={option.valueType} />
+          </div>
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           <div>
@@ -189,14 +215,59 @@ const RedemptionOptionCard = ({
           >
             <div className="px-4 pb-4 space-y-2.5 border-t border-border pt-3">
               <p className="text-xs text-muted-foreground leading-relaxed">{option.description}</p>
-              {option.warning && (
-                <div className="rounded-xl p-3 border border-loss/20 bg-loss/5">
-                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-loss">
+
+              {/* Verified vs estimated value summary */}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+                {option.officialVpp !== null && (
+                  <span className="text-emerald">
+                    Bank-confirmed: <span className="font-mono font-semibold">₹{option.officialVpp}</span>/pt
+                  </span>
+                )}
+                {option.estimatedVpp !== null && option.estimatedVpp !== option.officialVpp && (
+                  <span className="text-amber-600 dark:text-amber-400">
+                    Best-use estimate: <span className="font-mono font-semibold">₹{option.estimatedVpp}</span>/pt
+                  </span>
+                )}
+                <span className="text-muted-foreground">
+                  Confidence: <span className="font-medium text-foreground/80 capitalize">{option.confidence}</span>
+                </span>
+              </div>
+
+              {option.conditions && option.conditions.length > 0 && (
+                <div className="bg-secondary/20 rounded-xl p-3.5">
+                  <p className="section-label mb-2">Conditions</p>
+                  <ul className="space-y-1.5">
+                    {option.conditions.map((c, ci) => (
+                      <li key={ci} className="text-[11px] leading-relaxed text-foreground/80 flex items-start gap-2">
+                        <span className="w-1 h-1 rounded-full bg-muted-foreground mt-1.5 flex-shrink-0" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {option.warningNote && (
+                <div className="rounded-xl p-3 border border-amber-500/30 bg-amber-500/5">
+                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
                     <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                    <span>{option.warning}</span>
+                    <span>{option.warningNote}</span>
                   </p>
                 </div>
               )}
+
+              {option.sourceUrl && (
+                <a
+                  href={option.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  Source: {option.sourceLabel || 'Official page'}
+                </a>
+              )}
+
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
                   <p className="section-label mb-2">How to redeem</p>
