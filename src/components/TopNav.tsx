@@ -9,7 +9,7 @@ const TopNav = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-      <div className="max-w-2xl mx-auto px-4 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <div className="w-full px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-lg text-foreground tracking-tight shrink-0">
           <img
             src={logo}
