@@ -283,6 +283,10 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-04-30',
   },
