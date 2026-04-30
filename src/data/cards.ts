@@ -343,7 +343,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    welcomeBonus: { description: '12,500 reward points worth up to ₹12,500 on travel redemption', value: 12500 },
+    feeWaiver: { spendRequired: 1500000, description: 'Spend ₹15L in a year to waive the ₹12,000 renewal fee' },
+    lastVerified: '2026-04-30',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
