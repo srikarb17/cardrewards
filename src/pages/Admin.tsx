@@ -218,6 +218,21 @@ export default function Admin() {
         </div>
       </div>
 
+      <Card className="mb-6 border-dashed">
+        <CardHeader>
+          <CardTitle className="text-lg">Override Test</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <p className="text-sm text-muted-foreground">
+            Temporary tool to verify overrides flow into the live calculator. Forces HDFC Swiggy online cashback to 1% (seed is 5%).
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" onClick={createTestOverride}>Create Test Override for HDFC Swiggy</Button>
+            <Button size="sm" variant="outline" onClick={removeTestOverride}>Remove Test Override</Button>
+          </div>
+        </CardContent>
+      </Card>
+
       <Tabs defaultValue="pending">
         <TabsList>
           <TabsTrigger value="pending">Pending ({reports.length})</TabsTrigger>
