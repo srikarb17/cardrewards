@@ -1873,6 +1873,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
+  // HSBC TravelOne — ChatGPT: accelerated 4 RP/₹100 capped at 50,000 RP/mo + annual 10k RP @ ₹12L.
   {
     id: 'hsbc-travelone',
     name: 'HSBC TravelOne',
@@ -1884,7 +1885,14 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'travel', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
+      { category: 'international', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
+    ],
+    milestones: [
+      { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
+    ],
+    lastVerified: '2026-04-30',
   },
   // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
   // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
