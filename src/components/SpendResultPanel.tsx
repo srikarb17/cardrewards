@@ -107,8 +107,30 @@ const SpendResultPanel = ({ result, amount }: Props) => {
     ? ((bestOwned.rewardValue / amount) * 100).toFixed(2)
     : null;
 
+  const allExcluded = allOwned.length > 0 && !bestOwned;
+
   return (
     <div className="space-y-4">
+      {/* All-excluded banner */}
+      {allExcluded && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          className="premium-card-elevated p-5 sm:p-6 border-loss/30"
+        >
+          <div className="flex items-start gap-3">
+            <Ban className="w-5 h-5 text-loss mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="section-label mb-1.5 text-loss">No rewards on this category</p>
+              <p className="text-sm text-foreground leading-relaxed">
+                None of your selected cards earn rewards on this transaction category. You'll earn ₹0 cashback regardless of which card you use.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
       {/* Hero Best Card */}
       {bestOwned && (
         <motion.div
