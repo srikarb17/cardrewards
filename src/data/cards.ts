@@ -160,6 +160,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
+    welcomeBonus: { description: '2,500 bonus reward points on fee payment', value: 1250 },
+    feeWaiver: { spendRequired: 300000, description: 'Spend ₹3L in a year to waive the ₹2,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // HDFC Regalia: 4 RP per ₹150 = 1 RP per ₹37.5. 20 RP on partner outlets.
@@ -175,6 +177,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
+    welcomeBonus: { description: '2,500 bonus reward points (~₹750 value) on fee payment', value: 750 },
+    feeWaiver: { spendRequired: 300000, description: 'Spend ₹3L in a year to waive the ₹2,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // HDFC Regalia Gold: 4 RP per ₹150 = 1 RP per ₹37.5.
@@ -189,6 +193,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,500 bonus reward points (~₹750 value) on fee payment', value: 750 },
+    feeWaiver: { spendRequired: 400000, description: 'Spend ₹4L in a year to waive the ₹2,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
@@ -206,6 +212,8 @@ export const allCards: CreditCard[] = [
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
+    welcomeBonus: { description: '1,000 cashpoints (₹1,000 value) on ₹1,000 spend in 30 days', value: 1000, spendRequired: 1000, windowDays: 30 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹1,000 renewal fee' },
     lastVerified: '2026-04-29',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
@@ -221,6 +229,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government'],
+    welcomeBonus: { description: '₹500 Swiggy Money on activation', value: 500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // Tata Neu HDFC Infinity — Source: tataneu.com/creditcard
@@ -237,6 +247,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    welcomeBonus: { description: '1,499 NeuCoins (₹1,499) on activation', value: 1499 },
+    feeWaiver: { spendRequired: 300000, description: 'Spend ₹3L in a year to waive the ₹1,499 renewal fee' },
     lastVerified: '2026-04-29',
   },
   // Tata Neu HDFC Plus — 7% on Tata Neu app (2% card + 5% NeuPass), 2% at partner Tata brands,
@@ -250,6 +262,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 0.25 },
     defaultRate: 1,
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    welcomeBonus: { description: '499 NeuCoins (₹499) on activation', value: 499 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-29',
   },
   {
@@ -262,6 +276,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 cashpoints (₹500) on ₹1,000 spend in 30 days', value: 500, spendRequired: 1000, windowDays: 30 },
+    feeWaiver: { spendRequired: 50000, description: 'Spend ₹50k in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -274,6 +290,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    welcomeBonus: { description: '250 fuel points (~₹250) on activation', value: 250 },
+    feeWaiver: { spendRequired: 50000, description: 'Spend ₹50k in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -286,6 +304,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 cashpoints (₹500) on ₹1,000 spend in 30 days', value: 500, spendRequired: 1000, windowDays: 30 },
+    feeWaiver: { spendRequired: 50000, description: 'Spend ₹50k in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // HDFC Shoppers Stop: 2 RP per ₹150 on Shoppers Stop, 1 RP per ₹150 elsewhere.
@@ -313,6 +333,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '1 free night award + 10 elite night credits + Silver Elite status', value: 12000 },
+    feeWaiver: { spendRequired: 600000, description: 'Spend ₹6L in a year to waive the ₹3,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -359,6 +381,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹6,500 worth of vouchers on first spend within 90 days', value: 6500, windowDays: 90 },
+    feeWaiver: { spendRequired: 400000, description: 'Spend ₹4L in a year to waive the ₹6,500 renewal fee' },
     lastVerified: '2026-04-30',
   },
   // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
@@ -372,6 +396,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,000 reward points + ₹3,000 vouchers', value: 3500 },
+    feeWaiver: { spendRequired: 350000, description: 'Spend ₹3.5L in a year to waive the ₹3,000 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
@@ -384,6 +410,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Movie ticket up to ₹500 on first spend', value: 500 },
+    feeWaiver: { spendRequired: 150000, description: 'Spend ₹1.5L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -409,6 +437,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'MMT vouchers worth ₹1,500 + 1,500 myCash on activation', value: 3000 },
     lastVerified: '2026-04-01',
   },
   {
@@ -449,6 +478,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Times Prime annual membership + Tata CLiQ Luxe voucher (~₹15k value)', value: 15000 },
+    feeWaiver: { spendRequired: 2500000, description: 'Spend ₹25L in a year to waive the ₹20,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -499,6 +530,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel'],
+    welcomeBonus: { description: '50,000 EDGE Reward points on fee payment (~₹50,000 travel value)', value: 50000 },
+    feeWaiver: { spendRequired: 3500000, description: 'Spend ₹35L in a year to waive the ₹50,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // Axis Ace (Official: axisbank.com)
@@ -516,6 +549,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 500,
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    welcomeBonus: { description: '₹500 cashback on first 3 transactions of ₹100 in 45 days', value: 500, spendRequired: 300, windowDays: 45 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
@@ -531,6 +566,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel'],
+    welcomeBonus: { description: '₹600 Flipkart voucher + ₹100 Swiggy/Uber/PVR vouchers on first txn', value: 700 },
+    feeWaiver: { spendRequired: 350000, description: 'Spend ₹3.5L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -543,6 +580,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'SonyLIV Premium subscription (12 months) on activation', value: 999 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -568,6 +607,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Premium Economy ticket voucher + 1,000 CV points on activation', value: 5000 },
+    feeWaiver: { spendRequired: 150000, description: 'Spend ₹1.5L in a year to waive the ₹1,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
@@ -581,6 +622,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '12,500 EDGE points (~₹2,500 value) on ₹15k spend in 60 days', value: 2500, spendRequired: 15000, windowDays: 60 },
+    feeWaiver: { spendRequired: 250000, description: 'Spend ₹2.5L in a year to waive the ₹1,500 renewal fee' },
     lastVerified: '2026-04-30',
   },
   // Axis Select: 10 EDGE pts/₹200 base; 1 pt = ₹0.30 statement value (Axis EDGE catalog).
@@ -594,6 +637,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.30,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '5,000 EDGE Reward points (₹1,500 value) on activation', value: 1500 },
+    feeWaiver: { spendRequired: 600000, description: 'Spend ₹6L in a year to waive the ₹3,000 renewal fee' },
     lastVerified: '2026-04-30',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
@@ -622,6 +667,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 cashback on first transaction within 30 days', value: 500, windowDays: 30 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -663,6 +710,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 4000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
+    welcomeBonus: { description: '₹500 cashback on first transaction (within 60 days)', value: 500, windowDays: 60 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
@@ -692,6 +741,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹3,000 e-gift voucher (Yatra/Pantaloons/Aditya Birla)', value: 3000 },
+    feeWaiver: { spendRequired: 300000, description: 'Spend ₹3L in a year to waive the ₹2,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -704,6 +755,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 Amazon voucher on activation', value: 500 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -716,6 +769,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,000 reward points (₹500 value) on ₹2,000 spend in 60 days', value: 500, spendRequired: 2000, windowDays: 60 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -728,6 +783,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    welcomeBonus: { description: '2,000 bonus reward points (~₹500 fuel value) on activation', value: 500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -741,6 +798,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Yatra travel vouchers worth ₹8,250 on activation', value: 8250 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -753,6 +812,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Noise smartwatch (~₹5,000 value) + 3-month Netmeds subscription on activation', value: 5000 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹1,499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -767,6 +828,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 1000000, benefit: 10000, period: 'yearly' },
+    welcomeBonus: { description: 'Bose headphones / Tumi luggage / equivalent (~₹15,000 value)', value: 15000 },
     lastVerified: '2026-04-01',
   },
   {
@@ -780,6 +842,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.80,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '5,000 travel credits (~₹5,000) on fee payment', value: 5000 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -795,6 +859,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '10,000 MR points on ₹15k spend in 90 days + ₹7,700 travel vouchers on milestones', value: 15700, spendRequired: 15000, windowDays: 90 },
+    feeWaiver: { spendRequired: 400000, description: 'Spend ₹4L in a year to waive the ₹5,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -808,6 +874,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '4,000 MR points on first txn + 1,000 MR on online txn within 90 days', value: 1500, spendRequired: 1000, windowDays: 90 },
+    feeWaiver: { spendRequired: 90000, description: 'Spend ₹90k in a year to waive the ₹4,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -821,6 +889,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '4,000 MR points on first txn + ₹3,000 statement credit on ₹40k spend in 90 days', value: 4500, spendRequired: 40000, windowDays: 90 },
+    feeWaiver: { spendRequired: 150000, description: 'Spend ₹1.5L in a year to waive the ₹4,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -833,6 +903,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    welcomeBonus: { description: '500 MR points (₹125) + ₹500 Flipkart voucher on ₹10k spend in 90 days', value: 625, spendRequired: 10000, windowDays: 90 },
+    feeWaiver: { spendRequired: 90000, description: 'Spend ₹90k in a year to waive the ₹495 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -846,6 +918,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 2.00,
     excludedCategories: ['rent', 'insurance', 'fuel'],
+    welcomeBonus: { description: '1,00,000 MR points (~₹40,000 travel value) + Taj Epicure membership', value: 80000, spendRequired: 50000, windowDays: 60 },
     lastVerified: '2026-04-01',
   },
   {
@@ -859,6 +932,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '11,000 MR points + Taj/Marriott voucher on activation', value: 12000 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹10,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -876,6 +951,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
+    welcomeBonus: { description: '₹500 voucher on first txn within 30 days', value: 500, windowDays: 30 },
     lastVerified: '2026-04-01',
   },
   // Classic: 1 RP per ₹200
@@ -889,6 +965,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 voucher on first txn within 30 days', value: 500, windowDays: 30 },
     lastVerified: '2026-04-01',
   },
   // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
@@ -908,6 +985,7 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
     // 10X on incremental above ₹20k → extra 7X over 3X base
     // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
+    welcomeBonus: { description: '5x rewards on online + welcome vouchers worth ₹500 on first txn', value: 500 },
     lastVerified: '2026-04-01',
   },
   // IDFC First Millennia: ~1.25% reward rate
@@ -921,6 +999,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 voucher on first txn within 30 days', value: 500, windowDays: 30 },
     lastVerified: '2026-04-01',
   },
 
@@ -939,6 +1018,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 0.5,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance'],
+    welcomeBonus: { description: '₹250 cashback + 5% fuel/grocery on activation', value: 250 },
+    feeWaiver: { spendRequired: 150000, description: 'Spend ₹1.5L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-30',
   },
 
@@ -953,6 +1034,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Customisable benefit pack worth ₹999 on activation', value: 999 },
     lastVerified: '2026-04-01',
   },
   {
@@ -965,6 +1047,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 3000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '5,000 reward points (~₹1,000 value) on first spend in 60 days', value: 1000, windowDays: 60 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹2,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -977,6 +1061,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 cashback on ₹1,000 spend in 30 days', value: 500, spendRequired: 1000, windowDays: 30 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹199 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -989,6 +1075,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '1% cashback on all spends + ₹500 welcome voucher', value: 500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1034,6 +1122,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 reward points (~₹500) on first spend within 30 days', value: 500, windowDays: 30 },
+    feeWaiver: { spendRequired: 75000, description: 'Spend ₹75k in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // Kotak Royale Signature: 4 RP/₹150; 1 RP = ₹0.25 (Kotak rewards catalog).
@@ -1047,6 +1137,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,500 reward points (~₹500 value) on activation', value: 500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹999 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
@@ -1060,6 +1152,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.60,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Annual fee waived for Privy League customers + 10,000 RP on activation', value: 2000 },
     lastVerified: '2026-04-01',
   },
   {
@@ -1072,6 +1165,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '5,000 reward points + ₹750 voucher on activation', value: 1750 },
+    feeWaiver: { spendRequired: 150000, description: 'Spend ₹1.5L in a year to waive the ₹1,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1098,6 +1193,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'fuel'],
+    welcomeBonus: { description: 'No welcome bonus — lifetime free metal card', value: 0 },
     lastVerified: '2026-04-01',
   },
 
@@ -1116,6 +1212,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.70,
     travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Vouchers worth ₹3,000 (Cleartrip + others) on activation', value: 3000 },
     lastVerified: '2026-04-01',
   },
   {
@@ -1130,6 +1227,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 1600000, benefit: 10000, period: 'yearly' },
+    welcomeBonus: { description: '15,000 reward points (~₹2,250) on ₹15k spend in 30 days', value: 2250, spendRequired: 15000, windowDays: 30 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹12,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1142,6 +1241,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi'],
+    welcomeBonus: { description: 'No welcome bonus', value: 0 },
     lastVerified: '2026-04-01',
   },
   {
@@ -1166,6 +1266,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Tata CLiQ vouchers worth ₹2,500 + lounge access', value: 2500 },
     lastVerified: '2026-04-01',
   },
   {
@@ -1192,6 +1293,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,000 reward points (~₹400 value) on first txn in 30 days', value: 400, windowDays: 30 },
+    feeWaiver: { spendRequired: 75000, description: 'Spend ₹75k in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1205,6 +1308,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.60,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '3,000 travel points (~₹750) on first txn within 30 days', value: 750, windowDays: 30 },
+    feeWaiver: { spendRequired: 250000, description: 'Spend ₹2.5L in a year to waive the ₹3,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1242,6 +1347,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 125,
     pointConversion: 0.30,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '8,000 reward points (~₹2,000) on activation', value: 2000 },
+    feeWaiver: { spendRequired: 500000, description: 'Spend ₹5L in a year to waive the ₹5,000 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
@@ -1280,6 +1387,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '15,000 reward points (~₹3,750) + Taj Epicure membership on activation', value: 3750 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹2,500 renewal fee' },
     lastVerified: '2026-04-30',
   },
   // Yes Premia: 6 RP/₹100 base; 1 RP = ₹0.35 (Yes Rewardz). Flat value.
@@ -1293,6 +1402,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.35,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '12,000 reward points (~₹3,000) on ₹12k spend in 60 days', value: 3000, spendRequired: 12000, windowDays: 60 },
+    feeWaiver: { spendRequired: 300000, description: 'Spend ₹3L in a year to waive the ₹999 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
@@ -1305,6 +1416,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '10,000 reward points + ₹1,000 voucher on activation', value: 3500 },
+    feeWaiver: { spendRequired: 500000, description: 'Spend ₹5L in a year to waive the ₹2,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1319,6 +1432,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 2000000, benefit: 10000, period: 'yearly' },
+    welcomeBonus: { description: '15,000 reward points + Taj voucher (~₹5,000 value) on activation', value: 5000 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹9,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1345,6 +1460,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 reward points + ₹500 voucher on first txn within 60 days', value: 1000, windowDays: 60 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹1,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
@@ -1358,6 +1475,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 reward points + ₹1,000 Croma voucher on activation', value: 1500 },
+    feeWaiver: { spendRequired: 400000, description: 'Spend ₹4L in a year to waive the ₹2,499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // BoB Cashback: 5% online (min 4 txns), 1% offline. ₹1500/month cap.
@@ -1413,6 +1532,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 3.3,
     cashbackCap: 10000,
     excludedCategories: ['rent', 'upi', 'fuel'],
+    welcomeBonus: { description: '5x rewards (~₹5,000 value) + Priority Pass membership on activation', value: 5000 },
+    feeWaiver: { spendRequired: 600000, description: 'Spend ₹6L in a year to waive the ₹5,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   // SC Smart: 2% online, earns on insurance & wallets (rare). ₹1000/month cap on 2%.
@@ -1426,6 +1547,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel'],
+    welcomeBonus: { description: '2% cashback on online + ₹2,000 Amazon voucher on ₹6k spend in 60 days', value: 2000, spendRequired: 6000, windowDays: 60 },
+    feeWaiver: { spendRequired: 120000, description: 'Spend ₹1.2L in a year to waive the ₹499 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1497,6 +1620,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 Amazon voucher on activation', value: 500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹750 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1590,6 +1715,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'fuel'],
+    welcomeBonus: { description: 'Sign-up cashback ₹100 on activation', value: 100 },
     lastVerified: '2026-04-01',
   },
 
@@ -1604,6 +1730,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Zero forex markup — no welcome bonus', value: 0 },
     lastVerified: '2026-04-01',
   },
 
@@ -1633,6 +1760,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'fuel'],
+    welcomeBonus: { description: '1% Jewels on every spend, no welcome bonus', value: 0 },
     lastVerified: '2026-04-01',
   },
 
@@ -1647,6 +1775,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 cashback on first txn within 30 days', value: 500, windowDays: 30 },
+    feeWaiver: { spendRequired: 50000, description: 'Spend ₹50k in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -1679,6 +1809,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
+    welcomeBonus: { description: '10% Scapia coins on travel bookings + ₹1,000 travel credit on activation', value: 1000 },
     lastVerified: '2026-04-01',
   },
 
@@ -1694,6 +1825,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '10% cashback (capped ₹1,000) on first 30 days + ₹500 voucher', value: 1500, windowDays: 30 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹999 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -1762,6 +1895,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '5,000 6E Rewards (₹5,000 IndiGo flight value) on activation', value: 5000 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹1,499 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -1776,6 +1911,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '1,500 6E Rewards + IndiGo voucher (₹1,500) on activation', value: 3000 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹1,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1790,6 +1927,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.0,
     excludedCategories: ['rent', 'upi', 'fuel'],
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+    welcomeBonus: { description: '10,000 reward points (₹10,000 travel value) on fee payment', value: 10000 },
+    feeWaiver: { spendRequired: 1500000, description: 'Spend ₹15L in a year to waive the ₹10,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1802,6 +1941,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹500 Swiggy Money + 1 Swiggy One membership on activation', value: 1499 },
+    feeWaiver: { spendRequired: 250000, description: 'Spend ₹2.5L in a year to waive the ₹1,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -1818,6 +1959,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['insurance', 'utilities', 'fuel'],
     milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
+    welcomeBonus: { description: '10,000 reward points (~₹2,500 travel value) on activation', value: 2500 },
+    feeWaiver: { spendRequired: 500000, description: 'Spend ₹5L in a year to waive the ₹5,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -1833,6 +1976,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '3,000 reward points (~₹750 travel value) on first spend within 30 days', value: 750, windowDays: 30 },
+    feeWaiver: { spendRequired: 400000, description: 'Spend ₹4L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1846,6 +1991,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '₹12,000 Taj voucher + Priority Pass on activation', value: 12000 },
     lastVerified: '2026-04-01',
   },
 
@@ -1860,6 +2006,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '1,000 EDGE points + health benefits on activation', value: 1000 },
+    feeWaiver: { spendRequired: 50000, description: 'Spend ₹50k in a year to waive the ₹749 renewal fee' },
     lastVerified: '2026-04-01',
   },
   {
@@ -1903,6 +2051,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '350 bonus points + 1 free railway lounge access on activation', value: 350 },
     lastVerified: '2026-04-01',
   },
 
@@ -1918,6 +2067,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2 free flight tickets (Domestic) + 25,000 RP on activation', value: 25000 },
     lastVerified: '2026-04-01',
   },
 
@@ -1975,6 +2125,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '500 cashpoints (₹500) on customisation + ₹500 voucher', value: 1000 },
+    feeWaiver: { spendRequired: 100000, description: 'Spend ₹1L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -2017,6 +2169,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 5000,
     excludedCategories: ['rent', 'fuel'],
+    welcomeBonus: { description: '₹2,000 Flipkart voucher on activation', value: 2000 },
+    feeWaiver: { spendRequired: 350000, description: 'Spend ₹3.5L in a year to waive the ₹3,500 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -2033,6 +2187,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
+    welcomeBonus: { description: '12,500 reward points (~₹12,500 travel value) + EazyDiner Prime + Lufthansa Lounge access', value: 12500 },
+    feeWaiver: { spendRequired: 2500000, description: 'Spend ₹25L in a year to waive the ₹12,499 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -2089,6 +2245,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: 'Zomato Gold membership (3 months) + ₹500 cashback on activation', value: 1500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹500 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -2104,6 +2262,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '2,500 White Pass points (~₹5,000 travel value) on activation', value: 5000 },
+    feeWaiver: { spendRequired: 1500000, description: 'Spend ₹15L in a year to waive the ₹3,000 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
@@ -2146,6 +2306,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    welcomeBonus: { description: '1,500 reward points + IRCTC voucher on activation', value: 1500 },
+    feeWaiver: { spendRequired: 200000, description: 'Spend ₹2L in a year to waive the ₹1,499 renewal fee' },
     lastVerified: '2026-04-01',
   },
 
