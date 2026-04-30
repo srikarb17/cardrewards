@@ -197,19 +197,21 @@ export const allCards: CreditCard[] = [
   },
   // Tata Neu HDFC Infinity — Source: tataneu.com/creditcard
   // 1 NeuCoin = ₹1. 10% on Tata Neu app (5% card + 5% NeuPass), 5% at partner Tata brands,
-  // 1.5% on other spends. UPI: 1.5% on Tata Neu UPI (RuPay), 0.5% on other UPI.
-  // Note: 5% grocery/online only applies at Tata brands (BigBasket, Croma, etc.), NOT all merchants.
-  // Using defaultRate 1.5% as conservative estimate for general online/grocery spends.
+  // HDFC Tata Neu Infinity — Verified 2026-04-30 via live MITC fetch.
+  // 5% NeuCoins on Tata partner brands (BigBasket, Croma, 1mg, Air India, etc.) + Tata Neu app
+  // 1.5% on other Non-UPI spends. UPI: 0.5% base + 1% extra on Tata Neu UPI ID (capped 500 NC/mo total).
+  // 1 NeuCoin = ₹1. Excluded: Fuel, Wallet, Rental, Government, Online Skill-Based Gaming.
+  // Capped categories: Grocery/Utilities/Telecom/Insurance @ 2000 NC/month each.
   {
     id: 'hdfc-tata-neu-infinity',
     name: 'HDFC Tata Neu Infinity',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1499,
-    categoryRates: { upi: 0.5 },
+    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-29',
+    excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    lastVerified: '2026-04-30',
   },
   // Tata Neu HDFC Plus — 7% on Tata Neu app (2% card + 5% NeuPass), 2% at partner Tata brands,
   // 1% on other spends. UPI: 1% on Tata Neu UPI (RuPay), 0.25% on other UPI.
@@ -260,18 +262,18 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Shoppers Stop: 2 RP per ₹150 on Shoppers Stop, 1 RP per ₹150 elsewhere.
+  // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
+  // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
   {
     id: 'hdfc-shoppers-stop',
     name: 'HDFC Shoppers Stop',
     issuer: 'HDFC',
-    type: 'rewards',
+    type: 'cashback',
     annualFee: 500,
-    categoryRates: { fashion: 75, departmental_stores: 75 },
-    defaultRate: 150,
-    pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { fashion: 3, online: 3 }, // 3% at Shoppers Stop
+    defaultRate: 1, // 1% on non-Shoppers Stop spends
+    excludedCategories: ['rent', 'fuel'],
+    lastVerified: '2026-04-30',
   },
   // HDFC Marriott Bonvoy: 4 RP per ₹150. Transfer to Marriott Bonvoy.
   {
@@ -485,19 +487,19 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
-  // 4% on Swiggy, Uber, PVR (uncapped), 1.5% on all other spends (uncapped)
-  // Excluded: fuel, rent, wallet loads, EMI
+  // Axis Flipkart — Verified 2026-04-30 via live Axis page Value Chart.
+  // 7.5% Myntra (cap ₹4k/qtr), 5% Flipkart & Cleartrip (cap ₹4k/qtr each), 4% Preferred (Swiggy/Uber/PVR uncapped),
+  // 1% all other eligible (uncapped). Fuel: NO cashback. Rent: 1% fee, no cashback.
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
-    defaultRate: 1.5,
+    categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
+    defaultRate: 1, // ChatGPT correction confirmed via live fetch: base is 1%, not 1.5%
     excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'axis-myzone',
@@ -875,18 +877,20 @@ export const allCards: CreditCard[] = [
     // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
     lastVerified: '2026-04-01',
   },
-  // IDFC First Millennia: ~1.25% reward rate
+  // IDFC First Millennia — Verified 2026-04-30 via live IDFC page fetch.
+  // 3X = 3 RP/₹150 base (effective 0.5%); 10X on incremental spends >₹20k/cycle and birthday;
+  // 1X on utilities & insurance. LTF (no annual fee). 1 RP = ₹0.25.
   {
     id: 'idfc-millennia',
     name: 'IDFC First Millennia',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
-    defaultRate: 200,
+    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
+    defaultRate: 50, // 3 RP/₹150 = ₹50/pt
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'fuel'], // rent earns RP but with 1% fee
+    lastVerified: '2026-04-30',
   },
 
   // IDFC First Power+ (HPCL co-branded): 30 RP per ₹150 (5%) on HPCL fuel, capped ₹12,000 spend/cycle.
