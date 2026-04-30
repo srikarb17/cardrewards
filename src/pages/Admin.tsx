@@ -160,6 +160,37 @@ export default function Admin() {
     await loadAll();
   }
 
+  async function createTestOverride() {
+    const seed = allCards.find((c) => c.id === "hdfc-swiggy");
+    if (!seed) { toast({ title: "Seed card missing", variant: "destructive" }); return; }
+    const payload = {
+      card_id: "hdfc-swiggy",
+      category_rates: { ...seed.categoryRates, online: 1 },
+      default_rate: seed.defaultRate,
+      cashback_cap: seed.cashbackCap ?? null,
+      point_conversion: seed.pointConversion ?? null,
+      travel_conversion: seed.travelConversion ?? null,
+      excluded_categories: seed.excludedCategories ?? null,
+      milestone: (seed.milestone ?? null) as never,
+      annual_fee: seed.annualFee,
+      warning_note: "TEST OVERRIDE ACTIVE — remove after testing",
+      last_verified: new Date().toISOString().slice(0, 10),
+      updated_at: new Date().toISOString(),
+    };
+    const { error } = await supabase.from("card_overrides").upsert([payload], { onConflict: "card_id" });
+    if (error) { toast({ title: "Failed", description: error.message, variant: "destructive" }); return; }
+    invalidateCardCache();
+    toast({ title: "Test override saved", description: "Go to calculator and test ₹10,000 online spend." });
+  }
+
+  async function removeTestOverride() {
+    const { error } = await supabase.from("card_overrides").delete().eq("card_id", "hdfc-swiggy");
+    if (error) { toast({ title: "Failed", description: error.message, variant: "destructive" }); return; }
+    invalidateCardCache();
+    toast({ title: "Test override removed", description: "HDFC Swiggy restored to seed values." });
+  }
+
+
   if (!authChecked) return <div className="p-12 text-center"><Loader2 className="animate-spin inline" /></div>;
   if (!isAdmin) return (
     <div className="min-h-screen flex items-center justify-center p-8 text-center">
