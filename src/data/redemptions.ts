@@ -266,31 +266,31 @@ const genericRewardOptions: RedemptionOption[] = [
     steps: ['Bank website/app → Cards → Rewards → Catalog', 'Browse products and redeem'] },
 ];
 
+// YES Bank — public sources only support up to ₹0.25/point. Capped accordingly across tiers.
 const yesPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book travel via Yes Bank portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true,
-    steps: ['Log in to Yes Bank Net Banking → Cards → Rewards', 'Select "Travel" and search flights/hotels', 'Pay with reward points (₹1/pt)'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand, denomination, and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.30, icon: 'credit-card',
-    steps: ['Yes Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
+  { method: 'Travel / Gift Vouchers', description: 'Redeem points for travel bookings or brand vouchers via the YES Bank rewards portal at ₹0.25/point.', valuePerPoint: 0.25, icon: 'plane', isBest: true,
+    warning: 'Public YES Bank source supports only up to ₹0.25/point. Higher rates (₹1, ₹0.50, ₹0.30/pt) are not verified.',
+    steps: ['Log in to YES Bank Net Banking → Cards → Rewards', 'Choose Travel or Gift Cards', 'Redeem points at ₹0.25/pt'] },
+  { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
+    steps: ['YES Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
 const yesMidOptions: RedemptionOption[] = [
-  { method: 'Travel Portal', description: 'Yes Bank travel redemption.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
-    steps: ['Yes Bank → Rewards → Travel', 'Search and book travel with points'] },
-  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.25, icon: 'gift',
-    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
+  { method: 'Travel / Gift Vouchers', description: 'Travel bookings or brand vouchers via YES Bank rewards portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
+    warning: 'Public YES Bank source supports only up to ₹0.25/point.',
+    steps: ['YES Bank → Rewards → Travel / Gift Cards', 'Redeem at ₹0.25/pt'] },
   { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Yes Bank → Rewards → Statement Credit', 'Confirm redemption'] },
+    steps: ['YES Bank → Rewards → Statement Credit', 'Confirm redemption'] },
 ];
 
 const yesBasicOptions: RedemptionOption[] = [
   { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
-    steps: ['Yes Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
+    warning: 'Public YES Bank source supports only up to ₹0.25/point.',
+    steps: ['YES Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
   { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
-    steps: ['Yes Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
+    steps: ['YES Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
   { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping',
-    steps: ['Yes Bank → Rewards → Catalog → Browse and redeem'] },
+    steps: ['YES Bank → Rewards → Catalog → Browse and redeem'] },
 ];
 
 const rblOptions: RedemptionOption[] = [
