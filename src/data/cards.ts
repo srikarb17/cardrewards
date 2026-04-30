@@ -781,25 +781,34 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'travel',
     annualFee: 3500,
-    categoryRates: { travel: 50, international: 50, dining: 75 },
-    defaultRate: 100,
+    // ChatGPT: defaultRate 100→50 (1 MR/₹50). Multi-tier annual milestones.
+    categoryRates: { travel: 50, international: 50, dining: 50 },
+    defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    milestones: [
+      { spendRequired: 190000, benefit: 7500, period: 'yearly' },
+      { spendRequired: 400000, benefit: 10000, period: 'yearly' },
+      { spendRequired: 700000, benefit: 0, period: 'yearly', note: 'Taj voucher' },
+    ],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-mrcc',
     name: 'Amex MRCC (Membership Rewards)',
     issuer: 'Amex',
     type: 'rewards',
-    annualFee: 1000,
-    categoryRates: { online: 50, dining: 50 },
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    annualFee: 4500,
+    categoryRates: {},
+    defaultRate: 50,
     pointConversion: 0.30,
-    travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    // Note: Monthly milestone bonus of 1,000 MR points on ₹20K spend (4 txns) — modeled via milestone field in future iteration
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    // Monthly transaction milestones: 1k MR for 4×₹1,500 txns, +1k MR for ₹20k spend.
+    milestones: [
+      { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '4 × ₹1,500 txns' },
+      { spendRequired: 20000, benefit: 1000, period: 'monthly' },
+    ],
     lastVerified: '2026-04-30',
   },
   {
@@ -809,10 +818,13 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 1000,
     categoryRates: { dining: 50, travel: 50, online: 50 },
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'], // ChatGPT: fuel/utilities are capped, not blanket-excluded
+    excludedCategories: ['rent', 'insurance', 'upi', 'emi'],
+    milestones: [
+      { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
+    ],
     lastVerified: '2026-04-30',
   },
   {
@@ -821,10 +833,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { online: 25, fuel: 25, groceries: 25 }, // 2X accelerated merchant categories
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    // ChatGPT: 10X/5X applies only to listed merchants with monthly caps — do NOT model
+    // generic fuel/grocery/online accelerators. Keep base only.
+    categoryRates: {},
+    defaultRate: 50,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
     lastVerified: '2026-04-30',
   },
   {
@@ -834,11 +848,14 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 66000,
     categoryRates: {},
-    defaultRate: 50,
+    defaultRate: 40, // ChatGPT: 1 MR/₹40 base for other spends
     pointConversion: 1.00,
     travelConversion: 2.00,
-    excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'utilities', 'emi'], // fuel earns 5 MR/₹100 capped — NOT excluded
+    categoryCaps: [
+      { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
+    ],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-plat-reserve',
@@ -847,11 +864,11 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 10000,
     categoryRates: { travel: 50, international: 50 },
-    defaultRate: 100,
+    defaultRate: 50, // ChatGPT: 1 MR/₹50 base, not ₹100
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
