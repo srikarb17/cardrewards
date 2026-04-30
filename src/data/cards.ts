@@ -339,7 +339,7 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 3000,
     categoryRates: { dining: 100, entertainment: 100 },
-    defaultRate: 150,
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit (Gemini+ChatGPT): 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
@@ -351,10 +351,10 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 500,
     categoryRates: { dining: 100, entertainment: 100 },
-    defaultRate: 200,
-    pointConversion: 0.20,
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
+    pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'icici-platinum',
@@ -363,10 +363,10 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 0,
     categoryRates: {},
-    defaultRate: 200,
-    pointConversion: 0.20,
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
+    pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'icici-makemytrip',
@@ -543,22 +543,22 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 1500,
-    categoryRates: { dining: 100, travel: 100 },
-    defaultRate: 200,
-    pointConversion: 0.20,
+    categoryRates: { dining: 50, travel: 50 }, // 2X accelerated
+    defaultRate: 20, // Verified 2026-04-30 via dual LLM audit: 10 EDGE pts/₹200 base
+    pointConversion: 0.20, // ChatGPT correction: ₹0.20/pt (Gemini's 0.40 was wrong)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
-  // Axis Select: 10 EDGE pts/₹200 base; 1 pt = ₹0.30 statement value (Axis EDGE catalog).
+  // Axis Select: 10 EDGE pts/₹200 base = 1% effective; 1 pt = ₹0.20 (ChatGPT corrected from 0.30).
   {
     id: 'axis-select',
     name: 'Axis Select',
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 3000,
-    categoryRates: { dining: 80, travel: 80 },
-    defaultRate: 150,
-    pointConversion: 0.30,
+    categoryRates: { dining: 10, travel: 10 }, // retail shopping 2X tier
+    defaultRate: 20, // Verified 2026-04-30 via dual LLM audit: 10 EDGE pts/₹200 base
+    pointConversion: 0.20, // ChatGPT correction: ₹0.20/pt
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
   },
@@ -652,11 +652,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: { dining: 100, entertainment: 100, travel: 100 },
-    defaultRate: 100,
+    categoryRates: { dining: 10, entertainment: 10, travel: 10 }, // 10X = 10 RP/₹100
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-simply-click',
@@ -664,11 +664,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 499,
-    categoryRates: { online: 50, entertainment: 50 },
-    defaultRate: 100,
+    categoryRates: { online: 20, entertainment: 10 }, // 5X other online, 10X partner
+    defaultRate: 100, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-simply-save',
@@ -676,11 +676,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 499,
-    categoryRates: { groceries: 50, dining: 50, entertainment: 50 },
-    defaultRate: 100,
+    categoryRates: { groceries: 15, dining: 15, entertainment: 15 }, // 10 RP/₹150 accel
+    defaultRate: 150, // ChatGPT correction: current denominator is ₹150, not ₹100 (1 RP/₹150 base)
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-bpcl',
@@ -767,12 +767,13 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: { online: 100, dining: 100 },
-    defaultRate: 150,
+    categoryRates: { online: 50, dining: 50 },
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    // Note: Monthly milestone bonus of 1,000 MR points on ₹20K spend (4 txns) — modeled via milestone field in future iteration
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-gold',
@@ -780,12 +781,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: { dining: 100, travel: 100, online: 100 },
-    defaultRate: 200,
+    categoryRates: { dining: 50, travel: 50, online: 50 },
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi'], // ChatGPT: fuel/utilities are capped, not blanket-excluded
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-smartearn',
@@ -793,11 +794,11 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { online: 50, fuel: 50, groceries: 50 },
-    defaultRate: 100,
+    categoryRates: { online: 25, fuel: 25, groceries: 25 }, // 2X accelerated merchant categories
+    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-platinum-charge',
@@ -1634,12 +1635,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Federal (Scapia)',
     type: 'travel',
     annualFee: 0,
-    categoryRates: { travel: 50 },
-    defaultRate: 100,
-    pointConversion: 0.20,
+    categoryRates: { travel: 5 }, // 20 coins/₹100 via Scapia App = 4% effective
+    defaultRate: 10, // Verified 2026-04-30 via dual LLM audit: 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
+    pointConversion: 0.20, // 1 coin = ₹0.20 (5 coins = ₹1)
     travelConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── HSBC LIVE+ ──────────────────────
@@ -1772,13 +1773,13 @@ export const allCards: CreditCard[] = [
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: {},
-    defaultRate: 200,
-    pointConversion: 0.50,
+    categoryRates: { utilities: 150, insurance: 150 }, // reduced earn on utilities/insurance
+    defaultRate: 30, // Verified 2026-04-30 via ChatGPT (Gemini was wrong): 5X regular = 5 pts/₹150 → ₹30/pt
+    pointConversion: 0.50, // ₹0.50/pt for hotel/flight via FIRST Rewards Gallery
     travelConversion: 1.00,
-    excludedCategories: ['insurance', 'utilities', 'fuel'],
+    excludedCategories: ['fuel'],
     milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
@@ -1859,11 +1860,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { travel: 20 },
-    defaultRate: 100,
-    pointConversion: 0.25,
+    categoryRates: { travel: 25 }, // accelerated on IRCTC bookings
+    defaultRate: 125, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹125 base
+    pointConversion: 1.00, // ChatGPT correction: 1 IRCTC RP = ₹1 (per SBI FAQ) → 0.8% base, not 0.2%
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── INDUSIND (additional) ──────────────────────
@@ -2003,11 +2004,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 499,
-    categoryRates: { groceries: 10, dining: 10, departmental_stores: 10 },
-    defaultRate: 100,
+    categoryRates: { groceries: 15, dining: 15, departmental_stores: 15 }, // 10 RP/₹150 accel
+    defaultRate: 150, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹150 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // Axis INDIAN OIL: 4% fuel surcharge waiver + RP on fuel/groceries
