@@ -990,6 +990,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // Kotak Royale Signature: 4 RP/₹150; 1 RP = ₹0.25 (Kotak rewards catalog).
   {
     id: 'kotak-royale-signature',
     name: 'Kotak Royale Signature',
@@ -999,9 +1000,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'kotak-privy-league',
