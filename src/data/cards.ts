@@ -581,6 +581,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
+  // Axis Vistara — ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
     id: 'axis-vistara',
     name: 'Axis Vistara',
@@ -592,7 +593,9 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Vistara → Air India migration in progress — pending T&C',
+    lastVerified: '2026-04-30',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
