@@ -29,7 +29,9 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           {excluded ? (
-            <span className="text-[11px] text-muted-foreground italic">Excluded</span>
+            <span className="px-2 py-1 rounded-md bg-loss/10 text-loss text-[10px] font-bold uppercase tracking-wide">
+              ₹0 · Excluded
+            </span>
           ) : (
             <span className={`font-mono font-semibold text-lg tabular-nums ${isBest ? 'text-emerald' : 'text-foreground'}`}>
               ₹{rewardValue.toLocaleString('en-IN')}
@@ -107,8 +109,30 @@ const SpendResultPanel = ({ result, amount }: Props) => {
     ? ((bestOwned.rewardValue / amount) * 100).toFixed(2)
     : null;
 
+  const allExcluded = allOwned.length > 0 && !bestOwned;
+
   return (
     <div className="space-y-4">
+      {/* All-excluded banner */}
+      {allExcluded && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          className="premium-card-elevated p-5 sm:p-6 border-loss/30"
+        >
+          <div className="flex items-start gap-3">
+            <Ban className="w-5 h-5 text-loss mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="section-label mb-1.5 text-loss">No rewards on this category</p>
+              <p className="text-sm text-foreground leading-relaxed">
+                None of your selected cards earn rewards on this transaction category. You'll earn ₹0 cashback regardless of which card you use.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      )}
+
       {/* Hero Best Card */}
       {bestOwned && (
         <motion.div
@@ -161,13 +185,15 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       </div>
 
-      {/* Runner-ups */}
-      {allOwned.length > 1 && (
+      {/* Runner-ups (or full list when all excluded) */}
+      {allOwned.length > (allExcluded ? 0 : 1) && (
         <div>
-          <p className="section-label mb-3 px-1">Also worth considering</p>
+          <p className="section-label mb-3 px-1">
+            {allExcluded ? 'Your cards' : 'Also worth considering'}
+          </p>
           <div className="space-y-2">
-            {allOwned.slice(1).map((r, i) => {
-              const activeRank = i + 2;
+            {(allExcluded ? allOwned : allOwned.slice(1)).map((r, i) => {
+              const activeRank = allExcluded ? 0 : i + 2;
               return (
                 <CardBreakdown
                   key={r.card.id}
