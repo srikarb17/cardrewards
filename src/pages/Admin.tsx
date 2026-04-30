@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { allCards } from "@/data/cards";
-import { invalidateCardCache } from "@/hooks/useCardOverrides";
 import { Loader2, ExternalLink, Check, X, RefreshCw } from "lucide-react";
 
 interface Report {
@@ -33,42 +32,6 @@ interface AuditEntry {
   applied_at: string;
 }
 
-type SupabaseActionError = {
-  code?: string;
-  message?: string;
-  details?: string | null;
-  hint?: string | null;
-};
-
-type ClearOverrideRpcRow = {
-  success: boolean;
-  error_message: string | null;
-};
-
-const OVERRIDE_TABLE = "public.card_overrides";
-const TEST_CARD_ID = "hdfc-swiggy";
-
-function cleanErrorText(value?: string | null) {
-  return value?.replace(/\s*Retrying\.?\s*$/i, "").trim() || "—";
-}
-
-function formatSupabaseError(action: string, error: SupabaseActionError) {
-  return [
-    `${action} failed`,
-    `table: ${OVERRIDE_TABLE}`,
-    `match: card_id = '${TEST_CARD_ID}'`,
-    `code: ${error.code ?? "—"}`,
-    `message: ${cleanErrorText(error.message)}`,
-    `details: ${cleanErrorText(error.details)}`,
-    `hint: ${cleanErrorText(error.hint)}`,
-  ].join(" | ");
-}
-
-function getRpcResult(data: unknown): ClearOverrideRpcRow | null {
-  if (Array.isArray(data)) return (data[0] as ClearOverrideRpcRow | undefined) ?? null;
-  return (data as ClearOverrideRpcRow | null) ?? null;
-}
-
 export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
@@ -77,22 +40,6 @@ export default function Admin() {
   const [reports, setReports] = useState<Report[]>([]);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [scanning, setScanning] = useState(false);
-  const [overrideRow, setOverrideRow] = useState<Record<string, unknown> | null>(null);
-  const [lastAction, setLastAction] = useState<string>("(none)");
-  const [overrideBusy, setOverrideBusy] = useState(false);
-
-  const refreshOverrideRow = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("card_overrides")
-      .select("*")
-      .eq("card_id", "hdfc-swiggy")
-      .maybeSingle();
-    if (error) {
-      setLastAction(`Read failed: ${error.message}`);
-      return;
-    }
-    setOverrideRow(data as Record<string, unknown> | null);
-  }, []);
 
   const loadAll = useCallback(async () => {
     const [r, a] = await Promise.all([
@@ -116,9 +63,8 @@ export default function Admin() {
     setAuthChecked(true);
     if (admin) {
       loadAll();
-      refreshOverrideRow();
     }
-  }, [loadAll, refreshOverrideRow]);
+  }, [loadAll]);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
