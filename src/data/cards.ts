@@ -1334,6 +1334,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CANARA BANK ──────────────────────
+  // Canara Insignia: 4 RP/₹150; 1 RP = ₹0.25. No major airline transfer programme.
   {
     id: 'canara-insignia',
     name: 'Canara Insignia',
@@ -1343,9 +1344,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── STANDARD CHARTERED ──────────────────────
