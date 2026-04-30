@@ -1216,6 +1216,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── YES BANK ──────────────────────
+  // Yes Marquee: 4 RP/₹150 base; 1 RP = ₹0.25 (Yes Rewardz catalog). Flat value.
   {
     id: 'yes-marquee',
     name: 'Yes Marquee',
@@ -1225,10 +1226,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, entertainment: 75 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // Yes Premia: 6 RP/₹100 base; 1 RP = ₹0.35 (Yes Rewardz). Flat value.
   {
     id: 'yes-premia',
     name: 'Yes Premia',
@@ -1238,9 +1239,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 60, dining: 60, online: 75 },
     defaultRate: 100,
     pointConversion: 0.35,
-    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'yes-first-preferred',
