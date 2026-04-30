@@ -71,8 +71,19 @@ export const categoryLabels: Record<Category, string> = {
 
 // ============================================================
 //  COMPREHENSIVE INDIAN CREDIT CARD DATABASE
-//  Rates: cashback cards use % directly; reward cards use
-//  spend_ratio (₹ per point) in categoryRates & defaultRate.
+//
+//  SCHEMA CONVENTION (do NOT change without updating rewardEngine.ts):
+//    • Cashback cards (type: 'cashback')
+//        defaultRate / categoryRates  =  cashback PERCENTAGE (e.g. 5 = 5%).
+//    • Rewards & Travel cards (type: 'rewards' | 'travel')
+//        defaultRate / categoryRates  =  ₹ SPENT PER 1 POINT (spend_ratio).
+//        i.e. points earned = amount / defaultRate.
+//        pointConversion / travelConversion  =  ₹ value of 1 point.
+//
+//  This is NOT "points per ₹100". An external audit pass once misread it
+//  that way and tried to globally rewrite all defaultRate values; the
+//  resulting numbers would have inflated yields by ~5×. Keep this header
+//  intact when exporting CSVs for third-party verification.
 // ============================================================
 
 export const allCards: CreditCard[] = [
