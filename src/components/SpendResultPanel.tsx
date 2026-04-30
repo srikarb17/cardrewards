@@ -26,6 +26,11 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm text-foreground truncate">{card.name}</p>
           <p className="text-[11px] text-muted-foreground">{card.issuer} · {card.type}</p>
+          {breakdown.warning && (
+            <p className="mt-1 inline-block px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-bold uppercase tracking-wide">
+              {breakdown.warning}
+            </p>
+          )}
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           {excluded ? (

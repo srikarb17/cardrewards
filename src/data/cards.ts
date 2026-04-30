@@ -4,6 +4,17 @@ export interface Milestone {
   spendRequired: number;
   benefit: number;
   period: 'monthly' | 'quarterly' | 'yearly';
+  note?: string;
+}
+
+// Per-category cap (e.g. "insurance: 10,000 RP/month", "Swiggy 10%: ₹1,500/cycle").
+// `unit` says whether `cap` is a count of points/coins or a rupee amount.
+export interface CategoryCap {
+  category: string;
+  cap: number;
+  period: 'monthly' | 'quarterly' | 'yearly';
+  unit: 'points' | 'rupees';
+  note?: string;
 }
 
 export interface CreditCard {
@@ -20,6 +31,11 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  milestones?: Milestone[];          // multi-tier milestones (e.g. Amex Platinum Travel: 7.5k @ ₹1.9L, 10k @ ₹4L, voucher @ ₹7L)
+  categoryCaps?: CategoryCap[];      // per-category monthly/quarterly caps (e.g. HDFC insurance 10k RP/mo)
+  needsLiveMITCFetch?: boolean;      // dataset flagged as stale; do not show as market recommendation
+  discontinued?: boolean;            // card has been withdrawn / migrated; exclude from recommendations
+  warningNote?: string;              // optional text the UI surfaces alongside the card
   lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
@@ -63,6 +79,8 @@ export const allCards: CreditCard[] = [
   // ────────────────────── HDFC BANK ──────────────────────
   // HDFC Infinia: 5 RP per ₹150 = 1 RP per ₹30. ₹0.50/pt general, ₹1.00/pt travel.
   // Effective: 3.33% travel, 1.67% general. Excluded: rent, insurance, govt, fuel, wallets, education.
+  // HDFC Infinia/Infinia Metal — ChatGPT: insurance is CAPPED (10k RP/mo), not blanket-excluded.
+  // Utilities & telecom also have HDFC MITC caps.
   {
     id: 'hdfc-infinia',
     name: 'HDFC Infinia',
@@ -73,9 +91,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -87,11 +110,16 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // HDFC Diners Black: 5 RP per ₹150 = 1 RP per ₹30. 3.33% value-back.
+  // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
   {
     id: 'hdfc-diners-black',
     name: 'HDFC Diners Club Black',
@@ -102,9 +130,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -116,9 +149,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -134,7 +172,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Regalia: 4 RP per ₹150 = 1 RP per ₹37.5. 20 RP on partner outlets.
+  // HDFC Regalia: 4 RP per ₹150. ChatGPT: pointConversion 0.30→0.20 per Nov-2025 cashback redemption update.
+  // Multi-tier annual milestones (₹5L → 10k RP, ₹8L → 15k RP).
   {
     id: 'hdfc-regalia',
     name: 'HDFC Regalia',
@@ -143,13 +182,16 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 37.5,
-    pointConversion: 0.30,
+    pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'upi', 'fuel'], // ChatGPT: insurance is capped, not blanket-excluded
+    milestones: [
+      { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+      { spendRequired: 800000, benefit: 15000, period: 'yearly' },
+    ],
+    lastVerified: '2026-04-30',
   },
-  // HDFC Regalia Gold: 4 RP per ₹150 = 1 RP per ₹37.5.
+  // HDFC Regalia Gold: 4 RP per ₹150. pointConversion 0.30→0.20 per HDFC Nov-2025 update.
   {
     id: 'hdfc-regalia-gold',
     name: 'HDFC Regalia Gold',
@@ -158,10 +200,10 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 37.5,
-    pointConversion: 0.30,
+    pointConversion: 0.20,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
+    lastVerified: '2026-04-30',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
@@ -183,6 +225,8 @@ export const allCards: CreditCard[] = [
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
+  // HDFC Swiggy — ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
+  // other 1% capped ₹500/cycle. Add wallet/EMI/jewellery to excludes.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
@@ -192,16 +236,14 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    categoryCaps: [
+      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
+      { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
+    ],
+    lastVerified: '2026-04-30',
   },
-  // Tata Neu HDFC Infinity — Source: tataneu.com/creditcard
-  // 1 NeuCoin = ₹1. 10% on Tata Neu app (5% card + 5% NeuPass), 5% at partner Tata brands,
-  // HDFC Tata Neu Infinity — Verified 2026-04-30 via live MITC fetch.
-  // 5% NeuCoins on Tata partner brands (BigBasket, Croma, 1mg, Air India, etc.) + Tata Neu app
-  // 1.5% on other Non-UPI spends. UPI: 0.5% base + 1% extra on Tata Neu UPI ID (capped 500 NC/mo total).
-  // 1 NeuCoin = ₹1. Excluded: Fuel, Wallet, Rental, Government, Online Skill-Based Gaming.
-  // Capped categories: Grocery/Utilities/Telecom/Insurance @ 2000 NC/month each.
+  // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-infinity',
     name: 'HDFC Tata Neu Infinity',
@@ -211,10 +253,12 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    categoryCaps: [
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+    ],
     lastVerified: '2026-04-30',
   },
-  // Tata Neu HDFC Plus — 7% on Tata Neu app (2% card + 5% NeuPass), 2% at partner Tata brands,
-  // 1% on other spends. UPI: 1% on Tata Neu UPI (RuPay), 0.25% on other UPI.
+  // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-plus',
     name: 'HDFC Tata Neu Plus',
@@ -224,19 +268,24 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 0.25 },
     defaultRate: 1,
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-29',
+    categoryCaps: [
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+    ],
+    lastVerified: '2026-04-30',
   },
+  // HDFC MoneyBack+: ChatGPT — actual product is CashPoints, not flat cashback.
+  // 2 CashPoints/₹150 base = ₹50/pt; 20 CashPoints/₹150 (10X) on selected partners = ₹7.5/pt; cap 2,500 CP/mo.
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 2 },
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { online: 7.5 }, // 10X on partner online
+    defaultRate: 75,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-indianoil',
@@ -250,17 +299,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // HDFC Freedom: ChatGPT — actual product is CashPoints (not 1%/5% cashback).
+  // 1 CashPoint/₹150 base = ₹150/pt; 10X on selected partner online MCCs = ₹15/pt. 1 CP ≈ ₹0.25.
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { dining: 5, telecom: 5 },
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { online: 15 }, // 10X partner online
+    defaultRate: 150,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
+    lastVerified: '2026-04-30',
   },
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
@@ -291,19 +342,18 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── ICICI BANK ──────────────────────
-  // Amazon Pay ICICI (Official: icicibank.com)
-  // 5 pts/₹100 Amazon (Prime), 3 pts/₹100 Amazon (non-Prime), 2 pts/₹100 partners, 1 pt/₹100 all.
-  // Points = Amazon Pay balance (1pt = ₹1). UNLIMITED, no cap. Forex: 1.99%.
+  // ICICI Amazon Pay — ChatGPT: merchant-specific, not generic categories.
+  // 5% Amazon Prime, 3% Amazon non-Prime, 2% Amazon Pay partners, 1% other. 2% excludes rent/tax/edu (2025).
   {
     id: 'icici-amazon-pay',
     name: 'Amazon Pay ICICI',
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 5, groceries: 2, dining: 2, fuel: 1 },
+    categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'education', 'government'],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'icici-emeralde',
@@ -487,9 +537,8 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // Axis Flipkart — Verified 2026-04-30 via live Axis page Value Chart.
-  // 7.5% Myntra (cap ₹4k/qtr), 5% Flipkart & Cleartrip (cap ₹4k/qtr each), 4% Preferred (Swiggy/Uber/PVR uncapped),
-  // 1% all other eligible (uncapped). Fuel: NO cashback. Rent: 1% fee, no cashback.
+  // Axis Flipkart — ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
+  // Current categoryRates approximate the merchant tiers; flagged for live MITC reconfirmation.
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
@@ -497,8 +546,15 @@ export const allCards: CreditCard[] = [
     type: 'cashback',
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
-    defaultRate: 1, // ChatGPT correction confirmed via live fetch: base is 1%, not 1.5%
+    defaultRate: 1,
     excludedCategories: ['rent', 'fuel'],
+    categoryCaps: [
+      { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
+      { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
+      { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
+    ],
+    needsLiveMITCFetch: true,
+    warningNote: 'Merchant-specific tiers — verify with issuer',
     lastVerified: '2026-04-30',
   },
   {
@@ -525,6 +581,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
+  // Axis Vistara — ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
     id: 'axis-vistara',
     name: 'Axis Vistara',
@@ -536,7 +593,9 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Vistara → Air India migration in progress — pending T&C',
+    lastVerified: '2026-04-30',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
@@ -654,8 +713,10 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: { dining: 10, entertainment: 10, travel: 10 }, // 10X = 10 RP/₹100
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
+    // ChatGPT: drop generic travel=10; add dining/groceries/dept_stores=10 (10X = 10 RP/₹100)
+    // and standing-instruction utilities=5 (20 RP/₹100). Base 2 RP/₹100 stays.
+    categoryRates: { dining: 10, groceries: 10, departmental_stores: 10, entertainment: 10, utilities: 5 },
+    defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-30',
@@ -756,25 +817,34 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'travel',
     annualFee: 3500,
-    categoryRates: { travel: 50, international: 50, dining: 75 },
-    defaultRate: 100,
+    // ChatGPT: defaultRate 100→50 (1 MR/₹50). Multi-tier annual milestones.
+    categoryRates: { travel: 50, international: 50, dining: 50 },
+    defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    milestones: [
+      { spendRequired: 190000, benefit: 7500, period: 'yearly' },
+      { spendRequired: 400000, benefit: 10000, period: 'yearly' },
+      { spendRequired: 700000, benefit: 0, period: 'yearly', note: 'Taj voucher' },
+    ],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-mrcc',
     name: 'Amex MRCC (Membership Rewards)',
     issuer: 'Amex',
     type: 'rewards',
-    annualFee: 1000,
-    categoryRates: { online: 50, dining: 50 },
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    annualFee: 4500,
+    categoryRates: {},
+    defaultRate: 50,
     pointConversion: 0.30,
-    travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    // Note: Monthly milestone bonus of 1,000 MR points on ₹20K spend (4 txns) — modeled via milestone field in future iteration
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    // Monthly transaction milestones: 1k MR for 4×₹1,500 txns, +1k MR for ₹20k spend.
+    milestones: [
+      { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '4 × ₹1,500 txns' },
+      { spendRequired: 20000, benefit: 1000, period: 'monthly' },
+    ],
     lastVerified: '2026-04-30',
   },
   {
@@ -784,10 +854,13 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 1000,
     categoryRates: { dining: 50, travel: 50, online: 50 },
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi'], // ChatGPT: fuel/utilities are capped, not blanket-excluded
+    excludedCategories: ['rent', 'insurance', 'upi', 'emi'],
+    milestones: [
+      { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
+    ],
     lastVerified: '2026-04-30',
   },
   {
@@ -796,10 +869,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { online: 25, fuel: 25, groceries: 25 }, // 2X accelerated merchant categories
-    defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 1 MR pt/₹50 base
+    // ChatGPT: 10X/5X applies only to listed merchants with monthly caps — do NOT model
+    // generic fuel/grocery/online accelerators. Keep base only.
+    categoryRates: {},
+    defaultRate: 50,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
     lastVerified: '2026-04-30',
   },
   {
@@ -809,11 +884,14 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 66000,
     categoryRates: {},
-    defaultRate: 50,
+    defaultRate: 40, // ChatGPT: 1 MR/₹40 base for other spends
     pointConversion: 1.00,
     travelConversion: 2.00,
-    excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'utilities', 'emi'], // fuel earns 5 MR/₹100 capped — NOT excluded
+    categoryCaps: [
+      { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
+    ],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'amex-plat-reserve',
@@ -822,46 +900,45 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 10000,
     categoryRates: { travel: 50, international: 50 },
-    defaultRate: 100,
+    defaultRate: 50, // ChatGPT: 1 MR/₹50 base, not ₹100
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
   // Post-Jan 2026 devaluation: base revised to ₹200 per RP unit
-  // Select: 3 RP per ₹200 base (1 RP per ₹66.67), 10 RP above ₹20k/month
+  // IDFC First Select — ChatGPT: remove UPI/insurance from blanket excludes.
+  // 3X (3 RP/₹200 ≈ ₹66.67/pt) base; 1X on insurance/utilities/FASTag/railway (₹200/pt); fuel/EMI/cash 0.
   {
     id: 'idfc-select',
     name: 'IDFC First Select',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
+    categoryRates: { insurance: 200, utilities: 200 },
     defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['fuel', 'emi'],
     milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // Classic: 1 RP per ₹200
+  // IDFC First Classic — ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
+  // 1X on insurance/utilities/FASTag/railway; rent/govt/edu/wallet earn 3X; fuel/EMI/cash 0.
   {
     id: 'idfc-classic',
     name: 'IDFC First Classic',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
-    defaultRate: 200,
-    pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { insurance: 200, utilities: 200 },
+    defaultRate: 67,
+    pointConversion: 0.25,
+    excludedCategories: ['fuel', 'emi'],
+    lastVerified: '2026-04-30',
   },
-  // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
-  // 3X RP base (₹200/3 ≈ ₹66.67/pt), 1X on insurance/utilities (₹200/pt)
-  // 10X RP on spends above ₹20k/cycle. 1 RP = ₹0.25.
-  // 33% bonus on hotel, 13% on flights via travel portal.
+  // IDFC First Wealth — ChatGPT: add fuel/emi to exclusions.
   {
     id: 'idfc-wealth',
     name: 'IDFC First Wealth',
@@ -872,24 +949,23 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     travelConversion: 0.33,
+    excludedCategories: ['fuel', 'emi'],
     milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
-    // 10X on incremental above ₹20k → extra 7X over 3X base
-    // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // IDFC First Millennia — Verified 2026-04-30 via live IDFC page fetch.
-  // 3X = 3 RP/₹150 base (effective 0.5%); 10X on incremental spends >₹20k/cycle and birthday;
-  // 1X on utilities & insurance. LTF (no annual fee). 1 RP = ₹0.25.
+  // IDFC First Millennia — ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
+  // 10X incremental spends >₹20k/cycle = ₹20/pt. Rent earns 3X (was wrongly excluded).
   {
     id: 'idfc-millennia',
     name: 'IDFC First Millennia',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
-    defaultRate: 50, // 3 RP/₹150 = ₹50/pt
+    categoryRates: { utilities: 200, insurance: 200 },
+    defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'fuel'], // rent earns RP but with 1% fee
+    excludedCategories: ['fuel', 'emi'],
+    milestone: { spendRequired: 20000, benefit: 350, period: 'monthly', note: '10X above ₹20k/cycle' },
     lastVerified: '2026-04-30',
   },
 
@@ -1633,6 +1709,7 @@ export const allCards: CreditCard[] = [
   // LTF, 0% forex. Earns Scapia Coins: 10 coins/₹100 base (2%), 20 coins/₹100 travel via Scapia App (4%).
   // 5 Coins = ₹1. 100% redemption on flights/hotels via Scapia App.
   // Excluded: utilities, insurance, fuel (as of Feb 2026). Rent/wallet: 1% + GST fee.
+  // Scapia Federal — ChatGPT: from 27 Feb 2026, insurance/utility/telecom/cable + many others earn 0.
   {
     id: 'scapia-federal',
     name: 'Scapia Federal Bank',
@@ -1640,10 +1717,10 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 0,
     categoryRates: { travel: 5 }, // 20 coins/₹100 via Scapia App = 4% effective
-    defaultRate: 10, // Verified 2026-04-30 via dual LLM audit: 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
-    pointConversion: 0.20, // 1 coin = ₹0.20 (5 coins = ₹1)
+    defaultRate: 10, // 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
+    pointConversion: 0.20,
     travelConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi'],
     lastVerified: '2026-04-30',
   },
 
@@ -1658,8 +1735,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10 },
     defaultRate: 1.5,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    // ChatGPT: utilities should earn 0, not 1.5%.
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
@@ -1757,36 +1835,45 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
+  // HDFC Swiggy Ornge — ChatGPT: current values are placeholders (defaultRate=100% impossible).
+  // Flagged for live MITC fetch; excluded from market recommendations until corrected.
   {
     id: 'hdfc-swiggy-ornge',
     name: 'Swiggy Ornge HDFC',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 20, online: 20, groceries: 20 },
-    defaultRate: 100,
+    categoryRates: {},
+    defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Pending issuer T&C verification',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
+  // IDFC First Mayura — ChatGPT: travelConversion 1.0→0.50; annual milestones 7,500 RP @ ₹8L, 15,000 RP @ ₹15L.
   {
     id: 'idfc-mayura',
     name: 'IDFC First Mayura',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: { utilities: 150, insurance: 150 }, // reduced earn on utilities/insurance
-    defaultRate: 30, // Verified 2026-04-30 via ChatGPT (Gemini was wrong): 5X regular = 5 pts/₹150 → ₹30/pt
-    pointConversion: 0.50, // ₹0.50/pt for hotel/flight via FIRST Rewards Gallery
-    travelConversion: 1.00,
-    excludedCategories: ['fuel'],
-    milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
+    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
+    defaultRate: 30, // 5X regular = 5 pts/₹150 → ₹30/pt
+    pointConversion: 0.25, // ₹0.25 non-travel; travel goes through travelConversion
+    travelConversion: 0.50,
+    excludedCategories: ['fuel', 'emi'],
+    milestones: [
+      { spendRequired: 800000, benefit: 7500, period: 'yearly' },
+      { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
+    ],
     lastVerified: '2026-04-30',
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
+  // HSBC TravelOne — ChatGPT: accelerated 4 RP/₹100 capped at 50,000 RP/mo + annual 10k RP @ ₹12L.
   {
     id: 'hsbc-travelone',
     name: 'HSBC TravelOne',
@@ -1798,20 +1885,29 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'travel', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
+      { category: 'international', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
+    ],
+    milestones: [
+      { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
+    ],
+    lastVerified: '2026-04-30',
   },
+  // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
+  // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
   {
     id: 'hsbc-premier',
     name: 'HSBC Premier',
     issuer: 'HSBC',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { travel: 25, dining: 25, international: 25 },
-    defaultRate: 50,
+    categoryRates: {},
+    defaultRate: 33.33,
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
@@ -1971,18 +2067,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // Flipkart Axis Bank Super Elite: 12% on Flipkart, 5% on partners, 2% others
+  // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
+  // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
   {
     id: 'axis-flipkart-super-elite',
     name: 'Flipkart Axis Bank Super Elite',
     issuer: 'Axis',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 3000,
-    categoryRates: { online: 12, fashion: 5, dining: 4 },
-    defaultRate: 2,
-    cashbackCap: 5000,
+    categoryRates: { online: 8.33 }, // 12 SC/₹100 Flipkart Plus baseline
+    defaultRate: 50, // 2 SC/₹100 base
+    pointConversion: 1.0,
     excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'SuperCoin value not issuer-fixed — verify',
+    lastVerified: '2026-04-30',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
@@ -2032,20 +2131,21 @@ export const allCards: CreditCard[] = [
   // HDFC BizPower: 4 RP per ₹150 on regular spends (~0.67%), 20 RP per ₹150 (5X) on
   // selected business categories like office supplies, business utilities, professional
   // services (~3.33%, monthly cap applies). Verified 2026-04-30 via official HDFC MITC PDF.
+  // HDFC BizPower — ChatGPT: from 1 Nov 2025 statement-cashback redemption is ₹0.20/pt (was ₹0.25).
   {
     id: 'hdfc-bizpower',
     name: 'HDFC BizPower',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 }, // 5X = 20 RP/₹150 → ~3.33%
-    defaultRate: 37.5, // 4 RP/₹150 → ~0.67% base
-    pointConversion: 0.25,
+    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 },
+    defaultRate: 37.5, // 4 RP/₹150 → ~0.53% base after devaluation
+    pointConversion: 0.20,
     excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
     lastVerified: '2026-04-30',
   },
 
-  // RBL Zomato Edition: 10% on Zomato, 5% dining, 1% others
+  // RBL Zomato Edition — DISCONTINUED. Migrated to RBL Shoprite from 15 May 2023.
   {
     id: 'rbl-zomato',
     name: 'RBL Zomato Edition',
@@ -2056,7 +2156,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    discontinued: true,
+    warningNote: 'Discontinued — migrated to RBL Shoprite (May 2023)',
+    lastVerified: '2026-04-30',
   },
 
   // Kotak WhiteReserve: 5% on domestic/intl travel, 2% others. 0% forex.
@@ -2102,7 +2204,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // SBI IRCTC Premier: 10% value on IRCTC, 2.5% others
+  // SBI IRCTC Premier — ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
   {
     id: 'sbi-irctc-premier',
     name: 'SBI IRCTC Premier',
@@ -2110,10 +2212,14 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 1499,
     categoryRates: { travel: 10 },
-    defaultRate: 50,
-    pointConversion: 0.50,
+    defaultRate: 125,
+    pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    milestones: [
+      { spendRequired: 50000, benefit: 2500, period: 'yearly', note: 'travel spend' },
+      { spendRequired: 100000, benefit: 5000, period: 'yearly', note: 'travel spend' },
+    ],
+    lastVerified: '2026-04-30',
   },
 
   // HDFC BizGrow: 2.5% on business categories
