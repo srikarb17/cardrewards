@@ -72,6 +72,20 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
                 </div>
               )}
 
+              {breakdown.fuelSurchargeWaiver !== undefined && (
+                <div className="bg-secondary/30 rounded-xl p-3.5">
+                  <p className="text-xs font-medium text-foreground mb-0.5">
+                    Fuel Surcharge Waiver
+                    {breakdown.fuelSurchargeWaiver > 0 ? (
+                      <span className="ml-2 font-mono text-emerald">+₹{breakdown.fuelSurchargeWaiver.toLocaleString('en-IN')}</span>
+                    ) : (
+                      <span className="ml-2 text-[10px] uppercase tracking-wide text-muted-foreground">not eligible</span>
+                    )}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.fuelSurchargeExplanation}</p>
+                </div>
+              )}
+
               {breakdown.milestoneBonus !== undefined && (
                 <div className="bg-secondary/30 rounded-xl p-3.5 border border-dashed border-border">
                   <p className="text-xs font-medium text-foreground mb-0.5">

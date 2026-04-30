@@ -8,6 +8,8 @@ export interface RewardBreakdown {
   travelExplanation?: string;
   milestoneBonus?: number;
   milestoneExplanation?: string;
+  fuelSurchargeWaiver?: number;
+  fuelSurchargeExplanation?: string;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
 }
@@ -43,20 +45,50 @@ export function normalizeCategory(input: string): Category {
   return 'online'; // safe fallback
 }
 
-// ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
+// ─── Fuel surcharge waiver helper ───────────────────────
+// Surcharge waiver is INDEPENDENT of reward points. It reverses the 1% fuel
+// surcharge levied at the pump for txns within the eligible band, capped monthly.
+// We surface it as a separate line item — not folded into baseReward.
+// Surcharge waiver is INDEPENDENT of reward points. It reverses the 1% fuel
+// surcharge levied at the pump for txns within the eligible band, capped monthly.
+// We surface it as a separate line item — not folded into baseReward.
+function computeFuelSurchargeWaiver(card: CreditCard, amount: number, category: Category) {
+  if (category !== 'fuel' || !card.fuelSurchargeWaiver) return null;
+  const w = card.fuelSurchargeWaiver;
+
+  if (amount < w.minTxn || amount > w.maxTxn) {
+    return {
+      value: 0,
+      explanation: `1% fuel surcharge waiver applies only to ₹${w.minTxn.toLocaleString('en-IN')}–₹${w.maxTxn.toLocaleString('en-IN')} fuel txns. This ₹${amount.toLocaleString('en-IN')} txn is outside the eligible band — no waiver.`,
+    };
+  }
+
+  const rawSurcharge = amount * w.rate;
+  const levied = w.minSurcharge ? Math.max(rawSurcharge, w.minSurcharge) : rawSurcharge;
+  const waiver = Math.min(levied, w.monthlyCap);
+  return {
+    value: Math.round(waiver),
+    explanation: `1% fuel surcharge of ₹${Math.round(levied).toLocaleString('en-IN')} (₹${amount.toLocaleString('en-IN')} × 1%${w.minSurcharge ? `, min ₹${w.minSurcharge}` : ''}) reversed in next statement. Monthly cap ₹${w.monthlyCap.toLocaleString('en-IN')}.`,
+  };
+}
+
 function calculateReward(card: CreditCard, amount: number, category: Category): CardResult {
   const catLabel = categoryLabels[category];
+  const fuelWaiver = computeFuelSurchargeWaiver(card, amount, category);
 
-  // STEP 2a: Check exclusions
+  // STEP 2a: Check exclusions — fuel still gets surcharge waiver if applicable
   if (card.excludedCategories?.includes(category)) {
+    const waiverValue = fuelWaiver?.value ?? 0;
     return {
       card,
-      rewardValue: 0,
-      excluded: true,
+      rewardValue: waiverValue,
+      excluded: waiverValue === 0, // if waiver salvages value, don't grey it out
       breakdown: {
         baseReward: 0,
         baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
-        totalValue: 0,
+        fuelSurchargeWaiver: fuelWaiver?.value,
+        fuelSurchargeExplanation: fuelWaiver?.explanation,
+        totalValue: waiverValue,
       },
     };
   }
@@ -133,7 +165,8 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
   // Milestones are CONDITIONAL bonuses tied to total period spend (e.g. ₹1L/quarter).
   // We must NOT pro-rate them into a single transaction's reward — that overstates value.
   // Surface them separately as informational context only.
-  const totalValue = Math.round(baseReward);
+  const waiverValue = fuelWaiver?.value ?? 0;
+  const totalValue = Math.round(baseReward) + waiverValue;
 
   if (card.milestone) {
     const periodLabel = card.milestone.period === 'quarterly' ? 'quarter' : card.milestone.period === 'yearly' ? 'year' : 'month';
@@ -152,6 +185,8 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       travelExplanation,
       milestoneBonus,
       milestoneExplanation,
+      fuelSurchargeWaiver: fuelWaiver?.value,
+      fuelSurchargeExplanation: fuelWaiver?.explanation,
       totalValue,
       redeemViaTravelBetter,
     },
@@ -194,6 +229,10 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
     }
   } else if (bestOwned?.breakdown.redeemViaTravelBetter && bestOwned.breakdown.travelValue) {
     insight = `Tip: Redeem via travel partners for ₹${bestOwned.breakdown.travelValue.toLocaleString('en-IN')} instead of cashback.`;
+  } else if (bestOwned && bestOwned.breakdown.fuelSurchargeWaiver && bestOwned.breakdown.baseReward === 0) {
+    insight = `${bestOwned.card.name} doesn't earn rewards on fuel, but you'll save ₹${bestOwned.breakdown.fuelSurchargeWaiver.toLocaleString('en-IN')} via the 1% fuel surcharge waiver — reversed in your next statement.`;
+  } else if (bestOwned && bestOwned.breakdown.fuelSurchargeWaiver) {
+    insight = `${bestOwned.card.name} earns ₹${bestOwned.breakdown.baseReward.toLocaleString('en-IN')} in rewards plus a ₹${bestOwned.breakdown.fuelSurchargeWaiver.toLocaleString('en-IN')} fuel surcharge waiver, reversed separately on your statement.`;
   } else if (bestOwned) {
     insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {

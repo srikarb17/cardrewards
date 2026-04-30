@@ -20,6 +20,19 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  /**
+   * Fuel surcharge waiver. Applies ONLY to fuel transactions.
+   * The waiver reverses the 1% fuel surcharge (or fixed minimum) levied at the pump,
+   * up to a monthly cap, and only for transactions inside the eligible band.
+   * This is independent of reward points — fuel may still be excluded from rewards.
+   */
+  fuelSurchargeWaiver?: {
+    rate: number;          // e.g. 0.01 for 1%
+    minTxn: number;        // eligible band lower bound (₹)
+    maxTxn: number;        // eligible band upper bound (₹)
+    monthlyCap: number;    // max waiver per month (₹)
+    minSurcharge?: number; // floor levied per txn (₹) — typically 10
+  };
   lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
@@ -1225,6 +1238,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: [],
     milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
+    fuelSurchargeWaiver: { rate: 0.01, minTxn: 500, maxTxn: 4000, monthlyCap: 500, minSurcharge: 10 },
     lastVerified: '2026-04-30',
   },
 
