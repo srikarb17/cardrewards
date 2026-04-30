@@ -63,9 +63,10 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight">
               {bestOption.method}
             </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              ₹{bestValuePerPoint}/point
-            </p>
+            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+              <p className="text-sm text-muted-foreground">₹{bestValuePerPoint}/point</p>
+              <ValueTypeBadge type={bestOption.valueType} />
+            </div>
           </div>
           <div className="text-right flex-shrink-0">
             <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
