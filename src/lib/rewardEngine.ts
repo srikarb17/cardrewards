@@ -10,6 +10,8 @@ export interface RewardBreakdown {
   milestoneExplanation?: string;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
+  warning?: string;             // surfaced in UI as amber chip (discontinued / pending T&C)
+  capApplied?: string;          // human-readable note when a per-category cap clipped the reward
 }
 
 export interface CardResult {
