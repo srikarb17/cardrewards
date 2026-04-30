@@ -229,6 +229,10 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
     }
   } else if (bestOwned?.breakdown.redeemViaTravelBetter && bestOwned.breakdown.travelValue) {
     insight = `Tip: Redeem via travel partners for ₹${bestOwned.breakdown.travelValue.toLocaleString('en-IN')} instead of cashback.`;
+  } else if (bestOwned && bestOwned.breakdown.fuelSurchargeWaiver && bestOwned.breakdown.baseReward === 0) {
+    insight = `${bestOwned.card.name} doesn't earn rewards on fuel, but you'll save ₹${bestOwned.breakdown.fuelSurchargeWaiver.toLocaleString('en-IN')} via the 1% fuel surcharge waiver — reversed in your next statement.`;
+  } else if (bestOwned && bestOwned.breakdown.fuelSurchargeWaiver) {
+    insight = `${bestOwned.card.name} earns ₹${bestOwned.breakdown.baseReward.toLocaleString('en-IN')} in rewards plus a ₹${bestOwned.breakdown.fuelSurchargeWaiver.toLocaleString('en-IN')} fuel surcharge waiver, reversed separately on your statement.`;
   } else if (bestOwned) {
     insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {
