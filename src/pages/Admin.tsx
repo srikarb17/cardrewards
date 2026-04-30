@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { allCards } from "@/data/cards";
+import { invalidateCardCache } from "@/hooks/useCardOverrides";
 import { Loader2, ExternalLink, Check, X, RefreshCw } from "lucide-react";
 
 interface Report {
@@ -36,7 +37,6 @@ export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [userEmail, setUserEmail] = useState<string | null>(null);
   const [reports, setReports] = useState<Report[]>([]);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [scanning, setScanning] = useState(false);
@@ -51,8 +51,6 @@ export default function Admin() {
   }, []);
 
   const checkAdmin = useCallback(async () => {
-    const { data: sessionData } = await supabase.auth.getSession();
-    setUserEmail(sessionData.session?.user.email ?? null);
     const { data: ok, error } = await supabase.rpc("is_admin");
     if (error) {
       console.error("is_admin check failed", error);
