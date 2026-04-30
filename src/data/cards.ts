@@ -484,9 +484,9 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // 7.5% on Myntra (₹4000/quarter), 5% on Flipkart & Cleartrip (₹4000/quarter each)
-  // 4% on Swiggy, Uber, PVR (uncapped), 1.5% on all other spends (uncapped)
-  // Excluded: fuel, rent, wallet loads, EMI
+  // 7.5% on Myntra (cap ₹4000/quarter), 5% on Flipkart & Cleartrip (cap ₹4000/quarter combined)
+  // 4% on Swiggy, Uber, PVR (cap ₹4000/quarter), 1.5% on all other spends (uncapped)
+  // Excluded: fuel, rent, wallet loads, EMI, govt, insurance
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
@@ -495,8 +495,9 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4 },
     defaultRate: 1.5,
-    excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    cashbackCap: 4000,
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'axis-myzone',
