@@ -121,10 +121,12 @@ const axisMidOptions: RedemptionOption[] = [
     steps: ['EDGE Rewards → Catalog → Select item → Confirm'] },
 ];
 
+// Standard SBI Reward Points (Elite, Prime, Aurum, Simply Save/Click, etc.)
 const sbiPremiumOptions: RedemptionOption[] = [
   { method: 'Travel via Yatra/Partners', description: 'Book flights and hotels via SBI Card partner portals for max value.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'Use for flight bookings to maximize value.',
     steps: ['Log in to sbicard.com → Rewards → Travel', 'Or visit Yatra.com and link your SBI Card', 'Search and book travel', 'Pay with reward points at checkout'] },
   { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz at 2:1.', valuePerPoint: 0.40, icon: 'hotel',
+    warning: 'Estimate only. Free-night value depends on hotel, date and category.',
     steps: ['sbicard.com → Rewards → Transfer Points', 'Select ITC WelcomRewardz', 'Enter your ITC membership ID', 'Transfer at 2:1 ratio', 'Book free nights at ITC Hotels'] },
   { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards.', valuePerPoint: 0.25, icon: 'gift',
     steps: ['sbicard.com → Rewards → Gift Cards', 'Select Amazon/Flipkart', 'Choose denomination and redeem', 'Voucher sent via email'] },
@@ -137,8 +139,9 @@ const sbiPremiumOptions: RedemptionOption[] = [
 const sbiAurumOptions: RedemptionOption[] = [
   { method: 'Travel Redemption', description: 'Book premium travel via SBI Card portal. Aurum cardholders get enhanced value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Aurum points are worth ₹1/pt for travel — always use this.',
     steps: ['Log in to sbicard.com → Rewards', 'Select "Book Travel" option', 'Search flights or hotels', 'Pay with Aurum reward points (₹1/pt)', 'Booking confirmation sent via email'] },
-  { method: 'Transfer to Airlines', description: 'Transfer to Air India, Vistara, or InterMiles.', valuePerPoint: 0.70, icon: 'transfer',
-    steps: ['sbicard.com → Rewards → Transfer Points', 'Select airline partner', 'Enter your frequent flyer number', 'Choose points to transfer', 'Points credited in 3-7 days', 'Book award flights on airline website'] },
+  { method: 'Transfer to Airlines', description: 'Transfer to Air India Maharaja Club or other airline partners. Vistara has merged into Air India (Nov 2024).', valuePerPoint: 0.70, icon: 'transfer',
+    warning: 'Estimate only. Rupee value depends on award availability, taxes and route.',
+    steps: ['sbicard.com → Rewards → Transfer Points', 'Select airline partner (Air India Maharaja Club)', 'Enter your frequent flyer number', 'Choose points to transfer', 'Points credited in 3-7 days', 'Book award flights on airline website'] },
   { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Tanishq, and more.', valuePerPoint: 0.50, icon: 'gift',
     steps: ['sbicard.com → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
   { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.50, icon: 'credit-card',
@@ -152,6 +155,13 @@ const sbiBasicOptions: RedemptionOption[] = [
     steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
   { method: 'Product Catalog', description: 'Redeem for merchandise.', valuePerPoint: 0.15, icon: 'shopping',
     steps: ['sbicard.com → Rewards → Catalog', 'Browse, select, and confirm'] },
+];
+
+// SBI MILES family (Miles, Miles Prime, Miles Elite): Travel Credits, NOT Reward Points.
+// 1 Travel Credit = ₹1 against eligible travel spends on the SBI Card travel portal.
+const sbiMilesOptions: RedemptionOption[] = [
+  { method: 'Travel Credit Adjustment', description: 'Travel Credits are auto-adjusted against eligible flight & hotel transactions on the SBI Card travel portal at ₹1 per credit.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Travel Credits are not reward points — they only redeem against travel transactions.',
+    steps: ['Make eligible flight/hotel bookings (any merchant)', 'Log in to sbicard.com → Rewards → Travel Credits', 'Select the eligible travel transaction', 'Apply Travel Credits to offset the spend (1 credit = ₹1)', 'Adjustment reflected in next statement'] },
 ];
 
 const amexPremiumOptions: RedemptionOption[] = [
