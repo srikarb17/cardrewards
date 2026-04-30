@@ -1812,18 +1812,22 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
+  // IDFC First Mayura — ChatGPT: travelConversion 1.0→0.50; annual milestones 7,500 RP @ ₹8L, 15,000 RP @ ₹15L.
   {
     id: 'idfc-mayura',
     name: 'IDFC First Mayura',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 2999,
-    categoryRates: { utilities: 150, insurance: 150 }, // reduced earn on utilities/insurance
-    defaultRate: 30, // Verified 2026-04-30 via ChatGPT (Gemini was wrong): 5X regular = 5 pts/₹150 → ₹30/pt
-    pointConversion: 0.50, // ₹0.50/pt for hotel/flight via FIRST Rewards Gallery
-    travelConversion: 1.00,
-    excludedCategories: ['fuel'],
-    milestone: { spendRequired: 240000, benefit: 5000, period: 'yearly' },
+    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
+    defaultRate: 30, // 5X regular = 5 pts/₹150 → ₹30/pt
+    pointConversion: 0.25, // ₹0.25 non-travel; travel goes through travelConversion
+    travelConversion: 0.50,
+    excludedCategories: ['fuel', 'emi'],
+    milestones: [
+      { spendRequired: 800000, benefit: 7500, period: 'yearly' },
+      { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
+    ],
     lastVerified: '2026-04-30',
   },
 
