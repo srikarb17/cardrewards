@@ -263,15 +263,30 @@ export default function Admin() {
         toast({ title: "Not admin", description: msg, variant: "destructive" });
         return;
       }
+      const resetPayload = {
+        card_id: "hdfc-swiggy",
+        category_rates: null,
+        default_rate: null,
+        cashback_cap: null,
+        point_conversion: null,
+        travel_conversion: null,
+        excluded_categories: null,
+        milestone: null,
+        annual_fee: null,
+        warning_note: null,
+        last_verified: null,
+        notes: null,
+        updated_at: new Date().toISOString(),
+        updated_by: sessionData.session.user.id,
+      };
       const { error } = await supabase
         .from("card_overrides")
-        .delete()
-        .eq("card_id", "hdfc-swiggy");
+        .upsert([resetPayload], { onConflict: "card_id" });
       if (error) {
         const isRls = /row-level security|permission|denied/i.test(error.message);
         const msg = isRls
           ? `RLS denied: ${error.message}.`
-          : `Database delete failed: ${error.message}`;
+          : `Database restore failed: ${error.message}`;
         setLastAction(msg);
         toast({ title: "Failed", description: msg, variant: "destructive" });
         return;
@@ -284,7 +299,7 @@ export default function Admin() {
         toast({ title: "Cache warning", description: msg, variant: "destructive" });
       }
       await refreshOverrideRow();
-      setLastAction("Removed override. HDFC Swiggy restored to seed values.");
+      setLastAction("Removed test values. HDFC Swiggy restored to seed values.");
       toast({ title: "Test override removed", description: "HDFC Swiggy restored to seed values." });
     } finally {
       setOverrideBusy(false);
