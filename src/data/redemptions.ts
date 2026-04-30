@@ -371,7 +371,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points (post Citi-Axis migration).' },
   // Axis Mid
   { cardId: 'axis-neo', options: axisMidOptions },
-  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara has merged into Air India (12 Nov 2024). Club Vistara points migrated to Air India Maharaja Club — redeem there.' },
+  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara has merged into Air India (12 Nov 2024). Club Vistara points migrated to Air India Maharaja Club — redeem there.', warning: 'Vistara flights and Club Vistara migrated into Air India effective 12 Nov 2024. Use Air India Maharaja Club for award redemptions.' },
   { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
   { cardId: 'axis-select', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
   { cardId: 'axis-lic-signature', options: [
