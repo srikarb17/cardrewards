@@ -187,7 +187,13 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      // v3 audit: HDFC MITC caps for select categories (insurance is excluded above; cap kept for documentation if exclusion is ever lifted)
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
+    lastVerified: '2026-04-30',
   },
   // HDFC Regalia: 4 RP per ₹150. ChatGPT: pointConversion 0.30→0.20 per Nov-2025 cashback redemption update.
   // Multi-tier annual milestones (₹5L → 10k RP, ₹8L → 15k RP).
