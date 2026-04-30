@@ -2080,15 +2080,16 @@ export const allCards: CreditCard[] = [
   // HDFC BizPower: 4 RP per ₹150 on regular spends (~0.67%), 20 RP per ₹150 (5X) on
   // selected business categories like office supplies, business utilities, professional
   // services (~3.33%, monthly cap applies). Verified 2026-04-30 via official HDFC MITC PDF.
+  // HDFC BizPower — ChatGPT: from 1 Nov 2025 statement-cashback redemption is ₹0.20/pt (was ₹0.25).
   {
     id: 'hdfc-bizpower',
     name: 'HDFC BizPower',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 }, // 5X = 20 RP/₹150 → ~3.33%
-    defaultRate: 37.5, // 4 RP/₹150 → ~0.67% base
-    pointConversion: 0.25,
+    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 },
+    defaultRate: 37.5, // 4 RP/₹150 → ~0.53% base after devaluation
+    pointConversion: 0.20,
     excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
     lastVerified: '2026-04-30',
   },
