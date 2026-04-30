@@ -678,6 +678,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
+    welcomeBonus: { description: '₹5,000 welcome e-gift voucher (Yatra/Pantaloons/Marks & Spencer/Aditya Birla)', value: 5000 },
+    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
