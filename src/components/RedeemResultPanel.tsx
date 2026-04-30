@@ -20,9 +20,10 @@ interface Props {
   bestValue: number;
   worstValue: number;
   notes?: string;
+  warning?: string;
 }
 
-const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes }: Props) => {
+const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes, warning }: Props) => {
   if (sortedOptions.length === 0) return null;
 
   const bestOption = sortedOptions[0];
