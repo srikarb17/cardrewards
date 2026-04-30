@@ -957,7 +957,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
   // IDFC First Classic — ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
