@@ -200,6 +200,12 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // ChatGPT: insurance is capped, not blanket-excluded
+    categoryCaps: [
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestones: [
       { spendRequired: 500000, benefit: 10000, period: 'yearly' },
       { spendRequired: 800000, benefit: 15000, period: 'yearly' },
