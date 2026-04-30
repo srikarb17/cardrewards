@@ -35,8 +35,9 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="font-display text-lg text-foreground">Your Cards</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
             {selectedIds.size === 0 ? 'Select the cards you own' : `${selectedIds.size} card${selectedIds.size !== 1 ? 's' : ''} selected`}
+            {loading && <Loader2 className="w-3 h-3 animate-spin" />}
           </p>
         </div>
         {selectedIds.size > 0 && (

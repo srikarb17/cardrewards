@@ -84,6 +84,12 @@ const SpendFlow = () => {
               </span>
             </button>
           ))}
+          {cardsLoading && (
+            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground ml-1">
+              <Loader2 className="w-3 h-3 animate-spin" />
+              Syncing latest card data…
+            </span>
+          )}
         </div>
 
         <AnimatePresence mode="wait">
