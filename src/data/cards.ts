@@ -439,19 +439,22 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     lastVerified: '2026-04-01',
   },
+  // Axis Magnus (post-2024 devaluation): 12 EDGE Reward Points per ₹200 = 1 RP/₹16.67
+  // 1 RP ≈ ₹0.20 base, ₹1.00 on partner airline transfers. Effective ~1.2% base, 6% travel transfer.
+  // Excluded: rent, wallet, fuel, insurance, govt, utilities, education
   {
     id: 'axis-magnus',
     name: 'Axis Magnus',
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 12500,
-    categoryRates: { travel: 50, dining: 75, online: 75 },
-    defaultRate: 100,
-    pointConversion: 0.50,
+    categoryRates: {},
+    defaultRate: 16.67,
+    pointConversion: 0.20,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'government'],
-    milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'education'],
+    milestone: { spendRequired: 1500000, benefit: 25000, period: 'yearly' },
+    lastVerified: '2026-04-30',
   },
   {
     id: 'axis-reserve',
