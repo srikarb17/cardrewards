@@ -8,6 +8,11 @@ export interface RewardBreakdown {
   travelExplanation?: string;
   milestoneBonus?: number;
   milestoneExplanation?: string;
+  welcomeBonus?: number;
+  welcomeExplanation?: string;
+  feeWaiverHint?: string;
+  effectiveAnnualFee?: number;
+  firstYearValue?: number;
   totalValue: number;
   redeemViaTravelBetter?: boolean;
 }
