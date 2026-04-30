@@ -225,6 +225,8 @@ export const allCards: CreditCard[] = [
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
+  // HDFC Swiggy — ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
+  // other 1% capped ₹500/cycle. Add wallet/EMI/jewellery to excludes.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
@@ -234,16 +236,14 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    categoryCaps: [
+      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
+      { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
+    ],
+    lastVerified: '2026-04-30',
   },
-  // Tata Neu HDFC Infinity — Source: tataneu.com/creditcard
-  // 1 NeuCoin = ₹1. 10% on Tata Neu app (5% card + 5% NeuPass), 5% at partner Tata brands,
-  // HDFC Tata Neu Infinity — Verified 2026-04-30 via live MITC fetch.
-  // 5% NeuCoins on Tata partner brands (BigBasket, Croma, 1mg, Air India, etc.) + Tata Neu app
-  // 1.5% on other Non-UPI spends. UPI: 0.5% base + 1% extra on Tata Neu UPI ID (capped 500 NC/mo total).
-  // 1 NeuCoin = ₹1. Excluded: Fuel, Wallet, Rental, Government, Online Skill-Based Gaming.
-  // Capped categories: Grocery/Utilities/Telecom/Insurance @ 2000 NC/month each.
+  // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-infinity',
     name: 'HDFC Tata Neu Infinity',
@@ -253,10 +253,12 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    categoryCaps: [
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+    ],
     lastVerified: '2026-04-30',
   },
-  // Tata Neu HDFC Plus — 7% on Tata Neu app (2% card + 5% NeuPass), 2% at partner Tata brands,
-  // 1% on other spends. UPI: 1% on Tata Neu UPI (RuPay), 0.25% on other UPI.
+  // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-plus',
     name: 'HDFC Tata Neu Plus',
@@ -266,7 +268,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 0.25 },
     defaultRate: 1,
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-29',
+    categoryCaps: [
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+    ],
+    lastVerified: '2026-04-30',
   },
   // HDFC MoneyBack+: ChatGPT — actual product is CashPoints, not flat cashback.
   // 2 CashPoints/₹150 base = ₹50/pt; 20 CashPoints/₹150 (10X) on selected partners = ₹7.5/pt; cap 2,500 CP/mo.
