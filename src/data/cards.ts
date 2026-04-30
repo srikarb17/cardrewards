@@ -873,37 +873,36 @@ export const allCards: CreditCard[] = [
 
   // ────────────────────── IDFC FIRST ──────────────────────
   // Post-Jan 2026 devaluation: base revised to ₹200 per RP unit
-  // Select: 3 RP per ₹200 base (1 RP per ₹66.67), 10 RP above ₹20k/month
+  // IDFC First Select — ChatGPT: remove UPI/insurance from blanket excludes.
+  // 3X (3 RP/₹200 ≈ ₹66.67/pt) base; 1X on insurance/utilities/FASTag/railway (₹200/pt); fuel/EMI/cash 0.
   {
     id: 'idfc-select',
     name: 'IDFC First Select',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
+    categoryRates: { insurance: 200, utilities: 200 },
     defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['fuel', 'emi'],
     milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // Classic: 1 RP per ₹200
+  // IDFC First Classic — ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
+  // 1X on insurance/utilities/FASTag/railway; rent/govt/edu/wallet earn 3X; fuel/EMI/cash 0.
   {
     id: 'idfc-classic',
     name: 'IDFC First Classic',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: {},
-    defaultRate: 200,
-    pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { insurance: 200, utilities: 200 },
+    defaultRate: 67,
+    pointConversion: 0.25,
+    excludedCategories: ['fuel', 'emi'],
+    lastVerified: '2026-04-30',
   },
-  // Wealth: 3 RP per ₹200 base (1 RP/₹67), 10 RP above ₹20k → 1 RP/₹20. LTF.
-  // 3X RP base (₹200/3 ≈ ₹66.67/pt), 1X on insurance/utilities (₹200/pt)
-  // 10X RP on spends above ₹20k/cycle. 1 RP = ₹0.25.
-  // 33% bonus on hotel, 13% on flights via travel portal.
+  // IDFC First Wealth — ChatGPT: add fuel/emi to exclusions.
   {
     id: 'idfc-wealth',
     name: 'IDFC First Wealth',
@@ -914,24 +913,23 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     travelConversion: 0.33,
+    excludedCategories: ['fuel', 'emi'],
     milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
-    // 10X on incremental above ₹20k → extra 7X over 3X base
-    // Extra points per ₹20k: (20000/200)*7 = 700 pts × ₹0.25 = ₹175
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
-  // IDFC First Millennia — Verified 2026-04-30 via live IDFC page fetch.
-  // 3X = 3 RP/₹150 base (effective 0.5%); 10X on incremental spends >₹20k/cycle and birthday;
-  // 1X on utilities & insurance. LTF (no annual fee). 1 RP = ₹0.25.
+  // IDFC First Millennia — ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
+  // 10X incremental spends >₹20k/cycle = ₹20/pt. Rent earns 3X (was wrongly excluded).
   {
     id: 'idfc-millennia',
     name: 'IDFC First Millennia',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
-    defaultRate: 50, // 3 RP/₹150 = ₹50/pt
+    categoryRates: { utilities: 200, insurance: 200 },
+    defaultRate: 67,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'fuel'], // rent earns RP but with 1% fee
+    excludedCategories: ['fuel', 'emi'],
+    milestone: { spendRequired: 20000, benefit: 350, period: 'monthly', note: '10X above ₹20k/cycle' },
     lastVerified: '2026-04-30',
   },
 
