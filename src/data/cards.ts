@@ -4,6 +4,17 @@ export interface Milestone {
   spendRequired: number;
   benefit: number;
   period: 'monthly' | 'quarterly' | 'yearly';
+  note?: string;
+}
+
+// Per-category cap (e.g. "insurance: 10,000 RP/month", "Swiggy 10%: ₹1,500/cycle").
+// `unit` says whether `cap` is a count of points/coins or a rupee amount.
+export interface CategoryCap {
+  category: string;
+  cap: number;
+  period: 'monthly' | 'quarterly' | 'yearly';
+  unit: 'points' | 'rupees';
+  note?: string;
 }
 
 export interface CreditCard {
@@ -20,6 +31,11 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
+  milestones?: Milestone[];          // multi-tier milestones (e.g. Amex Platinum Travel: 7.5k @ ₹1.9L, 10k @ ₹4L, voucher @ ₹7L)
+  categoryCaps?: CategoryCap[];      // per-category monthly/quarterly caps (e.g. HDFC insurance 10k RP/mo)
+  needsLiveMITCFetch?: boolean;      // dataset flagged as stale; do not show as market recommendation
+  discontinued?: boolean;            // card has been withdrawn / migrated; exclude from recommendations
+  warningNote?: string;              // optional text the UI surfaces alongside the card
   lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
