@@ -2094,7 +2094,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
 
-  // RBL Zomato Edition: 10% on Zomato, 5% dining, 1% others
+  // RBL Zomato Edition — DISCONTINUED. Migrated to RBL Shoprite from 15 May 2023.
   {
     id: 'rbl-zomato',
     name: 'RBL Zomato Edition',
@@ -2105,7 +2105,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    discontinued: true,
+    warningNote: 'Discontinued — migrated to RBL Shoprite (May 2023)',
+    lastVerified: '2026-04-30',
   },
 
   // Kotak WhiteReserve: 5% on domestic/intl travel, 2% others. 0% forex.
