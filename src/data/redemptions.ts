@@ -1,439 +1,1180 @@
 // ─── REDEMPTION OPTIONS DATABASE ────────────────────────────
-// Maps cards to their available redemption methods with value per point.
-// Cashback cards are excluded (auto-credit, no points to redeem).
+// Maps cards to their available redemption methods with verified vs estimated values.
+//
+// IMPORTANT: We separate bank-verified rupee values (officialVpp) from
+// best-use estimates (estimatedVpp). Airline/hotel transfer values are almost
+// always estimates because actual rupee value depends on award availability,
+// taxes, route, hotel, dates, and partner devaluations.
+
+export type ValueType = 'verified' | 'estimated' | 'partial' | 'unavailable' | 'needs_verification';
+export type Confidence = 'high' | 'medium' | 'low';
 
 export interface RedemptionOption {
   method: string;
   description: string;
-  valuePerPoint: number; // ₹ per reward point
+  /** Effective value used by the engine for sorting/calculation. */
+  valuePerPoint: number;
+  /** Bank/program confirmed rupee value. null = not officially published. */
+  officialVpp: number | null;
+  /** Realistic best-use estimate (used for transfer partners, etc.). */
+  estimatedVpp: number | null;
+  valueType: ValueType;
+  confidence: Confidence;
+  sourceUrl: string;
+  sourceLabel: string;
+  conditions: string[];
+  warningNote?: string;
   icon: 'gift' | 'plane' | 'shopping' | 'credit-card' | 'hotel' | 'transfer' | 'coins';
   tip?: string;
   isBest?: boolean;
   steps?: string[];
-  warning?: string; // method-level caveat (estimate, capped, paused, etc.)
+  /** Legacy field — retained for back-compat. Mirrors warningNote when set. */
+  warning?: string;
 }
 
 export interface CardRedemption {
   cardId: string;
   options: RedemptionOption[];
   notes?: string;
-  warning?: string; // card/group-level caveat shown prominently
+  warning?: string;
 }
+
+// ── Common source URLs (kept as constants for reuse) ─────────
+const SRC = {
+  hdfcSmartBuy: 'https://offers.smartbuy.hdfcbank.com/',
+  hdfcInfinia: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/infinia-credit-card',
+  hdfcRegalia: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-credit-card',
+  hdfcMillennia: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
+  hdfcMarriott: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/marriott-bonvoy-hdfc-bank-credit-card',
+  iciciRewards: 'https://www.icicibank.com/personal-banking/cards/credit-card/rewards',
+  axisEdgeMiles: 'https://www.axisbank.com/retail/cards/credit-card/atlas-credit-card',
+  axisEdgeRewards: 'https://www.axisbank.com/retail/cards/credit-card/edge-rewards',
+  axisTravelEdge: 'https://traveledge.axisbank.com/',
+  sbiRewards: 'https://www.sbicard.com/en/personal/rewardz.page',
+  sbiMiles: 'https://www.sbicard.com/en/personal/credit-cards/travel/sbi-card-miles.page',
+  amexMR: 'https://www.americanexpress.com/in/rewards/membership-rewards/',
+  amexTwp: 'https://www.americanexpress.com/in/rewards/membership-rewards/travel.html',
+  idfcRewards: 'https://www.idfcfirstbank.com/credit-card/rewards',
+  kotakRewards: 'https://www.kotak.com/en/personal-banking/cards/credit-cards/rewards.html',
+  yesRewards: 'https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/yes-rewardz',
+  rblRewards: 'https://www.rblbank.com/category/credit-card-rewards',
+  indusindRewards: 'https://www.indusind.com/in/en/personal/cards/credit-card/rewards.html',
+  scapia: 'https://www.scapia.cards/',
+  marriottBonvoy: 'https://www.marriott.com/loyalty.mi',
+};
 
 // ── Issuer-level templates ──────────────────────────────────
 
+// HDFC Premium (Infinia, Infinia Metal, Diners Black, Diners Black Metal, BizBlack)
 const hdfcPremiumOptions: RedemptionOption[] = [
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal. Best value for premium cards.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Use for flights on SmartBuy to get ₹1/pt — the highest value.',
-    warning: 'Monthly cap applies: Infinia 15,000 RP, Diners Black Metal/BizBlack Metal 10,000 RP, Diners Black 7,500 RP, Regalia/Diners Privilege/BizPower 4,000 RP. Travel redemption capped at 70% of booking value.',
-    steps: ['Log in to HDFC NetBanking or HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Go to SmartBuy → Flights or Hotels', 'Search & select your booking', 'At checkout, choose "Pay with Reward Points"', 'Points will be deducted at ₹1/pt value'] },
-  { method: 'Transfer to Airlines', description: 'Transfer to InterMiles, Singapore Airlines KrisFlyer, or Marriott Bonvoy at 1:1 ratio.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Best for international premium cabin redemptions (business/first class).',
-    warning: 'Estimate only. Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, dates and partner devaluation. Not a fixed verified VPP.',
-    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Click "Transfer Points" and select airline partner (InterMiles/KrisFlyer/Marriott)', 'Enter your airline loyalty program membership number', 'Choose number of points to transfer (1:1 ratio)', 'Points appear in airline account within 2-5 business days', 'Book award flights on the airline\'s website using transferred points'] },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards via SmartBuy catalog.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['Go to SmartBuy → Gift Vouchers/Cards section', 'Select Amazon/Flipkart/other brand', 'Choose voucher denomination', 'Pay with reward points at checkout', 'Voucher code will be sent to your registered email'] },
-  { method: 'Statement Credit', description: 'Convert points to statement credit directly.', valuePerPoint: 0.30, icon: 'credit-card',
-    steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Select "Redeem for Statement Credit"', 'Enter number of points to redeem', 'Credit will appear on your next statement'] },
-  { method: 'Product Catalog', description: 'Redeem for products from the HDFC rewards catalog.', valuePerPoint: 0.20, icon: 'shopping', tip: 'Worst value — avoid unless no other option.',
-    steps: ['Log in to HDFC NetBanking → Cards → Reward Points → Catalog', 'Browse products and select item', 'Confirm redemption — product ships in 7-15 days'] },
+  {
+    method: 'SmartBuy Travel',
+    description: 'Book flights/hotels via HDFC SmartBuy portal. 1 RP = ₹1.',
+    valuePerPoint: 1.00,
+    officialVpp: 1.00,
+    estimatedVpp: 1.00,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcSmartBuy,
+    sourceLabel: 'HDFC SmartBuy',
+    conditions: [
+      'Flights/hotels via SmartBuy',
+      'Maximum 70% of booking value can be paid with points',
+      'Monthly cap: Infinia 15,000 RP; Diners Black Metal/BizBlack Metal 10,000 RP; Diners Black 7,500 RP',
+    ],
+    icon: 'plane',
+    isBest: true,
+    tip: 'Use SmartBuy flights for the verified ₹1/pt value.',
+    steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Go to Flights or Hotels', 'Select booking', 'At checkout choose "Pay with Reward Points"', 'Points deducted at ₹1/pt within monthly cap'],
+  },
+  {
+    method: 'Transfer to Airlines / Marriott Bonvoy',
+    description: 'Transfer to airline programs (KrisFlyer, Air India Maharaja Club) or Marriott Bonvoy at the published ratio.',
+    valuePerPoint: 0.80,
+    officialVpp: null,
+    estimatedVpp: 0.80,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.hdfcInfinia,
+    sourceLabel: 'HDFC Infinia T&C',
+    conditions: ['Transfer ratio published by HDFC', 'Realised rupee value depends on partner'],
+    warningNote: 'Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, hotel/date and partner devaluation.',
+    icon: 'transfer',
+    tip: 'Best for international premium cabin awards.',
+    steps: ['HDFC NetBanking → Cards → Reward Points → Transfer', 'Pick airline/Marriott', 'Enter loyalty ID', 'Transfer (1:1 or published ratio)', 'Book award on partner site'],
+  },
+  {
+    method: 'Amazon/Flipkart Vouchers',
+    description: 'Brand vouchers via SmartBuy catalog.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcSmartBuy,
+    sourceLabel: 'HDFC SmartBuy',
+    conditions: ['Voucher catalog rate', 'Subject to inventory'],
+    icon: 'gift',
+    steps: ['SmartBuy → Gift Vouchers', 'Pick brand & denomination', 'Pay with points', 'Code emailed'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Convert points to statement credit.',
+    valuePerPoint: 0.30,
+    officialVpp: 0.30,
+    estimatedVpp: 0.30,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcInfinia,
+    sourceLabel: 'HDFC Infinia T&C',
+    conditions: ['Standard cash-equivalent rate'],
+    icon: 'credit-card',
+    steps: ['HDFC NetBanking → Reward Points → Statement Credit', 'Enter points and confirm'],
+  },
+  {
+    method: 'Product Catalog',
+    description: 'Redeem for products from HDFC catalog.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.hdfcInfinia,
+    sourceLabel: 'HDFC Infinia T&C',
+    conditions: ['Value varies per item'],
+    warningNote: 'Catalog VPP varies per product — ₹0.20 is an indicative ceiling.',
+    icon: 'shopping',
+    tip: 'Worst-value route — avoid unless no alternative.',
+    steps: ['NetBanking → Reward Points → Catalog', 'Browse and confirm'],
+  },
 ];
 
+// HDFC Mid (Regalia, Regalia Gold, Diners Privilege, BizPower)
 const hdfcMidOptions: RedemptionOption[] = [
-  { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'SmartBuy gives the best bang for your points.',
-    warning: 'Monthly cap: Regalia/Diners Privilege/BizPower 4,000 RP. Travel redemption capped at 70% of booking value.',
-    steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search for flights or hotels', 'At checkout, select "Pay with Reward Points"', 'Points deducted at ₹0.50/pt'] },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.35, icon: 'gift',
-    steps: ['Go to SmartBuy → Gift Vouchers', 'Select brand and denomination', 'Pay with reward points', 'Voucher code sent via email'] },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['HDFC NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem for products.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select product', 'Confirm — ships in 7-15 days'] },
+  {
+    method: 'SmartBuy Travel',
+    description: 'Book flights/hotels via HDFC SmartBuy. 1 RP = ₹0.50.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcRegalia,
+    sourceLabel: 'HDFC Regalia T&C',
+    conditions: [
+      'Flights/hotels via SmartBuy',
+      'Maximum 70% of booking value can be paid with points',
+      'Cap: 4,000 RP/month and 2,000 RP/day where applicable',
+    ],
+    icon: 'plane',
+    isBest: true,
+    steps: ['Log in to SmartBuy', 'Search flights/hotels', 'Pay with Reward Points (₹0.50/pt)'],
+  },
+  {
+    method: 'Vouchers / Products',
+    description: 'Brand vouchers or rewards catalog.',
+    valuePerPoint: 0.35,
+    officialVpp: 0.35,
+    estimatedVpp: 0.35,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.hdfcRegalia,
+    sourceLabel: 'HDFC Regalia T&C',
+    conditions: ['Up to ₹0.35/pt depending on voucher/product'],
+    warningNote: 'Value can be up to ₹0.35/pt depending on voucher/product.',
+    icon: 'gift',
+    steps: ['SmartBuy or NetBanking → Vouchers/Catalog', 'Pick item', 'Redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Convert to statement credit.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcRegalia,
+    sourceLabel: 'HDFC Regalia T&C',
+    conditions: ['Standard cash-equivalent rate'],
+    icon: 'credit-card',
+    steps: ['NetBanking → Reward Points → Statement Credit', 'Enter points'],
+  },
 ];
 
 const hdfcBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['HDFC NetBanking → Cards → Reward Points', 'Go to Gift Vouchers section', 'Select brand and denomination', 'Redeem — voucher code sent via email'] },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem for products from HDFC catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select', 'Confirm — ships in 7-15 days'] },
+  {
+    method: 'Gift Vouchers',
+    description: 'Amazon, Flipkart, and other brand vouchers.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcSmartBuy,
+    sourceLabel: 'HDFC SmartBuy',
+    conditions: ['Voucher catalog rate'],
+    icon: 'gift',
+    isBest: true,
+    steps: ['NetBanking → Reward Points → Gift Vouchers', 'Pick brand', 'Redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Convert to statement credit.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcSmartBuy,
+    sourceLabel: 'HDFC',
+    conditions: ['Standard cash-equivalent rate'],
+    icon: 'credit-card',
+    steps: ['NetBanking → Reward Points → Statement Credit', 'Confirm'],
+  },
+  {
+    method: 'Product Catalog',
+    description: 'Redeem for products from HDFC catalog.',
+    valuePerPoint: 0.15,
+    officialVpp: null,
+    estimatedVpp: 0.15,
+    valueType: 'partial',
+    confidence: 'low',
+    sourceUrl: SRC.hdfcSmartBuy,
+    sourceLabel: 'HDFC',
+    conditions: ['Value varies per product'],
+    warningNote: 'Catalog VPP varies per product.',
+    icon: 'shopping',
+    steps: ['NetBanking → Reward Points → Catalog', 'Browse'],
+  },
+];
+
+// HDFC Millennia
+const hdfcMillenniaOptions: RedemptionOption[] = [
+  {
+    method: 'Statement Credit',
+    description: '1 CashPoint = ₹1 against statement balance.',
+    valuePerPoint: 1.00,
+    officialVpp: 1.00,
+    estimatedVpp: 1.00,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcMillennia,
+    sourceLabel: 'HDFC Millennia T&C',
+    conditions: ['1 CashPoint = ₹1 against statement balance'],
+    icon: 'credit-card',
+    isBest: true,
+    tip: 'Always prefer statement credit on Millennia.',
+    steps: ['NetBanking → Cards → CashPoints', 'Select Statement Credit', 'Enter points & confirm'],
+  },
+  {
+    method: 'SmartBuy / Catalogue',
+    description: 'Flights/hotels (partial pay) or catalogue items via SmartBuy.',
+    valuePerPoint: 0.30,
+    officialVpp: 0.30,
+    estimatedVpp: 0.30,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.hdfcMillennia,
+    sourceLabel: 'HDFC Millennia T&C',
+    conditions: [
+      'Flights/hotels can be paid only partially with CashPoints',
+      'Catalogue rate ₹0.30/pt',
+    ],
+    icon: 'plane',
+    steps: ['SmartBuy → Flights/Hotels/Catalogue', 'Choose item', 'Apply CashPoints (partial)', 'Pay remainder on card'],
+  },
+];
+
+// HDFC Marriott Bonvoy: card earns Marriott Bonvoy points DIRECTLY.
+const hdfcMarriottOptions: RedemptionOption[] = [
+  {
+    method: 'Marriott Bonvoy redemption',
+    description: 'Use Marriott Bonvoy points (earned directly on this card) for free award nights or partner transfers via Bonvoy.',
+    valuePerPoint: 0.60,
+    officialVpp: null,
+    estimatedVpp: 0.60,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.marriottBonvoy,
+    sourceLabel: 'Marriott Bonvoy',
+    conditions: ['Card earns Marriott Bonvoy points directly (not HDFC RP)', 'Redeem on marriott.com or Bonvoy app'],
+    warningNote: 'Marriott Bonvoy point value varies by hotel, date, taxes, and availability.',
+    icon: 'hotel',
+    isBest: true,
+    steps: ['Log in to marriott.com or Bonvoy app', 'Search for award nights', 'Book using Bonvoy points', '(Or transfer to airline partner at published Bonvoy ratio)'],
+  },
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  { method: 'Transfer to Air India', description: 'Transfer points to Air India Maharaja Club at 1:1 ratio. Best value for premium cabin awards.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Air India transfers give ~₹0.50/pt or more for business/first class awards — the highest ICICI redemption value.',
-    warning: 'Estimate only. Rupee value depends on award availability, route, taxes and partner devaluation. Not a fixed verified VPP.',
-    steps: ['ICICI Internet Banking → Cards → Rewards → Transfer Points', 'Select Air India Maharaja Club', 'Enter your frequent flyer number', 'Transfer at 1:1 ratio', 'Points credited in 3-7 days', 'Book award flights on airindia.com for best value'] },
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel', tip: 'Good for luxury hotel stays at ITC properties.',
-    warning: 'Estimate only. Free-night value varies by hotel, date and category.',
-    steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance via iMobile.', valuePerPoint: 0.40, icon: 'gift',
-    steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
-  { method: 'iShop (Travel/Products/Vouchers)', description: 'Redeem via ICICI iShop portal for flights, products, or vouchers. All options give ₹0.25/pt.', valuePerPoint: 0.25, icon: 'shopping', tip: 'iShop gives only ₹0.25/pt regardless of category — transfers are 2X better value.',
-    steps: ['Log in to ICICI Internet Banking or iMobile app', 'Go to Cards → Rewards → iShop', 'Browse flights, products, or eVouchers', 'Use slider to select how many points to redeem', 'All redemptions valued at ₹0.25/pt'] },
-  { method: 'Merchant Checkout', description: 'Use points at merchant checkout (e.g. Apple iShop, online stores). Standard ₹0.25/pt.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['At any ICICI-partnered merchant checkout', 'Select "Redeem Points" option', 'Use slider to choose how many points to redeem (₹0.25/pt)', 'OTP sent to registered mobile to confirm'] },
-  { method: 'Statement Credit', description: 'Adjust against card outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['Internet Banking → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
+  {
+    method: 'Transfer to Air India Maharaja Club',
+    description: 'Transfer ICICI points to Air India Maharaja Club at published ratio.',
+    valuePerPoint: 0.50,
+    officialVpp: null,
+    estimatedVpp: 0.50,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.iciciRewards,
+    sourceLabel: 'ICICI Rewards',
+    conditions: ['Transfer ratio published by ICICI', 'Realised value depends on award availability'],
+    warningNote: 'Issuer confirms transfer availability, but rupee value varies by route, taxes and partner devaluation.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['ICICI Internet Banking → Cards → Rewards → Transfer Points', 'Select Air India Maharaja Club', 'Enter FF number', 'Transfer'],
+  },
+  {
+    method: 'iShop Travel/Vouchers',
+    description: 'Redeem via ICICI iShop portal at ₹0.25/pt across categories.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.iciciRewards,
+    sourceLabel: 'ICICI iShop',
+    conditions: ['All categories valued at ₹0.25/pt on iShop'],
+    icon: 'shopping',
+    steps: ['ICICI iMobile/Net Banking → Rewards → iShop', 'Browse flights/products/vouchers', 'Redeem (₹0.25/pt)'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Adjust against card outstanding.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.iciciRewards,
+    sourceLabel: 'ICICI Rewards',
+    conditions: ['Standard rate'],
+    icon: 'credit-card',
+    steps: ['Internet Banking → Rewards → Statement Credit', 'Confirm'],
+  },
 ];
 
 const iciciMidOptions: RedemptionOption[] = [
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance.', valuePerPoint: 0.40, icon: 'gift', isBest: true, tip: 'Amazon Pay conversion gives the best value for mid-tier ICICI cards.',
-    steps: ['iMobile → Cards → Rewards → Amazon Pay', 'Enter points to convert', 'Balance added to Amazon account'] },
-  { method: 'iShop (Travel/Products/Vouchers)', description: 'Redeem via iShop portal. All categories give ₹0.25/pt.', valuePerPoint: 0.25, icon: 'shopping',
-    steps: ['ICICI Internet Banking → Cards → Rewards → iShop', 'Browse flights, products, or eVouchers', 'Redeem with points (₹0.25/pt)'] },
-  { method: 'Merchant Checkout', description: 'Points at merchant checkout (₹0.25/pt).', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['At merchant checkout → Select "Redeem Points"', 'Use slider for point amount (₹0.25/pt)', 'OTP confirmation required'] },
-  { method: 'Statement Credit', description: 'Adjust against bill.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Internet Banking → Cards → Rewards → Statement Credit', 'Enter points and confirm'] },
+  {
+    method: 'iShop (Travel/Products/Vouchers)',
+    description: 'All iShop redemptions valued at ₹0.25/pt.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.iciciRewards,
+    sourceLabel: 'ICICI iShop',
+    conditions: ['All categories valued at ₹0.25/pt'],
+    icon: 'shopping',
+    isBest: true,
+    steps: ['ICICI Net Banking → Rewards → iShop', 'Pick category', 'Redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Adjust against statement.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.iciciRewards,
+    sourceLabel: 'ICICI Rewards',
+    conditions: ['Standard rate'],
+    icon: 'credit-card',
+    steps: ['Net Banking → Rewards → Statement Credit', 'Confirm'],
+  },
 ];
 
-// EDGE Miles cards (Atlas, Horizon): rupee-denominated miles, redeemed on TRAVEL EDGE.
+// Axis EDGE Miles cards (Atlas, Horizon)
 const axisEdgeMilesOptions: RedemptionOption[] = [
-  { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE. EDGE Miles = ₹1 each.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'EDGE Miles are worth ₹1 each on the travel portal — use them here.',
-    steps: ['Visit traveledge.axisbank.com or use Axis Mobile app', 'Log in with your Axis credentials', 'Search for flights or hotels', 'At payment, select "Pay with EDGE Miles"', 'Each EDGE Mile = ₹1 value'] },
-  { method: 'Transfer to Airline/Hotel Partners', description: 'Transfer EDGE Miles to airline & hotel partners (e.g. Air India Maharaja Club, Marriott Bonvoy, Accor) at published ratios.', valuePerPoint: 1.00, icon: 'transfer', tip: 'Best for premium cabin awards. Vistara has merged into Air India (Nov 2024).',
-    warning: 'Estimate only. Rupee value depends on award availability, taxes, route and partner devaluation. Not a fixed verified VPP.',
-    steps: ['Axis Mobile app → Cards → EDGE Miles', 'Select "Transfer to Partner"', 'Choose airline/hotel partner', 'Enter your loyalty program ID', 'Select miles to transfer', 'Miles credited within 3-7 business days', 'Book award flights/nights on the partner website'] },
+  {
+    method: 'TRAVEL EDGE Portal',
+    description: 'Book flights and hotels via Axis TRAVEL EDGE. 1 EDGE Mile = ₹1.',
+    valuePerPoint: 1.00,
+    officialVpp: 1.00,
+    estimatedVpp: 1.00,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.axisTravelEdge,
+    sourceLabel: 'Axis TRAVEL EDGE',
+    conditions: ['Bookings on traveledge.axisbank.com', '1 EDGE Mile = ₹1'],
+    icon: 'plane',
+    isBest: true,
+    steps: ['Visit traveledge.axisbank.com', 'Search flights/hotels', 'Pay with EDGE Miles (₹1/Mile)'],
+  },
+  {
+    method: 'Transfer to Airline/Hotel Partners',
+    description: 'Transfer EDGE Miles to airline/hotel partners (Air India Maharaja Club, Marriott Bonvoy, Accor, etc.) at published ratios.',
+    valuePerPoint: 0.80,
+    officialVpp: null,
+    estimatedVpp: 0.80,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeMiles,
+    sourceLabel: 'Axis Atlas T&C',
+    conditions: ['Published transfer ratios', 'Vistara → Air India Maharaja Club post Nov 2024'],
+    warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption.',
+    icon: 'transfer',
+    steps: ['Axis Mobile → Cards → EDGE Miles → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer'],
+  },
 ];
 
-// EDGE Rewards cards (Magnus, Reserve, Privilege, Select): traditional reward points.
+// Axis EDGE Rewards cards (Magnus, Reserve, Privilege, Select)
 const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
-  { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE using EDGE Reward Points.', valuePerPoint: 0.40, icon: 'plane', isBest: true, tip: 'Travel portal typically gives the highest VPP for EDGE Rewards.',
-    steps: ['Visit traveledge.axisbank.com or use Axis Mobile app', 'Search for flights or hotels', 'At checkout, pay with EDGE Reward Points'] },
-  { method: 'Transfer to Airline/Hotel Partners', description: 'Transfer EDGE Reward Points to partners like Air India Maharaja Club, Marriott Bonvoy and others.', valuePerPoint: 0.50, icon: 'transfer', tip: 'Best for premium cabin awards. Vistara has merged into Air India (Nov 2024) — use Maharaja Club instead.',
-    warning: 'Estimate only. Rupee value varies by award availability, taxes, route and partner devaluation. Magnus & several premium cards were devalued after 2024 — verify current ratios in Axis Mobile.',
-    steps: ['Axis Mobile app → Cards → EDGE Rewards', 'Select "Transfer to Partner"', 'Choose airline/hotel partner', 'Enter your loyalty program ID', 'Select points to transfer', 'Points credited within 3-7 business days', 'Book award flights/nights on the partner website'] },
-  { method: 'Gift Vouchers', description: 'Convert to Amazon, Flipkart, or brand vouchers.', valuePerPoint: 0.20, icon: 'gift',
-    steps: ['Axis Mobile → Cards → EDGE Rewards → Gift Cards', 'Select brand and amount', 'Redeem with EDGE points', 'Voucher code sent via email/SMS'] },
-  { method: 'Statement Credit', description: 'Adjust against card statement.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Axis Mobile → Cards → EDGE Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Axis EDGE rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['EDGE Rewards portal → Catalog', 'Browse and select product', 'Confirm — ships in 7-15 days'] },
+  {
+    method: 'Transfer to Airline/Hotel Partners',
+    description: 'Transfer EDGE Reward Points to partners like Air India Maharaja Club, Marriott Bonvoy.',
+    valuePerPoint: 0.80,
+    officialVpp: null,
+    estimatedVpp: 0.80,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeRewards,
+    sourceLabel: 'Axis EDGE Rewards',
+    conditions: ['Published transfer ratios', 'Magnus and several premium cards devalued post-2024'],
+    warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['Axis Mobile → EDGE Rewards → Transfer to Partner', 'Pick airline/hotel', 'Transfer'],
+  },
+  {
+    method: 'TRAVEL EDGE Portal',
+    description: 'Book flights and hotels via TRAVEL EDGE.',
+    valuePerPoint: 0.40,
+    officialVpp: 0.40,
+    estimatedVpp: 0.40,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.axisTravelEdge,
+    sourceLabel: 'Axis TRAVEL EDGE',
+    conditions: ['Card-specific portal rate'],
+    warningNote: 'Portal VPP varies by card; verify in Axis Mobile.',
+    icon: 'plane',
+    steps: ['traveledge.axisbank.com', 'Search & book', 'Pay with EDGE Reward Points'],
+  },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers via Axis EDGE Rewards.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeRewards,
+    sourceLabel: 'Axis EDGE Rewards',
+    conditions: ['Standard voucher rate per official examples'],
+    warningNote: 'Higher voucher values (e.g. ₹0.50/pt) need card-specific verification.',
+    icon: 'gift',
+    steps: ['Axis Mobile → EDGE Rewards → Gift Cards', 'Pick brand', 'Redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Adjust against card statement.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeRewards,
+    sourceLabel: 'Axis EDGE Rewards',
+    conditions: ['Standard rate'],
+    icon: 'credit-card',
+    steps: ['Axis Mobile → EDGE Rewards → Statement Credit', 'Confirm'],
+  },
 ];
 
 const axisMidOptions: RedemptionOption[] = [
-  { method: 'TRAVEL EDGE Portal', description: 'Book travel via TRAVEL EDGE.', valuePerPoint: 0.50, icon: 'plane', isBest: true,
-    steps: ['Visit traveledge.axisbank.com', 'Search flights/hotels', 'Pay with EDGE points at checkout'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift',
-    steps: ['Axis Mobile → EDGE Rewards → Gift Cards', 'Select brand, redeem with points'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Axis Mobile → EDGE Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'eDGE Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['EDGE Rewards → Catalog → Select item → Confirm'] },
+  {
+    method: 'TRAVEL EDGE Portal',
+    description: 'Book travel via TRAVEL EDGE.',
+    valuePerPoint: 0.40,
+    officialVpp: 0.40,
+    estimatedVpp: 0.40,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.axisTravelEdge,
+    sourceLabel: 'Axis TRAVEL EDGE',
+    conditions: ['Card-specific portal rate'],
+    icon: 'plane',
+    isBest: true,
+    steps: ['traveledge.axisbank.com', 'Search & book with EDGE points'],
+  },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeRewards,
+    sourceLabel: 'Axis EDGE Rewards',
+    conditions: ['Standard voucher rate'],
+    icon: 'gift',
+    steps: ['Axis Mobile → EDGE Rewards → Gift Cards', 'Redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Statement credit.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.axisEdgeRewards,
+    sourceLabel: 'Axis EDGE Rewards',
+    conditions: ['Standard rate'],
+    icon: 'credit-card',
+    steps: ['Axis Mobile → Statement Credit', 'Confirm'],
+  },
 ];
 
-// Standard SBI Reward Points (Elite, Prime, Aurum, Simply Save/Click, etc.)
-const sbiPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel via Yatra/Partners', description: 'Book flights and hotels via SBI Card partner portals for max value.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'Use for flight bookings to maximize value.',
-    steps: ['Log in to sbicard.com → Rewards → Travel', 'Or visit Yatra.com and link your SBI Card', 'Search and book travel', 'Pay with reward points at checkout'] },
-  { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz at 2:1.', valuePerPoint: 0.40, icon: 'hotel',
-    warning: 'Estimate only. Free-night value depends on hotel, date and category.',
-    steps: ['sbicard.com → Rewards → Transfer Points', 'Select ITC WelcomRewardz', 'Enter your ITC membership ID', 'Transfer at 2:1 ratio', 'Book free nights at ITC Hotels'] },
-  { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards.', valuePerPoint: 0.25, icon: 'gift',
-    steps: ['sbicard.com → Rewards → Gift Cards', 'Select Amazon/Flipkart', 'Choose denomination and redeem', 'Voucher sent via email'] },
-  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'SBI rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['sbicard.com → Rewards → Catalog', 'Browse and redeem'] },
+// SBI standard Reward Points (Prime, SimplyCLICK, SimplySAVE, BPCL, Elite, Pulse, etc.)
+const sbiStandardOptions: RedemptionOption[] = [
+  {
+    method: 'Statement Credit / Vouchers',
+    description: '4 Reward Points = ₹1 across statement credit and most catalogue items.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.sbiRewards,
+    sourceLabel: 'SBI Card Rewardz',
+    conditions: [
+      '4 Reward Points = ₹1',
+      '₹99 + taxes redemption fee may apply',
+      'From 1 Apr 2026, statement-credit redemption has monthly cap and redemption multiple rules where applicable',
+    ],
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['sbicard.com → Rewards', 'Pick Statement Credit or Gift Cards', 'Redeem (4 RP = ₹1)'],
+  },
+  {
+    method: 'Product Catalog',
+    description: 'Redeem for merchandise from SBI catalogue.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'low',
+    sourceUrl: SRC.sbiRewards,
+    sourceLabel: 'SBI Card Rewardz',
+    conditions: ['Value varies per item; up to ₹0.25/pt'],
+    warningNote: 'Catalog VPP varies per item; treat as upper bound.',
+    icon: 'shopping',
+    steps: ['sbicard.com → Rewards → Catalogue', 'Pick item', 'Redeem'],
+  },
+];
+
+// SBI MILES family (Miles, Miles Prime, Miles Elite) — Travel Credits, NOT RP.
+const sbiMilesOptions: RedemptionOption[] = [
+  {
+    method: 'Travel Credit Adjustment',
+    description: 'Travel Credits offset eligible flight/hotel transactions on the SBI Card travel portal at ₹1 per credit.',
+    valuePerPoint: 1.00,
+    officialVpp: 1.00,
+    estimatedVpp: 1.00,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.sbiMiles,
+    sourceLabel: 'SBI Miles T&C',
+    conditions: ['1 Travel Credit = ₹1 against eligible travel transaction', 'Only on SBI Card travel portal'],
+    warningNote: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.',
+    icon: 'plane',
+    isBest: true,
+    steps: ['Make eligible flight/hotel booking', 'sbicard.com → Rewards → Travel Credits', 'Apply against the transaction'],
+  },
+  {
+    method: 'Travel Booking',
+    description: 'Use Travel Credits towards flight/hotel bookings on SBI Card travel portal.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.sbiMiles,
+    sourceLabel: 'SBI Miles T&C',
+    conditions: ['Travel booking value = ₹0.50 per Travel Credit'],
+    warningNote: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.',
+    icon: 'plane',
+    steps: ['sbicard.com → Travel portal', 'Search & book', 'Apply Travel Credits'],
+  },
 ];
 
 const sbiAurumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book premium travel via SBI Card portal. Aurum cardholders get enhanced value.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Aurum points are worth ₹1/pt for travel — always use this.',
-    steps: ['Log in to sbicard.com → Rewards', 'Select "Book Travel" option', 'Search flights or hotels', 'Pay with Aurum reward points (₹1/pt)', 'Booking confirmation sent via email'] },
-  { method: 'Transfer to Airlines', description: 'Transfer to Air India Maharaja Club or other airline partners. Vistara has merged into Air India (Nov 2024).', valuePerPoint: 0.70, icon: 'transfer',
-    warning: 'Estimate only. Rupee value depends on award availability, taxes and route.',
-    steps: ['sbicard.com → Rewards → Transfer Points', 'Select airline partner (Air India Maharaja Club)', 'Enter your frequent flyer number', 'Choose points to transfer', 'Points credited in 3-7 days', 'Book award flights on airline website'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Tanishq, and more.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['sbicard.com → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.50, icon: 'credit-card',
-    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
-];
-
-const sbiBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, and other brand vouchers via SBI rewards catalog.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['Log in to sbicard.com → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points — voucher sent via email'] },
-  { method: 'Statement Credit', description: 'Adjust against outstanding.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['sbicard.com → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem for merchandise.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['sbicard.com → Rewards → Catalog', 'Browse, select, and confirm'] },
-];
-
-// SBI MILES family (Miles, Miles Prime, Miles Elite): Travel Credits, NOT Reward Points.
-// 1 Travel Credit = ₹1 against eligible travel spends on the SBI Card travel portal.
-const sbiMilesOptions: RedemptionOption[] = [
-  { method: 'Travel Credit Adjustment', description: 'Travel Credits are auto-adjusted against eligible flight & hotel transactions on the SBI Card travel portal at ₹1 per credit.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Travel Credits are not reward points — they only redeem against travel transactions.',
-    steps: ['Make eligible flight/hotel bookings (any merchant)', 'Log in to sbicard.com → Rewards → Travel Credits', 'Select the eligible travel transaction', 'Apply Travel Credits to offset the spend (1 credit = ₹1)', 'Adjustment reflected in next statement'] },
+  {
+    method: 'Travel Redemption (Aurum)',
+    description: 'Premium travel via SBI Card portal — Aurum-specific enhanced value.',
+    valuePerPoint: 1.00,
+    officialVpp: 1.00,
+    estimatedVpp: 1.00,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.sbiRewards,
+    sourceLabel: 'SBI Aurum T&C',
+    conditions: ['Aurum-card-specific travel rate'],
+    icon: 'plane',
+    isBest: true,
+    steps: ['sbicard.com → Rewards → Travel', 'Search & book with points (₹1/pt)'],
+  },
+  {
+    method: 'Statement Credit / Vouchers',
+    description: 'Standard SBI Rewardz route.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.sbiRewards,
+    sourceLabel: 'SBI Card Rewardz',
+    conditions: ['Aurum-tier rate'],
+    icon: 'credit-card',
+    steps: ['sbicard.com → Rewards → Statement Credit / Gift Cards', 'Redeem'],
+  },
 ];
 
 const amexPremiumOptions: RedemptionOption[] = [
-  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles at 1:1.', valuePerPoint: 2.00, icon: 'transfer', isBest: true, tip: 'Best for business/first class redemptions. Transfer to airlines for up to ₹2+/pt value.',
-    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability and rupee value with Amex before transferring. Award value depends on availability, taxes and route.',
-    steps: ['Log in to americanexpress.com/india → Membership Rewards', 'Click "Transfer Points" → Select airline partner', 'Available partners: Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Cathay Pacific Asia Miles', 'Enter your airline frequent flyer membership number', 'Select number of MR points to transfer (1 MR = 1 airline mile)', 'Points transfer within 1-3 business days', 'Go to the airline\'s website → search for award flights', 'Book using your transferred miles (business/first class gives best ₹/pt value)'] },
-  { method: 'Transfer to Marriott Bonvoy', description: 'Transfer to Marriott at 1:1. 3 Marriott pts for free night certificates.', valuePerPoint: 1.50, icon: 'hotel', tip: 'Good for luxury hotel stays.',
-    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability before transferring. Free-night value depends on hotel, date and category.',
-    steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select "Marriott Bonvoy" as partner', 'Enter your Marriott Bonvoy membership number', 'Transfer at 1:1 ratio (1 MR = 1 Marriott point)', 'Points appear in Marriott account in 2-5 days', 'Search for award nights on marriott.com', 'Book free nights — off-peak nights give best value'] },
-  { method: 'Amex Travel Online', description: 'Book flights and hotels via Amex portal.', valuePerPoint: 1.00, icon: 'plane',
-    steps: ['americanexpress.com/india → Travel → Book Travel', 'Search for flights or hotels', 'At checkout, select "Pay with Membership Rewards"', 'Points redeemed at ₹1/pt value'] },
-  { method: 'Statement Credit', description: 'Pay With Points against statement.', valuePerPoint: 0.50, icon: 'credit-card',
-    steps: ['americanexpress.com/india → Membership Rewards', 'Select "Pay With Points"', 'Choose eligible transactions to offset', 'Points deducted at ₹0.50/pt'] },
-  { method: 'Gift Cards', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.40, icon: 'gift',
-    steps: ['Membership Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
+  {
+    method: 'Transfer to Airlines / Marriott Bonvoy',
+    description: 'Transfer MR points to Air India Maharaja Club, Singapore KrisFlyer, British Airways Avios, Marriott Bonvoy etc.',
+    valuePerPoint: 1.50,
+    officialVpp: null,
+    estimatedVpp: 1.50,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex Membership Rewards',
+    conditions: ['Published transfer ratios', 'Default best-use estimate ₹1–₹2/pt for premium cabin awards'],
+    warningNote: 'Transfer value varies by airline/hotel partner, route, taxes, award availability and devaluations.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['americanexpress.com/india → Membership Rewards → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer (1:1 or published ratio)'],
+  },
+  {
+    method: 'Amex Travel Online (Travel With Points)',
+    description: 'Direct travel bookings via Amex Travel.',
+    valuePerPoint: 0,
+    officialVpp: null,
+    estimatedVpp: null,
+    valueType: 'unavailable',
+    confidence: 'high',
+    sourceUrl: SRC.amexTwp,
+    sourceLabel: 'Amex Travel With Points',
+    conditions: ['Travel With Points paused effective 27 Jan 2026'],
+    warningNote: 'Travel With Points is paused from 27 Jan 2026.',
+    icon: 'plane',
+    steps: ['Currently unavailable — check Amex India for updates'],
+  },
+  {
+    method: 'Pay With Points (Statement)',
+    description: 'Use MR points against eligible statement transactions.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex Membership Rewards',
+    conditions: ['Conversion rate may vary by transaction/portal'],
+    warningNote: 'Conversion rate may vary. Use conservative estimate unless exact portal value is available.',
+    icon: 'credit-card',
+    steps: ['americanexpress.com/india → MR → Pay With Points', 'Pick eligible txn', 'Confirm'],
+  },
+  {
+    method: 'Gift Cards',
+    description: 'Brand vouchers from MR catalog.',
+    valuePerPoint: 0.40,
+    officialVpp: null,
+    estimatedVpp: 0.40,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex MR Catalog',
+    conditions: ['Voucher value varies by collection and merchant'],
+    warningNote: 'Voucher value varies by collection and merchant.',
+    icon: 'gift',
+    steps: ['MR → Gift Cards', 'Pick brand', 'Redeem'],
+  },
 ];
 
 const amexMidOptions: RedemptionOption[] = [
-  { method: 'Transfer to Airlines', description: 'Transfer MR points to Air India, Singapore Airlines at favorable ratios.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Transfer to airline programs for best value.',
-    warning: 'Estimate only. Travel With Points is paused effective 27 Jan 2026 — verify partner availability before transferring. Rupee value depends on award availability and route.',
-    steps: ['americanexpress.com/india → Membership Rewards → Transfer Points', 'Select airline partner (Air India/Singapore Airlines)', 'Enter frequent flyer number', 'Transfer points — credited in 1-3 days', 'Book award flights on airline website'] },
-  { method: 'Amex Travel Portal', description: 'Book travel via Amex.', valuePerPoint: 0.40, icon: 'plane',
-    steps: ['Amex Travel → Search flights/hotels', 'Pay with MR points at checkout'] },
-  { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay.', valuePerPoint: 0.30, icon: 'gift',
-    steps: ['Membership Rewards → Amazon Pay', 'Link Amazon account and convert points'] },
-  { method: 'Statement Credit', description: 'Pay with points.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['Membership Rewards → Pay With Points', 'Select transactions and confirm'] },
+  {
+    method: 'Transfer to Airlines',
+    description: 'Transfer MR points to airline partners.',
+    valuePerPoint: 1.00,
+    officialVpp: null,
+    estimatedVpp: 1.00,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex Membership Rewards',
+    conditions: ['Published transfer ratios'],
+    warningNote: 'Transfer value varies by airline partner, route, taxes, availability and devaluations.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['MR → Transfer Points', 'Pick airline', 'Transfer'],
+  },
+  {
+    method: 'Pay With Points (Statement)',
+    description: 'Apply MR against eligible transactions.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex MR',
+    conditions: ['Conversion rate may vary'],
+    warningNote: 'Conversion rate may vary. Use conservative estimate.',
+    icon: 'credit-card',
+    steps: ['MR → Pay With Points', 'Confirm'],
+  },
+  {
+    method: 'Gift Cards',
+    description: 'Brand vouchers from MR catalog.',
+    valuePerPoint: 0.30,
+    officialVpp: null,
+    estimatedVpp: 0.30,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.amexMR,
+    sourceLabel: 'Amex MR Catalog',
+    conditions: ['Voucher value varies'],
+    warningNote: 'Voucher value varies by collection and merchant.',
+    icon: 'gift',
+    steps: ['MR → Gift Cards', 'Redeem'],
+  },
 ];
 
+// IDFC FIRST — standard ₹0.25/pt; 33%/13% are bonus EARN, not redemption uplift.
 const idfcOptions: RedemptionOption[] = [
-  { method: 'Travel Portal (Hotels)', description: 'Book hotels via IDFC FIRST travel portal. Standard redemption value is ₹0.25/point. The "33% bonus" you may see is a bonus *earn* rate on hotel spends, not a redemption uplift.', valuePerPoint: 0.25, icon: 'hotel', isBest: true, tip: 'Use the travel portal for travel — but VPP stays ₹0.25/pt.',
-    warning: '33% bonus = bonus earn rate on hotel spend, not a redemption uplift. Redemption value is ₹0.25/point.',
-    steps: ['Log in to IDFC FIRST Bank app or my.idfcfirstbank.com', 'Go to Cards → Rewards → Travel Portal', 'Select "Hotels" tab', 'Search for your destination and dates', 'Pay with reward points (₹0.25/pt) — bonus earn applies on the spend portion'] },
-  { method: 'Travel Portal (Flights)', description: 'Book flights via IDFC FIRST portal. Standard redemption value is ₹0.25/point. The "13% bonus" is a bonus *earn* rate on flight spends, not a redemption uplift.', valuePerPoint: 0.25, icon: 'plane',
-    warning: '13% bonus = bonus earn rate on flight spend, not a redemption uplift. Redemption value is ₹0.25/point.',
-    steps: ['IDFC FIRST app → Cards → Rewards → Travel Portal', 'Select "Flights" tab', 'Search flights and select', 'Pay with reward points (₹0.25/pt)'] },
-  { method: 'Gift Vouchers', description: 'Redeem for Amazon, Flipkart, and other gift cards.', valuePerPoint: 0.25, icon: 'gift',
-    steps: ['IDFC FIRST app → Cards → Rewards → Gift Cards', 'Select brand (Amazon/Flipkart/others)', 'Choose denomination', 'Redeem with points — voucher code sent via email/SMS'] },
-  { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.25, icon: 'credit-card',
-    steps: ['IDFC FIRST app → Cards → Rewards', 'Select "Statement Credit"', 'Enter number of points', 'Credit applied to next billing cycle'] },
-  { method: 'Product Catalog', description: 'IDFC FIRST rewards catalog products.', valuePerPoint: 0.20, icon: 'shopping',
-    steps: ['IDFC FIRST app → Cards → Rewards → Catalog', 'Browse products', 'Select and confirm — shipped in 10-15 days'] },
+  {
+    method: 'Statement Credit / Vouchers',
+    description: 'Standard IDFC FIRST reward points redemption at ₹0.25/pt.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['1 RP = ₹0.25 across statement credit and most categories', '₹99 + GST redemption fee may apply'],
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['IDFC FIRST app → Cards → Rewards', 'Pick Statement Credit / Gift Cards', 'Redeem (₹0.25/pt)'],
+  },
+  {
+    method: 'Product Catalog',
+    description: 'Redeem for products from IDFC catalog.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'low',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['Value varies per item; up to ₹0.25/pt'],
+    warningNote: 'Hotel 33% / flight 13% bonuses are bonus EARN rates, not point-redemption uplifts.',
+    icon: 'shopping',
+    steps: ['IDFC FIRST app → Rewards → Catalog', 'Browse', 'Confirm'],
+  },
 ];
 
-const idfcBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart gift cards.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['IDFC FIRST app → Cards → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem — voucher sent via email'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['IDFC FIRST app → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['Rewards → Catalog → Browse and redeem'] },
-];
+const idfcBasicOptions = idfcOptions;
 
 const indusindPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel Redemption', description: 'Book flights/hotels via IndusInd travel portal.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'IndusInd premium cards offer ₹1/pt on travel.',
-    steps: ['Log in to IndusInd Bank website → Cards → Rewards', 'Select "Travel" option', 'Search and book flights/hotels', 'Pay with reward points (₹1/pt)'] },
-  { method: 'Transfer to KrisFlyer', description: 'Transfer to Singapore Airlines KrisFlyer miles.', valuePerPoint: 0.70, icon: 'transfer', tip: 'KrisFlyer replaced InterMiles as the transfer partner.',
-    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Select KrisFlyer as partner', 'Enter your KrisFlyer membership ID', 'Transfer points — credited in 3-7 days', 'Book flights on singaporeair.com'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, Myntra, etc.', valuePerPoint: 0.50, icon: 'gift',
-    steps: ['IndusInd → Rewards → Gift Cards', 'Select brand and denomination', 'Redeem with points', 'Note: ₹149 + GST redemption fee applies per transaction'] },
-  { method: 'Cash Credit', description: 'Convert to cash credit (capped at 50% of balance).', valuePerPoint: 0.30, icon: 'credit-card', tip: 'Cash credit capped at 50% of your total points balance.',
-    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance)', 'Credit applied to next statement', '₹149 + GST redemption fee applies'] },
+  {
+    method: 'Transfer to KrisFlyer',
+    description: 'Transfer to Singapore Airlines KrisFlyer at published ratio.',
+    valuePerPoint: 0.50,
+    officialVpp: null,
+    estimatedVpp: 0.50,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Issuer publishes transfer ratio'],
+    warningNote: 'Official source confirms transfer ratio, but rupee value depends on KrisFlyer redemption.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Pick KrisFlyer', 'Enter ID', 'Transfer'],
+  },
+  {
+    method: 'Travel Redemption',
+    description: 'Travel via IndusInd portal.',
+    valuePerPoint: 0.30,
+    officialVpp: null,
+    estimatedVpp: 0.30,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Card-specific portal rate'],
+    warningNote: 'No verified public VPP — confirm in your card portal before redeeming.',
+    icon: 'plane',
+    steps: ['IndusInd → Cards → Rewards → Travel', 'Search & book'],
+  },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers via IndusMoments.',
+    valuePerPoint: 0.30,
+    officialVpp: null,
+    estimatedVpp: 0.30,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['₹149 + GST redemption fee may apply'],
+    warningNote: 'No verified public VPP — confirm with IndusInd before redeeming.',
+    icon: 'gift',
+    steps: ['IndusInd → Rewards → Gift Cards', 'Pick brand', 'Redeem'],
+  },
+  {
+    method: 'Cash Credit',
+    description: 'Convert to cash credit (capped at 50% of balance).',
+    valuePerPoint: 0.20,
+    officialVpp: null,
+    estimatedVpp: 0.20,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Cash credit capped at 50% of balance', '₹149 + GST fee'],
+    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    icon: 'credit-card',
+    steps: ['IndusInd → Rewards → Cash Credit', 'Confirm'],
+  },
 ];
 
 const indusindMidOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers via IndusInd IndusMoments portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['IndusInd → Cards → Rewards → Gift Cards', 'Select brand and redeem', '₹149 + GST redemption fee applies'] },
-  { method: 'Cash Credit', description: 'Cash credit (capped at 50% of balance).', valuePerPoint: 0.20, icon: 'credit-card', tip: 'Cash credit limited to 50% of your points balance.',
-    steps: ['IndusInd → Rewards → Cash Credit', 'Enter points (max 50% of balance) and confirm', '₹149 + GST fee applies'] },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['IndusInd → Rewards → Catalog → Browse and redeem', '₹149 + GST fee applies'] },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers via IndusMoments.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['₹149 + GST redemption fee may apply'],
+    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    icon: 'gift',
+    isBest: true,
+    steps: ['IndusInd → Rewards → Gift Cards', 'Redeem'],
+  },
+  {
+    method: 'Cash Credit',
+    description: 'Cash credit (capped at 50% of balance).',
+    valuePerPoint: 0.15,
+    officialVpp: null,
+    estimatedVpp: 0.15,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Capped at 50% of balance', '₹149 + GST fee'],
+    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    icon: 'credit-card',
+    steps: ['IndusInd → Cash Credit', 'Confirm'],
+  },
 ];
 
-// Kotak — June 2025 devaluation: cash credit ₹0.07/pt; non-cash (shopping/recharge/vouchers) ₹0.10/pt.
+// Kotak — June 2025 devaluation
 const kotakOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers / Shopping / Recharge', description: 'Redeem points for brand vouchers, shopping or mobile recharge via Kotak rewards. ₹0.10/pt under June 2025 rates.', valuePerPoint: 0.10, icon: 'gift', isBest: true,
-    warning: 'June 2025 devaluation: non-cash redemptions (shopping, vouchers, mobile recharge) capped at ₹0.10/point.',
-    steps: ['Kotak Net Banking → Cards → Rewards', 'Select Gift Cards / Shopping / Mobile Recharge', 'Choose item and redeem at ₹0.10/pt'] },
-  { method: 'Cash / Statement Credit', description: 'Convert to cash credit against your statement. ₹0.07/pt under June 2025 rates.', valuePerPoint: 0.07, icon: 'credit-card',
-    warning: 'June 2025 devaluation: cash redemption value lowered to ₹0.07/point.',
-    steps: ['Kotak → Rewards → Cash Credit / Statement Credit', 'Enter points and confirm at ₹0.07/pt'] },
-  { method: 'Travel Portal', description: 'Book travel via Kotak portal — uses the same shopping rate of ₹0.10/pt unless a card-specific uplift applies.', valuePerPoint: 0.10, icon: 'plane',
-    warning: 'June 2025 devaluation. No verified travel-specific uplift; assume ₹0.10/pt unless your card explicitly offers more.',
-    steps: ['Kotak Net Banking → Cards → Rewards → Travel', 'Search flights/hotels and book with points'] },
+  {
+    method: 'Shopping / Vouchers / Mobile Recharge',
+    description: 'Non-cash redemptions at ₹0.10/pt.',
+    valuePerPoint: 0.10,
+    officialVpp: 0.10,
+    estimatedVpp: 0.10,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.kotakRewards,
+    sourceLabel: 'Kotak Rewards',
+    conditions: ['Shopping / mobile recharge / catalogue at ₹0.10/pt'],
+    warningNote: 'Kotak point value was reduced from June 2025. Most non-cash categories are ₹0.10/pt unless card-specific terms differ.',
+    icon: 'gift',
+    isBest: true,
+    steps: ['Kotak Net Banking → Cards → Rewards', 'Pick Shopping / Vouchers / Recharge', 'Redeem (₹0.10/pt)'],
+  },
+  {
+    method: 'Cash / Statement Credit',
+    description: 'Cash redemption against statement at ₹0.07/pt.',
+    valuePerPoint: 0.07,
+    officialVpp: 0.07,
+    estimatedVpp: 0.07,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.kotakRewards,
+    sourceLabel: 'Kotak Rewards',
+    conditions: ['Cash redemption at ₹0.07/pt'],
+    warningNote: 'Kotak point value was reduced from June 2025. Cash redemption is ₹0.07/pt.',
+    icon: 'credit-card',
+    steps: ['Kotak → Rewards → Cash Credit', 'Confirm (₹0.07/pt)'],
+  },
 ];
 
-const kotakBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers / Shopping / Recharge', description: 'Brand vouchers, shopping, mobile recharge via Kotak rewards.', valuePerPoint: 0.10, icon: 'gift', isBest: true,
-    warning: 'June 2025 devaluation: non-cash redemptions capped at ₹0.10/point.',
-    steps: ['Kotak → Rewards → Gift Cards / Shopping', 'Select brand and redeem with points'] },
-  { method: 'Cash / Statement Credit', description: 'Cash redemption against statement.', valuePerPoint: 0.07, icon: 'credit-card',
-    warning: 'June 2025 devaluation: cash redemption value lowered to ₹0.07/point.',
-    steps: ['Kotak → Rewards → Cash Credit', 'Enter points and confirm at ₹0.07/pt'] },
+const kotakBasicOptions = kotakOptions;
+
+// YES Bank — capped at ₹0.25/pt across tiers (public source supports only this).
+const yesOptions: RedemptionOption[] = [
+  {
+    method: 'Travel / Gift Vouchers',
+    description: 'YES Rewardz redemption capped at ₹0.25/pt per public source.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.yesRewards,
+    sourceLabel: 'YES Rewardz',
+    conditions: ['Up to ₹0.25/pt per public source'],
+    warningNote: 'Public YES Bank source supports up to ₹0.25/point. Higher rates need card-specific verification.',
+    icon: 'gift',
+    isBest: true,
+    steps: ['YES Bank Net Banking → Cards → Rewards', 'Pick Travel or Gift Cards', 'Redeem (₹0.25/pt)'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Convert to statement credit.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.yesRewards,
+    sourceLabel: 'YES Rewardz',
+    conditions: ['Standard rate per public source'],
+    warningNote: 'Public YES Bank source supports up to ₹0.25/point.',
+    icon: 'credit-card',
+    steps: ['YES Bank → Rewards → Statement Credit', 'Confirm'],
+  },
+];
+
+// RBL — capped at ₹0.25/pt per public wording.
+const rblOptions: RedemptionOption[] = [
+  {
+    method: 'Vouchers / Travel / Statement',
+    description: 'RBL Reward Point redemption — up to ₹0.25/pt across categories per public wording.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'partial',
+    confidence: 'medium',
+    sourceUrl: SRC.rblRewards,
+    sourceLabel: 'RBL Bank Rewards',
+    conditions: [
+      'Value is up to ₹0.25 per Reward Point',
+      'Actual value may vary by redemption item',
+      'Redemption fee may apply depending on card/program',
+    ],
+    warningNote: 'RBL wording supports up to ₹0.25/point. Do not assume higher travel value unless portal data proves it.',
+    icon: 'gift',
+    isBest: true,
+    steps: ['RBL Bank → Cards → Rewards', 'Pick category', 'Redeem (up to ₹0.25/pt)'],
+  },
+];
+
+const rblBasicOptions = rblOptions;
+
+// Scapia — only Scapia App travel; no statement-credit route.
+const scapiaOptions: RedemptionOption[] = [
+  {
+    method: 'Scapia App Travel',
+    description: 'Book flights/hotels via Scapia App. 5 Scapia Coins = ₹1.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.scapia,
+    sourceLabel: 'Scapia',
+    conditions: ['5 Scapia Coins = ₹1', 'Redeemable on Scapia app travel/services'],
+    warningNote: 'No official statement-credit redemption path found.',
+    icon: 'plane',
+    isBest: true,
+    steps: ['Open Scapia App', 'Travel section', 'Search flights/hotels', 'Pay with Scapia Coins (5 = ₹1)'],
+  },
 ];
 
 const genericRewardOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Redeem for brand gift cards (Amazon, Flipkart, etc.).', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    steps: ['Log in to your bank\'s website or app', 'Navigate to Cards → Rewards/Points', 'Select Gift Vouchers section', 'Choose brand and denomination', 'Redeem — voucher code sent via email'] },
-  { method: 'Statement Credit', description: 'Convert to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Bank website/app → Cards → Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Redeem from rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['Bank website/app → Cards → Rewards → Catalog', 'Browse products and redeem'] },
+  {
+    method: 'Gift Vouchers',
+    description: 'Redeem for brand gift cards.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: 'Issuer rewards portal',
+    conditions: ['Indicative rate — verify with issuer'],
+    warningNote: 'No public verified VPP — confirm with your issuer.',
+    icon: 'gift',
+    isBest: true,
+    steps: ["Log in to issuer's website/app", 'Cards → Rewards → Gift Vouchers', 'Pick brand & redeem'],
+  },
+  {
+    method: 'Statement Credit',
+    description: 'Convert to statement credit.',
+    valuePerPoint: 0.20,
+    officialVpp: null,
+    estimatedVpp: 0.20,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: 'Issuer rewards portal',
+    conditions: ['Indicative rate — verify with issuer'],
+    warningNote: 'No public verified VPP — confirm with your issuer.',
+    icon: 'credit-card',
+    steps: ['Bank app → Rewards → Statement Credit', 'Confirm'],
+  },
 ];
 
-// YES Bank — public sources only support up to ₹0.25/point. Capped accordingly across tiers.
-const yesPremiumOptions: RedemptionOption[] = [
-  { method: 'Travel / Gift Vouchers', description: 'Redeem points for travel bookings or brand vouchers via the YES Bank rewards portal at ₹0.25/point.', valuePerPoint: 0.25, icon: 'plane', isBest: true,
-    warning: 'Public YES Bank source supports only up to ₹0.25/point. Higher rates (₹1, ₹0.50, ₹0.30/pt) are not verified.',
-    steps: ['Log in to YES Bank Net Banking → Cards → Rewards', 'Choose Travel or Gift Cards', 'Redeem points at ₹0.25/pt'] },
-  { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['YES Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
-];
+// Mirror warningNote → legacy `warning` and write back
+function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
+  return opts.map(o => ({ ...o, warning: o.warning ?? o.warningNote }));
+}
 
-const yesMidOptions: RedemptionOption[] = [
-  { method: 'Travel / Gift Vouchers', description: 'Travel bookings or brand vouchers via YES Bank rewards portal.', valuePerPoint: 0.25, icon: 'gift', isBest: true,
-    warning: 'Public YES Bank source supports only up to ₹0.25/point.',
-    steps: ['YES Bank → Rewards → Travel / Gift Cards', 'Redeem at ₹0.25/pt'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['YES Bank → Rewards → Statement Credit', 'Confirm redemption'] },
-];
-
-const yesBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
-    warning: 'Public YES Bank source supports only up to ₹0.25/point.',
-    steps: ['YES Bank → Rewards → Gift Cards', 'Select brand and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
-    steps: ['YES Bank → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping',
-    steps: ['YES Bank → Rewards → Catalog → Browse and redeem'] },
-];
-
-const rblOptions: RedemptionOption[] = [
-  { method: 'Travel Portal', description: 'Book travel via RBL portal.', valuePerPoint: 0.60, icon: 'plane', isBest: true,
-    steps: ['Log in to RBL Bank website → Cards → Rewards', 'Select Travel section', 'Search flights/hotels and book with points'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.30, icon: 'gift',
-    steps: ['RBL → Rewards → Gift Cards', 'Select brand and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['RBL → Rewards → Statement Credit', 'Enter points and confirm'] },
-];
-
-const rblBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
-    steps: ['RBL → Rewards → Gift Cards', 'Select brand and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
-    steps: ['RBL → Rewards → Statement Credit', 'Confirm redemption'] },
-];
-
-// HDFC Marriott Bonvoy: card earns Marriott Bonvoy points DIRECTLY (not HDFC Reward Points).
-// Therefore SmartBuy/vouchers/statement credit do NOT apply.
-const hdfcMarriottOptions: RedemptionOption[] = [
-  { method: 'Marriott Bonvoy Free Nights', description: 'Use Marriott Bonvoy points (earned directly on the card) for free award nights at Marriott properties worldwide.', valuePerPoint: 0.75, icon: 'hotel', isBest: true, tip: 'Off-peak award nights and Cat 4-5 properties typically give the best ₹/pt value.',
-    warning: 'Estimate only. Free-night rupee value depends on hotel, date, category and Marriott devaluation. Card earns Marriott Bonvoy points directly — these are NOT HDFC Reward Points.',
-    steps: ['Log in to your Marriott Bonvoy account on marriott.com or the Bonvoy app', 'Search for award nights at your destination', 'Filter by points-only or Cash + Points', 'Book your award night using the points earned on this card'] },
-  { method: 'Hotel + Air Package', description: 'Combine Marriott Bonvoy points for a hotel stay + airline transfer to a frequent flyer program.', valuePerPoint: 0.50, icon: 'transfer',
-    warning: 'Estimate only. Bonvoy → airline transfer ratios and award seat availability vary by partner.',
-    steps: ['Log in to your Marriott Bonvoy account', 'Choose "Hotel + Air Package" or "Transfer Points to Airline"', 'Select your airline partner and enter membership number', 'Transfer at the published Bonvoy ratio'] },
-];
-
-// Scapia — only Scapia App travel; no verified statement-credit route.
-const scapiaOptions: RedemptionOption[] = [
-  { method: 'Scapia App Travel', description: 'Book flights and hotels via Scapia App. 5 Scapia Coins = ₹1.', valuePerPoint: 0.20, icon: 'plane', isBest: true, tip: 'Only redeem on Scapia App for full value. 5 coins = ₹1.',
-    steps: ['Open the Scapia App on your phone', 'Go to Travel section', 'Search for flights or hotels', 'At checkout, pay with Scapia Coins (5 coins = ₹1)', 'Booking confirmation sent via app and email'] },
-];
+// Apply mirroring to all templates
+[
+  hdfcPremiumOptions, hdfcMidOptions, hdfcBasicOptions, hdfcMillenniaOptions, hdfcMarriottOptions,
+  iciciPremiumOptions, iciciMidOptions,
+  axisEdgeMilesOptions, axisEdgeRewardsPremiumOptions, axisMidOptions,
+  sbiStandardOptions, sbiMilesOptions, sbiAurumOptions,
+  amexPremiumOptions, amexMidOptions,
+  idfcOptions,
+  indusindPremiumOptions, indusindMidOptions,
+  kotakOptions,
+  yesOptions, rblOptions,
+  scapiaOptions, genericRewardOptions,
+].forEach(group => {
+  group.forEach(o => { if (!o.warning && o.warningNote) o.warning = o.warningNote; });
+});
 
 // ── Master mapping ──────────────────────────────────────────
 
 export const cardRedemptions: CardRedemption[] = [
   // HDFC Premium
-  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia points are worth ₹1/pt on SmartBuy travel. Transfer to airlines for potential ₹2+/pt on business class.' },
-  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia — use SmartBuy for best value.' },
-  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black earns 3.33% on travel via SmartBuy. ₹1/pt on flights.' },
-  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Same as Diners Black — SmartBuy travel for ₹1/pt.' },
+  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel (cap 15,000 RP/month, 70% of booking).' },
+  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia.' },
+  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 7,500 RP/month cap.' },
+  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
+  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
+
   // HDFC Mid
   { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions },
-  { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia points are worth ₹0.50/pt on SmartBuy.' },
+  { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia: SmartBuy ₹0.50/pt within 4,000 RP/month and 2,000 RP/day cap.' },
   { cardId: 'hdfc-regalia-gold', options: hdfcMidOptions },
+  { cardId: 'hdfc-bizpower', options: hdfcMidOptions },
+  { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards best used for IndiGo bookings.' },
+
   // HDFC Millennia
-  { cardId: 'hdfc-millennia', options: [
-    { method: 'Statement Credit', description: 'Convert points to statement credit at 1 point = ₹1.', valuePerPoint: 1.00, icon: 'credit-card', isBest: true, tip: 'Statement credit gives full ₹1/pt — the best redemption for Millennia.',
-      steps: ['HDFC NetBanking → Cards → Reward Points', 'Select "Statement Credit"', 'Enter points and confirm', 'Credit applied to your next statement at ₹1/pt'] },
-    { method: 'SmartBuy Travel/Vouchers', description: 'Book flights/hotels or buy vouchers via HDFC SmartBuy. 1 point = ₹0.30.', valuePerPoint: 0.30, icon: 'plane', tip: 'SmartBuy gives only ₹0.30/pt. Max 50% of transaction payable via points. ₹99 + GST redemption fee.',
-      steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search flights/hotels (via Goibibo) or gift vouchers', 'At checkout, select "Pay with Reward Points"', 'Slide to choose how many points to use (max 50% of fare)', 'Note: ₹99 + GST redemption fee charged per transaction', 'Points deducted at ₹0.30/pt'] },
-    { method: 'Product Catalog', description: 'Redeem for products from HDFC catalog.', valuePerPoint: 0.15, icon: 'shopping',
-      steps: ['NetBanking → Cards → Reward Points → Catalog', 'Browse and select', 'Confirm — ships in 7-15 days'] },
-  ], notes: 'Millennia statement credit gives ₹1/pt — much better than SmartBuy (₹0.30/pt). Always prefer statement credit.' },
+  { cardId: 'hdfc-millennia', options: hdfcMillenniaOptions, notes: 'Statement Credit gives full ₹1/CashPoint — always preferred.' },
+
   // HDFC Basic
   { cardId: 'hdfc-shoppers-stop', options: hdfcBasicOptions },
-  // HDFC Travel
-  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'This card earns Marriott Bonvoy points DIRECTLY (not HDFC Reward Points). Use Bonvoy free nights as the primary redemption.', warning: 'Card earns Marriott Bonvoy points directly — SmartBuy, vouchers and statement-credit redemption routes do NOT apply here.' },
+
+  // HDFC Marriott Bonvoy
+  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'This card earns Marriott Bonvoy points DIRECTLY — SmartBuy/vouchers/statement-credit do not apply.', warning: 'Marriott Bonvoy point value varies by hotel, date, taxes and availability.' },
 
   // ICICI Premium
-  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde earns 3% base rewards. Use ICICI iShop portal for ₹1/pt on travel. Merchant checkout (e.g. Apple iShop) gives only ₹0.25/pt.' },
+  { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde: iShop is verified ₹0.25/pt; partner transfers are estimates.' },
+  { cardId: 'icici-emeralde-private', options: iciciPremiumOptions },
   { cardId: 'icici-sapphiro', options: iciciPremiumOptions },
+  { cardId: 'icici-times-black', options: iciciPremiumOptions },
+
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
   { cardId: 'icici-coral', options: iciciMidOptions },
   { cardId: 'icici-platinum', options: iciciMidOptions },
-  { cardId: 'icici-makemytrip', options: iciciMidOptions, notes: 'MakeMyTrip card points are best used via the MMT platform.' },
+  { cardId: 'icici-makemytrip', options: iciciMidOptions, notes: 'Best used via the MMT platform.' },
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
-  { cardId: 'icici-times-black', options: iciciPremiumOptions, notes: 'Times Black earns 2% base value. iShop portal gives ₹1/pt for travel and ₹0.60/pt for vouchers. Avoid merchant checkout (₹0.25/pt).' },
 
-  // Axis EDGE Miles cards (rupee-denominated miles, NOT EDGE Reward Points)
-  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE. No devaluation risk as they are ₹-denominated. Mechanics differ from EDGE Reward cards (Magnus/Reserve/Privilege/Select).' },
-  // Axis EDGE Rewards cards (traditional points, transfer to partners)
-  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024 — verify current transfer ratios in Axis Mobile.' },
-  { cardId: 'axis-reserve', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Travel value depends on the partner you transfer to and award availability.' },
-  { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points (post Citi-Axis migration).' },
+  // Axis EDGE Miles
+  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE (verified). Partner transfers are estimates.' },
+
+  // Axis EDGE Rewards (premium)
+  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024 — verify ratios in Axis Mobile.' },
+  { cardId: 'axis-reserve', options: axisEdgeRewardsPremiumOptions },
+  { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'Post Citi-Axis migration.' },
+  { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions },
+  { cardId: 'axis-select', options: axisEdgeRewardsPremiumOptions },
+
   // Axis Mid
   { cardId: 'axis-neo', options: axisMidOptions },
-  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara has merged into Air India (12 Nov 2024). Club Vistara points migrated to Air India Maharaja Club — redeem there.', warning: 'Vistara flights and Club Vistara migrated into Air India effective 12 Nov 2024. Use Air India Maharaja Club for award redemptions.' },
-  { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
-  { cardId: 'axis-select', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points — premium tier mechanics, separated from EDGE Miles.' },
-  { cardId: 'axis-lic-signature', options: [
-    { method: 'Gift Cards (Amazon/Flipkart)', description: 'Redeem reward points for Amazon, Flipkart, or Axis Bank gift cards at 1:1 value (1000 pts = ₹1000).', valuePerPoint: 1.00, icon: 'gift', isBest: true, tip: '1 point = ₹1 on gift cards — this is the best and simplest redemption.',
-      steps: ['Call Axis Bank customer care at 1800 419 0064', 'Request reward points redemption for e-vouchers/gift cards', 'Choose Amazon/Flipkart/Axis Bank gift card', 'Provide denomination (1000 pts = ₹1000)', 'Gift card code sent via email/SMS within 3-5 days'] },
-    { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE portal.', valuePerPoint: 0.50, icon: 'plane',
-      steps: ['Visit traveledge.axisbank.com', 'Log in with Axis credentials', 'Search flights/hotels', 'Pay with reward points at checkout'] },
-    { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.30, icon: 'credit-card',
-      steps: ['Call Axis Bank at 1800 419 0064', 'Request statement credit redemption', 'Points deducted at ₹0.30/pt'] },
-    { method: 'Product Catalog', description: 'Redeem from LIC rewards catalog (electronics, appliances, etc.).', valuePerPoint: 0.50, icon: 'shopping',
-      steps: ['Call Axis Bank customer care', 'Ask for LIC rewards catalog', 'Select product and confirm', 'Product shipped in 10-15 days'] },
-  ], notes: 'LIC Signature gives 1:1 value on gift cards (1000 pts = ₹1000 Amazon). Always redeem for gift cards.' },
+  { cardId: 'axis-vistara', options: axisMidOptions, notes: 'Vistara merged into Air India (12 Nov 2024). Use Air India Maharaja Club for awards.', warning: 'Vistara flights and Club Vistara migrated into Air India effective 12 Nov 2024.' },
+  { cardId: 'axis-aura', options: axisMidOptions },
+  { cardId: 'axis-rewards', options: axisMidOptions },
+  { cardId: 'axis-myzone-kp', options: axisMidOptions },
+  { cardId: 'axis-flipkart-super-elite', options: axisMidOptions },
+  { cardId: 'axis-lic-signature', options: axisMidOptions, notes: 'LIC Signature: gift card 1:1 has historically been offered, but treat any value above standard EDGE rate as needs-verification.' },
 
-  { cardId: 'sbi-aurum', options: sbiAurumOptions, notes: 'Aurum is SBI\'s best card for redemption value — ₹1/pt on travel.' },
-  { cardId: 'sbi-elite', options: sbiPremiumOptions, notes: 'Elite earns standard SBI Reward Points — ₹0.50/pt via travel partners. Different mechanics from the SBI MILES family.' },
-  { cardId: 'sbi-miles-elite', options: sbiMilesOptions, notes: 'SBI MILES family uses Travel Credits, NOT standard SBI Reward Points. 1 Travel Credit = ₹1, redeemable only against eligible travel transactions on the SBI Card portal.' },
-  // SBI Basic
-  { cardId: 'sbi-prime', options: sbiBasicOptions },
-  { cardId: 'sbi-simply-click', options: sbiBasicOptions },
-  { cardId: 'sbi-simply-save', options: sbiBasicOptions },
-  { cardId: 'sbi-bpcl', options: sbiBasicOptions, notes: 'BPCL points can be redeemed for fuel vouchers — decent value at pumps.' },
-  { cardId: 'sbi-yatra', options: sbiBasicOptions, notes: 'Yatra card points are best used for travel bookings.' },
-  { cardId: 'sbi-pulse', options: sbiBasicOptions },
+  // SBI Standard RP
+  { cardId: 'sbi-elite', options: sbiStandardOptions, notes: 'Elite earns standard SBI RP — different mechanics from SBI MILES family.' },
+  { cardId: 'sbi-prime', options: sbiStandardOptions },
+  { cardId: 'sbi-simply-click', options: sbiStandardOptions },
+  { cardId: 'sbi-simply-save', options: sbiStandardOptions },
+  { cardId: 'sbi-simply-save-rupay', options: sbiStandardOptions },
+  { cardId: 'sbi-bpcl', options: sbiStandardOptions },
+  { cardId: 'sbi-yatra', options: sbiStandardOptions, notes: 'Yatra card points best used for travel bookings.' },
+  { cardId: 'sbi-pulse', options: sbiStandardOptions },
+  { cardId: 'sbi-irctc', options: sbiStandardOptions, notes: 'IRCTC points best used for train bookings.' },
+  { cardId: 'sbi-irctc-premier', options: sbiStandardOptions },
 
-  // Amex Premium
-  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Amex MR points are among the most valuable in India. Transfer to airlines at 1:1 for ₹2+/pt value on premium cabins.' },
-  { cardId: 'amex-plat-reserve', options: amexPremiumOptions },
-  { cardId: 'amex-platinum-travel', options: amexMidOptions, notes: 'Transfer to airlines for best value.' },
-  { cardId: 'amex-mrcc', options: amexMidOptions },
-  { cardId: 'amex-gold', options: amexMidOptions },
-  { cardId: 'amex-smartearn', options: amexMidOptions },
+  // SBI MILES
+  { cardId: 'sbi-miles-elite', options: sbiMilesOptions, notes: 'SBI MILES uses Travel Credits, not regular SBI Reward Points.', warning: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.' },
 
-  // IDFC First
-  { cardId: 'idfc-wealth', options: idfcOptions, notes: 'IDFC First Wealth points give 33% bonus on hotel bookings via their travel portal — the best redemption route.' },
-  { cardId: 'idfc-select', options: idfcOptions, notes: 'Same redemption options as Wealth — hotels on travel portal are best.' },
+  // SBI Aurum
+  { cardId: 'sbi-aurum', options: sbiAurumOptions },
+
+  // Amex
+  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+
+  // IDFC
+  { cardId: 'idfc-wealth', options: idfcOptions, notes: 'Standard IDFC RP redemption is ₹0.25/pt. Hotel 33% / flight 13% are bonus EARN, not redemption uplifts.' },
+  { cardId: 'idfc-select', options: idfcOptions },
   { cardId: 'idfc-classic', options: idfcBasicOptions },
   { cardId: 'idfc-millennia', options: idfcBasicOptions },
-  { cardId: 'indigo-idfc', options: idfcOptions, notes: 'IndiGo IDFC points can be used for IndiGo flight bookings at enhanced value.' },
+  { cardId: 'idfc-mayura', options: idfcOptions },
+  { cardId: 'indigo-idfc', options: idfcOptions, notes: 'Best used for IndiGo flight bookings.' },
 
   // IndusInd
-  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Pinnacle offers ₹1/pt on travel. KrisFlyer is the transfer partner (InterMiles removed). ₹149+GST redemption fee per transaction.' },
-  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend has been devalued. KrisFlyer transfer available. Cash credit capped at 50% of balance. ₹149+GST fee per redemption.' },
+  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'KrisFlyer transfer is the verified route; cash/voucher VPPs need card-specific verification.' },
+  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend devalued — verify current ratios.' },
+  { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions },
   { cardId: 'indusind-platinum-aura', options: indusindMidOptions },
   { cardId: 'indusind-tiger', options: indusindMidOptions },
+  { cardId: 'indusind-duo', options: indusindMidOptions },
 
   // Kotak
-  { cardId: 'kotak-privy-league', options: kotakOptions, notes: 'Privy League points work best on travel portal.' },
+  { cardId: 'kotak-privy-league', options: kotakOptions, notes: 'June 2025 devaluation applied.' },
   { cardId: 'kotak-royale-signature', options: kotakOptions },
   { cardId: 'kotak-league-platinum', options: kotakBasicOptions },
   { cardId: 'kotak-veer', options: kotakBasicOptions },
+  { cardId: 'kotak-insignia', options: kotakOptions },
+  { cardId: 'kotak-white-reserve', options: kotakOptions },
 
-  // Yes Bank
-  { cardId: 'yes-first-exclusive', options: yesPremiumOptions, notes: 'Yes First Exclusive offers ₹1/pt on travel — excellent value.' },
-  { cardId: 'yes-premia', options: yesMidOptions },
-  { cardId: 'yes-marquee', options: yesMidOptions },
-  { cardId: 'yes-first-preferred', options: yesBasicOptions },
+  // YES Bank
+  { cardId: 'yes-first-exclusive', options: yesOptions },
+  { cardId: 'yes-premia', options: yesOptions },
+  { cardId: 'yes-marquee', options: yesOptions },
+  { cardId: 'yes-first-preferred', options: yesOptions },
 
   // RBL
-  { cardId: 'rbl-world-safari', options: rblOptions, notes: 'Safari card points are optimized for travel redemptions.' },
+  { cardId: 'rbl-world-safari', options: rblOptions },
   { cardId: 'rbl-icon', options: rblOptions },
 
-  // Others
+  // Scapia
+  { cardId: 'scapia-federal', options: scapiaOptions, notes: 'Only Scapia App travel is verified.', warning: 'No official statement-credit redemption path found.' },
+
+  // Generic
   { cardId: 'bob-premier', options: genericRewardOptions },
   { cardId: 'canara-insignia', options: genericRewardOptions },
   { cardId: 'federal-celesta', options: genericRewardOptions },
@@ -442,29 +1183,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'union-regalia', options: genericRewardOptions },
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
-  { cardId: 'scapia-federal', options: scapiaOptions, notes: 'Only redeem via Scapia App travel. 5 Scapia Coins = ₹1.' },
-
-  // New additions
-  { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards are best used for IndiGo flight bookings — 5% value on IndiGo, 3% on dining/groceries.' },
-  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack offers ₹1/pt via SmartBuy — ideal for business expense optimization.' },
-  { cardId: 'idfc-mayura', options: idfcOptions, notes: 'Mayura points are worth ₹0.50/pt. Use travel portal for best value.' },
-  { cardId: 'hsbc-travelone', options: genericRewardOptions, notes: 'Transfer points to airline/hotel partners for best travel value.' },
-  { cardId: 'hsbc-premier', options: genericRewardOptions, notes: 'Premier points transfer to multiple airline & hotel partners at good rates.' },
-  { cardId: 'axis-aura', options: axisMidOptions },
-  { cardId: 'axis-rewards', options: axisMidOptions },
-  { cardId: 'kotak-insignia', options: kotakOptions, notes: 'Insignia offers top-tier Kotak redemption value via travel portal.' },
-  { cardId: 'sbi-irctc', options: sbiBasicOptions, notes: 'IRCTC points are best used for train bookings on the IRCTC portal.' },
-  { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions, notes: 'Pioneer Heritage points transfer to airline partners for premium value.' },
-
-  // Niche / co-branded additions
-  { cardId: 'icici-emeralde-private', options: iciciPremiumOptions, notes: 'Same premium redemption as Emeralde — iShop travel for ₹1/pt.' },
-  { cardId: 'axis-myzone-kp', options: axisMidOptions },
-  { cardId: 'hdfc-bizpower', options: hdfcBasicOptions },
-  { cardId: 'sbi-simply-save-rupay', options: sbiBasicOptions },
-  { cardId: 'axis-flipkart-super-elite', options: axisMidOptions },
-  { cardId: 'kotak-white-reserve', options: kotakOptions, notes: 'White Reserve points are best redeemed for travel with 0% forex.' },
-  { cardId: 'indusind-duo', options: indusindMidOptions },
-  { cardId: 'sbi-irctc-premier', options: sbiPremiumOptions, notes: 'Premier version offers 10% value on IRCTC train bookings.' },
+  { cardId: 'hsbc-travelone', options: genericRewardOptions },
+  { cardId: 'hsbc-premier', options: genericRewardOptions },
   { cardId: 'bob-irctc', options: genericRewardOptions },
 ];
 
