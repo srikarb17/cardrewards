@@ -224,6 +224,12 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
+    categoryCaps: [
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     lastVerified: '2026-04-30',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
