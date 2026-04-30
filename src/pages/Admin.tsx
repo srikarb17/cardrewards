@@ -323,13 +323,34 @@ export default function Admin() {
         <CardHeader>
           <CardTitle className="text-lg">Override Test</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
             Temporary tool to verify overrides flow into the live calculator. Forces HDFC Swiggy online cashback to 1% (seed is 5%).
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={createTestOverride}>Create Test Override for HDFC Swiggy</Button>
-            <Button size="sm" variant="outline" onClick={removeTestOverride}>Remove Test Override</Button>
+            <Button size="sm" onClick={createTestOverride} disabled={overrideBusy}>
+              {overrideBusy && <Loader2 className="h-3 w-3 animate-spin mr-1" />}
+              Create Test Override for HDFC Swiggy
+            </Button>
+            <Button size="sm" variant="outline" onClick={removeTestOverride} disabled={overrideBusy}>
+              Remove Test Override
+            </Button>
+            <Button size="sm" variant="ghost" onClick={refreshOverrideRow}>
+              Refresh
+            </Button>
+          </div>
+
+          <div className="rounded-md border bg-muted/30 p-3 text-xs space-y-1">
+            <div><strong>Signed-in:</strong> {userEmail ?? "—"}</div>
+            <div><strong>isAdmin:</strong> {String(isAdmin)}</div>
+            <div><strong>Last action:</strong> {lastAction}</div>
+          </div>
+
+          <div>
+            <div className="text-xs font-medium mb-1">Current hdfc-swiggy override row:</div>
+            <pre className="text-xs bg-muted p-2 rounded overflow-auto max-h-60">
+              {overrideRow ? JSON.stringify(overrideRow, null, 2) : "(no override row — using seed values)"}
+            </pre>
           </div>
         </CardContent>
       </Card>
