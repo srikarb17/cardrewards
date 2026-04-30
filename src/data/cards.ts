@@ -384,7 +384,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government'],
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'insurance'],
     lastVerified: '2026-04-30',
   },
   {
