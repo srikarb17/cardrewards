@@ -183,33 +183,112 @@ export default function Admin() {
   }
 
   async function createTestOverride() {
-    const seed = allCards.find((c) => c.id === "hdfc-swiggy");
-    if (!seed) { toast({ title: "Seed card missing", variant: "destructive" }); return; }
-    const payload = {
-      card_id: "hdfc-swiggy",
-      category_rates: { ...seed.categoryRates, online: 1 },
-      default_rate: seed.defaultRate,
-      cashback_cap: seed.cashbackCap ?? null,
-      point_conversion: seed.pointConversion ?? null,
-      travel_conversion: seed.travelConversion ?? null,
-      excluded_categories: seed.excludedCategories ?? null,
-      milestone: (seed.milestone ?? null) as never,
-      annual_fee: seed.annualFee,
-      warning_note: "TEST OVERRIDE ACTIVE — remove after testing",
-      last_verified: new Date().toISOString().slice(0, 10),
-      updated_at: new Date().toISOString(),
-    };
-    const { error } = await supabase.from("card_overrides").upsert([payload], { onConflict: "card_id" });
-    if (error) { toast({ title: "Failed", description: error.message, variant: "destructive" }); return; }
-    invalidateCardCache();
-    toast({ title: "Test override saved", description: "Go to calculator and test ₹10,000 online spend." });
+    setOverrideBusy(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        const msg = "Not signed in. Please log in as an admin user.";
+        setLastAction(msg);
+        toast({ title: "Not signed in", description: msg, variant: "destructive" });
+        return;
+      }
+      if (!isAdmin) {
+        const msg = "Your account is not an admin. Cannot write overrides.";
+        setLastAction(msg);
+        toast({ title: "Not admin", description: msg, variant: "destructive" });
+        return;
+      }
+      const seed = allCards.find((c) => c.id === "hdfc-swiggy");
+      if (!seed) {
+        const msg = "Seed card 'hdfc-swiggy' not found in static data.";
+        setLastAction(msg);
+        toast({ title: "Seed missing", description: msg, variant: "destructive" });
+        return;
+      }
+      const payload = {
+        card_id: "hdfc-swiggy",
+        category_rates: { ...seed.categoryRates, online: 1 },
+        default_rate: seed.defaultRate,
+        cashback_cap: seed.cashbackCap ?? null,
+        point_conversion: seed.pointConversion ?? null,
+        travel_conversion: seed.travelConversion ?? null,
+        excluded_categories: seed.excludedCategories ?? null,
+        milestone: (seed.milestone ?? null) as never,
+        annual_fee: seed.annualFee,
+        warning_note: "TEST OVERRIDE ACTIVE — remove after testing",
+        last_verified: new Date().toISOString().slice(0, 10),
+        updated_at: new Date().toISOString(),
+        updated_by: sessionData.session.user.id,
+      };
+      const { error } = await supabase
+        .from("card_overrides")
+        .upsert([payload], { onConflict: "card_id" });
+      if (error) {
+        const isRls = /row-level security|permission|denied/i.test(error.message);
+        const msg = isRls
+          ? `RLS denied: ${error.message}. Verify admin role in user_roles.`
+          : `Database write failed: ${error.message}`;
+        setLastAction(msg);
+        toast({ title: "Failed", description: msg, variant: "destructive" });
+        return;
+      }
+      try {
+        await invalidateCardCache();
+      } catch (e) {
+        const msg = `Cache refresh failed: ${e instanceof Error ? e.message : "unknown"}`;
+        setLastAction(msg);
+        toast({ title: "Cache warning", description: msg, variant: "destructive" });
+      }
+      await refreshOverrideRow();
+      setLastAction("Created override: online=1%, warning_note set.");
+      toast({ title: "Test override saved", description: "Go to calculator and test ₹10,000 online spend." });
+    } finally {
+      setOverrideBusy(false);
+    }
   }
 
   async function removeTestOverride() {
-    const { error } = await supabase.from("card_overrides").delete().eq("card_id", "hdfc-swiggy");
-    if (error) { toast({ title: "Failed", description: error.message, variant: "destructive" }); return; }
-    invalidateCardCache();
-    toast({ title: "Test override removed", description: "HDFC Swiggy restored to seed values." });
+    setOverrideBusy(true);
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        const msg = "Not signed in.";
+        setLastAction(msg);
+        toast({ title: "Not signed in", description: msg, variant: "destructive" });
+        return;
+      }
+      if (!isAdmin) {
+        const msg = "Your account is not an admin.";
+        setLastAction(msg);
+        toast({ title: "Not admin", description: msg, variant: "destructive" });
+        return;
+      }
+      const { error } = await supabase
+        .from("card_overrides")
+        .delete()
+        .eq("card_id", "hdfc-swiggy");
+      if (error) {
+        const isRls = /row-level security|permission|denied/i.test(error.message);
+        const msg = isRls
+          ? `RLS denied: ${error.message}.`
+          : `Database delete failed: ${error.message}`;
+        setLastAction(msg);
+        toast({ title: "Failed", description: msg, variant: "destructive" });
+        return;
+      }
+      try {
+        await invalidateCardCache();
+      } catch (e) {
+        const msg = `Cache refresh failed: ${e instanceof Error ? e.message : "unknown"}`;
+        setLastAction(msg);
+        toast({ title: "Cache warning", description: msg, variant: "destructive" });
+      }
+      await refreshOverrideRow();
+      setLastAction("Removed override. HDFC Swiggy restored to seed values.");
+      toast({ title: "Test override removed", description: "HDFC Swiggy restored to seed values." });
+    } finally {
+      setOverrideBusy(false);
+    }
   }
 
 
