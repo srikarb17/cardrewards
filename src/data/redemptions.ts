@@ -235,24 +235,26 @@ const indusindMidOptions: RedemptionOption[] = [
     steps: ['IndusInd → Rewards → Catalog → Browse and redeem', '₹149 + GST fee applies'] },
 ];
 
+// Kotak — June 2025 devaluation: cash credit ₹0.07/pt; non-cash (shopping/recharge/vouchers) ₹0.10/pt.
 const kotakOptions: RedemptionOption[] = [
-  { method: 'Travel via SmartBuy/Portal', description: 'Kotak travel redemption portal.', valuePerPoint: 0.40, icon: 'plane', isBest: true,
-    steps: ['Log in to Kotak Net Banking → Cards → Rewards', 'Select "Travel Redemption"', 'Search flights/hotels and book', 'Pay with reward points'] },
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart vouchers.', valuePerPoint: 0.25, icon: 'gift',
-    steps: ['Kotak Net Banking → Rewards → Gift Cards', 'Select brand, denomination, and redeem'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.20, icon: 'credit-card',
-    steps: ['Kotak → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Kotak rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
-    steps: ['Rewards → Catalog → Browse and redeem'] },
+  { method: 'Gift Vouchers / Shopping / Recharge', description: 'Redeem points for brand vouchers, shopping or mobile recharge via Kotak rewards. ₹0.10/pt under June 2025 rates.', valuePerPoint: 0.10, icon: 'gift', isBest: true,
+    warning: 'June 2025 devaluation: non-cash redemptions (shopping, vouchers, mobile recharge) capped at ₹0.10/point.',
+    steps: ['Kotak Net Banking → Cards → Rewards', 'Select Gift Cards / Shopping / Mobile Recharge', 'Choose item and redeem at ₹0.10/pt'] },
+  { method: 'Cash / Statement Credit', description: 'Convert to cash credit against your statement. ₹0.07/pt under June 2025 rates.', valuePerPoint: 0.07, icon: 'credit-card',
+    warning: 'June 2025 devaluation: cash redemption value lowered to ₹0.07/point.',
+    steps: ['Kotak → Rewards → Cash Credit / Statement Credit', 'Enter points and confirm at ₹0.07/pt'] },
+  { method: 'Travel Portal', description: 'Book travel via Kotak portal — uses the same shopping rate of ₹0.10/pt unless a card-specific uplift applies.', valuePerPoint: 0.10, icon: 'plane',
+    warning: 'June 2025 devaluation. No verified travel-specific uplift; assume ₹0.10/pt unless your card explicitly offers more.',
+    steps: ['Kotak Net Banking → Cards → Rewards → Travel', 'Search flights/hotels and book with points'] },
 ];
 
 const kotakBasicOptions: RedemptionOption[] = [
-  { method: 'Gift Vouchers', description: 'Amazon, Flipkart, brand vouchers.', valuePerPoint: 0.20, icon: 'gift', isBest: true,
-    steps: ['Kotak → Rewards → Gift Cards', 'Select brand and redeem with points'] },
-  { method: 'Statement Credit', description: 'Statement credit.', valuePerPoint: 0.15, icon: 'credit-card',
-    steps: ['Kotak → Rewards → Statement Credit', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Rewards catalog.', valuePerPoint: 0.10, icon: 'shopping',
-    steps: ['Rewards → Catalog → Browse and redeem'] },
+  { method: 'Gift Vouchers / Shopping / Recharge', description: 'Brand vouchers, shopping, mobile recharge via Kotak rewards.', valuePerPoint: 0.10, icon: 'gift', isBest: true,
+    warning: 'June 2025 devaluation: non-cash redemptions capped at ₹0.10/point.',
+    steps: ['Kotak → Rewards → Gift Cards / Shopping', 'Select brand and redeem with points'] },
+  { method: 'Cash / Statement Credit', description: 'Cash redemption against statement.', valuePerPoint: 0.07, icon: 'credit-card',
+    warning: 'June 2025 devaluation: cash redemption value lowered to ₹0.07/point.',
+    steps: ['Kotak → Rewards → Cash Credit', 'Enter points and confirm at ₹0.07/pt'] },
 ];
 
 const genericRewardOptions: RedemptionOption[] = [
