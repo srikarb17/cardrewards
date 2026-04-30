@@ -24,8 +24,10 @@ export interface CardRedemption {
 
 const hdfcPremiumOptions: RedemptionOption[] = [
   { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal. Best value for premium cards.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'Use for flights on SmartBuy to get ₹1/pt — the highest value.',
+    warning: 'Monthly cap applies: Infinia 15,000 RP, Diners Black Metal/BizBlack Metal 10,000 RP, Diners Black 7,500 RP, Regalia/Diners Privilege/BizPower 4,000 RP. Travel redemption capped at 70% of booking value.',
     steps: ['Log in to HDFC NetBanking or HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Go to SmartBuy → Flights or Hotels', 'Search & select your booking', 'At checkout, choose "Pay with Reward Points"', 'Points will be deducted at ₹1/pt value'] },
   { method: 'Transfer to Airlines', description: 'Transfer to InterMiles, Singapore Airlines KrisFlyer, or Marriott Bonvoy at 1:1 ratio.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Best for international premium cabin redemptions (business/first class).',
+    warning: 'Estimate only. Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, dates and partner devaluation. Not a fixed verified VPP.',
     steps: ['Log in to HDFC NetBanking → Cards → Reward Points', 'Click "Transfer Points" and select airline partner (InterMiles/KrisFlyer/Marriott)', 'Enter your airline loyalty program membership number', 'Choose number of points to transfer (1:1 ratio)', 'Points appear in airline account within 2-5 business days', 'Book award flights on the airline\'s website using transferred points'] },
   { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for e-commerce gift cards via SmartBuy catalog.', valuePerPoint: 0.50, icon: 'gift',
     steps: ['Go to SmartBuy → Gift Vouchers/Cards section', 'Select Amazon/Flipkart/other brand', 'Choose voucher denomination', 'Pay with reward points at checkout', 'Voucher code will be sent to your registered email'] },
@@ -37,6 +39,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
 
 const hdfcMidOptions: RedemptionOption[] = [
   { method: 'SmartBuy Travel', description: 'Book flights/hotels via HDFC SmartBuy portal.', valuePerPoint: 0.50, icon: 'plane', isBest: true, tip: 'SmartBuy gives the best bang for your points.',
+    warning: 'Monthly cap: Regalia/Diners Privilege/BizPower 4,000 RP. Travel redemption capped at 70% of booking value.',
     steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Search for flights or hotels', 'At checkout, select "Pay with Reward Points"', 'Points deducted at ₹0.50/pt'] },
   { method: 'Amazon/Flipkart Vouchers', description: 'Redeem for gift cards via SmartBuy.', valuePerPoint: 0.35, icon: 'gift',
     steps: ['Go to SmartBuy → Gift Vouchers', 'Select brand and denomination', 'Pay with reward points', 'Voucher code sent via email'] },
