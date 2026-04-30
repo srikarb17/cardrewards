@@ -20,9 +20,10 @@ interface Props {
   bestValue: number;
   worstValue: number;
   notes?: string;
+  warning?: string;
 }
 
-const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes }: Props) => {
+const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes, warning }: Props) => {
   if (sortedOptions.length === 0) return null;
 
   const bestOption = sortedOptions[0];
@@ -67,6 +68,19 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
           </p>
         </div>
       </motion.div>
+
+      {/* Card-level warning */}
+      {warning && (
+        <div className="premium-card p-4 border-loss/20">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-loss" />
+            <div>
+              <p className="section-label mb-1 text-loss">Important</p>
+              <p className="text-xs leading-relaxed text-foreground/80">{warning}</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Notes */}
       {notes && (
@@ -175,6 +189,14 @@ const RedemptionOptionCard = ({
           >
             <div className="px-4 pb-4 space-y-2.5 border-t border-border pt-3">
               <p className="text-xs text-muted-foreground leading-relaxed">{option.description}</p>
+              {option.warning && (
+                <div className="rounded-xl p-3 border border-loss/20 bg-loss/5">
+                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-loss">
+                    <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                    <span>{option.warning}</span>
+                  </p>
+                </div>
+              )}
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
                   <p className="section-label mb-2">How to redeem</p>
