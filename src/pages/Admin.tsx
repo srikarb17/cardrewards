@@ -37,9 +37,26 @@ export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
   const [reports, setReports] = useState<Report[]>([]);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [scanning, setScanning] = useState(false);
+  const [overrideRow, setOverrideRow] = useState<Record<string, unknown> | null>(null);
+  const [lastAction, setLastAction] = useState<string>("(none)");
+  const [overrideBusy, setOverrideBusy] = useState(false);
+
+  const refreshOverrideRow = useCallback(async () => {
+    const { data, error } = await supabase
+      .from("card_overrides")
+      .select("*")
+      .eq("card_id", "hdfc-swiggy")
+      .maybeSingle();
+    if (error) {
+      setLastAction(`Read failed: ${error.message}`);
+      return;
+    }
+    setOverrideRow(data as Record<string, unknown> | null);
+  }, []);
 
   const loadAll = useCallback(async () => {
     const [r, a] = await Promise.all([
