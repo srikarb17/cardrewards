@@ -107,6 +107,7 @@ export const allCards: CreditCard[] = [
       { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
     lastVerified: '2026-04-30',
