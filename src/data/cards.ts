@@ -1006,6 +1006,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'fuel', 'upi', 'utilities'],
     milestone: { spendRequired: 75000, benefit: 200, period: 'monthly' }, // 1000 RP × ₹0.20
+    welcomeBonus: { description: '5,000 bonus reward points (~₹1,000 value) on first spend within 60 days', value: 1000, windowDays: 60 },
+    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-30',
   },
 
