@@ -13,6 +13,7 @@ export interface CardOverride {
   milestone: CreditCard["milestone"] | null;
   annual_fee: number | null;
   last_verified: string | null;
+  warning_note: string | null;
 }
 
 function applyOverride(card: CreditCard, ov: CardOverride): CreditCard {
