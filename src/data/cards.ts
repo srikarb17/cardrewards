@@ -624,7 +624,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     needsLiveMITCFetch: true,
-    warningNote: 'Vistara → Air India migration in progress — pending T&C',
+    warningNote: 'Vistara → Air India migration in progress. Maharaja Points: Base 2 / Signature 4 / Infinite 6 per ₹200. Conversion ratio still pending official MITC.',
     lastVerified: '2026-04-30',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
