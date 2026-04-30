@@ -272,17 +272,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // HDFC Freedom: ChatGPT — actual product is CashPoints (not 1%/5% cashback).
+  // 1 CashPoint/₹150 base = ₹150/pt; 10X on selected partner online MCCs = ₹15/pt. 1 CP ≈ ₹0.25.
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { dining: 5, telecom: 5 },
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { online: 15 }, // 10X partner online
+    defaultRate: 150,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
+    lastVerified: '2026-04-30',
   },
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
