@@ -315,10 +315,6 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── ICICI BANK ──────────────────────
-  // Amazon Pay ICICI (Official: icicibank.com)
-  // 5 pts/₹100 Amazon (Prime), 3 pts/₹100 Amazon (non-Prime), 2 pts/₹100 partners, 1 pt/₹100 all.
-  // Points = Amazon Pay balance (1pt = ₹1). UNLIMITED, no cap. Forex: 1.99%.
-  {
   // ICICI Amazon Pay — ChatGPT: merchant-specific, not generic categories.
   // 5% Amazon Prime, 3% Amazon non-Prime, 2% Amazon Pay partners, 1% other. 2% excludes rent/tax/edu (2025).
   {
