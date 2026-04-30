@@ -69,6 +69,19 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
         </div>
       </motion.div>
 
+      {/* Card-level warning */}
+      {warning && (
+        <div className="premium-card p-4 border-loss/20">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-loss" />
+            <div>
+              <p className="section-label mb-1 text-loss">Important</p>
+              <p className="text-xs leading-relaxed text-foreground/80">{warning}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Notes */}
       {notes && (
         <div className="premium-card p-4">
