@@ -1799,17 +1799,21 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
+  // HDFC Swiggy Ornge — ChatGPT: current values are placeholders (defaultRate=100% impossible).
+  // Flagged for live MITC fetch; excluded from market recommendations until corrected.
   {
     id: 'hdfc-swiggy-ornge',
     name: 'Swiggy Ornge HDFC',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 20, online: 20, groceries: 20 },
-    defaultRate: 100,
+    categoryRates: {},
+    defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Pending issuer T&C verification',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
