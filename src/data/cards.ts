@@ -1750,17 +1750,19 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
+  // Swiggy HDFC (Ornge) — 10% on Swiggy app (food/Instamart/Dineout), 5% on online merchants
+  // (Amazon, Flipkart, Myntra, etc.), 1% all other. Cap ₹1500/month. Excludes fuel/rent/wallet/govt.
   {
     id: 'hdfc-swiggy-ornge',
     name: 'Swiggy Ornge HDFC',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 20, online: 20, groceries: 20 },
-    defaultRate: 100,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    categoryRates: { dining: 10, online: 5 },
+    defaultRate: 1,
+    cashbackCap: 1500,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'government'],
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
