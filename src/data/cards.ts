@@ -271,7 +271,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'], // v3 audit: jewellery excluded per HDFC Swiggy T&C
     warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
@@ -289,6 +289,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    // v3 audit: 5% rate applies only to Tata-brand partners (Croma, BigBasket, Westside, etc.), not generic merchants in these categories.
+    warningNote: '5% NeuCoins on Tata partner brands only (Croma, BigBasket, Westside, Tata CLiQ, etc.); non-Tata online/travel/grocery merchants earn 1.5%.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
@@ -307,9 +309,13 @@ export const allCards: CreditCard[] = [
     annualFee: 499,
     categoryRates: { upi: 0.25 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
+    excludedCategories: ['rent', 'fuel', 'government'], // v3 audit: insurance is capped, not excluded
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+      { category: 'groceries', cap: 1000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-04-30',
   },
@@ -392,7 +398,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'insurance'],
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international'], // v3 audit: int'l confirmed excluded; insurance unverified, dropped pending live MITC
     lastVerified: '2026-04-30',
   },
   {
@@ -587,12 +593,13 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education'],
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery'], // v3 audit: per Axis cashback T&C
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
       { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
     ],
+    warningNote: 'Cashback rates are merchant-specific (Flipkart 5%, Myntra 7.5%, Cleartrip 5%, preferred 4%, others 1%); category bucketing is an approximation.',
     lastVerified: '2026-04-30',
   },
   {
@@ -627,7 +634,7 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 1500,
     categoryRates: { travel: 75, dining: 100 },
-    defaultRate: 200,
+    defaultRate: 100, // v3 audit: post-migration earn is 2 Maharaja Points / ₹200 = ₹100/point (was 200, understating earn 2×)
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
@@ -756,7 +763,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10, departmental_stores: 10, entertainment: 10, utilities: 5 },
     defaultRate: 50,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'], // v3 audit: e-wallet loading (MCC 6540/6541) excluded
+    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational — engine cannot enforce non-enum sub-category caps).',
     lastVerified: '2026-04-30',
   },
   {
@@ -781,6 +789,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150, // ChatGPT correction: current denominator is ₹150, not ₹100 (1 RP/₹150 base)
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    warningNote: 'Accelerated category points capped at 5,000 pts/month per SBI Card terms.',
     lastVerified: '2026-04-30',
   },
   {
@@ -1278,7 +1287,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { groceries: 5, online: 2 },
     defaultRate: 1,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government', 'wallet'], // v3 audit: per RBL Shoprite T&C
     lastVerified: '2026-04-01',
   },
   {
@@ -1764,7 +1773,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 10, // 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
     pointConversion: 0.20,
     travelConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi'],
+    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi', 'cash', 'moneyTransfer', 'forex', 'giftCards', 'creditCardRepayment', 'cryptoDigitalAssets'], // v3 audit: full Federal/Scapia exclusion list
     lastVerified: '2026-04-30',
   },
 
