@@ -1,8 +1,27 @@
 import { useState } from 'react';
-import { RedemptionOption } from '@/data/redemptions';
-import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle } from 'lucide-react';
+import { RedemptionOption, ValueType } from '@/data/redemptions';
+import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ExternalLink, ShieldCheck, Clock, HelpCircle, Ban } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+
+const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
+  verified:           { label: 'Verified by issuer',         cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
+  estimated:          { label: 'Estimated best-use value',   cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: AlertTriangle },
+  partial:            { label: 'Partially verified',         cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: Clock },
+  needs_verification: { label: 'Needs verification',         cls: 'bg-secondary text-muted-foreground border-border',  Icon: HelpCircle },
+  unavailable:        { label: 'Paused / unavailable',       cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
+};
+
+const ValueTypeBadge = ({ type }: { type: ValueType }) => {
+  const b = valueTypeBadge[type];
+  const I = b.Icon;
+  return (
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-medium ${b.cls}`}>
+      <I className="w-3 h-3" />
+      {b.label}
+    </span>
+  );
+};
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   gift: Gift,
