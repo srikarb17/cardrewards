@@ -33,6 +33,27 @@ interface AuditEntry {
   applied_at: string;
 }
 
+type SupabaseActionError = {
+  code?: string;
+  message?: string;
+  details?: string | null;
+  hint?: string | null;
+};
+
+function cleanErrorText(value?: string | null) {
+  return value?.replace(/\s*Retrying\.?\s*$/i, "").trim() || "—";
+}
+
+function formatSupabaseError(action: string, error: SupabaseActionError) {
+  return [
+    `${action} failed`,
+    `code: ${error.code ?? "—"}`,
+    `message: ${cleanErrorText(error.message)}`,
+    `details: ${cleanErrorText(error.details)}`,
+    `hint: ${cleanErrorText(error.hint)}`,
+  ].join(" | ");
+}
+
 export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
