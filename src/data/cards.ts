@@ -246,17 +246,19 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
     lastVerified: '2026-04-29',
   },
+  // HDFC MoneyBack+: ChatGPT — actual product is CashPoints, not flat cashback.
+  // 2 CashPoints/₹150 base = ₹50/pt; 20 CashPoints/₹150 (10X) on selected partners = ₹7.5/pt; cap 2,500 CP/mo.
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 2 },
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: { online: 7.5 }, // 10X on partner online
+    defaultRate: 75,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-indianoil',
