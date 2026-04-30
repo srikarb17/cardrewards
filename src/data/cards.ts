@@ -631,6 +631,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
     lastVerified: '2026-04-01',
   },
+  // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
+  // No broad airline transfer — flat point value applies.
   {
     id: 'sbi-elite',
     name: 'SBI Card Elite',
@@ -640,10 +642,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10, departmental_stores: 10 },
     defaultRate: 50,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-prime',
