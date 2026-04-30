@@ -2067,18 +2067,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // Flipkart Axis Bank Super Elite: 12% on Flipkart, 5% on partners, 2% others
+  // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
+  // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
   {
     id: 'axis-flipkart-super-elite',
     name: 'Flipkart Axis Bank Super Elite',
     issuer: 'Axis',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 3000,
-    categoryRates: { online: 12, fashion: 5, dining: 4 },
-    defaultRate: 2,
-    cashbackCap: 5000,
+    categoryRates: { online: 8.33 }, // 12 SC/₹100 Flipkart Plus baseline
+    defaultRate: 50, // 2 SC/₹100 base
+    pointConversion: 1.0,
     excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'SuperCoin value not issuer-fixed — verify',
+    lastVerified: '2026-04-30',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
