@@ -185,13 +185,15 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       </div>
 
-      {/* Runner-ups */}
-      {allOwned.length > 1 && (
+      {/* Runner-ups (or full list when all excluded) */}
+      {allOwned.length > (allExcluded ? 0 : 1) && (
         <div>
-          <p className="section-label mb-3 px-1">Also worth considering</p>
+          <p className="section-label mb-3 px-1">
+            {allExcluded ? 'Your cards' : 'Also worth considering'}
+          </p>
           <div className="space-y-2">
-            {allOwned.slice(1).map((r, i) => {
-              const activeRank = i + 2;
+            {(allExcluded ? allOwned : allOwned.slice(1)).map((r, i) => {
+              const activeRank = allExcluded ? 0 : i + 2;
               return (
                 <CardBreakdown
                   key={r.card.id}
