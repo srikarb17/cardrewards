@@ -1406,6 +1406,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── FEDERAL BANK ──────────────────────
+  // Federal Celesta: 4 RP/₹150; 1 RP = ₹0.25 (Federal Rewards). Flat value.
   {
     id: 'federal-celesta',
     name: 'Federal Celesta',
@@ -1415,9 +1416,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'federal-imperio',
