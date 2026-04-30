@@ -109,7 +109,8 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
+    // v3 audit: quarterly milestone (15k RP @ ₹10L) could not be verified from current MITC. Removed pending live fetch.
+    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified.',
     lastVerified: '2026-04-30',
   },
   {
