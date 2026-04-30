@@ -289,8 +289,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
-    // v3 audit: 5% rate applies only to Tata-brand partners (Croma, BigBasket, Westside, etc.), not generic merchants in these categories.
-    warningNote: '5% NeuCoins on Tata partner brands only (Croma, BigBasket, Westside, Tata CLiQ, etc.); non-Tata online/travel/grocery merchants earn 1.5%.',
+    // v3 audit: 5% rate applies only when purchased via the Tata Neu app/website on Tata brand partners.
+    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. Verify current offers at tataneu.com/creditcard.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
