@@ -925,6 +925,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
     lastVerified: '2026-04-30',
   },
   {
