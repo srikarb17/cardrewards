@@ -537,9 +537,8 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // Axis Flipkart — Verified 2026-04-30 via live Axis page Value Chart.
-  // 7.5% Myntra (cap ₹4k/qtr), 5% Flipkart & Cleartrip (cap ₹4k/qtr each), 4% Preferred (Swiggy/Uber/PVR uncapped),
-  // 1% all other eligible (uncapped). Fuel: NO cashback. Rent: 1% fee, no cashback.
+  // Axis Flipkart — ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
+  // Current categoryRates approximate the merchant tiers; flagged for live MITC reconfirmation.
   {
     id: 'axis-flipkart',
     name: 'Axis Flipkart',
@@ -547,8 +546,15 @@ export const allCards: CreditCard[] = [
     type: 'cashback',
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
-    defaultRate: 1, // ChatGPT correction confirmed via live fetch: base is 1%, not 1.5%
+    defaultRate: 1,
     excludedCategories: ['rent', 'fuel'],
+    categoryCaps: [
+      { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
+      { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
+      { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
+    ],
+    needsLiveMITCFetch: true,
+    warningNote: 'Merchant-specific tiers — verify with issuer',
     lastVerified: '2026-04-30',
   },
   {
