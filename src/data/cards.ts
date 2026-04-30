@@ -2127,7 +2127,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // SBI IRCTC Premier: 10% value on IRCTC, 2.5% others
+  // SBI IRCTC Premier — ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
   {
     id: 'sbi-irctc-premier',
     name: 'SBI IRCTC Premier',
@@ -2135,10 +2135,14 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 1499,
     categoryRates: { travel: 10 },
-    defaultRate: 50,
-    pointConversion: 0.50,
+    defaultRate: 125,
+    pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    milestones: [
+      { spendRequired: 50000, benefit: 2500, period: 'yearly', note: 'travel spend' },
+      { spendRequired: 100000, benefit: 5000, period: 'yearly', note: 'travel spend' },
+    ],
+    lastVerified: '2026-04-30',
   },
 
   // HDFC BizGrow: 2.5% on business categories
