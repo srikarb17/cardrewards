@@ -86,16 +86,27 @@ const iciciMidOptions: RedemptionOption[] = [
     steps: ['Internet Banking → Cards → Rewards → Statement Credit', 'Enter points and confirm'] },
 ];
 
-const axisPremiumOptions: RedemptionOption[] = [
+// EDGE Miles cards (Atlas, Horizon): rupee-denominated miles, redeemed on TRAVEL EDGE.
+const axisEdgeMilesOptions: RedemptionOption[] = [
   { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE. EDGE Miles = ₹1 each.', valuePerPoint: 1.00, icon: 'plane', isBest: true, tip: 'EDGE Miles are worth ₹1 each on the travel portal — use them here.',
     steps: ['Visit traveledge.axisbank.com or use Axis Mobile app', 'Log in with your Axis credentials', 'Search for flights or hotels', 'At payment, select "Pay with EDGE Miles"', 'Each EDGE Mile = ₹1 value'] },
-  { method: 'Transfer to Airlines', description: 'Transfer to Vistara Club Vistara, InterMiles, or Singapore Airlines.', valuePerPoint: 0.80, icon: 'transfer', tip: 'Great for premium cabin awards.',
-    steps: ['Axis Mobile app → Cards → EDGE Rewards', 'Select "Transfer to Partner"', 'Choose airline (Vistara/InterMiles/Singapore Airlines)', 'Enter your loyalty program ID', 'Select points to transfer', 'Points credited within 3-7 business days', 'Book award flights on the airline website'] },
-  { method: 'Gift Vouchers', description: 'Convert to Amazon, Flipkart, or brand vouchers.', valuePerPoint: 0.50, icon: 'gift',
+  { method: 'Transfer to Airline/Hotel Partners', description: 'Transfer EDGE Miles to airline & hotel partners (e.g. Air India Maharaja Club, Marriott Bonvoy, Accor) at published ratios.', valuePerPoint: 1.00, icon: 'transfer', tip: 'Best for premium cabin awards. Vistara has merged into Air India (Nov 2024).',
+    warning: 'Estimate only. Rupee value depends on award availability, taxes, route and partner devaluation. Not a fixed verified VPP.',
+    steps: ['Axis Mobile app → Cards → EDGE Miles', 'Select "Transfer to Partner"', 'Choose airline/hotel partner', 'Enter your loyalty program ID', 'Select miles to transfer', 'Miles credited within 3-7 business days', 'Book award flights/nights on the partner website'] },
+];
+
+// EDGE Rewards cards (Magnus, Reserve, Privilege, Select): traditional reward points.
+const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
+  { method: 'TRAVEL EDGE Portal', description: 'Book flights and hotels via Axis TRAVEL EDGE using EDGE Reward Points.', valuePerPoint: 0.40, icon: 'plane', isBest: true, tip: 'Travel portal typically gives the highest VPP for EDGE Rewards.',
+    steps: ['Visit traveledge.axisbank.com or use Axis Mobile app', 'Search for flights or hotels', 'At checkout, pay with EDGE Reward Points'] },
+  { method: 'Transfer to Airline/Hotel Partners', description: 'Transfer EDGE Reward Points to partners like Air India Maharaja Club, Marriott Bonvoy and others.', valuePerPoint: 0.50, icon: 'transfer', tip: 'Best for premium cabin awards. Vistara has merged into Air India (Nov 2024) — use Maharaja Club instead.',
+    warning: 'Estimate only. Rupee value varies by award availability, taxes, route and partner devaluation. Magnus & several premium cards were devalued after 2024 — verify current ratios in Axis Mobile.',
+    steps: ['Axis Mobile app → Cards → EDGE Rewards', 'Select "Transfer to Partner"', 'Choose airline/hotel partner', 'Enter your loyalty program ID', 'Select points to transfer', 'Points credited within 3-7 business days', 'Book award flights/nights on the partner website'] },
+  { method: 'Gift Vouchers', description: 'Convert to Amazon, Flipkart, or brand vouchers.', valuePerPoint: 0.20, icon: 'gift',
     steps: ['Axis Mobile → Cards → EDGE Rewards → Gift Cards', 'Select brand and amount', 'Redeem with EDGE points', 'Voucher code sent via email/SMS'] },
-  { method: 'Statement Credit', description: 'Adjust against card statement.', valuePerPoint: 0.30, icon: 'credit-card',
+  { method: 'Statement Credit', description: 'Adjust against card statement.', valuePerPoint: 0.20, icon: 'credit-card',
     steps: ['Axis Mobile → Cards → EDGE Rewards', 'Select "Statement Credit"', 'Enter points and confirm'] },
-  { method: 'Product Catalog', description: 'Axis eDGE rewards catalog.', valuePerPoint: 0.20, icon: 'shopping',
+  { method: 'Product Catalog', description: 'Axis EDGE rewards catalog.', valuePerPoint: 0.15, icon: 'shopping',
     steps: ['EDGE Rewards portal → Catalog', 'Browse and select product', 'Confirm — ships in 7-15 days'] },
 ];
 
