@@ -1389,6 +1389,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CITI → AXIS MIGRATION ──────────────────────
+  // Axis Citi Prestige (post-migration): Citi ThankYou airline transfers were discontinued
+  // after Axis migration. Now 4 EDGE pts/₹200 base, 6 pts on dining/travel; 1 pt = ₹1 via Axis travel portal.
   {
     id: 'axis-citi-prestige',
     name: 'Axis Citi Prestige',
@@ -1398,10 +1400,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 50, international: 50, dining: 75 },
     defaultRate: 100,
     pointConversion: 0.50,
-    travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 2000000, benefit: 20000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── FEDERAL BANK ──────────────────────
