@@ -1823,6 +1823,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── KOTAK (additional) ──────────────────────
+  // Kotak Insignia: 4 RP/₹100 base, 6x dining/travel/intl; 1 RP = ₹0.50 (Kotak rewards catalog).
+  // No documented broad airline partner transfer — flat point value applies.
   {
     id: 'kotak-insignia',
     name: 'Kotak Insignia',
@@ -1832,10 +1834,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 18, dining: 18, international: 18 },
     defaultRate: 25,
     pointConversion: 0.50,
-    travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── SBI (additional) ──────────────────────
