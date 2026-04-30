@@ -68,6 +68,8 @@ export default function Admin() {
   }, []);
 
   const checkAdmin = useCallback(async () => {
+    const { data: sessionData } = await supabase.auth.getSession();
+    setUserEmail(sessionData.session?.user.email ?? null);
     const { data: ok, error } = await supabase.rpc("is_admin");
     if (error) {
       console.error("is_admin check failed", error);
@@ -76,8 +78,11 @@ export default function Admin() {
     const admin = !!ok;
     setIsAdmin(admin);
     setAuthChecked(true);
-    if (admin) loadAll();
-  }, [loadAll]);
+    if (admin) {
+      loadAll();
+      refreshOverrideRow();
+    }
+  }, [loadAll, refreshOverrideRow]);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
