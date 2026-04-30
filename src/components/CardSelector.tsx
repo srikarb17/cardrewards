@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
-import { allCards } from '@/data/cards';
-import { Check, Plus, Search, X, Trash2 } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useMergedCards } from '@/hooks/useCardOverrides';
 
 interface Props {
   selectedIds: Set<string>;
@@ -9,25 +9,29 @@ interface Props {
   onClearAll: () => void;
 }
 
-const issuers = [...new Set(allCards.map(c => c.issuer))].sort();
-
 const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
   const [search, setSearch] = useState('');
   const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
+  const { cards, loading } = useMergedCards();
+
+  const issuers = useMemo(
+    () => [...new Set(cards.map(c => c.issuer))].sort(),
+    [cards]
+  );
 
   const filtered = useMemo(() => {
-    return allCards.filter(card => {
+    return cards.filter(card => {
       const matchesSearch = !search ||
         card.name.toLowerCase().includes(search.toLowerCase()) ||
         card.issuer.toLowerCase().includes(search.toLowerCase());
       const matchesIssuer = !issuerFilter || card.issuer === issuerFilter;
       return matchesSearch && matchesIssuer;
     });
-  }, [search, issuerFilter]);
+  }, [search, issuerFilter, cards]);
 
   const selectedCards = useMemo(() => {
-    return allCards.filter(c => selectedIds.has(c.id));
-  }, [selectedIds]);
+    return cards.filter(c => selectedIds.has(c.id));
+  }, [selectedIds, cards]);
 
   return (
     <div>
@@ -35,8 +39,9 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="font-display text-lg text-foreground">Your Cards</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1.5">
             {selectedIds.size === 0 ? 'Select the cards you own' : `${selectedIds.size} card${selectedIds.size !== 1 ? 's' : ''} selected`}
+            {loading && <Loader2 className="w-3 h-3 animate-spin" />}
           </p>
         </div>
         {selectedIds.size > 0 && (

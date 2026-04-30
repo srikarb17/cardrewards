@@ -1,26 +1,27 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { allCards } from '@/data/cards';
 import { getRedemptionForCard } from '@/data/redemptions';
-import { Coins, ChevronDown, Search, ArrowLeft } from 'lucide-react';
+import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
+import { useMergedCards } from '@/hooks/useCardOverrides';
 
 const RedeemFlow = () => {
   const [selectedCardId, setSelectedCardId] = useState('');
   const [points, setPoints] = useState('');
   const [showCardDropdown, setShowCardDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const { cards, loading: cardsLoading } = useMergedCards();
 
   const filteredCards = useMemo(() =>
-    allCards.filter(c =>
+    cards.filter(c =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.issuer.toLowerCase().includes(searchQuery.toLowerCase())
     ),
-    [searchQuery]
+    [searchQuery, cards]
   );
 
-  const selectedCard = allCards.find(c => c.id === selectedCardId);
+  const selectedCard = cards.find(c => c.id === selectedCardId);
   const redemption = selectedCardId ? getRedemptionForCard(selectedCardId) : null;
   const pointsNum = parseFloat(points) || 0;
 
