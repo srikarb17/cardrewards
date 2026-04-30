@@ -71,8 +71,19 @@ export const categoryLabels: Record<Category, string> = {
 
 // ============================================================
 //  COMPREHENSIVE INDIAN CREDIT CARD DATABASE
-//  Rates: cashback cards use % directly; reward cards use
-//  spend_ratio (₹ per point) in categoryRates & defaultRate.
+//
+//  SCHEMA CONVENTION (do NOT change without updating rewardEngine.ts):
+//    • Cashback cards (type: 'cashback')
+//        defaultRate / categoryRates  =  cashback PERCENTAGE (e.g. 5 = 5%).
+//    • Rewards & Travel cards (type: 'rewards' | 'travel')
+//        defaultRate / categoryRates  =  ₹ SPENT PER 1 POINT (spend_ratio).
+//        i.e. points earned = amount / defaultRate.
+//        pointConversion / travelConversion  =  ₹ value of 1 point.
+//
+//  This is NOT "points per ₹100". An external audit pass once misread it
+//  that way and tried to globally rewrite all defaultRate values; the
+//  resulting numbers would have inflated yields by ~5×. Keep this header
+//  intact when exporting CSVs for third-party verification.
 // ============================================================
 
 export const allCards: CreditCard[] = [
@@ -96,6 +107,7 @@ export const allCards: CreditCard[] = [
       { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
     lastVerified: '2026-04-30',
@@ -115,6 +127,7 @@ export const allCards: CreditCard[] = [
       { category: 'insurance', cap: 10000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
     lastVerified: '2026-04-30',
@@ -135,6 +148,7 @@ export const allCards: CreditCard[] = [
       { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
     lastVerified: '2026-04-30',
@@ -154,6 +168,7 @@ export const allCards: CreditCard[] = [
       { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
     lastVerified: '2026-04-30',
@@ -185,6 +200,12 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // ChatGPT: insurance is capped, not blanket-excluded
+    categoryCaps: [
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     milestones: [
       { spendRequired: 500000, benefit: 10000, period: 'yearly' },
       { spendRequired: 800000, benefit: 15000, period: 'yearly' },
@@ -203,6 +224,12 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
+    categoryCaps: [
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
     lastVerified: '2026-04-30',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
@@ -237,6 +264,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
@@ -255,6 +283,10 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'insurance', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-04-30',
   },
@@ -352,7 +384,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government'],
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'insurance'],
     lastVerified: '2026-04-30',
   },
   {
@@ -547,14 +579,12 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel'],
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education'],
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
       { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
     ],
-    needsLiveMITCFetch: true,
-    warningNote: 'Merchant-specific tiers — verify with issuer',
     lastVerified: '2026-04-30',
   },
   {
@@ -594,7 +624,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     needsLiveMITCFetch: true,
-    warningNote: 'Vistara → Air India migration in progress — pending T&C',
+    warningNote: 'Vistara → Air India migration in progress. Maharaja Points: Base 2 / Signature 4 / Infinite 6 per ₹200. Conversion ratio still pending official MITC.',
     lastVerified: '2026-04-30',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
@@ -828,6 +858,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 400000, benefit: 10000, period: 'yearly' },
       { spendRequired: 700000, benefit: 0, period: 'yearly', note: 'Taj voucher' },
     ],
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via airline/hotel transfer partners only',
     lastVerified: '2026-04-30',
   },
   {
@@ -857,7 +888,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['rent', 'insurance', 'upi', 'emi'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'emi', 'fuel'], // fuel excluded effective 12 Jun 2025
+    categoryCaps: [
+      { category: 'utilities', cap: 10000, period: 'monthly', unit: 'points', note: 'utilities still earn but capped 10k MR/mo' },
+    ],
     milestones: [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
     ],
@@ -891,6 +925,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
     lastVerified: '2026-04-30',
   },
   {
@@ -904,6 +939,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
     lastVerified: '2026-04-30',
   },
 
@@ -921,7 +957,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 500, period: 'monthly' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
   // IDFC First Classic — ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
@@ -950,7 +986,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.33,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 175, period: 'monthly' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
   // IDFC First Millennia — ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
@@ -965,7 +1001,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    milestone: { spendRequired: 20000, benefit: 350, period: 'monthly', note: '10X above ₹20k/cycle' },
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
 
