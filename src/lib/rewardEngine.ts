@@ -97,16 +97,14 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
 
-    // Use highest redemption value
-    baseReward = Math.max(cashbackVal, travelVal);
-    redeemViaTravelBetter = travelVal > cashbackVal;
+    // Headline value = cashback floor. Travel shown as upside.
+    baseReward = cashbackVal;
+    baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
 
-    if (redeemViaTravelBetter) {
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.travelConversion}/pt (travel) = ₹${Math.round(travelVal).toLocaleString('en-IN')}`;
+    if (card.travelConversion && travelVal > cashbackVal) {
+      redeemViaTravelBetter = true;
       travelValue = Math.round(travelVal);
-      travelExplanation = `${Math.round(points).toLocaleString('en-IN')} points redeemed via travel partners for ₹${Math.round(travelVal).toLocaleString('en-IN')} — worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
-    } else {
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
+      travelExplanation = `${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.travelConversion}/pt (travel) = ₹${Math.round(travelVal).toLocaleString('en-IN')} — worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
     }
 
   } else {
@@ -118,7 +116,7 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
 
-    // Check if travel redemption is better
+    // Surface travel redemption as upside — do NOT inflate headline reward.
     if (card.travelConversion) {
       const travelVal = points * card.travelConversion;
       travelValue = Math.round(travelVal);
@@ -126,7 +124,6 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
 
       if (travelVal > cashbackVal) {
         redeemViaTravelBetter = true;
-        baseReward = travelVal; // Use highest value
         travelExplanation += ` — worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
       }
     }
