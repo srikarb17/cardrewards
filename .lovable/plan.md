@@ -1,52 +1,33 @@
-## Problem
+## You're right — RBL Insignia rewards rent
 
-The `/admin` page calls `supabase.rpc("has_role", ...)` from the browser, but the `has_role(uuid, app_role)` function does not grant EXECUTE to the `authenticated` or `anon` roles (only `postgres`, `service_role`, and `sandbox_exec`). The RPC silently fails for logged-in users, so even the verified admin (`srikarbns@gmail.com`) sees "Not authorised".
+I checked the **official RBL Insignia Preferred Banking T&C PDF** (drws17a9qx558.cloudfront.net). Two findings:
 
-The user record and role assignment are correct — this is purely a function permission issue.
+### 1. Rent (and utilities/insurance/UPI) ARE rewarded
 
-## Fix
+The T&C define "Retail Transaction" as **any settled non-cash purchase**, with no exclusion list for rewards. Section 3.3 states simply:
 
-### 1. Database migration
+> *5 reward points for every domestic retail transaction worth INR 100 and 10 reward points for every international retail transaction worth INR 100.*
 
-Create a new SECURITY DEFINER function that checks the **current** session user only, and grant EXECUTE to `authenticated`:
+This makes RBL Insignia famously one of the **only premium cards in India that earns full points on rent, utilities, insurance, and education** — that's a key reason high spenders hold it. Our current data wrongly excludes all four.
 
-```sql
-create or replace function public.is_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select exists (
-    select 1 from public.user_roles
-    where user_id = auth.uid() and role = 'admin'::public.app_role
-  )
-$$;
+### 2. Bonus categories are wrong
 
-revoke all on function public.is_admin() from public, anon;
-grant execute on function public.is_admin() to authenticated;
-```
+We currently boost dining/travel/entertainment to 10 RP/₹100. The T&C only specify a higher rate for **international** spends (10 RP/₹100). Domestic dining/travel earn the standard **5 RP/₹100**.
 
-This is safer than opening up the generic `has_role(uuid, role)` because callers cannot probe arbitrary user IDs or roles — they only learn whether *they themselves* are admin.
-
-The existing `has_role(_user_id, _role)` function stays as-is for use inside RLS policies (where it runs in the database context and doesn't need client EXECUTE).
-
-### 2. Frontend update — `src/pages/Admin.tsx`
-
-Replace the `has_role` RPC call with `is_admin`:
+### Changes to `src/data/cards.ts` (rbl-insignia entry)
 
 ```ts
-const { data: ok, error } = await supabase.rpc("is_admin");
+categoryRates: { international: 10 },  // was: { dining: 10, travel: 10, entertainment: 10, international: 10 }
+excludedCategories: [],                // was: ['rent', 'insurance', 'upi', 'fuel']
+lastVerified: '2026-04-30',
 ```
 
-Remove the `_user_id` / `_role` arguments (no longer needed). Keep the `onAuthStateChange` + `getSession` flow and the "Retry check" button. Surface the RPC error in a toast if it fails so future permission issues are visible instead of silent.
+Plus a comment block citing the official T&C as the source and flagging that this card is unusual in earning on rent/utilities/insurance.
 
-## Files changed
+### Net impact for users
 
-- New migration creating `public.is_admin()` with proper grants
-- `src/pages/Admin.tsx` — switch to `is_admin` RPC, improve error surfacing
+- ₹50,000 rent on RBL Insignia: was ₹0 (excluded) → will correctly show **2,500 RP × ₹0.25 = ₹625** (1.25%)
+- ₹10,000 dining: was 1,000 RP (₹250) → now correctly **500 RP (₹125)**
+- ₹10,000 international: unchanged at 1,000 RP (₹250)
 
-## After implementation
-
-You'll need to click **Publish → Update** once more, then refresh `/admin`. The admin role assignment in the database is already correct, so no re-login is required.
+Approve and I'll apply the fix.
