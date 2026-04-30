@@ -1841,18 +1841,20 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
+  // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
+  // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
   {
     id: 'hsbc-premier',
     name: 'HSBC Premier',
     issuer: 'HSBC',
     type: 'rewards',
     annualFee: 0,
-    categoryRates: { travel: 25, dining: 25, international: 25 },
-    defaultRate: 50,
+    categoryRates: {},
+    defaultRate: 33.33,
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
