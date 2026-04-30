@@ -60,8 +60,10 @@ const hdfcBasicOptions: RedemptionOption[] = [
 
 const iciciPremiumOptions: RedemptionOption[] = [
   { method: 'Transfer to Air India', description: 'Transfer points to Air India Maharaja Club at 1:1 ratio. Best value for premium cabin awards.', valuePerPoint: 0.50, icon: 'transfer', isBest: true, tip: 'Air India transfers give ~₹0.50/pt or more for business/first class awards — the highest ICICI redemption value.',
+    warning: 'Estimate only. Rupee value depends on award availability, route, taxes and partner devaluation. Not a fixed verified VPP.',
     steps: ['ICICI Internet Banking → Cards → Rewards → Transfer Points', 'Select Air India Maharaja Club', 'Enter your frequent flyer number', 'Transfer at 1:1 ratio', 'Points credited in 3-7 days', 'Book award flights on airindia.com for best value'] },
   { method: 'Transfer to ITC Hotels', description: 'Convert to ITC WelcomRewardz points at 2:1 ratio.', valuePerPoint: 0.50, icon: 'hotel', tip: 'Good for luxury hotel stays at ITC properties.',
+    warning: 'Estimate only. Free-night value varies by hotel, date and category.',
     steps: ['ICICI Internet Banking → Cards → Rewards', 'Select "Transfer to ITC WelcomRewardz"', 'Enter your ITC WelcomRewardz membership ID', 'Choose points to transfer (2 ICICI pts = 1 ITC pt)', 'Use ITC points for free nights at ITC Hotels/Welcomhotels'] },
   { method: 'Amazon Pay Balance', description: 'Convert to Amazon Pay balance via iMobile.', valuePerPoint: 0.40, icon: 'gift',
     steps: ['ICICI iMobile → Cards → Rewards', 'Select "Amazon Pay Balance"', 'Enter points to convert', 'Balance added to your linked Amazon account instantly'] },
