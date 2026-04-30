@@ -350,7 +350,7 @@ export const cardRedemptions: CardRedemption[] = [
   // HDFC Basic
   { cardId: 'hdfc-shoppers-stop', options: hdfcBasicOptions },
   // HDFC Travel
-  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'Marriott Bonvoy transfer is the primary value driver for this card.' },
+  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'This card earns Marriott Bonvoy points DIRECTLY (not HDFC Reward Points). Use Bonvoy free nights as the primary redemption.', warning: 'Card earns Marriott Bonvoy points directly — SmartBuy, vouchers and statement-credit redemption routes do NOT apply here.' },
 
   // ICICI Premium
   { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde earns 3% base rewards. Use ICICI iShop portal for ₹1/pt on travel. Merchant checkout (e.g. Apple iShop) gives only ₹0.25/pt.' },
