@@ -317,6 +317,8 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
+  // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
+  // No broad airline/hotel partner transfer — flat point value applies.
   {
     id: 'icici-sapphiro',
     name: 'ICICI Sapphiro',
@@ -326,10 +328,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75 },
     defaultRate: 100,
     pointConversion: 0.40,
-    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
   {
     id: 'icici-rubyx',
     name: 'ICICI Rubyx',
@@ -339,9 +341,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'icici-coral',
