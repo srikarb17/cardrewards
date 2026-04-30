@@ -192,15 +192,17 @@ const amexMidOptions: RedemptionOption[] = [
 ];
 
 const idfcOptions: RedemptionOption[] = [
-  { method: 'Travel Portal (Hotels)', description: 'Book hotels via IDFC First travel portal with 33% bonus value.', valuePerPoint: 0.33, icon: 'hotel', isBest: true, tip: 'Hotels on the travel portal give 33% bonus — best value for your points.',
-    steps: ['Log in to IDFC FIRST Bank app or my.idfcfirstbank.com', 'Go to Cards → Rewards → Travel Portal', 'Select "Hotels" tab', 'Search for your destination and dates', 'Select hotel and room type', 'At checkout, pay with reward points (33% bonus applied automatically)', 'Booking confirmation sent via email'] },
-  { method: 'Travel Portal (Flights)', description: 'Book flights via IDFC First portal with 13% bonus.', valuePerPoint: 0.28, icon: 'plane', tip: '13% bonus on flights is decent, but hotels are better.',
-    steps: ['IDFC FIRST app → Cards → Rewards → Travel Portal', 'Select "Flights" tab', 'Search flights and select', 'Pay with reward points (13% bonus applied)', 'E-ticket sent via email'] },
+  { method: 'Travel Portal (Hotels)', description: 'Book hotels via IDFC FIRST travel portal. Standard redemption value is ₹0.25/point. The "33% bonus" you may see is a bonus *earn* rate on hotel spends, not a redemption uplift.', valuePerPoint: 0.25, icon: 'hotel', isBest: true, tip: 'Use the travel portal for travel — but VPP stays ₹0.25/pt.',
+    warning: '33% bonus = bonus earn rate on hotel spend, not a redemption uplift. Redemption value is ₹0.25/point.',
+    steps: ['Log in to IDFC FIRST Bank app or my.idfcfirstbank.com', 'Go to Cards → Rewards → Travel Portal', 'Select "Hotels" tab', 'Search for your destination and dates', 'Pay with reward points (₹0.25/pt) — bonus earn applies on the spend portion'] },
+  { method: 'Travel Portal (Flights)', description: 'Book flights via IDFC FIRST portal. Standard redemption value is ₹0.25/point. The "13% bonus" is a bonus *earn* rate on flight spends, not a redemption uplift.', valuePerPoint: 0.25, icon: 'plane',
+    warning: '13% bonus = bonus earn rate on flight spend, not a redemption uplift. Redemption value is ₹0.25/point.',
+    steps: ['IDFC FIRST app → Cards → Rewards → Travel Portal', 'Select "Flights" tab', 'Search flights and select', 'Pay with reward points (₹0.25/pt)'] },
   { method: 'Gift Vouchers', description: 'Redeem for Amazon, Flipkart, and other gift cards.', valuePerPoint: 0.25, icon: 'gift',
     steps: ['IDFC FIRST app → Cards → Rewards → Gift Cards', 'Select brand (Amazon/Flipkart/others)', 'Choose denomination', 'Redeem with points — voucher code sent via email/SMS'] },
   { method: 'Statement Credit', description: 'Convert points to statement credit.', valuePerPoint: 0.25, icon: 'credit-card',
     steps: ['IDFC FIRST app → Cards → Rewards', 'Select "Statement Credit"', 'Enter number of points', 'Credit applied to next billing cycle'] },
-  { method: 'Product Catalog', description: 'IDFC First rewards catalog products.', valuePerPoint: 0.20, icon: 'shopping',
+  { method: 'Product Catalog', description: 'IDFC FIRST rewards catalog products.', valuePerPoint: 0.20, icon: 'shopping',
     steps: ['IDFC FIRST app → Cards → Rewards → Catalog', 'Browse products', 'Select and confirm — shipped in 10-15 days'] },
 ];
 
