@@ -939,6 +939,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
     lastVerified: '2026-04-30',
   },
 
