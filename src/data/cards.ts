@@ -2038,8 +2038,8 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 1000,
-    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 },
-    defaultRate: 37.5, // 4 RP per ₹150 = 1 unit per ₹37.5; pointConversion 0.25 → ~0.67% (close to MITC)
+    categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 }, // 5X = 20 RP/₹150 → ~3.33%
+    defaultRate: 37.5, // 4 RP/₹150 → ~0.67% base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
     lastVerified: '2026-04-30',
