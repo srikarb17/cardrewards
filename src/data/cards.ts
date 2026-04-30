@@ -317,6 +317,8 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
+  // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
+  // No broad airline/hotel partner transfer — flat point value applies.
   {
     id: 'icici-sapphiro',
     name: 'ICICI Sapphiro',
@@ -326,10 +328,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75 },
     defaultRate: 100,
     pointConversion: 0.40,
-    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
   {
     id: 'icici-rubyx',
     name: 'ICICI Rubyx',
@@ -339,9 +341,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, entertainment: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'icici-coral',
@@ -535,6 +536,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
     id: 'axis-privilege',
     name: 'Axis Privilege',
@@ -544,10 +546,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 100, travel: 100 },
     defaultRate: 200,
     pointConversion: 0.20,
-    travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // Axis Select: 10 EDGE pts/₹200 base; 1 pt = ₹0.30 statement value (Axis EDGE catalog).
   {
     id: 'axis-select',
     name: 'Axis Select',
@@ -557,9 +559,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 150,
     pointConversion: 0.30,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
   // 1 RP = ₹1 (Signature tier). Excluded: fuel, wallet, EMI. Annual fee ₹0 (LTF).
@@ -630,6 +631,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
     lastVerified: '2026-04-01',
   },
+  // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
+  // No broad airline transfer — flat point value applies.
   {
     id: 'sbi-elite',
     name: 'SBI Card Elite',
@@ -639,10 +642,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, groceries: 10, departmental_stores: 10 },
     defaultRate: 50,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'sbi-prime',
@@ -988,6 +990,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // Kotak Royale Signature: 4 RP/₹150; 1 RP = ₹0.25 (Kotak rewards catalog).
   {
     id: 'kotak-royale-signature',
     name: 'Kotak Royale Signature',
@@ -997,9 +1000,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'kotak-privy-league',
@@ -1183,6 +1185,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
+  // RBL Icon: 8 RP/₹100 base, 10 RP/₹100 dining/travel; 1 RP = ₹0.30. Flat point value.
   {
     id: 'rbl-icon',
     name: 'RBL Icon',
@@ -1192,9 +1195,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 80, travel: 80 },
     defaultRate: 125,
     pointConversion: 0.30,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     // RBL Insignia Preferred Banking — Source: rblbank.com/preferred-banking/insignia
@@ -1214,6 +1216,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── YES BANK ──────────────────────
+  // Yes Marquee: 4 RP/₹150 base; 1 RP = ₹0.25 (Yes Rewardz catalog). Flat value.
   {
     id: 'yes-marquee',
     name: 'Yes Marquee',
@@ -1223,10 +1226,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, entertainment: 75 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
+  // Yes Premia: 6 RP/₹100 base; 1 RP = ₹0.35 (Yes Rewardz). Flat value.
   {
     id: 'yes-premia',
     name: 'Yes Premia',
@@ -1236,9 +1239,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 60, dining: 60, online: 75 },
     defaultRate: 100,
     pointConversion: 0.35,
-    travelConversion: 0.70,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'yes-first-preferred',
@@ -1332,6 +1334,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CANARA BANK ──────────────────────
+  // Canara Insignia: 4 RP/₹150; 1 RP = ₹0.25. No major airline transfer programme.
   {
     id: 'canara-insignia',
     name: 'Canara Insignia',
@@ -1341,9 +1344,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── STANDARD CHARTERED ──────────────────────
@@ -1387,6 +1389,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── CITI → AXIS MIGRATION ──────────────────────
+  // Axis Citi Prestige (post-migration): Citi ThankYou airline transfers were discontinued
+  // after Axis migration. Now 4 EDGE pts/₹200 base, 6 pts on dining/travel; 1 pt = ₹1 via Axis travel portal.
   {
     id: 'axis-citi-prestige',
     name: 'Axis Citi Prestige',
@@ -1396,13 +1400,13 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 50, international: 50, dining: 75 },
     defaultRate: 100,
     pointConversion: 0.50,
-    travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance'],
     milestone: { spendRequired: 2000000, benefit: 20000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── FEDERAL BANK ──────────────────────
+  // Federal Celesta: 4 RP/₹150; 1 RP = ₹0.25 (Federal Rewards). Flat value.
   {
     id: 'federal-celesta',
     name: 'Federal Celesta',
@@ -1412,9 +1416,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 75, travel: 75, online: 100 },
     defaultRate: 150,
     pointConversion: 0.25,
-    travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'federal-imperio',
@@ -1820,6 +1823,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── KOTAK (additional) ──────────────────────
+  // Kotak Insignia: 4 RP/₹100 base, 6x dining/travel/intl; 1 RP = ₹0.50 (Kotak rewards catalog).
+  // No documented broad airline partner transfer — flat point value applies.
   {
     id: 'kotak-insignia',
     name: 'Kotak Insignia',
@@ -1829,10 +1834,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 18, dining: 18, international: 18 },
     defaultRate: 25,
     pointConversion: 0.50,
-    travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi'],
     milestone: { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── SBI (additional) ──────────────────────
