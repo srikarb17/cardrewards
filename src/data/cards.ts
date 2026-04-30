@@ -6,24 +6,6 @@ export interface Milestone {
   period: 'monthly' | 'quarterly' | 'yearly';
 }
 
-export interface WelcomeBonus {
-  // Plain-language description shown to user
-  description: string;
-  // Indicative ₹ value of the bonus (vouchers, points × conversion, etc.) for first-year math
-  value: number;
-  // Optional gating spend (₹) within first N days
-  spendRequired?: number;
-  // Window in days to meet spendRequired (defaults to 90 if spendRequired set)
-  windowDays?: number;
-}
-
-export interface FeeWaiver {
-  // Annual spend (₹) at which the next year's annual fee is waived
-  spendRequired: number;
-  // Plain-language description e.g. "Spend ₹3L/yr to waive ₹2,500"
-  description: string;
-}
-
 export interface CreditCard {
   id: string;
   name: string;
@@ -38,8 +20,6 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
-  welcomeBonus?: WelcomeBonus;
-  feeWaiver?: FeeWaiver;
   lastVerified?: string; // ISO date string e.g. '2026-04-01'
 }
 
@@ -95,9 +75,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    welcomeBonus: { description: '12,500 bonus reward points (₹12,500 travel value) on fee payment', value: 12500 },
-    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹12,500 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -111,9 +89,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 1000000, benefit: 15000, period: 'quarterly' },
-    welcomeBonus: { description: '12,500 bonus reward points (₹12,500 travel value) on fee payment', value: 12500 },
-    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹12,500 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   // HDFC Diners Black: 5 RP per ₹150 = 1 RP per ₹30. 3.33% value-back.
   {
@@ -128,9 +104,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    welcomeBonus: { description: '10,000 bonus reward points (₹10,000 travel value) on ₹1.5L spend in 90 days', value: 10000, spendRequired: 150000, windowDays: 90 },
-    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹10,000 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -144,9 +118,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'education'],
     milestone: { spendRequired: 800000, benefit: 10000, period: 'quarterly' },
-    welcomeBonus: { description: '10,000 bonus reward points (₹10,000 travel value) on ₹1.5L spend in 90 days', value: 10000, spendRequired: 150000, windowDays: 90 },
-    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹10,000 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -343,9 +315,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    welcomeBonus: { description: '12,500 reward points worth up to ₹12,500 on travel redemption', value: 12500 },
-    feeWaiver: { spendRequired: 1500000, description: 'Spend ₹15L in a year to waive the ₹12,000 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
@@ -468,9 +438,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
-    welcomeBonus: { description: '2,500 EDGE Miles (₹2,500 travel value) on first transaction within 30 days', value: 2500, windowDays: 30 },
-    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹5,000 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-magnus',
@@ -484,9 +452,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
-    welcomeBonus: { description: '12,500 EDGE Reward points (~₹12,500 travel value) on fee payment', value: 12500 },
-    feeWaiver: { spendRequired: 2500000, description: 'Spend ₹25L in a year to waive the ₹12,500 renewal fee' },
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-reserve',
@@ -678,8 +644,6 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     milestone: { spendRequired: 300000, benefit: 2500, period: 'yearly' },
-    welcomeBonus: { description: '₹5,000 welcome e-gift voucher (Yatra/Pantaloons/Marks & Spencer/Aditya Birla)', value: 5000 },
-    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-30',
   },
   {
@@ -1006,8 +970,6 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'fuel', 'upi', 'utilities'],
     milestone: { spendRequired: 75000, benefit: 200, period: 'monthly' }, // 1000 RP × ₹0.20
-    welcomeBonus: { description: '5,000 bonus reward points (~₹1,000 value) on first spend within 60 days', value: 1000, windowDays: 60 },
-    feeWaiver: { spendRequired: 800000, description: 'Spend ₹8L in a year to waive the ₹4,999 renewal fee' },
     lastVerified: '2026-04-30',
   },
 
@@ -1263,8 +1225,6 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: [],
     milestone: { spendRequired: 800000, benefit: 8000, period: 'yearly' },
-    welcomeBonus: { description: '28,000 reward points (~₹7,000 value) on joining fee realisation', value: 7000 },
-    feeWaiver: { spendRequired: 1000000, description: 'Spend ₹10L in a year to waive the ₹7,000 renewal fee' },
     lastVerified: '2026-04-30',
   },
 

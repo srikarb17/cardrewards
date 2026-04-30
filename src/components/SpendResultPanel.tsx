@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Gift, Receipt } from 'lucide-react';
+import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Props {
@@ -79,27 +79,6 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
                     <span className="ml-2 font-mono text-reward">+₹{breakdown.milestoneBonus.toLocaleString('en-IN')}</span>
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.milestoneExplanation}</p>
-                </div>
-              )}
-
-              {breakdown.welcomeBonus !== undefined && breakdown.welcomeBonus > 0 && (
-                <div className="bg-secondary/30 rounded-xl p-3.5 border border-dashed border-emerald/30">
-                  <p className="text-xs font-medium text-foreground mb-0.5 flex items-center gap-1.5">
-                    <Gift className="w-3 h-3 text-emerald" />
-                    Welcome Bonus <span className="text-[10px] uppercase tracking-wide text-muted-foreground ml-1">first-year</span>
-                    <span className="ml-2 font-mono text-emerald">+₹{breakdown.welcomeBonus.toLocaleString('en-IN')}</span>
-                  </p>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.welcomeExplanation}</p>
-                </div>
-              )}
-
-              {breakdown.feeWaiverHint && (
-                <div className="bg-secondary/30 rounded-xl p-3.5">
-                  <p className="text-xs font-medium text-foreground mb-0.5 flex items-center gap-1.5">
-                    <Receipt className="w-3 h-3 text-muted-foreground" />
-                    Fee Waiver <span className="text-[10px] uppercase tracking-wide text-muted-foreground ml-1">conditional</span>
-                  </p>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.feeWaiverHint}</p>
                 </div>
               )}
 
