@@ -81,44 +81,48 @@ const SpendFlow = () => {
           </p>
         </motion.div>
 
-        {/* Steps indicator */}
-        <div className="flex items-center gap-4 mb-8">
+        <ol className="flex items-center gap-4 mb-8" aria-label="Spend Optimizer steps">
           {(['cards', 'evaluate'] as const).map((s, i) => (
-            <button
-              key={s}
-              onClick={() => setStep(s)}
-              className="flex items-center gap-2.5 group"
-            >
-              <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
-                step === s
-                  ? 'bg-foreground text-background'
-                  : 'bg-secondary text-muted-foreground group-hover:bg-accent'
-              }`}>
-                {i + 1}
-              </span>
-              <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
-                step === s ? 'text-foreground' : 'text-muted-foreground'
-              }`}>
-                {s === 'cards' ? 'Select Cards' : 'Evaluate'}
-              </span>
-            </button>
+            <li key={s}>
+              <button
+                onClick={() => setStep(s)}
+                aria-current={step === s ? 'step' : undefined}
+                aria-label={`Step ${i + 1}: ${s === 'cards' ? 'Select cards' : 'Evaluate'}`}
+                className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
+              >
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
+                  step === s
+                    ? 'bg-foreground text-background'
+                    : 'bg-secondary text-muted-foreground group-hover:bg-accent'
+                }`}>
+                  {i + 1}
+                </span>
+                <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
+                  step === s ? 'text-foreground' : 'text-muted-foreground'
+                }`}>
+                  {s === 'cards' ? 'Select Cards' : 'Evaluate'}
+                </span>
+              </button>
+            </li>
           ))}
           {cardsLoading && (
-            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground ml-1">
-              <Loader2 className="w-3 h-3 animate-spin" />
+            <li className="flex items-center gap-1.5 text-[11px] text-muted-foreground ml-1" role="status" aria-live="polite">
+              <Loader2 aria-hidden className="w-3 h-3 animate-spin" />
               Syncing latest card data…
-            </span>
+            </li>
           )}
           {step === 'evaluate' && (
-            <button
-              onClick={() => setStep('cards')}
-              className="ml-auto premium-btn-outline px-3 py-1.5 text-xs"
-            >
-              <ArrowLeftRight className="w-3.5 h-3.5" />
-              Change selected cards
-            </button>
+            <li className="ml-auto">
+              <button
+                onClick={() => setStep('cards')}
+                className="premium-btn-outline px-3 py-1.5 text-xs"
+              >
+                <ArrowLeftRight aria-hidden className="w-3.5 h-3.5" />
+                Change selected cards
+              </button>
+            </li>
           )}
-        </div>
+        </ol>
 
         <AnimatePresence mode="wait">
           {step === 'cards' ? (
