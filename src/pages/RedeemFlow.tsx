@@ -164,12 +164,14 @@ const RedeemFlow = () => {
 
               {/* Points Input */}
               <div className="mb-6">
-                <label className="section-label mb-3 block">Your Reward Points</label>
+                <label htmlFor="redeem-points" className="section-label mb-3 block">Your Reward Points</label>
                 <div className="relative">
-                  <Coins className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
+                  <Coins aria-hidden className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/40" />
                   <input
+                    id="redeem-points"
                     type="text"
                     inputMode="numeric"
+                    aria-label="Reward point balance"
                     value={points ? Number(points).toLocaleString('en-IN') : ''}
                     onChange={(e) => {
                       const raw = e.target.value.replace(/[^0-9]/g, '');
