@@ -4,11 +4,12 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
+import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -19,7 +20,7 @@ const SpendFlow = () => {
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const { cards, loading: cardsLoading } = useMergedCards();
-  const { ownedIds, toggle: toggleCard, clearAll } = useOwnedCards(cards, cardsLoading);
+  const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
 
   useSeo({
     title: 'Spend Optimizer — Best card for this purchase | SpendSmart',
@@ -37,6 +38,16 @@ const SpendFlow = () => {
   const handleClearAll = () => {
     clearAll();
     setResult(null);
+  };
+
+  const handleTrySample = () => {
+    const validIds = new Set(cards.map((c) => c.id));
+    const sample = SAMPLE_OWNED_CARD_IDS.filter((id) => validIds.has(id));
+    setOwnedIds((prev) => {
+      const next = new Set(prev);
+      sample.forEach((id) => next.add(id));
+      return next;
+    });
   };
 
   const handleEvaluate = () => {
@@ -119,6 +130,30 @@ const SpendFlow = () => {
               transition={{ duration: 0.2 }}
               className="max-w-2xl"
             >
+              {/* Onboarding hint — explains why owned-card selection matters */}
+              {ownedIds.size === 0 && !cardsLoading && (
+                <div className="mb-4 rounded-xl border border-border bg-secondary/40 p-4 sm:p-5">
+                  <div className="flex items-start gap-3">
+                    <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0 text-foreground" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-foreground mb-1">
+                        Why pick the cards you own?
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        SpendSmart only ranks cards in your wallet — so the winner is something you can actually swipe. Your selection stays in this browser; no sign-up needed.
+                      </p>
+                      <button
+                        onClick={handleTrySample}
+                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:gap-2 transition-all"
+                      >
+                        <Wand2 className="w-3.5 h-3.5" />
+                        Try with sample cards
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="premium-card-elevated p-5 sm:p-7">
                 <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={handleClearAll} />
                 <button
