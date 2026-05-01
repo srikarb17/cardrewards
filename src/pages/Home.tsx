@@ -61,6 +61,24 @@ const Home = () => {
         </div>
       </div>
 
+        {/* Popular guides */}
+        <section className="w-full max-w-4xl mx-auto mt-16 md:mt-20">
+          <p className="section-label mb-4 text-center">Popular guides</p>
+          <ul className="flex flex-wrap justify-center gap-2">
+            {landingPages.map((cfg) => (
+              <li key={cfg.slug}>
+                <Link
+                  to={`/best-credit-card-for-${cfg.slug}`}
+                  className="inline-flex text-xs sm:text-sm px-3 py-1.5 rounded-full border border-border text-foreground/80 hover:text-foreground hover:border-foreground/40 transition"
+                >
+                  Best card for {cfg.category}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
       {/* Footer */}
       <footer className="px-5 sm:px-8 py-6 text-center">
         <p className="text-[11px] text-muted-foreground/60 max-w-md mx-auto leading-relaxed">
