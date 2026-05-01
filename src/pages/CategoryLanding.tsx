@@ -61,6 +61,7 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
 
           <Link
             to={`/spend?category=${config.category}`}
+            onClick={() => track('seo_page_cta_clicked', { category: config.category, slot: 'top' })}
             className="inline-flex items-center gap-2 rounded-md bg-foreground text-background px-5 py-3 text-sm font-medium hover:opacity-90 transition mb-12"
           >
             Find my best card for {config.category}
