@@ -263,6 +263,11 @@ const SpendResultPanel = ({ result, amount }: Props) => {
           <span>Data verified {new Date(bestOwned.card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
         </div>
       )}
+      {bestOwned && (
+        <p className="text-[10px] text-muted-foreground/60 leading-relaxed text-center px-2">
+          Issuer terms vary by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card's MITC before relying on these estimates.
+        </p>
+      )}
       <p className="text-[10px] text-muted-foreground/40 text-center pt-1 leading-relaxed">
         Reward rates are indicative and may change. Verify with your card issuer.
       </p>
