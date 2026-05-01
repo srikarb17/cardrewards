@@ -43,6 +43,14 @@ const RedeemFlow = () => {
 
   const hasResults = redemption && pointsNum > 0;
 
+  useEffect(() => {
+    if (!hasResults) return;
+    track('redeem_result_viewed', {
+      card_id: selectedCardId || null,
+      options_count: sortedOptions.length,
+    });
+  }, [hasResults, selectedCardId, sortedOptions.length]);
+
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-12">
