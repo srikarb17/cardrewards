@@ -276,9 +276,5 @@ const RedeemFlow = () => {
     </div>
   );
 };
-      </div>
-    </div>
-  );
-};
 
 export default RedeemFlow;
