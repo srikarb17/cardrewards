@@ -73,10 +73,11 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.9, opacity: 0 }}
                   onClick={() => onToggle(card.id)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-foreground/20 transition-all group"
+                  aria-label={`Remove ${card.name} from your cards`}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-all group"
                 >
                   <span className="truncate max-w-[120px]">{card.name}</span>
-                  <X className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
+                  <X aria-hidden className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
                 </motion.button>
               ))}
             </div>
