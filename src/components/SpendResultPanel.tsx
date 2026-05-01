@@ -194,7 +194,7 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
 }
 
 // ─── Main panel ────────────────────────────────────────────────────
-const SpendResultPanel = ({ result, amount }: Props) => {
+const SpendResultPanel = ({ result, amount, category }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
@@ -212,6 +212,18 @@ const SpendResultPanel = ({ result, amount }: Props) => {
   const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
 
   const [calcOpen, setCalcOpen] = useState(false);
+
+  // Privacy-friendly: log category + counts only. Never amount.
+  useEffect(() => {
+    if (allOwned.length === 0) return;
+    track('spend_result_viewed', {
+      category: category ?? null,
+      owned_count: allOwned.length,
+      best_card_id: bestOwned?.card.id ?? null,
+      excluded_all: allExcluded,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, allOwned.length, bestOwned?.card.id]);
 
   return (
     <div className="space-y-5">
