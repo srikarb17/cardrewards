@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { Category } from "@/data/cards";
+import { track } from "@/lib/analytics";
 
 export interface LandingConfig {
   slug: string;
