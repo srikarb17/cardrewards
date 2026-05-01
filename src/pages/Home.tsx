@@ -15,11 +15,11 @@ const Home = () => {
         >
           <p className="section-label mb-4 md:mb-5">Smart rewards, made simple</p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground tracking-tight leading-[1.1] mb-5 md:mb-6">
-            Make every spend<br />
-            <span className="italic text-muted-foreground">and every point</span> count.
+            Find the best credit card<br />
+            <span className="italic text-muted-foreground">for every Indian spend.</span>
           </h1>
           <p className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
-            Choose the right card when you pay, and the smartest redemption when you're ready to use your rewards.
+            Select the cards you own, enter your spend amount and category, and SpendSmart ranks your cards by real estimated reward value.
           </p>
         </motion.div>
 
@@ -30,7 +30,7 @@ const Home = () => {
             icon={<CreditCard className="w-5 h-5" />}
             title="Use a card now"
             description="Compare the cards you already hold and instantly see which one gives the best return for this purchase."
-            cta="Start spend analysis"
+            cta="Check best card for a spend"
             delay={0.15}
           />
           <ModeCard
@@ -38,7 +38,7 @@ const Home = () => {
             icon={<Gift className="w-5 h-5" />}
             title="Redeem rewards"
             description="See which redemption path gives your points, miles, or cashback the highest real value."
-            cta="Start redemption analysis"
+            cta="Compare redemption value"
             delay={0.25}
           />
         </div>
@@ -46,8 +46,8 @@ const Home = () => {
 
       {/* Footer */}
       <footer className="px-5 sm:px-8 py-6 text-center">
-        <p className="text-[11px] text-muted-foreground/40">
-          Reward rates are indicative. Always verify with your card issuer.
+        <p className="text-[11px] text-muted-foreground/60 max-w-md mx-auto leading-relaxed">
+          Built for Indian credit cards. Rewards are estimates and should be verified with the issuer.
         </p>
       </footer>
     </div>

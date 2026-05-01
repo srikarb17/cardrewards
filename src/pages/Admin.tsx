@@ -166,7 +166,7 @@ export default function Admin() {
   if (!isAdmin) return (
     <div className="min-h-screen flex items-center justify-center p-8 text-center">
       <div className="space-y-4">
-        <h1 className="font-serif text-3xl mb-2">Not authorised</h1>
+        <h1 className="font-display text-3xl mb-2">Not authorised</h1>
         <p className="text-muted-foreground mb-4">Your account doesn't have admin access.</p>
         <div className="flex gap-2 justify-center">
           <Button onClick={retryCheck} variant="outline">Retry check</Button>
@@ -179,7 +179,7 @@ export default function Admin() {
   return (
     <div className="max-w-6xl mx-auto px-4 pt-20 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h1 className="font-serif text-3xl md:text-4xl">Devaluation Inbox</h1>
+        <h1 className="font-display text-3xl md:text-4xl">Devaluation Inbox</h1>
         <div className="flex gap-2 flex-wrap">
           <Button onClick={runScan} disabled={scanning} variant="default">
             {scanning ? <Loader2 className="animate-spin h-4 w-4" /> : <RefreshCw className="h-4 w-4" />}

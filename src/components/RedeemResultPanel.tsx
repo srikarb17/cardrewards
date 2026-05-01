@@ -5,11 +5,11 @@ import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins 
 import { motion, AnimatePresence } from 'framer-motion';
 
 const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
-  verified:           { label: 'Verified by issuer',         cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
-  estimated:          { label: 'Estimated best-use value',   cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: AlertTriangle },
-  partial:            { label: 'Partially verified',         cls: 'bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400', Icon: Clock },
+  verified:           { label: 'Bank-confirmed value',      cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
+  estimated:          { label: 'Estimated',                  cls: 'bg-reward/10 text-reward border-reward/30',        Icon: AlertTriangle },
+  partial:            { label: 'Partially verified',         cls: 'bg-reward/10 text-reward border-reward/30',        Icon: Clock },
   needs_verification: { label: 'Needs verification',         cls: 'bg-secondary text-muted-foreground border-border',  Icon: HelpCircle },
-  unavailable:        { label: 'Paused / unavailable',       cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
+  unavailable:        { label: 'Avoid — paused',             cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
 };
 
 const ValueTypeBadge = ({ type }: { type: ValueType }) => {
@@ -181,7 +181,7 @@ const RedemptionOptionCard = ({
             <IconComp className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
             <p className="font-medium text-sm text-foreground truncate">{option.method}</p>
             {(option.valueType === 'estimated' || option.valueType === 'partial' || option.valueType === 'needs_verification') && (
-              <AlertTriangle className="w-3 h-3 text-amber-500 flex-shrink-0" aria-label="Not a fixed verified value" />
+              <AlertTriangle className="w-3 h-3 text-reward flex-shrink-0" aria-label="Not a fixed verified value" />
             )}
           </div>
           <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
@@ -224,7 +224,7 @@ const RedemptionOptionCard = ({
                   </span>
                 )}
                 {option.estimatedVpp !== null && option.estimatedVpp !== option.officialVpp && (
-                  <span className="text-amber-600 dark:text-amber-400">
+                  <span className="text-reward">
                     Best-use estimate: <span className="font-mono font-semibold">₹{option.estimatedVpp}</span>/pt
                   </span>
                 )}
@@ -248,8 +248,8 @@ const RedemptionOptionCard = ({
               )}
 
               {option.warningNote && (
-                <div className="rounded-xl p-3 border border-amber-500/30 bg-amber-500/5">
-                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
+                <div className="rounded-xl p-3 border border-reward/30 bg-reward/5">
+                  <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-reward">
                     <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
                     <span>{option.warningNote}</span>
                   </p>
