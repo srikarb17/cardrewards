@@ -4,9 +4,10 @@ import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2 } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import { useOwnedCards } from '@/hooks/useOwnedCards';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -14,20 +15,12 @@ const SpendFlow = () => {
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category | ''>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
-  const [ownedIds, setOwnedIds] = useState<Set<string>>(new Set());
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const { cards, loading: cardsLoading } = useMergedCards();
+  const { ownedIds, toggle: toggleCard, clearAll } = useOwnedCards(cards, cardsLoading);
 
-  const toggleCard = (id: string) => {
-    setOwnedIds(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      return next;
-    });
-  };
-
-  const clearAll = () => {
-    setOwnedIds(new Set());
+  const handleClearAll = () => {
+    clearAll();
     setResult(null);
   };
 
