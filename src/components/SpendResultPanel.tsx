@@ -8,9 +8,27 @@ interface Props {
   amount: number;
 }
 
+function getReasonLabel(result: CardResult): string | null {
+  const { card, breakdown, excluded } = result;
+  if (excluded) return 'Excluded for this category';
+  if (breakdown.capApplied) return 'Lower because monthly cap may apply';
+  if (card.type === 'cashback' && card.cashbackCap && breakdown.baseReward >= card.cashbackCap) {
+    return 'Lower because monthly cashback cap may apply';
+  }
+  // Category-specific multiplier wins over default
+  // Detect via baseExplanation containing a higher rate keyword, or simply a categoryRates entry
+  const hasCategoryBoost = Object.keys(card.categoryRates ?? {}).length > 0
+    && breakdown.baseReward > 0
+    && card.defaultRate !== undefined
+    && /category|accelerated|bonus|x on|multiplier/i.test(breakdown.baseExplanation);
+  if (hasCategoryBoost) return 'Best because category multiplier applies';
+  return null;
+}
+
 const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: number; isBest: boolean }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
+  const reasonLabel = getReasonLabel(result);
 
   return (
     <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-35' : ''}`}>
@@ -26,6 +44,11 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm text-foreground truncate">{card.name}</p>
           <p className="text-[11px] text-muted-foreground">{card.issuer} · {card.type}</p>
+          {reasonLabel && (
+            <p className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">
+              {reasonLabel}
+            </p>
+          )}
           {breakdown.warning && (
             <p className="mt-1 inline-block px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-bold uppercase tracking-wide">
               {breakdown.warning}
