@@ -222,14 +222,16 @@ const SpendFlow = () => {
                     </div>
 
                     {/* Category */}
-                    <div className="mb-6">
-                      <label className="section-label mb-3 block">Category</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <fieldset className="mb-6">
+                      <legend className="section-label mb-3 block">Category</legend>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Spend category">
                         {categories.map((cat) => (
                           <button
                             key={cat}
                             onClick={() => { setCategory(cat); setResult(null); }}
-                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 ${
+                            role="radio"
+                            aria-checked={category === cat}
+                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
                               category === cat
                                 ? 'bg-foreground text-background'
                                 : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
@@ -239,21 +241,21 @@ const SpendFlow = () => {
                           </button>
                         ))}
                       </div>
-                    </div>
+                    </fieldset>
 
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
                       className="premium-btn w-full py-3.5 hidden lg:inline-flex"
                     >
-                      <Sparkles className="w-4 h-4" />
+                      <Sparkles aria-hidden className="w-4 h-4" />
                       Reveal best card
                     </button>
                   </div>
                 </div>
 
                 {/* Results panel */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0" aria-live="polite" aria-atomic="false">
                   <AnimatePresence mode="wait">
                     {result ? (
                       <motion.div
@@ -283,13 +285,18 @@ const SpendFlow = () => {
               </div>
 
               {/* Mobile sticky CTA */}
-              <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border">
+              <div
+                className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border"
+                role="region"
+                aria-label="Reveal best card"
+              >
                 <button
                   onClick={handleEvaluate}
                   disabled={!isValid}
+                  aria-disabled={!isValid}
                   className="premium-btn w-full py-3.5"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <Sparkles aria-hidden className="w-4 h-4" />
                   Reveal best card
                 </button>
               </div>
