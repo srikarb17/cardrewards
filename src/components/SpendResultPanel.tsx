@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info } from 'lucide-react';
+import {
+  Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
+  Sparkles, Plane, Calculator, ArrowDownRight,
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { describeVerification } from '@/lib/verification';
 
@@ -9,77 +12,98 @@ interface Props {
   amount: number;
 }
 
-function getReasonLabel(result: CardResult): string | null {
-  const { card, breakdown, excluded } = result;
-  if (excluded) return 'Excluded for this category';
-  if (breakdown.capApplied) return 'Lower because monthly cap may apply';
-  if (card.type === 'cashback' && card.cashbackCap && breakdown.baseReward >= card.cashbackCap) {
-    return 'Lower because monthly cashback cap may apply';
-  }
-  // Category-specific multiplier wins over default
-  // Detect via baseExplanation containing a higher rate keyword, or simply a categoryRates entry
-  const hasCategoryBoost = Object.keys(card.categoryRates ?? {}).length > 0
-    && breakdown.baseReward > 0
-    && card.defaultRate !== undefined
-    && /category|accelerated|bonus|x on|multiplier/i.test(breakdown.baseExplanation);
-  if (hasCategoryBoost) return 'Best because category multiplier applies';
-  return null;
+// ─── Compact, scannable per-row reason ──────────────────────────────
+type ReasonTone = 'win' | 'neutral' | 'caution' | 'block';
+interface RowReason {
+  label: string;
+  tone: ReasonTone;
+  Icon: React.ComponentType<{ className?: string }>;
 }
 
+function getRowReason(result: CardResult, isBest: boolean): RowReason | null {
+  const { card, breakdown, excluded } = result;
+
+  if (excluded) {
+    return { label: 'Category excluded', tone: 'block', Icon: Ban };
+  }
+  if (breakdown.warning) {
+    return { label: breakdown.warning, tone: 'caution', Icon: AlertTriangle };
+  }
+  if (breakdown.capApplied) {
+    return { label: 'Reward clipped by issuer cap', tone: 'caution', Icon: Info };
+  }
+  if (
+    card.type === 'cashback' &&
+    card.cashbackCap &&
+    breakdown.baseReward >= card.cashbackCap
+  ) {
+    return { label: 'Hit monthly cashback cap', tone: 'caution', Icon: Info };
+  }
+  if (isBest) {
+    const hasCategoryBoost =
+      Object.keys(card.categoryRates ?? {}).length > 0 && breakdown.baseReward > 0;
+    if (hasCategoryBoost) {
+      return { label: 'Higher reward rate for this category', tone: 'win', Icon: Sparkles };
+    }
+    return { label: 'Best of your selected cards', tone: 'win', Icon: Trophy };
+  }
+  if (breakdown.travelValue && breakdown.redeemViaTravelBetter) {
+    return { label: 'Worth more if redeemed via travel', tone: 'neutral', Icon: Plane };
+  }
+  return { label: 'Lower reward rate for this category', tone: 'neutral', Icon: ArrowDownRight };
+}
+
+const reasonToneClass: Record<ReasonTone, string> = {
+  win: 'bg-emerald/10 text-emerald',
+  neutral: 'bg-secondary text-muted-foreground',
+  caution: 'bg-reward/10 text-reward',
+  block: 'bg-loss/10 text-loss',
+};
+
+// ─── Per-card row ───────────────────────────────────────────────────
 const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: number; isBest: boolean }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
-  const reasonLabel = getReasonLabel(result);
+  const reason = getRowReason(result, isBest);
 
   return (
-    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-35' : ''}`}>
+    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-60' : ''}`}>
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full p-4 flex items-center gap-3 text-left"
+        className="w-full p-4 sm:p-5 flex items-start gap-3 sm:gap-4 text-left"
+        aria-expanded={expanded}
       >
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold font-mono ${
-          isBest ? 'bg-emerald text-emerald-foreground' : excluded ? 'bg-secondary' : 'bg-secondary text-muted-foreground'
+        <div className={`w-10 h-10 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-sm sm:text-xs font-bold font-mono ${
+          isBest ? 'bg-emerald text-emerald-foreground' : excluded ? 'bg-secondary text-muted-foreground' : 'bg-secondary text-muted-foreground'
         }`}>
-          {excluded ? <Ban className="w-3.5 h-3.5" /> : rank}
+          {excluded ? <Ban className="w-4 h-4" /> : rank}
         </div>
+
         <div className="flex-1 min-w-0">
-          <p className="font-medium text-sm text-foreground truncate">{card.name}</p>
-          <p className="text-[11px] text-muted-foreground">{card.issuer} · {card.type}</p>
-          <div className="flex flex-wrap gap-1 mt-1">
-            {reasonLabel && (
-              <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                {reasonLabel}
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-medium text-sm sm:text-base text-foreground truncate">{card.name}</p>
+            {excluded ? (
+              <span className="px-2 py-0.5 rounded-md bg-loss/10 text-loss text-[10px] font-bold uppercase tracking-wide flex-shrink-0">
+                ₹0
               </span>
-            )}
-            {breakdown.capApplied && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-reward/10 text-reward text-[9px] font-medium uppercase tracking-wide">
-                <Info className="w-2.5 h-2.5" /> Cap applies
-              </span>
-            )}
-            {excluded && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-medium uppercase tracking-wide">
-                <Ban className="w-2.5 h-2.5" /> Excluded category
-              </span>
-            )}
-            {breakdown.warning && (
-              <span className="inline-block px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-bold uppercase tracking-wide">
-                {breakdown.warning}
+            ) : (
+              <span className={`font-mono font-semibold text-base sm:text-lg tabular-nums flex-shrink-0 ${isBest ? 'text-emerald' : 'text-foreground'}`}>
+                ₹{rewardValue.toLocaleString('en-IN')}
               </span>
             )}
           </div>
-        </div>
-        <div className="text-right flex-shrink-0 flex items-center gap-3">
-          {excluded ? (
-            <span className="px-2 py-1 rounded-md bg-loss/10 text-loss text-[10px] font-bold uppercase tracking-wide">
-              ₹0 · Excluded
-            </span>
-          ) : (
-            <span className={`font-mono font-semibold text-lg tabular-nums ${isBest ? 'text-emerald' : 'text-foreground'}`}>
-              ₹{rewardValue.toLocaleString('en-IN')}
+          <p className="text-[11px] text-muted-foreground mt-0.5">{card.issuer} · {card.type}</p>
+          {reason && (
+            <span
+              className={`mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium ${reasonToneClass[reason.tone]}`}
+            >
+              <reason.Icon className="w-3 h-3" />
+              {reason.label}
             </span>
           )}
-          <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} />
         </div>
+
+        <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 mt-1 flex-shrink-0 ${expanded ? 'rotate-180' : ''}`} />
       </button>
 
       <AnimatePresence>
@@ -91,7 +115,7 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="px-4 pb-4 space-y-2.5 border-t border-border pt-3">
+            <div className="px-4 sm:px-5 pb-4 space-y-2.5 border-t border-border pt-3">
               <div className="bg-secondary/30 rounded-xl p-3.5">
                 <p className="text-xs font-medium text-foreground mb-0.5">
                   {card.type === 'cashback' ? 'Cashback' : 'Reward Points'}
@@ -137,11 +161,42 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
   );
 };
 
+// ─── Hero "Why this card wins" reasons (display-only) ──────────────
+function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[] {
+  const reasons: string[] = [];
+  const { card, breakdown, rewardValue } = best;
+
+  if (Object.keys(card.categoryRates ?? {}).length > 0 && breakdown.baseReward > 0) {
+    reasons.push('Higher reward rate for this category vs your other cards.');
+  }
+  if (breakdown.redeemViaTravelBetter && breakdown.travelValue) {
+    reasons.push(`Reward points are worth more (₹${breakdown.travelValue.toLocaleString('en-IN')}) when redeemed via travel.`);
+  }
+  if (runnerUp && !runnerUp.excluded && rewardValue > runnerUp.rewardValue) {
+    const delta = rewardValue - runnerUp.rewardValue;
+    if (delta > 0) {
+      reasons.push(`Earns ₹${delta.toLocaleString('en-IN')} more than your next-best card (${runnerUp.card.name}).`);
+    }
+  }
+  if (breakdown.milestoneBonus) {
+    reasons.push(`Adds toward a conditional milestone bonus of ₹${breakdown.milestoneBonus.toLocaleString('en-IN')} (not included in this estimate).`);
+  }
+  if (!breakdown.capApplied && !breakdown.warning && reasons.length === 0) {
+    reasons.push('Best of your selected cards for this transaction.');
+  }
+  if (breakdown.capApplied) {
+    reasons.push(`Note: ${breakdown.capApplied}.`);
+  }
+  return reasons;
+}
+
+// ─── Main panel ────────────────────────────────────────────────────
 const SpendResultPanel = ({ result, amount }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
   const bestOwned = allOwned.find(r => !r.excluded) ?? null;
+  const runnerUp = allOwned.find(r => r !== bestOwned && !r.excluded) ?? null;
 
   const isLossInsight = insight.includes('leaving') || insight.includes('losing');
   const isTipInsight = insight.includes('Tip');
@@ -151,9 +206,12 @@ const SpendResultPanel = ({ result, amount }: Props) => {
     : null;
 
   const allExcluded = allOwned.length > 0 && !bestOwned;
+  const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
+
+  const [calcOpen, setCalcOpen] = useState(false);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* All-excluded banner */}
       {allExcluded && (
         <motion.div
@@ -174,31 +232,34 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </motion.div>
       )}
 
-      {/* Hero Best Card */}
+      {/* ─── TIER 1: Hero Best Card ─── */}
       {bestOwned && (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3 }}
-          className="premium-card-elevated p-5 sm:p-6"
+          className="premium-card-elevated p-5 sm:p-7 space-y-5"
         >
-          <p className="section-label mb-4">Best card for this spend</p>
-          <div className="flex items-start justify-between gap-4 mb-4">
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight">
-                {bestOwned.card.name}
-              </h3>
-              <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
-            </div>
-            <div className="text-right flex-shrink-0">
-              <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-                ₹{bestOwned.rewardValue.toLocaleString('en-IN')}
-              </p>
-              <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
+          <div>
+            <p className="section-label mb-3">Best card for this spend</p>
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
+                  {bestOwned.card.name}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
+              </div>
+              <div className="text-right flex-shrink-0">
+                <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+                  ₹{bestOwned.rewardValue.toLocaleString('en-IN')}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
+              </div>
             </div>
           </div>
+
           {effectiveReturn && (
-            <div className="flex items-center gap-3 p-3 bg-secondary/30 rounded-xl">
+            <div className="flex items-center gap-3 p-3 bg-secondary/40 rounded-xl">
               <Trophy className="w-4 h-4 text-emerald flex-shrink-0" />
               <p className="text-sm text-foreground">
                 <span className="font-mono font-semibold text-emerald">{effectiveReturn}%</span>
@@ -206,10 +267,90 @@ const SpendResultPanel = ({ result, amount }: Props) => {
               </p>
             </div>
           )}
+
+          {/* Why this card wins */}
+          {winReasons.length > 0 && (
+            <div className="border-t border-border pt-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Sparkles className="w-4 h-4 text-emerald" />
+                <p className="section-label">Why this card wins</p>
+              </div>
+              <ul className="space-y-2">
+                {winReasons.map((r, i) => (
+                  <li key={i} className="flex items-start gap-2 text-sm text-foreground/90 leading-relaxed">
+                    <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald flex-shrink-0" />
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* How this estimate was calculated */}
+          <div className="border-t border-border pt-4">
+            <button
+              onClick={() => setCalcOpen(!calcOpen)}
+              className="w-full flex items-center justify-between text-left group"
+              aria-expanded={calcOpen}
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-foreground">
+                <Calculator className="w-3.5 h-3.5" />
+                How this estimate was calculated
+              </span>
+              <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${calcOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {calcOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <div className="pt-3 space-y-2.5">
+                    <div className="bg-secondary/30 rounded-xl p-3.5">
+                      <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Base reward</p>
+                      <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.baseExplanation}</p>
+                    </div>
+
+                    {bestOwned.breakdown.capApplied && (
+                      <div className="bg-reward/5 border border-reward/20 rounded-xl p-3.5">
+                        <p className="text-[11px] uppercase tracking-wide text-reward mb-1">Cap applied</p>
+                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.capApplied}.</p>
+                      </div>
+                    )}
+
+                    {bestOwned.breakdown.travelExplanation && (
+                      <div className="bg-secondary/30 rounded-xl p-3.5">
+                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">If redeemed via travel</p>
+                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.travelExplanation}</p>
+                      </div>
+                    )}
+
+                    {bestOwned.breakdown.milestoneExplanation && (
+                      <div className="bg-secondary/30 rounded-xl p-3.5 border border-dashed border-border">
+                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Milestone bonus (conditional)</p>
+                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.milestoneExplanation}</p>
+                      </div>
+                    )}
+
+                    {effectiveReturn && (
+                      <div className="flex justify-between items-center pt-1 px-1">
+                        <span className="text-[11px] uppercase tracking-wide text-muted-foreground">Effective return</span>
+                        <span className="font-mono font-semibold text-emerald text-sm">{effectiveReturn}%</span>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.div>
       )}
 
-      {/* Insight */}
+      {/* Engine insight */}
       <div className={`premium-card p-4 ${isLossInsight ? 'border-loss/30' : ''}`}>
         <div className="flex items-start gap-3">
           {isLossInsight ? (
@@ -218,7 +359,7 @@ const SpendResultPanel = ({ result, amount }: Props) => {
             <Zap className="w-4 h-4 text-foreground mt-0.5 flex-shrink-0" />
           )}
           <div>
-            <p className="section-label mb-1.5">Why it wins</p>
+            <p className="section-label mb-1.5">Insight</p>
             <p className={`text-sm leading-relaxed ${isLossInsight ? 'loss-text' : isTipInsight ? 'insight-text' : 'text-foreground'}`}>
               {insight}
             </p>
@@ -226,12 +367,17 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       </div>
 
-      {/* Runner-ups (or full list when all excluded) */}
+      {/* ─── TIER 2: Full ranked comparison ─── */}
       {allOwned.length > (allExcluded ? 0 : 1) && (
-        <div>
-          <p className="section-label mb-3 px-1">
-            {allExcluded ? 'Your cards' : 'Full ranked comparison'}
-          </p>
+        <div className="pt-2">
+          <div className="flex items-baseline justify-between mb-3 px-1">
+            <p className="section-label">
+              {allExcluded ? 'Your cards' : 'Full ranked comparison'}
+            </p>
+            <span className="text-[10px] text-muted-foreground/70">
+              {allOwned.length} card{allOwned.length === 1 ? '' : 's'}
+            </span>
+          </div>
           <div className="space-y-2">
             {(allExcluded ? allOwned : allOwned.slice(1)).map((r, i) => {
               const activeRank = allExcluded ? 0 : i + 2;
@@ -270,37 +416,40 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       )}
 
-      {bestOwned && (() => {
-        const v = describeVerification(bestOwned.card.lastVerified);
-        const tone =
-          v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
-          v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
-          v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
-          'text-muted-foreground border-border bg-secondary/30';
-        return (
-          <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
-            <div className="flex items-center gap-2 text-[11px]">
-              {v.freshness === 'unknown' ? (
-                <Clock className="w-3.5 h-3.5 flex-shrink-0" />
-              ) : (
-                <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
-              )}
-              <span className="font-medium">{v.label}</span>
-              {v.absolute && (
-                <span className="text-muted-foreground">
-                  · {v.absolute} ({v.relative})
-                </span>
-              )}
+      {/* ─── TIER 3: Issuer terms disclaimer ─── */}
+      <div className="pt-2 space-y-2">
+        {bestOwned && (() => {
+          const v = describeVerification(bestOwned.card.lastVerified);
+          const tone =
+            v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
+            v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
+            v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
+            'text-muted-foreground border-border bg-secondary/30';
+          return (
+            <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
+              <div className="flex items-center gap-2 text-[11px] flex-wrap">
+                {v.freshness === 'unknown' ? (
+                  <Clock className="w-3.5 h-3.5 flex-shrink-0" />
+                ) : (
+                  <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
+                )}
+                <span className="font-medium">{v.label}</span>
+                {v.absolute && (
+                  <span className="text-muted-foreground">
+                    · {v.absolute} ({v.relative})
+                  </span>
+                )}
+              </div>
+              <p className="text-[10px] text-muted-foreground leading-relaxed">
+                Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
+              </p>
             </div>
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
-              Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
-            </p>
-          </div>
-        );
-      })()}
-      <p className="text-[10px] text-muted-foreground/40 text-center pt-1 leading-relaxed">
-        Reward rates are indicative and may change. Verify with your card issuer.
-      </p>
+          );
+        })()}
+        <p className="text-[10px] text-muted-foreground/40 text-center leading-relaxed">
+          Reward rates are indicative and may change. Verify with your card issuer.
+        </p>
+      </div>
     </div>
   );
 };
