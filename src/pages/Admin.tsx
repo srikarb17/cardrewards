@@ -143,14 +143,17 @@ export default function Admin() {
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [scanning, setScanning] = useState(false);
   const [linkOverrides, setLinkOverrides] = useState<Record<string, string>>({});
+  const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
 
   const loadAll = useCallback(async () => {
-    const [r, a] = await Promise.all([
+    const [r, a, f] = await Promise.all([
       supabase.from("devaluation_reports").select("*").eq("status", "pending").order("created_at", { ascending: false }),
       supabase.from("rate_change_log").select("*").order("applied_at", { ascending: false }).limit(50),
+      supabase.from("reward_feedback").select("*").order("created_at", { ascending: false }).limit(100),
     ]);
     if (r.data) setReports(r.data as Report[]);
     if (a.data) setAudit(a.data as AuditEntry[]);
+    if (f.data) setFeedback(f.data as FeedbackRow[]);
   }, []);
 
   const checkAdmin = useCallback(async () => {
