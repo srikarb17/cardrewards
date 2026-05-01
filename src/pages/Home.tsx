@@ -59,7 +59,6 @@ const Home = () => {
             delay={0.25}
           />
         </div>
-      </div>
 
         {/* Popular guides */}
         <section className="w-full max-w-4xl mx-auto mt-16 md:mt-20">
