@@ -173,7 +173,7 @@ const SpendFlow = () => {
                           <button
                             key={cat}
                             onClick={() => { setCategory(cat); setResult(null); }}
-                            className={`px-3 py-2.5 rounded-xl text-xs font-medium transition-all duration-150 text-left ${
+                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 ${
                               category === cat
                                 ? 'bg-foreground text-background'
                                 : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
@@ -188,7 +188,7 @@ const SpendFlow = () => {
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
-                      className="premium-btn w-full py-3.5"
+                      className="premium-btn w-full py-3.5 hidden lg:inline-flex"
                     >
                       <Sparkles className="w-4 h-4" />
                       Reveal best card
@@ -225,6 +225,20 @@ const SpendFlow = () => {
                   </AnimatePresence>
                 </div>
               </div>
+
+              {/* Mobile sticky CTA */}
+              <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border">
+                <button
+                  onClick={handleEvaluate}
+                  disabled={!isValid}
+                  className="premium-btn w-full py-3.5"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Reveal best card
+                </button>
+              </div>
+              {/* Spacer to prevent the sticky CTA from covering the last result row */}
+              <div className="h-24 lg:hidden" aria-hidden />
             </motion.div>
           )}
         </AnimatePresence>
