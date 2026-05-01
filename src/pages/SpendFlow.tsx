@@ -81,44 +81,48 @@ const SpendFlow = () => {
           </p>
         </motion.div>
 
-        {/* Steps indicator */}
-        <div className="flex items-center gap-4 mb-8">
+        <ol className="flex items-center gap-4 mb-8" aria-label="Spend Optimizer steps">
           {(['cards', 'evaluate'] as const).map((s, i) => (
-            <button
-              key={s}
-              onClick={() => setStep(s)}
-              className="flex items-center gap-2.5 group"
-            >
-              <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
-                step === s
-                  ? 'bg-foreground text-background'
-                  : 'bg-secondary text-muted-foreground group-hover:bg-accent'
-              }`}>
-                {i + 1}
-              </span>
-              <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
-                step === s ? 'text-foreground' : 'text-muted-foreground'
-              }`}>
-                {s === 'cards' ? 'Select Cards' : 'Evaluate'}
-              </span>
-            </button>
+            <li key={s}>
+              <button
+                onClick={() => setStep(s)}
+                aria-current={step === s ? 'step' : undefined}
+                aria-label={`Step ${i + 1}: ${s === 'cards' ? 'Select cards' : 'Evaluate'}`}
+                className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
+              >
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
+                  step === s
+                    ? 'bg-foreground text-background'
+                    : 'bg-secondary text-muted-foreground group-hover:bg-accent'
+                }`}>
+                  {i + 1}
+                </span>
+                <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
+                  step === s ? 'text-foreground' : 'text-muted-foreground'
+                }`}>
+                  {s === 'cards' ? 'Select Cards' : 'Evaluate'}
+                </span>
+              </button>
+            </li>
           ))}
           {cardsLoading && (
-            <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground ml-1">
-              <Loader2 className="w-3 h-3 animate-spin" />
+            <li className="flex items-center gap-1.5 text-[11px] text-muted-foreground ml-1" role="status" aria-live="polite">
+              <Loader2 aria-hidden className="w-3 h-3 animate-spin" />
               Syncing latest card data…
-            </span>
+            </li>
           )}
           {step === 'evaluate' && (
-            <button
-              onClick={() => setStep('cards')}
-              className="ml-auto premium-btn-outline px-3 py-1.5 text-xs"
-            >
-              <ArrowLeftRight className="w-3.5 h-3.5" />
-              Change selected cards
-            </button>
+            <li className="ml-auto">
+              <button
+                onClick={() => setStep('cards')}
+                className="premium-btn-outline px-3 py-1.5 text-xs"
+              >
+                <ArrowLeftRight aria-hidden className="w-3.5 h-3.5" />
+                Change selected cards
+              </button>
+            </li>
           )}
-        </div>
+        </ol>
 
         <AnimatePresence mode="wait">
           {step === 'cards' ? (
@@ -181,12 +185,14 @@ const SpendFlow = () => {
                   <div className="premium-card-elevated p-5 sm:p-7">
                     {/* Amount */}
                     <div className="mb-6">
-                      <label className="section-label mb-3 block">Amount</label>
+                      <label htmlFor="spend-amount" className="section-label mb-3 block">Amount</label>
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none">₹</span>
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none" aria-hidden>₹</span>
                         <input
+                          id="spend-amount"
                           type="text"
                           inputMode="numeric"
+                          aria-label="Spend amount in rupees"
                           value={amount ? Number(amount).toLocaleString('en-IN') : ''}
                           onChange={(e) => {
                             const raw = e.target.value.replace(/[^0-9]/g, '');
@@ -216,14 +222,16 @@ const SpendFlow = () => {
                     </div>
 
                     {/* Category */}
-                    <div className="mb-6">
-                      <label className="section-label mb-3 block">Category</label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <fieldset className="mb-6">
+                      <legend className="section-label mb-3 block">Category</legend>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Spend category">
                         {categories.map((cat) => (
                           <button
                             key={cat}
                             onClick={() => { setCategory(cat); setResult(null); }}
-                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 ${
+                            role="radio"
+                            aria-checked={category === cat}
+                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
                               category === cat
                                 ? 'bg-foreground text-background'
                                 : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
@@ -233,21 +241,21 @@ const SpendFlow = () => {
                           </button>
                         ))}
                       </div>
-                    </div>
+                    </fieldset>
 
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
                       className="premium-btn w-full py-3.5 hidden lg:inline-flex"
                     >
-                      <Sparkles className="w-4 h-4" />
+                      <Sparkles aria-hidden className="w-4 h-4" />
                       Reveal best card
                     </button>
                   </div>
                 </div>
 
                 {/* Results panel */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0" aria-live="polite" aria-atomic="false">
                   <AnimatePresence mode="wait">
                     {result ? (
                       <motion.div
@@ -277,13 +285,18 @@ const SpendFlow = () => {
               </div>
 
               {/* Mobile sticky CTA */}
-              <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border">
+              <div
+                className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border"
+                role="region"
+                aria-label="Reveal best card"
+              >
                 <button
                   onClick={handleEvaluate}
                   disabled={!isValid}
+                  aria-disabled={!isValid}
                   className="premium-btn w-full py-3.5"
                 >
-                  <Sparkles className="w-4 h-4" />
+                  <Sparkles aria-hidden className="w-4 h-4" />
                   Reveal best card
                 </button>
               </div>

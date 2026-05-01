@@ -73,10 +73,11 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.9, opacity: 0 }}
                   onClick={() => onToggle(card.id)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-foreground/20 transition-all group"
+                  aria-label={`Remove ${card.name} from your cards`}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium text-foreground hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-all group"
                 >
                   <span className="truncate max-w-[120px]">{card.name}</span>
-                  <X className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
+                  <X aria-hidden className="w-3 h-3 text-muted-foreground group-hover:text-foreground flex-shrink-0 transition-colors" />
                 </motion.button>
               ))}
             </div>
@@ -87,8 +88,10 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       {/* Sticky search + issuer chips */}
       <div className="sticky top-0 z-10 -mx-1 px-1 pt-1 pb-2 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
         <div className="relative mb-3">
-          <Search className="card-search-icon" />
+          <Search aria-hidden className="card-search-icon" />
+          <label htmlFor="card-search" className="sr-only">Search cards by name or issuer</label>
           <input
+            id="card-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -122,7 +125,12 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       </div>
 
       {/* Card list */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[60vh] sm:max-h-[400px] overflow-y-auto custom-scroll pr-0.5 mt-3">
+      <div
+        role="listbox"
+        aria-label="Available credit cards"
+        aria-multiselectable="true"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[60vh] sm:max-h-[400px] overflow-y-auto custom-scroll pr-0.5 mt-3"
+      >
         {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           return (
@@ -130,7 +138,10 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
               key={card.id}
               whileTap={{ scale: 0.98 }}
               onClick={() => onToggle(card.id)}
-              className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-150 min-h-[52px] ${
+              role="option"
+              aria-selected={selected}
+              aria-label={`${selected ? 'Remove' : 'Add'} ${card.name} from ${card.issuer}`}
+              className={`flex items-center gap-3 p-3 rounded-xl text-left transition-all duration-150 min-h-[52px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
                 selected
                   ? 'bg-foreground/[0.04] border border-foreground/15'
                   : 'border border-transparent hover:bg-secondary/50 hover:border-border'
@@ -140,9 +151,9 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                 selected ? 'bg-foreground' : 'bg-secondary border border-border'
               }`}>
                 {selected ? (
-                  <Check className="w-3 h-3 text-background" />
+                  <Check aria-hidden className="w-3 h-3 text-background" />
                 ) : (
-                  <Plus className="w-3 h-3 text-muted-foreground" />
+                  <Plus aria-hidden className="w-3 h-3 text-muted-foreground" />
                 )}
               </div>
               <div className="min-w-0">
@@ -155,7 +166,7 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                   </p>
                   {card.lastVerified && (
                     <span className="flex items-center gap-0.5 text-[10px] text-emerald/80 flex-shrink-0" title={`Data verified ${new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}>
-                      <ShieldCheck className="w-3 h-3" />
+                      <ShieldCheck aria-hidden className="w-3 h-3" />
                       <span className="hidden sm:inline">{new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                     </span>
                   )}
@@ -166,8 +177,27 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
         })}
       </div>
 
-      {filtered.length === 0 && (
-        <p className="text-sm text-muted-foreground text-center py-10">No cards found</p>
+      {filtered.length === 0 && !loading && (
+        <div className="text-center py-10 space-y-2" role="status">
+          <p className="text-sm text-foreground">No cards match your search</p>
+          <p className="text-xs text-muted-foreground">
+            Try a different name or issuer{issuerFilter ? ', or ' : '.'}
+            {issuerFilter && (
+              <button
+                onClick={() => setIssuerFilter(null)}
+                className="underline underline-offset-2 hover:text-foreground transition-colors"
+              >
+                clear the {issuerFilter} filter
+              </button>
+            )}
+          </p>
+        </div>
+      )}
+      {filtered.length === 0 && loading && (
+        <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground" role="status" aria-live="polite">
+          <Loader2 aria-hidden className="w-4 h-4 animate-spin" />
+          Loading cards…
+        </div>
       )}
     </div>
   );
