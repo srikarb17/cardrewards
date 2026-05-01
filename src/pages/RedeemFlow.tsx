@@ -173,20 +173,41 @@ const RedeemFlow = () => {
 
               {/* Cashback notice */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
-                <div className="premium-card p-5 space-y-1.5">
-                  <p className="text-sm font-medium text-foreground">💳 This is a cashback card.</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Your reward is usually credited directly to the statement, so there are no points to redeem.
-                  </p>
+                <div className="premium-card p-5 space-y-3 border-emerald/20 bg-emerald/5">
+                  <div className="flex items-start gap-2.5">
+                    <span className="text-base leading-none mt-0.5">💳</span>
+                    <div className="space-y-1.5">
+                      <p className="text-sm font-medium text-foreground">This is a cashback card</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        Rewards on <span className="font-medium text-foreground">{selectedCard.name}</span> are credited directly to your statement — there are no points to redeem or transfer.
+                      </p>
+                      <Link
+                        to={`/spend`}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:gap-2 transition-all pt-1"
+                      >
+                        Try the Spend Optimizer instead →
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               )}
 
               {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
-                <div className="premium-card p-5 space-y-1.5">
-                  <p className="text-sm font-medium text-foreground">Redemption data is not available yet for this card.</p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    SpendSmart can still calculate spend rewards, but redemption guidance will be added after verification.
-                  </p>
+                <div className="premium-card p-5 space-y-3 border-reward/20 bg-reward/5">
+                  <div className="flex items-start gap-2.5">
+                    <Loader2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-reward" />
+                    <div className="space-y-1.5">
+                      <p className="text-sm font-medium text-foreground">Redemption data pending verification</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        We haven't finished verifying redemption paths for <span className="font-medium text-foreground">{selectedCard?.name}</span> against the issuer's MITC. Spend rewards still work — redemption guidance will be added shortly.
+                      </p>
+                      {selectedCard?.lastVerified && (
+                        <p className="text-[10px] text-muted-foreground/70">
+                          Card data last reviewed {new Date(selectedCard.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
