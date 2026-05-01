@@ -51,7 +51,7 @@ export default function Auth() {
     <div className="min-h-screen flex items-center justify-center px-4 bg-background">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="font-serif text-2xl">{mode === "signin" ? "Sign in" : "Create account"}</CardTitle>
+          <CardTitle className="font-display text-2xl">{mode === "signin" ? "Sign in" : "Create account"}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

@@ -55,7 +55,7 @@ const RedeemFlow = () => {
           <p className="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed max-w-lg">
             See which redemption path gives your rewards the highest real-world value before you cash out or transfer.
           </p>
-          <div className="mt-4 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-[11px] leading-relaxed text-amber-700 dark:text-amber-400 flex items-start gap-2">
+          <div className="mt-4 max-w-2xl rounded-xl border border-reward/30 bg-reward/5 p-3 text-[11px] leading-relaxed text-reward flex items-start gap-2">
             <span aria-hidden>⚠️</span>
             <span>
               Reward values marked <strong>Estimated</strong> are not fixed by the bank. Actual value depends on route, hotel, award availability, taxes, voucher inventory, portal pricing and issuer devaluations.
@@ -166,18 +166,19 @@ const RedeemFlow = () => {
 
               {/* Cashback notice */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
-                <div className="premium-card p-5 text-center space-y-1.5">
-                  <p className="text-sm font-medium text-foreground">💳 This is a cashback card</p>
+                <div className="premium-card p-5 space-y-1.5">
+                  <p className="text-sm font-medium text-foreground">💳 This is a cashback card.</p>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Cashback is automatically credited to your statement — no points to redeem.
+                    Your reward is usually credited directly to the statement, so there are no points to redeem.
                   </p>
                 </div>
               )}
 
               {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
-                <div className="premium-card p-5 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    Redemption data not available for this card yet.
+                <div className="premium-card p-5 space-y-1.5">
+                  <p className="text-sm font-medium text-foreground">Redemption data is not available yet for this card.</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    SpendSmart can still calculate spend rewards, but redemption guidance will be added after verification.
                   </p>
                 </div>
               )}

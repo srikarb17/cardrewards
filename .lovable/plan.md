@@ -1,70 +1,137 @@
-# Fix card data flow — admin overrides reach the live calculator
 
-## Problem
+# SpendSmart Improvement Plan
 
-`useMergedCards()` merges Supabase `card_overrides` onto the static `allCards` seed, but several live screens still import `allCards` directly. So when an admin changes a rate, cap, exclusion, milestone, or warning note, the calculators keep showing the stale seed values.
+This plan tackles your roadmap in your stated priority order. **Batch 1** (Phases 1–4) is the recommended first implementation pass — it fixes the must-have technical issues and ships the highest-impact UX improvements. Phases 5–9 are scoped here as follow-up batches so you can approve them later one at a time.
 
-Direct `allCards` consumers found in the live flow:
-- `src/lib/rewardEngine.ts` — `evaluate()` filters from `allCards` for both owned and market cards.
-- `src/pages/RedeemFlow.tsx` — filters and looks up the selected card from `allCards`.
-- `src/components/CardSelector.tsx` — issuer list, filtering, selected list from `allCards`.
-- `src/components/SpendCardSelector.tsx` — same as above.
+---
 
-(`src/pages/Admin.tsx` legitimately uses raw `allCards` as the seed reference for diffing — it should stay on `allCards`.)
+## Batch 1 — Ship now (Phases 1–4)
 
-## Changes
+### 1. Persist selected cards (Phase 1.1)
 
-### 1. Reward engine — accept cards as input
-File: `src/lib/rewardEngine.ts`
-- Remove the `allCards` import.
-- Change `evaluate(amount, category, ownedIds)` to `evaluate(amount, category, ownedIds, cards: CreditCard[])`.
-- Use the passed `cards` array to derive `ownedCards` and `marketCards`. Logic for ranking, 1.5× market threshold, insight strings stays identical.
+**New file:** `src/hooks/useOwnedCards.ts`
 
-### 2. SpendFlow — use merged cards
-File: `src/pages/SpendFlow.tsx`
-- Call `const { cards, loading } = useMergedCards()`.
-- Pass `cards` into `evaluate(num, category, ownedIds, cards)`.
-- While `loading` and no cached data is available, show a small inline `Skeleton` in the card-select panel (top of step 1) and disable the "Continue" / "Reveal best card" buttons. Because `useMergedCards` already returns the seed immediately as a fallback, the UI stays interactive — the skeleton is only for the very first cold load.
+A small hook that:
+- Reads `ownedCardIds` from `localStorage` on mount, parses as `Set<string>`.
+- Exposes `{ ownedIds, toggle, clearAll, setOwnedIds }`.
+- On every change, writes back to `localStorage` (key: `spendsmart.ownedCards.v1`).
+- Takes the merged `cards` list from `useMergedCards` and **filters out IDs that no longer exist** (cleanup when DB changes).
+- Filtering runs once cards finish loading (`!loading`) so we don't wipe valid IDs during the initial fetch.
 
-### 3. RedeemFlow — use merged cards
-File: `src/pages/RedeemFlow.tsx`
-- Replace `import { allCards }` with `useMergedCards()`.
-- Use `cards` for the issuer card list and `cards.find(...)` for `selectedCard`.
-- Same lightweight loading skeleton treatment as SpendFlow.
+**Edit:** `src/pages/SpendFlow.tsx`
+- Replace local `useState<Set<string>>` with `useOwnedCards(cards, cardsLoading)`.
+- No change to `toggleCard` / `clearAll` call sites.
 
-### 4. Card selectors — use merged cards
-Files: `src/components/CardSelector.tsx`, `src/components/SpendCardSelector.tsx`
-- Replace top-level `allCards` import with `useMergedCards()` inside the component.
-- Move the `issuers` derivation inside the component (memoized via `useMemo` on `cards`) so it reflects merged data.
-- Use `cards` in `filter`/`selected` computations.
-- If `loading` (and no cards yet — defensive), render a short list of skeleton rows.
+### 2. Replace raw amber Tailwind classes with semantic `reward` token (Phase 1.2)
 
-### 5. Fallback + no-crash behavior
-Already partially handled in `useCardOverrides.ts`: on Supabase error it returns `seedCards`. Two small hardening tweaks:
-- Wrap the `supabase.from("card_overrides").select` call in a `try/catch` so a thrown network error also falls back to `seedCards` (today only `error` is checked).
-- Keep the module-level `cached` so subsequent screens get instant data — current behavior preserved.
+The `reward` token (`hsl(var(--reward-gold))`) already exists in `tailwind.config.ts` and works in light + dark.
 
-No console errors, no UI crash, no blocking on Supabase.
+**Edit:** `src/components/RedeemResultPanel.tsx`
+- Lines 9–10 (`valueTypeBadge` for `estimated` and `partial`): change `bg-amber-500/10 text-amber-600 border-amber-500/30 dark:text-amber-400` → `bg-reward/10 text-reward border-reward/30`.
+- Line 184 (`AlertTriangle` inline icon): `text-amber-500` → `text-reward`.
+- Line 227 (`Best-use estimate` label): `text-amber-600 dark:text-amber-400` → `text-reward`.
+- Lines 251–252 (warning callout): `border-amber-500/30 bg-amber-500/5` → `border-reward/30 bg-reward/5`; `text-amber-700 dark:text-amber-400` → `text-reward`.
 
-### 6. Admin page — unchanged
-`src/pages/Admin.tsx` keeps using static `allCards` as the seed reference for diff computation and report linking. That is the correct behavior (admin compares overrides against the immutable seed).
+**Edit:** `src/pages/RedeemFlow.tsx`
+- Line 58 disclaimer banner: same swap (`amber-*` → `reward`).
 
-## Technical details
+No new tokens added.
 
-- `evaluate` signature change is the only breaking API change; only one caller (`SpendFlow.handleEvaluate`) needs updating.
-- `useMergedCards` already returns `seedCards` synchronously on first render via its initial state, so passing its `cards` into `evaluate` is always safe — no null guards needed in the engine.
-- Loading skeleton uses the existing `@/components/ui/skeleton` component to stay consistent with the design system.
-- No database, RLS, or edge function changes required.
+### 3. Fix typography inconsistency (Phase 1.3)
 
-## Files touched
+**Edit:** `src/pages/Auth.tsx` line 54 — `font-serif` → `font-display`.
+**Edit:** `src/pages/Admin.tsx` lines 169, 182 — `font-serif` → `font-display`.
 
-- `src/lib/rewardEngine.ts` (signature change, drop static import)
-- `src/pages/SpendFlow.tsx` (wire `useMergedCards`, pass to `evaluate`, loading state)
-- `src/pages/RedeemFlow.tsx` (wire `useMergedCards`, loading state)
-- `src/components/CardSelector.tsx` (wire `useMergedCards`)
-- `src/components/SpendCardSelector.tsx` (wire `useMergedCards`)
-- `src/hooks/useCardOverrides.ts` (try/catch hardening)
+### 4. Rename "Also worth considering" → "Full ranked comparison" (Phase 3.4)
 
-## Expected result
+**Edit:** `src/components/SpendResultPanel.tsx` line 197.
 
-Editing a card's rate / cap / exclusion / `warningNote` / redemption fields via the Admin page (which writes to `card_overrides`) is reflected on the next load of SpendFlow or RedeemFlow without a code change. If Supabase is unreachable, the app keeps working off the static seed and shows no error.
+### 5. Homepage hero rewrite (Phase 2)
+
+**Edit:** `src/pages/Home.tsx`
+- Headline → **"Find the best credit card for every Indian spend."**
+- Subtext → **"Select the cards you own, enter your spend amount and category, and SpendSmart ranks your cards by real estimated reward value."**
+- Replace the two ModeCards' CTA text with **"Check best card for a spend"** (primary) and **"Compare redemption value"** (secondary). Keep the existing two-card layout — it already maps cleanly to primary/secondary.
+- Replace footer line with the trust line: **"Built for Indian credit cards. Rewards are estimates and should be verified with the issuer."**
+- Keep section-label, italic styling, motion, and existing semantic tokens.
+
+### 6. Spend Optimizer UX upgrades (Phase 3)
+
+**Edit:** `src/pages/SpendFlow.tsx`
+
+- **"Change selected cards" button** on the evaluate step: small `premium-btn-outline` near the steps indicator that calls `setStep('cards')`. Visible only when `step === 'evaluate'`.
+- **Indian-format amount input:** convert the amount field from `<input type="number">` to a text input that:
+  - Stores raw digits in `amount` state.
+  - Displays `Number(raw).toLocaleString('en-IN')` (which produces `1,00,000`).
+  - Keeps `inputMode="numeric"` for mobile keypads.
+  - Strips non-digits on input.
+  - Mirror the same pattern already used in `RedeemFlow.tsx` for points.
+
+**Edit:** `src/components/SpendResultPanel.tsx`
+
+- **Reason labels per card:** add a small inline tag below the card name in `CardBreakdown`'s collapsed header showing one of:
+  - `Best because <category> multiplier applies` — when `breakdown.baseReward` reflects a category-specific rate higher than `card.defaultRate`.
+  - `Lower because monthly cashback cap may apply` — when `breakdown.warning` exists or the card has a `cashbackCap` and `baseReward` is at the cap.
+  - `Excluded for this category` — when `excluded`.
+  - Otherwise: omit.
+  - Style: `text-[10px] uppercase tracking-wide text-muted-foreground`.
+  - Logic lives in a small helper inside `SpendResultPanel.tsx`; it reads from existing `CardResult` fields (no engine changes).
+
+### 7. Redeem Optimizer UX upgrades (Phase 4)
+
+**Edit:** `src/components/RedeemResultPanel.tsx`
+- Update `valueTypeBadge` labels:
+  - `verified` → "Bank-confirmed value"
+  - `estimated` → "Estimated"
+  - `partial` → "Partially verified"
+  - `needs_verification` → "Needs verification"
+  - `unavailable` → "Avoid — paused"
+- Add `bestValuePerPoint` quick-label above the hero number: **"Best value"** (already implied — make it explicit as a `section-label`).
+- The "Avoid" block (lines 117–132) keeps its label; copy already says "Avoid".
+
+**Edit:** `src/pages/RedeemFlow.tsx`
+- **Cashback empty state** (lines around current cashback block): replace copy with:
+  > "This is a cashback card. Your reward is usually credited directly to the statement, so there are no points to redeem."
+- **No-redemption-data state**: replace with:
+  > "Redemption data is not available yet for this card. SpendSmart can still calculate spend rewards, but redemption guidance will be added after verification."
+
+---
+
+## Batch 2 — Trust + mobile + tests (Phases 5, 6, 9)
+
+Will be implemented after Batch 1 is approved and live. Scope:
+
+- **Trust signals:** "Last verified" chip on each card row in `SpendCardSelector`; "Issuer terms vary by MCC, monthly cap, billing cycle and exclusions" line under spend results; clearer source/confidence row on each redemption option (most plumbing already exists).
+- **Mobile polish:**
+  - Sticky bottom "Reveal best card" button on `SpendFlow` evaluate step (mobile only).
+  - Persistent selected-card count chip while scrolling the selector.
+  - Larger category buttons on `<sm` breakpoints.
+  - Issuer filter chips above the search inside `SpendCardSelector`.
+  - Sticky search bar inside the card list dropdown.
+- **Tests:** create `src/lib/rewardEngine.test.ts` (vitest already configured) covering: cashback calc, point calc, category multiplier, excluded category, monthly cap, travel uplift, best owned ranking, best market suggestion.
+
+## Batch 3 — Admin polish (Phase 8)
+
+UI-only changes to `src/pages/Admin.tsx`: pending-reports counter, last-scan timestamp, applied-changes count, cleaner devaluation cards, manual card-link control for unmatched scans, before/after rate diff preview. **No changes to `user_roles`, `has_role()`, RLS policies, or server-side admin checks.**
+
+## Batch 4 — SEO + landing pages (Phase 7)
+
+Deferred until core flow is polished. Will add `<title>`/`<meta>` per route, JSON-LD, and the five `/best-credit-card-for-*` landing pages. Not started until you give the go-ahead.
+
+---
+
+## Technical notes
+
+- `rewardEngine.ts` and `cards.ts` are **not modified** in Batch 1. Reason labels are derived from existing `CardResult.breakdown` fields in the UI layer only — keeps engine behavior frozen until tests land in Batch 2.
+- localStorage key is versioned (`.v1`) so we can safely change the shape later.
+- Auto-generated files (`src/integrations/supabase/client.ts`, `src/integrations/supabase/types.ts`, `.env`) are not touched.
+- No new design tokens, no new dependencies.
+
+---
+
+## Files touched in Batch 1
+
+- New: `src/hooks/useOwnedCards.ts`
+- Edited: `src/pages/SpendFlow.tsx`, `src/pages/RedeemFlow.tsx`, `src/pages/Home.tsx`, `src/pages/Auth.tsx`, `src/pages/Admin.tsx`, `src/components/RedeemResultPanel.tsx`, `src/components/SpendResultPanel.tsx`
+
+Approve to start Batch 1, or tell me which batch to do first / which items to drop.
