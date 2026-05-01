@@ -1,14 +1,15 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { allCards } from "@/data/cards";
 import { invalidateCardCache } from "@/hooks/useCardOverrides";
-import { Loader2, ExternalLink, Check, X, RefreshCw } from "lucide-react";
+import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2 } from "lucide-react";
 
 interface Report {
   id: string;
@@ -33,6 +34,65 @@ interface AuditEntry {
   applied_at: string;
 }
 
+const sortedCards = [...allCards].sort((a, b) => a.name.localeCompare(b.name));
+
+function formatRelative(iso: string | null): string {
+  if (!iso) return "never";
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.round(diff / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return `${days}d ago`;
+}
+
+function StatTile({ icon: Icon, label, value }: { icon: typeof Inbox; label: string; value: string | number }) {
+  return (
+    <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
+      <Icon className="h-4 w-4 text-muted-foreground" />
+      <div>
+        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+        <div className="font-display text-lg leading-tight">{value}</div>
+      </div>
+    </div>
+  );
+}
+
+interface DiffRow {
+  label: string;
+  before: string;
+  after: string;
+}
+
+function buildDiff(rep: Report): DiffRow[] {
+  const sc = (rep.suggested_changes ?? {}) as Record<string, unknown>;
+  const seed = rep.card_id ? allCards.find((c) => c.id === rep.card_id) : null;
+  const rows: DiffRow[] = [];
+  const fmt = (v: unknown) => (v == null ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v));
+
+  if (sc.default_rate != null) rows.push({ label: "Default rate", before: fmt(seed?.defaultRate), after: fmt(sc.default_rate) });
+  if (sc.cashback_cap != null) rows.push({ label: "Cashback cap", before: fmt(seed?.cashbackCap), after: fmt(sc.cashback_cap) });
+  if (sc.point_conversion != null) rows.push({ label: "Point conversion", before: fmt(seed?.pointConversion), after: fmt(sc.point_conversion) });
+  if (sc.travel_conversion != null) rows.push({ label: "Travel conversion", before: fmt(seed?.travelConversion), after: fmt(sc.travel_conversion) });
+  if (sc.annual_fee != null) rows.push({ label: "Annual fee", before: fmt(seed?.annualFee), after: fmt(sc.annual_fee) });
+  if (sc.category_rates && typeof sc.category_rates === "object") {
+    const seedRates = seed?.categoryRates ?? {};
+    for (const [k, v] of Object.entries(sc.category_rates as Record<string, unknown>)) {
+      rows.push({ label: `Rate: ${k}`, before: fmt(seedRates[k]), after: fmt(v) });
+    }
+  }
+  if (Array.isArray(sc.excluded_categories_added)) {
+    rows.push({
+      label: "Excluded added",
+      before: (seed?.excludedCategories ?? []).join(", ") || "—",
+      after: (sc.excluded_categories_added as string[]).join(", "),
+    });
+  }
+  return rows;
+}
+
 export default function Admin() {
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
@@ -40,6 +100,7 @@ export default function Admin() {
   const [reports, setReports] = useState<Report[]>([]);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
   const [scanning, setScanning] = useState(false);
+  const [linkOverrides, setLinkOverrides] = useState<Record<string, string>>({});
 
   const loadAll = useCallback(async () => {
     const [r, a] = await Promise.all([
@@ -67,7 +128,6 @@ export default function Admin() {
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) { setAuthChecked(true); setIsAdmin(false); navigate("/auth"); return; }
-      // defer to avoid deadlock with supabase client
       setTimeout(() => checkAdmin(), 0);
     });
     supabase.auth.getSession().then(({ data }) => {
@@ -76,6 +136,9 @@ export default function Admin() {
     });
     return () => sub.subscription.unsubscribe();
   }, [navigate, checkAdmin]);
+
+  const lastScanIso = useMemo(() => (reports[0]?.created_at ?? null), [reports]);
+  const lastAppliedIso = useMemo(() => (audit[0]?.applied_at ?? null), [audit]);
 
   async function retryCheck() {
     setAuthChecked(false);
@@ -103,15 +166,16 @@ export default function Admin() {
   }
 
   async function applyReport(rep: Report) {
-    if (!rep.card_id) {
-      toast({ title: "No card linked", description: "Link this report to a card first (coming soon — for now use the source link to update manually).", variant: "destructive" });
+    const cardId = rep.card_id ?? linkOverrides[rep.id];
+    if (!cardId) {
+      toast({ title: "No card linked", description: "Pick a card from the dropdown first.", variant: "destructive" });
       return;
     }
     const sc = (rep.suggested_changes ?? {}) as Record<string, unknown>;
-    const seed = allCards.find((c) => c.id === rep.card_id);
+    const seed = allCards.find((c) => c.id === cardId);
     if (!seed) return;
 
-    const { data: existing } = await supabase.from("card_overrides").select("*").eq("card_id", rep.card_id).maybeSingle();
+    const { data: existing } = await supabase.from("card_overrides").select("*").eq("card_id", cardId).maybeSingle();
     const before = existing ?? {
       category_rates: seed.categoryRates, default_rate: seed.defaultRate, cashback_cap: seed.cashbackCap ?? null,
       point_conversion: seed.pointConversion ?? null, travel_conversion: seed.travelConversion ?? null,
@@ -128,7 +192,7 @@ export default function Admin() {
       : existingExcluded;
 
     const payload = {
-      card_id: rep.card_id,
+      card_id: cardId,
       category_rates: newCategoryRates,
       default_rate: (sc.default_rate as number) ?? existing?.default_rate ?? seed.defaultRate,
       cashback_cap: (sc.cashback_cap as number) ?? existing?.cashback_cap ?? seed.cashbackCap ?? null,
@@ -145,12 +209,12 @@ export default function Admin() {
     if (upErr) { toast({ title: "Apply failed", description: upErr.message, variant: "destructive" }); return; }
 
     await supabase.from("rate_change_log").insert([{
-      card_id: rep.card_id,
+      card_id: cardId,
       changed_fields: { before, after: payload, source: rep.source_url } as never,
       source_report_id: rep.id,
     }]);
 
-    await supabase.from("devaluation_reports").update({ status: "applied", reviewed_at: new Date().toISOString() }).eq("id", rep.id);
+    await supabase.from("devaluation_reports").update({ status: "applied", reviewed_at: new Date().toISOString(), card_id: cardId }).eq("id", rep.id);
     invalidateCardCache();
     toast({ title: "Applied", description: `${seed.name} updated.` });
     await loadAll();
@@ -178,7 +242,7 @@ export default function Admin() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-20 pb-8">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h1 className="font-display text-3xl md:text-4xl">Devaluation Inbox</h1>
         <div className="flex gap-2 flex-wrap">
           <Button onClick={runScan} disabled={scanning} variant="default">
@@ -187,6 +251,12 @@ export default function Admin() {
           </Button>
           <Button variant="outline" onClick={() => supabase.auth.signOut().then(() => navigate("/auth"))}>Sign out</Button>
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <StatTile icon={Inbox} label="Pending reports" value={reports.length} />
+        <StatTile icon={Clock} label="Latest report" value={formatRelative(lastScanIso)} />
+        <StatTile icon={FileCheck2} label="Applied (last 50)" value={`${audit.length} · ${formatRelative(lastAppliedIso)}`} />
       </div>
 
       <Tabs defaultValue="pending">
@@ -201,6 +271,8 @@ export default function Admin() {
           )}
           {reports.map((rep) => {
             const linkedCard = rep.card_id ? allCards.find((c) => c.id === rep.card_id) : null;
+            const chosenLink = rep.card_id ?? linkOverrides[rep.id] ?? "";
+            const diff = buildDiff(rep.card_id ? rep : { ...rep, card_id: linkOverrides[rep.id] ?? null });
             return (
               <Card key={rep.id}>
                 <CardHeader>
@@ -212,6 +284,7 @@ export default function Admin() {
                         {rep.issuer && <Badge variant="outline">{rep.issuer}</Badge>}
                         {rep.change_type && <Badge variant="outline">{rep.change_type}</Badge>}
                         {rep.confidence != null && <Badge variant={rep.confidence > 0.7 ? "default" : "secondary"}>conf {(rep.confidence * 100).toFixed(0)}%</Badge>}
+                        <Badge variant="outline">{formatRelative(rep.created_at)}</Badge>
                       </div>
                     </div>
                     <a href={rep.source_url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">
@@ -220,15 +293,53 @@ export default function Admin() {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <p className="text-sm">{rep.summary}</p>
-                  <div className="text-xs text-muted-foreground">
-                    Card: {linkedCard ? <strong>{linkedCard.name}</strong> : <span className="text-destructive">unmatched ({rep.card_name_raw ?? "—"})</span>}
+                  {rep.summary && <p className="text-sm">{rep.summary}</p>}
+
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-muted-foreground">Card:</span>
+                    {linkedCard ? (
+                      <strong>{linkedCard.name}</strong>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <span className="text-destructive">unmatched ({rep.card_name_raw ?? "—"})</span>
+                        <Select
+                          value={linkOverrides[rep.id] ?? ""}
+                          onValueChange={(v) => setLinkOverrides((p) => ({ ...p, [rep.id]: v }))}
+                        >
+                          <SelectTrigger className="h-8 w-[260px]">
+                            <SelectValue placeholder="Link to a card…" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {sortedCards.map((c) => (
+                              <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
                   </div>
-                  {rep.suggested_changes && (
+
+                  {diff.length > 0 && chosenLink && (
+                    <div className="rounded-md border border-border overflow-hidden">
+                      <div className="grid grid-cols-3 text-[10px] uppercase tracking-wider bg-muted px-3 py-1.5 text-muted-foreground">
+                        <div>Field</div><div>Before</div><div>After</div>
+                      </div>
+                      {diff.map((d, i) => (
+                        <div key={i} className="grid grid-cols-3 text-xs px-3 py-1.5 border-t border-border">
+                          <div className="font-medium">{d.label}</div>
+                          <div className="text-muted-foreground line-through">{d.before}</div>
+                          <div className="text-reward">{d.after}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {rep.suggested_changes && (!chosenLink || diff.length === 0) && (
                     <pre className="text-xs bg-muted p-2 rounded overflow-auto max-h-40">{JSON.stringify(rep.suggested_changes, null, 2)}</pre>
                   )}
+
                   <div className="flex gap-2 pt-2">
-                    <Button size="sm" onClick={() => applyReport(rep)} disabled={!rep.card_id}>
+                    <Button size="sm" onClick={() => applyReport(rep)} disabled={!chosenLink}>
                       <Check className="h-4 w-4" /> Apply
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => dismissReport(rep)}>
@@ -243,17 +354,20 @@ export default function Admin() {
 
         <TabsContent value="audit" className="space-y-2 mt-4">
           {audit.length === 0 && <p className="text-muted-foreground text-center py-12">No changes applied yet.</p>}
-          {audit.map((a) => (
-            <Card key={a.id}>
-              <CardContent className="py-3">
-                <div className="flex justify-between text-sm">
-                  <strong>{a.card_id}</strong>
-                  <span className="text-muted-foreground">{new Date(a.applied_at).toLocaleString()}</span>
-                </div>
-                <pre className="text-xs bg-muted mt-2 p-2 rounded overflow-auto max-h-40">{JSON.stringify(a.changed_fields, null, 2)}</pre>
-              </CardContent>
-            </Card>
-          ))}
+          {audit.map((a) => {
+            const card = allCards.find((c) => c.id === a.card_id);
+            return (
+              <Card key={a.id}>
+                <CardContent className="py-3">
+                  <div className="flex justify-between text-sm">
+                    <strong>{card?.name ?? a.card_id}</strong>
+                    <span className="text-muted-foreground">{new Date(a.applied_at).toLocaleString()}</span>
+                  </div>
+                  <pre className="text-xs bg-muted mt-2 p-2 rounded overflow-auto max-h-40">{JSON.stringify(a.changed_fields, null, 2)}</pre>
+                </CardContent>
+              </Card>
+            );
+          })}
         </TabsContent>
       </Tabs>
     </div>
