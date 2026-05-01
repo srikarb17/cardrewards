@@ -98,6 +98,7 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
             </p>
             <Link
               to={`/spend?category=${config.category}`}
+              onClick={() => track('seo_page_cta_clicked', { category: config.category, slot: 'bottom' })}
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
             >
               Compare your own cards
