@@ -48,6 +48,18 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
   const bestOption = sortedOptions[0];
   const bestValuePerPoint = bestOption.valuePerPoint;
 
+  // Trust summary across all options.
+  const counts = sortedOptions.reduce(
+    (acc, o) => {
+      acc[o.valueType] = (acc[o.valueType] ?? 0) + 1;
+      return acc;
+    },
+    {} as Record<ValueType, number>
+  );
+  const verifiedCount = counts.verified ?? 0;
+  const estimatedCount = (counts.estimated ?? 0) + (counts.partial ?? 0);
+  const needsCount = counts.needs_verification ?? 0;
+
   return (
     <div className="space-y-4">
       {/* Hero Best Redemption */}
@@ -88,6 +100,27 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
           </p>
         </div>
       </motion.div>
+
+      {/* Trust summary across all redemption options */}
+      <div className="premium-card p-4">
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-4 h-4 mt-0.5 flex-shrink-0 text-foreground" />
+          <div className="flex-1">
+            <p className="section-label mb-1.5">Estimate basis</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              <span className="text-emerald font-medium">{verifiedCount} bank-confirmed</span>
+              {estimatedCount > 0 && (
+                <> · <span className="text-reward font-medium">{estimatedCount} estimated</span></>
+              )}
+              {needsCount > 0 && (
+                <> · <span className="text-foreground/80 font-medium">{needsCount} pending verification</span></>
+              )}
+              {' '}option{sortedOptions.length === 1 ? '' : 's'}. Estimated values depend on award availability, taxes, hotel, dates and partner devaluations.
+            </p>
+          </div>
+        </div>
+      </div>
+
 
       {/* Card-level warning */}
       {warning && (

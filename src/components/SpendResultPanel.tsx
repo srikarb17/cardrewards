@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
-import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck } from 'lucide-react';
+import { Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { describeVerification } from '@/lib/verification';
 
 interface Props {
   result: EngineOutput;
@@ -44,16 +45,28 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm text-foreground truncate">{card.name}</p>
           <p className="text-[11px] text-muted-foreground">{card.issuer} · {card.type}</p>
-          {reasonLabel && (
-            <p className="mt-1 text-[10px] uppercase tracking-wide text-muted-foreground">
-              {reasonLabel}
-            </p>
-          )}
-          {breakdown.warning && (
-            <p className="mt-1 inline-block px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-bold uppercase tracking-wide">
-              {breakdown.warning}
-            </p>
-          )}
+          <div className="flex flex-wrap gap-1 mt-1">
+            {reasonLabel && (
+              <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                {reasonLabel}
+              </span>
+            )}
+            {breakdown.capApplied && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-reward/10 text-reward text-[9px] font-medium uppercase tracking-wide">
+                <Info className="w-2.5 h-2.5" /> Cap applies
+              </span>
+            )}
+            {excluded && (
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-medium uppercase tracking-wide">
+                <Ban className="w-2.5 h-2.5" /> Excluded category
+              </span>
+            )}
+            {breakdown.warning && (
+              <span className="inline-block px-1.5 py-0.5 rounded-md bg-loss/10 text-loss text-[9px] font-bold uppercase tracking-wide">
+                {breakdown.warning}
+              </span>
+            )}
+          </div>
         </div>
         <div className="text-right flex-shrink-0 flex items-center gap-3">
           {excluded ? (
@@ -257,17 +270,34 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       )}
 
-      {bestOwned?.card.lastVerified && (
-        <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/50 pt-2">
-          <ShieldCheck className="w-3 h-3" />
-          <span>Data verified {new Date(bestOwned.card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-        </div>
-      )}
-      {bestOwned && (
-        <p className="text-[10px] text-muted-foreground/60 leading-relaxed text-center px-2">
-          Issuer terms vary by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card's MITC before relying on these estimates.
-        </p>
-      )}
+      {bestOwned && (() => {
+        const v = describeVerification(bestOwned.card.lastVerified);
+        const tone =
+          v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
+          v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
+          v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
+          'text-muted-foreground border-border bg-secondary/30';
+        return (
+          <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
+            <div className="flex items-center gap-2 text-[11px]">
+              {v.freshness === 'unknown' ? (
+                <Clock className="w-3.5 h-3.5 flex-shrink-0" />
+              ) : (
+                <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
+              )}
+              <span className="font-medium">{v.label}</span>
+              {v.absolute && (
+                <span className="text-muted-foreground">
+                  · {v.absolute} ({v.relative})
+                </span>
+              )}
+            </div>
+            <p className="text-[10px] text-muted-foreground leading-relaxed">
+              Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
+            </p>
+          </div>
+        );
+      })()}
       <p className="text-[10px] text-muted-foreground/40 text-center pt-1 leading-relaxed">
         Reward rates are indicative and may change. Verify with your card issuer.
       </p>
