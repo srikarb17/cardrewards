@@ -20,7 +20,7 @@ const SpendFlow = () => {
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const { cards, loading: cardsLoading } = useMergedCards();
-  const { ownedIds, toggle: toggleCard, clearAll } = useOwnedCards(cards, cardsLoading);
+  const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
 
   useSeo({
     title: 'Spend Optimizer — Best card for this purchase | SpendSmart',
