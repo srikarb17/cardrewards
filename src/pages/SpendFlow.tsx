@@ -49,6 +49,7 @@ const SpendFlow = () => {
       sample.forEach((id) => next.add(id));
       return next;
     });
+    track('sample_cards_used', { count: sample.length });
   };
 
   const handleEvaluate = () => {
