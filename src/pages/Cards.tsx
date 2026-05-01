@@ -86,9 +86,36 @@ export default function Cards() {
   });
 
   const navigate = useNavigate();
-  const [filters, setFilters] = useState<CardFilters>(DEFAULT_FILTERS);
+  const initialFilters: CardFilters = useMemo(() => {
+    const cat = searchParams.get("category");
+    const issuer = searchParams.get("issuer");
+    const reward = searchParams.get("reward") as CardFilters["reward"] | null;
+    const fee = searchParams.get("fee") as CardFilters["fee"] | null;
+    const search = searchParams.get("q") ?? "";
+    return {
+      ...DEFAULT_FILTERS,
+      ...(cat && (categories as readonly string[]).includes(cat) ? { category: cat } : {}),
+      ...(issuer ? { issuer } : {}),
+      ...(reward && ["cashback", "rewards", "travel"].includes(reward) ? { reward } : {}),
+      ...(fee && ["free", "low", "mid", "premium"].includes(fee) ? { fee } : {}),
+      search: search.slice(0, 80),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [filters, setFilters] = useState<CardFilters>(initialFilters);
   const [active, setActive] = useState<CreditCard | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // Reflect filters to URL (shareable, SEO-friendly)
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (filters.category !== "all") next.set("category", filters.category);
+    if (filters.issuer !== "all") next.set("issuer", filters.issuer);
+    if (filters.reward !== "all") next.set("reward", filters.reward);
+    if (filters.fee !== "all") next.set("fee", filters.fee);
+    if (filters.search) next.set("q", filters.search);
+    setSearchParams(next, { replace: true });
+  }, [filters, setSearchParams]);
 
   const issuers = useMemo(() => uniqueIssuers(allCards), []);
   const filtered = useMemo(() => filterCards(allCards, filters), [filters]);
