@@ -266,7 +266,7 @@ const SpendFlow = () => {
                         transition={{ duration: 0.3, delay: 0.05 }}
                         className="lg:sticky lg:top-20"
                       >
-                        <SpendResultPanel result={result} amount={amountNum} />
+                        <SpendResultPanel result={result} amount={amountNum} category={category || undefined} />
                       </motion.div>
                     ) : (
                       <motion.div
