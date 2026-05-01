@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
 import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
@@ -6,10 +6,13 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { describeVerification } from '@/lib/verification';
+import FeedbackButton from '@/components/FeedbackButton';
+import { track } from '@/lib/analytics';
 
 interface Props {
   result: EngineOutput;
   amount: number;
+  category?: string;
 }
 
 // ─── Compact, scannable per-row reason ──────────────────────────────
