@@ -141,6 +141,8 @@ export default function Admin() {
 
   const lastScanIso = useMemo(() => (reports[0]?.created_at ?? null), [reports]);
   const lastAppliedIso = useMemo(() => (audit[0]?.applied_at ?? null), [audit]);
+  const health = useMemo(() => auditCardData(allCards, cardRedemptions), []);
+  const healthSummary = useMemo(() => summariseReport(health), [health]);
 
   async function retryCheck() {
     setAuthChecked(false);
