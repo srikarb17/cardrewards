@@ -225,7 +225,20 @@ const SpendFlow = () => {
                   </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+
+              {/* Mobile sticky CTA */}
+              <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border">
+                <button
+                  onClick={handleEvaluate}
+                  disabled={!isValid}
+                  className="premium-btn w-full py-3.5"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Reveal best card
+                </button>
+              </div>
+              {/* Spacer to prevent the sticky CTA from covering the last result row */}
+              <div className="h-24 lg:hidden" aria-hidden />
           )}
         </AnimatePresence>
       </div>
