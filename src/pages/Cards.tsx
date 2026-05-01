@@ -282,6 +282,75 @@ export default function Cards() {
         onSelectForSpend={selectForSpend}
       />
 
+      {/* Explore by category */}
+      <section className="px-5 sm:px-8 max-w-6xl mx-auto py-10 border-t border-border" aria-labelledby="explore-heading">
+        <p className="section-label mb-3">Explore by category</p>
+        <h2 id="explore-heading" className="font-display text-2xl sm:text-3xl text-foreground tracking-tight mb-6">
+          Find the right card for how you spend
+        </h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" role="list">
+          {FEATURED_CATEGORIES.map((cat) => (
+            <li key={cat.id}>
+              <Link
+                to={`/cards?category=${cat.id}`}
+                className="block rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg text-foreground tracking-tight">{cat.label}</h3>
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{cat.blurb}</p>
+                  </div>
+                  <ArrowRight aria-hidden className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
+          <Link to="/best-credit-card-for-online-shopping" className="underline underline-offset-2 hover:text-foreground">Online shopping guide</Link>
+          <Link to="/best-credit-card-for-groceries" className="underline underline-offset-2 hover:text-foreground">Groceries guide</Link>
+          <Link to="/best-credit-card-for-fuel" className="underline underline-offset-2 hover:text-foreground">Fuel guide</Link>
+          <Link to="/best-credit-card-for-travel" className="underline underline-offset-2 hover:text-foreground">Travel guide</Link>
+          <Link to="/best-credit-card-for-dining" className="underline underline-offset-2 hover:text-foreground">Dining guide</Link>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="px-5 sm:px-8 max-w-3xl mx-auto py-10 border-t border-border" aria-labelledby="faq-heading">
+        <p className="section-label mb-3">Frequently asked</p>
+        <h2 id="faq-heading" className="font-display text-2xl sm:text-3xl text-foreground tracking-tight mb-6">
+          About SpendSmart's card data
+        </h2>
+        <div className="space-y-5">
+          {FAQS.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-medium text-foreground mb-1.5">{f.q}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cross-links */}
+      <section className="px-5 sm:px-8 max-w-3xl mx-auto py-8 border-t border-border">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link
+            to="/spend"
+            className="flex-1 rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors"
+          >
+            <p className="section-label mb-1">Spend Optimizer</p>
+            <p className="text-sm text-foreground">Find the best card for your next purchase</p>
+          </Link>
+          <Link
+            to="/redeem"
+            className="flex-1 rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors"
+          >
+            <p className="section-label mb-1">Redeem Optimizer</p>
+            <p className="text-sm text-foreground">Get the most value from your reward balances</p>
+          </Link>
+        </div>
+      </section>
+
       <footer className="px-5 sm:px-8 py-8 text-center">
         <p className="text-[11px] text-muted-foreground/70 max-w-md mx-auto leading-relaxed">
           Reward rates are estimates compiled from publicly available issuer terms. Always verify with the issuer before applying.
