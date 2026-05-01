@@ -92,6 +92,21 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
             </div>
           </section>
 
+          <section className="mb-10 rounded-xl border border-border bg-card p-5">
+            <h2 className="font-display text-xl text-foreground mb-2">Explore the full card directory</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              Want to <Link to={`/cards?category=${config.category}`} className="underline underline-offset-2 hover:text-foreground">browse all supported Indian credit cards for {config.category}</Link>? Compare fees, caps, and reward styles before using the calculator.
+            </p>
+            <Link
+              to={`/cards?category=${config.category}`}
+              onClick={() => track('seo_page_cta_clicked', { category: config.category, slot: 'directory' })}
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
+            >
+              Browse cards for {config.category}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
+
           <div className="border-t border-border pt-8">
             <p className="text-xs text-muted-foreground/70 leading-relaxed mb-4">
               Reward rates are estimates based on publicly available terms and may vary by MCC, monthly cap, billing cycle and exclusions. Always verify with your card issuer before a large purchase.

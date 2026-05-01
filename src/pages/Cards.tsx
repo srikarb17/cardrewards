@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Search, X, ChevronRight, ShieldCheck } from "lucide-react";
-import { allCards, categories, categoryLabels } from "@/data/cards";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { Search, X, ChevronRight, ShieldCheck, ArrowRight } from "lucide-react";
+import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,18 +21,101 @@ import type { CreditCard } from "@/data/cards";
 
 const STORAGE_KEY = "spendsmart.ownedCards.v1";
 
+const FEATURED_CATEGORIES: { id: Category; label: string; blurb: string }[] = [
+  { id: "online", label: "Online shopping", blurb: "Top picks for Amazon, Flipkart, and ecommerce" },
+  { id: "groceries", label: "Groceries", blurb: "Best rewards on supermarket and quick-commerce spend" },
+  { id: "fuel", label: "Fuel", blurb: "Surcharge-waiver cards and fuel-focused rewards" },
+  { id: "travel", label: "Travel", blurb: "Miles, lounge access, and travel-redemption cards" },
+  { id: "dining", label: "Dining", blurb: "Accelerated rewards on restaurants and food delivery" },
+];
+
+const FAQS = [
+  {
+    q: "How does SpendSmart estimate rewards?",
+    a: "We compute rewards using each card's published category rate, monthly caps, exclusions, and the most efficient redemption path (cashback value, transfer-partner value, or statement credit). We do not factor in welcome bonuses, milestone benefits beyond stated thresholds, or one-off promotional offers.",
+  },
+  {
+    q: "Why do last-verified dates matter?",
+    a: "Issuer terms change frequently — fee waivers, capped categories, and exclusions are revised every few months. The 'Verified' badge on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
+  },
+  {
+    q: "Should I still check the issuer's terms?",
+    a: "Yes. SpendSmart is a research aid, not a substitute for the official Most Important Terms & Conditions (MITC). Reward rates can vary by MCC code, billing cycle, regional offers, and individual card variants. Always confirm with your bank before relying on a specific rate.",
+  },
+  {
+    q: "Are these affiliate or application links?",
+    a: "No. The Cards directory is display-only. We do not embed application links, affiliate tags, or bank recommendations. The goal is unbiased comparison.",
+  },
+];
+
 export default function Cards() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
   useSeo({
     title: "All Indian Credit Cards — Compare Rewards | SpendSmart",
     description:
       "Browse 80+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
     canonicalPath: "/cards",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "All Indian Credit Cards",
+        url: "https://www.bsrikar.com/cards",
+        description:
+          "Searchable directory of Indian credit cards with reward rates, caps, fees, and best categories.",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bsrikar.com/" },
+          { "@type": "ListItem", position: 2, name: "Cards", item: "https://www.bsrikar.com/cards" },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   });
 
   const navigate = useNavigate();
-  const [filters, setFilters] = useState<CardFilters>(DEFAULT_FILTERS);
+  const initialFilters: CardFilters = useMemo(() => {
+    const cat = searchParams.get("category");
+    const issuer = searchParams.get("issuer");
+    const reward = searchParams.get("reward") as CardFilters["reward"] | null;
+    const fee = searchParams.get("fee") as CardFilters["fee"] | null;
+    const search = searchParams.get("q") ?? "";
+    return {
+      ...DEFAULT_FILTERS,
+      ...(cat && (categories as readonly string[]).includes(cat) ? { category: cat } : {}),
+      ...(issuer ? { issuer } : {}),
+      ...(reward && ["cashback", "rewards", "travel"].includes(reward) ? { reward } : {}),
+      ...(fee && ["free", "low", "mid", "premium"].includes(fee) ? { fee } : {}),
+      search: search.slice(0, 80),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [filters, setFilters] = useState<CardFilters>(initialFilters);
   const [active, setActive] = useState<CreditCard | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // Reflect filters to URL (shareable, SEO-friendly)
+  useEffect(() => {
+    const next = new URLSearchParams();
+    if (filters.category !== "all") next.set("category", filters.category);
+    if (filters.issuer !== "all") next.set("issuer", filters.issuer);
+    if (filters.reward !== "all") next.set("reward", filters.reward);
+    if (filters.fee !== "all") next.set("fee", filters.fee);
+    if (filters.search) next.set("q", filters.search);
+    setSearchParams(next, { replace: true });
+  }, [filters, setSearchParams]);
 
   const issuers = useMemo(() => uniqueIssuers(allCards), []);
   const filtered = useMemo(() => filterCards(allCards, filters), [filters]);
@@ -198,6 +281,75 @@ export default function Cards() {
         onOpenChange={setDrawerOpen}
         onSelectForSpend={selectForSpend}
       />
+
+      {/* Explore by category */}
+      <section className="px-5 sm:px-8 max-w-6xl mx-auto py-10 border-t border-border" aria-labelledby="explore-heading">
+        <p className="section-label mb-3">Explore by category</p>
+        <h2 id="explore-heading" className="font-display text-2xl sm:text-3xl text-foreground tracking-tight mb-6">
+          Find the right card for how you spend
+        </h2>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" role="list">
+          {FEATURED_CATEGORIES.map((cat) => (
+            <li key={cat.id}>
+              <Link
+                to={`/cards?category=${cat.id}`}
+                className="block rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg text-foreground tracking-tight">{cat.label}</h3>
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{cat.blurb}</p>
+                  </div>
+                  <ArrowRight aria-hidden className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
+          <Link to="/best-credit-card-for-online-shopping" className="underline underline-offset-2 hover:text-foreground">Online shopping guide</Link>
+          <Link to="/best-credit-card-for-groceries" className="underline underline-offset-2 hover:text-foreground">Groceries guide</Link>
+          <Link to="/best-credit-card-for-fuel" className="underline underline-offset-2 hover:text-foreground">Fuel guide</Link>
+          <Link to="/best-credit-card-for-travel" className="underline underline-offset-2 hover:text-foreground">Travel guide</Link>
+          <Link to="/best-credit-card-for-dining" className="underline underline-offset-2 hover:text-foreground">Dining guide</Link>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="px-5 sm:px-8 max-w-3xl mx-auto py-10 border-t border-border" aria-labelledby="faq-heading">
+        <p className="section-label mb-3">Frequently asked</p>
+        <h2 id="faq-heading" className="font-display text-2xl sm:text-3xl text-foreground tracking-tight mb-6">
+          About SpendSmart's card data
+        </h2>
+        <div className="space-y-5">
+          {FAQS.map((f) => (
+            <div key={f.q}>
+              <h3 className="font-medium text-foreground mb-1.5">{f.q}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cross-links */}
+      <section className="px-5 sm:px-8 max-w-3xl mx-auto py-8 border-t border-border">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link
+            to="/spend"
+            className="flex-1 rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors"
+          >
+            <p className="section-label mb-1">Spend Optimizer</p>
+            <p className="text-sm text-foreground">Find the best card for your next purchase</p>
+          </Link>
+          <Link
+            to="/redeem"
+            className="flex-1 rounded-xl border border-border bg-card p-4 hover:border-foreground/40 transition-colors"
+          >
+            <p className="section-label mb-1">Redeem Optimizer</p>
+            <p className="text-sm text-foreground">Get the most value from your reward balances</p>
+          </Link>
+        </div>
+      </section>
 
       <footer className="px-5 sm:px-8 py-8 text-center">
         <p className="text-[11px] text-muted-foreground/70 max-w-md mx-auto leading-relaxed">
