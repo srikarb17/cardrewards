@@ -461,9 +461,16 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
             </div>
           );
         })()}
-        <p className="text-[10px] text-muted-foreground/40 text-center leading-relaxed">
-          Reward rates are indicative and may change. Verify with your card issuer.
-        </p>
+        <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
+          <p className="text-[10px] text-muted-foreground/40 leading-relaxed">
+            Reward rates are indicative and may change. Verify with your card issuer.
+          </p>
+          <FeedbackButton
+            cardId={bestOwned?.card.id}
+            cardName={bestOwned?.card.name}
+            category={category}
+          />
+        </div>
       </div>
     </div>
   );
