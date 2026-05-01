@@ -101,6 +101,27 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
         </div>
       </motion.div>
 
+      {/* Trust summary across all redemption options */}
+      <div className="premium-card p-4">
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-4 h-4 mt-0.5 flex-shrink-0 text-foreground" />
+          <div className="flex-1">
+            <p className="section-label mb-1.5">Estimate basis</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              <span className="text-emerald font-medium">{verifiedCount} bank-confirmed</span>
+              {estimatedCount > 0 && (
+                <> · <span className="text-reward font-medium">{estimatedCount} estimated</span></>
+              )}
+              {needsCount > 0 && (
+                <> · <span className="text-foreground/80 font-medium">{needsCount} pending verification</span></>
+              )}
+              {' '}option{sortedOptions.length === 1 ? '' : 's'}. Estimated values depend on award availability, taxes, hotel, dates and partner devaluations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
       {/* Card-level warning */}
       {warning && (
         <div className="premium-card p-4 border-loss/20">
