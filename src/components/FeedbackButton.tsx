@@ -72,9 +72,32 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
   };
 
   async function handleSubmit() {
+    if (submitting) return; // double-click guard
     const parsed = schema.safeParse({ issueType, message, sourceUrl, email });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Please review your input");
+      return;
+    }
+    // Sensitive-data check on free-text fields
+    const sensitive = containsSensitiveData(`${parsed.data.message} ${parsed.data.sourceUrl ?? ""}`);
+    if (!sensitive.ok) {
+      toast.error(sensitive.reason ?? "Please remove sensitive data");
+      return;
+    }
+    if (parsed.data.sourceUrl && !isHttpUrl(parsed.data.sourceUrl)) {
+      toast.error("Source link must start with http:// or https://");
+      return;
+    }
+    // Cooldown
+    const remaining = getCooldownRemaining();
+    if (remaining > 0) {
+      toast.error(`Please wait ${Math.ceil(remaining / 1000)}s before submitting again`);
+      return;
+    }
+    // Duplicate detection
+    const dedupeKey = { cardId: cardId ?? null, issueType: parsed.data.issueType, message: parsed.data.message };
+    if (isDuplicateSubmission(dedupeKey)) {
+      toast.error("You've already sent this feedback. Thanks!");
       return;
     }
     setSubmitting(true);
@@ -90,13 +113,23 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
       });
       if (error) throw error;
+      markSubmitted();
+      rememberSubmission(dedupeKey);
+      // Analytics: only safe, low-cardinality fields
       track("feedback_submitted", { issue_type: parsed.data.issueType, card_id: cardId ?? null });
       toast.success("Thanks! We'll review this against the issuer's terms.");
       reset();
       setOpen(false);
-    } catch (e) {
+    } catch (e: unknown) {
       console.error("feedback submit failed", e);
-      toast.error("Couldn't send feedback. Please try again in a moment.");
+      const msg = (e as { message?: string })?.message ?? "";
+      if (/too many feedback/i.test(msg)) {
+        toast.error("You've sent a lot of feedback recently. Please try again in a few minutes.");
+      } else if (/card number|CVV|OTP|PIN|credentials/i.test(msg)) {
+        toast.error("Please remove card numbers, CVV, OTP, PIN, or banking credentials.");
+      } else {
+        toast.error("Couldn't send feedback. Please try again in a moment.");
+      }
     } finally {
       setSubmitting(false);
     }
