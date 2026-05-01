@@ -157,8 +157,12 @@ export default function Admin() {
   const [scanning, setScanning] = useState(false);
   const [linkOverrides, setLinkOverrides] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
+  const [feedbackLoading, setFeedbackLoading] = useState(false);
+  const [feedbackError, setFeedbackError] = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
+    setFeedbackLoading(true);
+    setFeedbackError(null);
     const [r, a, f] = await Promise.all([
       supabase.from("devaluation_reports").select("*").eq("status", "pending").order("created_at", { ascending: false }),
       supabase.from("rate_change_log").select("*").order("applied_at", { ascending: false }).limit(50),
@@ -166,7 +170,9 @@ export default function Admin() {
     ]);
     if (r.data) setReports(r.data as Report[]);
     if (a.data) setAudit(a.data as AuditEntry[]);
+    if (f.error) setFeedbackError(f.error.message);
     if (f.data) setFeedback(f.data as FeedbackRow[]);
+    setFeedbackLoading(false);
   }, []);
 
   const checkAdmin = useCallback(async () => {
