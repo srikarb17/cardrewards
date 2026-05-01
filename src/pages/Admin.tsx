@@ -374,6 +374,55 @@ export default function Admin() {
             );
           })}
         </TabsContent>
+
+        <TabsContent value="health" className="space-y-4 mt-4">
+          <div className="rounded-lg border border-border bg-secondary/30 p-3 text-xs text-muted-foreground flex items-start gap-2">
+            <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
+            <span>
+              Display-only audit of <strong>src/data/cards.ts</strong>. Nothing here changes reward logic or computed values.
+              Always review the issuer's MITC/T&amp;C before applying any change in the Pending tab.
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <StatTile icon={FileCheck2} label="Total cards" value={healthSummary.total} />
+            <StatTile icon={Clock} label="Missing verified date" value={healthSummary.missingVerified} />
+            <StatTile icon={AlertTriangle} label={`Stale (>${STALE_DAYS}d)`} value={healthSummary.stale} />
+            <StatTile icon={ShieldAlert} label="No redemption mapping" value={healthSummary.missingRedemption} />
+            <StatTile icon={Info} label="No category rates" value={healthSummary.missingCategoryRates} />
+            <StatTile icon={Info} label="Cashback w/o caps" value={healthSummary.capLikelyMissing} />
+            <StatTile icon={AlertTriangle} label="With warning notes" value={healthSummary.withWarnings} />
+            <StatTile icon={ShieldAlert} label="Duplicate / malformed" value={healthSummary.duplicates + healthSummary.malformed + healthSummary.orphanRedemptions} />
+          </div>
+
+          <HealthGroup title="Missing lastVerified" cards={health.missingLastVerified} emptyText="All active cards have a verification date." />
+          <HealthGroup title={`Stale verification (>${STALE_DAYS} days)`} cards={health.staleVerification} emptyText="No stale verification dates." />
+          <HealthGroup title="Missing redemption mapping (non-cashback)" cards={health.missingRedemption} emptyText="Every non-cashback card has a redemption entry." />
+          <HealthGroup title="Cashback cards without caps" cards={health.capLikelyMissing} emptyText="No cashback cards missing caps." />
+          <HealthGroup title="Missing category rates" cards={health.missingCategoryRates} emptyText="All cards declare category rates." />
+          <HealthGroup title="Cards with warning notes" cards={health.withWarnings} emptyText="No active warning notes." />
+
+          {(health.duplicateIds.length > 0 || health.malformedCards.length > 0 || health.orphanRedemptions.length > 0) && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-destructive" /> Structural issues
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-xs">
+                {health.duplicateIds.length > 0 && (
+                  <p><strong>Duplicate ids:</strong> {health.duplicateIds.join(", ")}</p>
+                )}
+                {health.malformedCards.length > 0 && (
+                  <p><strong>Malformed cards:</strong> {health.malformedCards.map((c) => c.id || "(blank)").join(", ")}</p>
+                )}
+                {health.orphanRedemptions.length > 0 && (
+                  <p><strong>Orphan redemption entries:</strong> {health.orphanRedemptions.join(", ")}</p>
+                )}
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
       </Tabs>
     </div>
   );
