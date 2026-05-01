@@ -10,6 +10,7 @@ import { useMergedCards } from '@/hooks/useCardOverrides';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
+import { track } from '@/lib/analytics';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
