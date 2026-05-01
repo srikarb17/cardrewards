@@ -40,6 +40,16 @@ const SpendFlow = () => {
     setResult(null);
   };
 
+  const handleTrySample = () => {
+    const validIds = new Set(cards.map((c) => c.id));
+    const sample = SAMPLE_OWNED_CARD_IDS.filter((id) => validIds.has(id));
+    setOwnedIds((prev) => {
+      const next = new Set(prev);
+      sample.forEach((id) => next.add(id));
+      return next;
+    });
+  };
+
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
