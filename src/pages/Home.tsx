@@ -1,8 +1,25 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CreditCard, Gift, ArrowRight } from 'lucide-react';
+import { useSeo } from '@/hooks/useSeo';
+import { landingPages } from '@/data/landingPages';
 
 const Home = () => {
+  useSeo({
+    title: 'SpendSmart — Best Credit Card Rewards Calculator India',
+    description: 'Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 80+ Indian credit cards.',
+    canonicalPath: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'SpendSmart',
+      url: 'https://cardrewards.lovable.app/',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web',
+      description: 'Indian credit card rewards calculator. Compare your own cards by real estimated reward value for every spend and redemption.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    },
+  });
   return (
     <div className="min-h-screen bg-background flex flex-col pt-14">
       {/* Hero */}
@@ -42,6 +59,23 @@ const Home = () => {
             delay={0.25}
           />
         </div>
+
+        {/* Popular guides */}
+        <section className="w-full max-w-4xl mx-auto mt-16 md:mt-20">
+          <p className="section-label mb-4 text-center">Popular guides</p>
+          <ul className="flex flex-wrap justify-center gap-2">
+            {landingPages.map((cfg) => (
+              <li key={cfg.slug}>
+                <Link
+                  to={`/best-credit-card-for-${cfg.slug}`}
+                  className="inline-flex text-xs sm:text-sm px-3 py-1.5 rounded-full border border-border text-foreground/80 hover:text-foreground hover:border-foreground/40 transition"
+                >
+                  Best card for {cfg.category}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       {/* Footer */}

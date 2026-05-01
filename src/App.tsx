@@ -10,6 +10,8 @@ import RedeemFlow from "./pages/RedeemFlow";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import CategoryLanding from "./pages/CategoryLanding";
+import { landingPages } from "./data/landingPages";
 
 const queryClient = new QueryClient();
 
@@ -26,6 +28,13 @@ const App = () => (
           <Route path="/redeem" element={<RedeemFlow />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
+          {landingPages.map((cfg) => (
+            <Route
+              key={cfg.slug}
+              path={`/best-credit-card-for-${cfg.slug}`}
+              element={<CategoryLanding config={cfg} />}
+            />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
