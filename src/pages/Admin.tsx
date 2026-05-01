@@ -480,6 +480,60 @@ export default function Admin() {
             </Card>
           )}
         </TabsContent>
+
+        <TabsContent value="feedback" className="space-y-3 mt-4">
+          {feedback.length === 0 && (
+            <p className="text-muted-foreground text-center py-12">No feedback submitted yet.</p>
+          )}
+          {feedback.map((f) => (
+            <Card key={f.id}>
+              <CardHeader>
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div className="min-w-0">
+                    <CardTitle className="text-base truncate">
+                      {f.card_name ?? f.card_id ?? "(unspecified card)"}
+                    </CardTitle>
+                    <div className="flex flex-wrap gap-2 mt-1.5 text-xs">
+                      {f.issue_type && <Badge variant="secondary">{f.issue_type}</Badge>}
+                      {f.category && <Badge variant="outline">{f.category}</Badge>}
+                      <Badge variant={f.status === 'new' ? 'default' : 'outline'}>{f.status}</Badge>
+                      <Badge variant="outline">{formatRelative(f.created_at)}</Badge>
+                    </div>
+                  </div>
+                  {f.source_url && (
+                    <a href={f.source_url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground" aria-label="Open source link">
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-2 text-sm">
+                <p className="whitespace-pre-wrap">{f.message}</p>
+                {f.email && (
+                  <p className="text-xs text-muted-foreground">Reply to: <span className="text-foreground">{f.email}</span></p>
+                )}
+                <div className="flex gap-2 pt-2">
+                  {f.status === 'new' && (
+                    <>
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("reward_feedback").update({ status: 'reviewed', reviewed_at: new Date().toISOString() }).eq('id', f.id);
+                        loadAll();
+                      }}>Mark reviewed</Button>
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("reward_feedback").update({ status: 'actioned', reviewed_at: new Date().toISOString() }).eq('id', f.id);
+                        loadAll();
+                      }}>Mark actioned</Button>
+                      <Button size="sm" variant="ghost" onClick={async () => {
+                        await supabase.from("reward_feedback").update({ status: 'dismissed', reviewed_at: new Date().toISOString() }).eq('id', f.id);
+                        loadAll();
+                      }}>Dismiss</Button>
+                    </>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </TabsContent>
       </Tabs>
     </div>
   );
