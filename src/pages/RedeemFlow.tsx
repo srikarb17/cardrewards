@@ -235,7 +235,7 @@ const RedeemFlow = () => {
           </div>
 
           {/* Results Panel */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0" aria-live="polite" aria-atomic="false">
             <AnimatePresence mode="wait">
               {hasResults ? (
                 <motion.div
@@ -270,6 +270,12 @@ const RedeemFlow = () => {
             </AnimatePresence>
           </div>
         </div>
+        {/* Mobile bottom safe-area spacer (parity with SpendFlow) */}
+        <div className="h-6 lg:hidden" aria-hidden />
+      </div>
+    </div>
+  );
+};
       </div>
     </div>
   );
