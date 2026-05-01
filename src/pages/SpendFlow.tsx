@@ -1,23 +1,38 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
 import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
+import { useSeo } from '@/hooks/useSeo';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
 const SpendFlow = () => {
+  const [searchParams] = useSearchParams();
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category | ''>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll } = useOwnedCards(cards, cardsLoading);
+
+  useSeo({
+    title: 'Spend Optimizer — Best card for this purchase | SpendSmart',
+    description: 'Enter your spend amount and category, and SpendSmart ranks the cards you own by real estimated reward value.',
+    canonicalPath: '/spend',
+  });
+
+  useEffect(() => {
+    const cat = searchParams.get('category') as Category | null;
+    if (cat && (categories as readonly string[]).includes(cat)) {
+      setCategory(cat);
+    }
+  }, [searchParams]);
 
   const handleClearAll = () => {
     clearAll();

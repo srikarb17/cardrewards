@@ -5,6 +5,7 @@ import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import { useSeo } from '@/hooks/useSeo';
 
 const RedeemFlow = () => {
   const [selectedCardId, setSelectedCardId] = useState('');
@@ -12,6 +13,12 @@ const RedeemFlow = () => {
   const [showCardDropdown, setShowCardDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { cards, loading: cardsLoading } = useMergedCards();
+
+  useSeo({
+    title: 'Redeem Optimizer — Best value for your points | SpendSmart',
+    description: 'See which redemption path gives your reward points, miles or cashback the highest real rupee value.',
+    canonicalPath: '/redeem',
+  });
 
   const filteredCards = useMemo(() =>
     cards.filter(c =>
