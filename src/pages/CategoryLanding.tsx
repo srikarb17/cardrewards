@@ -1,0 +1,109 @@
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useSeo } from "@/hooks/useSeo";
+import { Category } from "@/data/cards";
+
+export interface LandingConfig {
+  slug: string;
+  category: Category;
+  title: string;
+  metaTitle: string;
+  metaDescription: string;
+  intro: string;
+  bullets: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export default function CategoryLanding({ config }: { config: LandingConfig }) {
+  const path = `/best-credit-card-for-${config.slug}`;
+  useSeo({
+    title: config.metaTitle,
+    description: config.metaDescription,
+    canonicalPath: path,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: config.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://cardrewards.lovable.app/" },
+          { "@type": "ListItem", position: 2, name: config.title, item: `https://cardrewards.lovable.app${path}` },
+        ],
+      },
+    ],
+  });
+
+  return (
+    <div className="min-h-screen bg-background pt-14">
+      <article className="max-w-3xl mx-auto px-5 sm:px-8 py-12 md:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <p className="section-label mb-4">SpendSmart guide</p>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-foreground tracking-tight leading-[1.1] mb-6">
+            {config.title}
+          </h1>
+          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
+            {config.intro}
+          </p>
+
+          <Link
+            to={`/spend?category=${config.category}`}
+            className="inline-flex items-center gap-2 rounded-md bg-foreground text-background px-5 py-3 text-sm font-medium hover:opacity-90 transition mb-12"
+          >
+            Find my best card for {config.category}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+          <section className="mb-12">
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">What to look for</h2>
+            <ul className="space-y-3">
+              {config.bullets.map((b, i) => (
+                <li key={i} className="flex gap-3 text-sm sm:text-base text-foreground/90 leading-relaxed">
+                  <CheckCircle2 className="h-5 w-5 text-reward shrink-0 mt-0.5" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">Frequently asked</h2>
+            <div className="space-y-5">
+              {config.faqs.map((f, i) => (
+                <div key={i}>
+                  <h3 className="font-medium text-foreground mb-1.5">{f.q}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="border-t border-border pt-8">
+            <p className="text-xs text-muted-foreground/70 leading-relaxed mb-4">
+              Reward rates are estimates based on publicly available terms and may vary by MCC, monthly cap, billing cycle and exclusions. Always verify with your card issuer before a large purchase.
+            </p>
+            <Link
+              to={`/spend?category=${config.category}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
+            >
+              Compare your own cards
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </motion.div>
+      </article>
+    </div>
+  );
+}
