@@ -10,6 +10,7 @@ import { useMergedCards } from '@/hooks/useCardOverrides';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
+import { track } from '@/lib/analytics';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -48,6 +49,7 @@ const SpendFlow = () => {
       sample.forEach((id) => next.add(id));
       return next;
     });
+    track('sample_cards_used', { count: sample.length });
   };
 
   const handleEvaluate = () => {
@@ -266,7 +268,7 @@ const SpendFlow = () => {
                         transition={{ duration: 0.3, delay: 0.05 }}
                         className="lg:sticky lg:top-20"
                       >
-                        <SpendResultPanel result={result} amount={amountNum} />
+                        <SpendResultPanel result={result} amount={amountNum} category={category || undefined} />
                       </motion.div>
                     ) : (
                       <motion.div

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
 import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
@@ -6,10 +6,13 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { describeVerification } from '@/lib/verification';
+import FeedbackButton from '@/components/FeedbackButton';
+import { track } from '@/lib/analytics';
 
 interface Props {
   result: EngineOutput;
   amount: number;
+  category?: string;
 }
 
 // ─── Compact, scannable per-row reason ──────────────────────────────
@@ -191,7 +194,7 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
 }
 
 // ─── Main panel ────────────────────────────────────────────────────
-const SpendResultPanel = ({ result, amount }: Props) => {
+const SpendResultPanel = ({ result, amount, category }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
@@ -209,6 +212,18 @@ const SpendResultPanel = ({ result, amount }: Props) => {
   const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
 
   const [calcOpen, setCalcOpen] = useState(false);
+
+  // Privacy-friendly: log category + counts only. Never amount.
+  useEffect(() => {
+    if (allOwned.length === 0) return;
+    track('spend_result_viewed', {
+      category: category ?? null,
+      owned_count: allOwned.length,
+      best_card_id: bestOwned?.card.id ?? null,
+      excluded_all: allExcluded,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, allOwned.length, bestOwned?.card.id]);
 
   return (
     <div className="space-y-5">
@@ -446,9 +461,16 @@ const SpendResultPanel = ({ result, amount }: Props) => {
             </div>
           );
         })()}
-        <p className="text-[10px] text-muted-foreground/40 text-center leading-relaxed">
-          Reward rates are indicative and may change. Verify with your card issuer.
-        </p>
+        <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
+          <p className="text-[10px] text-muted-foreground/40 leading-relaxed">
+            Reward rates are indicative and may change. Verify with your card issuer.
+          </p>
+          <FeedbackButton
+            cardId={bestOwned?.card.id}
+            cardName={bestOwned?.card.name}
+            category={category}
+          />
+        </div>
       </div>
     </div>
   );

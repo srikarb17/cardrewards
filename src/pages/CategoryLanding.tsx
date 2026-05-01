@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { Category } from "@/data/cards";
+import { track } from "@/lib/analytics";
 
 export interface LandingConfig {
   slug: string;
@@ -60,6 +61,7 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
 
           <Link
             to={`/spend?category=${config.category}`}
+            onClick={() => track('seo_page_cta_clicked', { category: config.category, slot: 'top' })}
             className="inline-flex items-center gap-2 rounded-md bg-foreground text-background px-5 py-3 text-sm font-medium hover:opacity-90 transition mb-12"
           >
             Find my best card for {config.category}
@@ -96,6 +98,7 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
             </p>
             <Link
               to={`/spend?category=${config.category}`}
+              onClick={() => track('seo_page_cta_clicked', { category: config.category, slot: 'bottom' })}
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
             >
               Compare your own cards

@@ -65,6 +65,30 @@ export type Database = {
         }
         Relationships: []
       }
+      client_events: {
+        Row: {
+          created_at: string
+          event_name: string
+          id: string
+          properties: Json
+          session_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_name: string
+          id?: string
+          properties?: Json
+          session_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_name?: string
+          id?: string
+          properties?: Json
+          session_id?: string | null
+        }
+        Relationships: []
+      }
       devaluation_reports: {
         Row: {
           card_id: string | null
@@ -159,6 +183,57 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      reward_feedback: {
+        Row: {
+          card_id: string | null
+          card_name: string | null
+          category: string | null
+          created_at: string
+          email: string | null
+          id: string
+          issue_type: string | null
+          message: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_note: string | null
+          source_url: string | null
+          status: string
+          user_agent: string | null
+        }
+        Insert: {
+          card_id?: string | null
+          card_name?: string | null
+          category?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          issue_type?: string | null
+          message: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_note?: string | null
+          source_url?: string | null
+          status?: string
+          user_agent?: string | null
+        }
+        Update: {
+          card_id?: string | null
+          card_name?: string | null
+          category?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          issue_type?: string | null
+          message?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_note?: string | null
+          source_url?: string | null
+          status?: string
+          user_agent?: string | null
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {
