@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Search, X, ChevronRight, ShieldCheck } from "lucide-react";
-import { allCards, categories, categoryLabels } from "@/data/cards";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { Search, X, ChevronRight, ShieldCheck, ArrowRight } from "lucide-react";
+import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,12 +21,68 @@ import type { CreditCard } from "@/data/cards";
 
 const STORAGE_KEY = "spendsmart.ownedCards.v1";
 
+const FEATURED_CATEGORIES: { id: Category; label: string; blurb: string }[] = [
+  { id: "online", label: "Online shopping", blurb: "Top picks for Amazon, Flipkart, and ecommerce" },
+  { id: "groceries", label: "Groceries", blurb: "Best rewards on supermarket and quick-commerce spend" },
+  { id: "fuel", label: "Fuel", blurb: "Surcharge-waiver cards and fuel-focused rewards" },
+  { id: "travel", label: "Travel", blurb: "Miles, lounge access, and travel-redemption cards" },
+  { id: "dining", label: "Dining", blurb: "Accelerated rewards on restaurants and food delivery" },
+];
+
+const FAQS = [
+  {
+    q: "How does SpendSmart estimate rewards?",
+    a: "We compute rewards using each card's published category rate, monthly caps, exclusions, and the most efficient redemption path (cashback value, transfer-partner value, or statement credit). We do not factor in welcome bonuses, milestone benefits beyond stated thresholds, or one-off promotional offers.",
+  },
+  {
+    q: "Why do last-verified dates matter?",
+    a: "Issuer terms change frequently — fee waivers, capped categories, and exclusions are revised every few months. The 'Verified' badge on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
+  },
+  {
+    q: "Should I still check the issuer's terms?",
+    a: "Yes. SpendSmart is a research aid, not a substitute for the official Most Important Terms & Conditions (MITC). Reward rates can vary by MCC code, billing cycle, regional offers, and individual card variants. Always confirm with your bank before relying on a specific rate.",
+  },
+  {
+    q: "Are these affiliate or application links?",
+    a: "No. The Cards directory is display-only. We do not embed application links, affiliate tags, or bank recommendations. The goal is unbiased comparison.",
+  },
+];
+
 export default function Cards() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
   useSeo({
     title: "All Indian Credit Cards — Compare Rewards | SpendSmart",
     description:
       "Browse 80+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
     canonicalPath: "/cards",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "All Indian Credit Cards",
+        url: "https://www.bsrikar.com/cards",
+        description:
+          "Searchable directory of Indian credit cards with reward rates, caps, fees, and best categories.",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bsrikar.com/" },
+          { "@type": "ListItem", position: 2, name: "Cards", item: "https://www.bsrikar.com/cards" },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   });
 
   const navigate = useNavigate();
