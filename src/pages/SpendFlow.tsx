@@ -239,6 +239,7 @@ const SpendFlow = () => {
               </div>
               {/* Spacer to prevent the sticky CTA from covering the last result row */}
               <div className="h-24 lg:hidden" aria-hidden />
+            </motion.div>
           )}
         </AnimatePresence>
       </div>
