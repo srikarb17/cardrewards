@@ -13,7 +13,7 @@ const Home = () => {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'SpendSmart',
-      url: 'https://cardrewards.lovable.app/',
+      url: 'https://www.bsrikar.com/',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Web',
       description: 'Indian credit card rewards calculator. Compare your own cards by real estimated reward value for every spend and redemption.',
