@@ -8,8 +8,10 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { allCards } from "@/data/cards";
+import { cardRedemptions } from "@/data/redemptions";
 import { invalidateCardCache } from "@/hooks/useCardOverrides";
-import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2 } from "lucide-react";
+import { auditCardData, summariseReport, STALE_DAYS } from "@/lib/dataAudit";
+import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2, ShieldAlert, AlertTriangle, Info } from "lucide-react";
 
 interface Report {
   id: string;
