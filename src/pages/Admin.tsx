@@ -8,8 +8,10 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { allCards } from "@/data/cards";
+import { cardRedemptions } from "@/data/redemptions";
 import { invalidateCardCache } from "@/hooks/useCardOverrides";
-import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2 } from "lucide-react";
+import { auditCardData, summariseReport, STALE_DAYS } from "@/lib/dataAudit";
+import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2, ShieldAlert, AlertTriangle, Info } from "lucide-react";
 
 interface Report {
   id: string;
@@ -57,6 +59,46 @@ function StatTile({ icon: Icon, label, value }: { icon: typeof Inbox; label: str
         <div className="font-display text-lg leading-tight">{value}</div>
       </div>
     </div>
+  );
+}
+
+function HealthGroup({
+  title,
+  cards,
+  emptyText,
+}: {
+  title: string;
+  cards: { id: string; name: string; issuer: string; lastVerified?: string }[];
+  emptyText: string;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base flex items-center justify-between">
+          <span>{title}</span>
+          <Badge variant={cards.length === 0 ? "secondary" : "outline"}>{cards.length}</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {cards.length === 0 ? (
+          <p className="text-xs text-muted-foreground">{emptyText}</p>
+        ) : (
+          <ul className="divide-y divide-border text-sm">
+            {cards.map((c) => (
+              <li key={c.id} className="py-2 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{c.name}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{c.issuer} · {c.id}</p>
+                </div>
+                <span className="text-[11px] text-muted-foreground flex-shrink-0">
+                  {c.lastVerified ? `verified ${c.lastVerified}` : "no date"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -139,6 +181,8 @@ export default function Admin() {
 
   const lastScanIso = useMemo(() => (reports[0]?.created_at ?? null), [reports]);
   const lastAppliedIso = useMemo(() => (audit[0]?.applied_at ?? null), [audit]);
+  const health = useMemo(() => auditCardData(allCards, cardRedemptions), []);
+  const healthSummary = useMemo(() => summariseReport(health), [health]);
 
   async function retryCheck() {
     setAuthChecked(false);
@@ -263,6 +307,7 @@ export default function Admin() {
         <TabsList>
           <TabsTrigger value="pending">Pending ({reports.length})</TabsTrigger>
           <TabsTrigger value="audit">Audit log ({audit.length})</TabsTrigger>
+          <TabsTrigger value="health">Data health ({healthSummary.warnings + healthSummary.errors})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="pending" className="space-y-4 mt-4">
@@ -368,6 +413,55 @@ export default function Admin() {
               </Card>
             );
           })}
+        </TabsContent>
+
+        <TabsContent value="health" className="space-y-4 mt-4">
+          <div className="rounded-lg border border-border bg-secondary/30 p-3 text-xs text-muted-foreground flex items-start gap-2">
+            <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
+            <span>
+              Display-only audit of <strong>src/data/cards.ts</strong>. Nothing here changes reward logic or computed values.
+              Always review the issuer's MITC/T&amp;C before applying any change in the Pending tab.
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <StatTile icon={FileCheck2} label="Total cards" value={healthSummary.total} />
+            <StatTile icon={Clock} label="Missing verified date" value={healthSummary.missingVerified} />
+            <StatTile icon={AlertTriangle} label={`Stale (>${STALE_DAYS}d)`} value={healthSummary.stale} />
+            <StatTile icon={ShieldAlert} label="No redemption mapping" value={healthSummary.missingRedemption} />
+            <StatTile icon={Info} label="No category rates" value={healthSummary.missingCategoryRates} />
+            <StatTile icon={Info} label="Cashback w/o caps" value={healthSummary.capLikelyMissing} />
+            <StatTile icon={AlertTriangle} label="With warning notes" value={healthSummary.withWarnings} />
+            <StatTile icon={ShieldAlert} label="Duplicate / malformed" value={healthSummary.duplicates + healthSummary.malformed + healthSummary.orphanRedemptions} />
+          </div>
+
+          <HealthGroup title="Missing lastVerified" cards={health.missingLastVerified} emptyText="All active cards have a verification date." />
+          <HealthGroup title={`Stale verification (>${STALE_DAYS} days)`} cards={health.staleVerification} emptyText="No stale verification dates." />
+          <HealthGroup title="Missing redemption mapping (non-cashback)" cards={health.missingRedemption} emptyText="Every non-cashback card has a redemption entry." />
+          <HealthGroup title="Cashback cards without caps" cards={health.capLikelyMissing} emptyText="No cashback cards missing caps." />
+          <HealthGroup title="Missing category rates" cards={health.missingCategoryRates} emptyText="All cards declare category rates." />
+          <HealthGroup title="Cards with warning notes" cards={health.withWarnings} emptyText="No active warning notes." />
+
+          {(health.duplicateIds.length > 0 || health.malformedCards.length > 0 || health.orphanRedemptions.length > 0) && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base flex items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-destructive" /> Structural issues
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-xs">
+                {health.duplicateIds.length > 0 && (
+                  <p><strong>Duplicate ids:</strong> {health.duplicateIds.join(", ")}</p>
+                )}
+                {health.malformedCards.length > 0 && (
+                  <p><strong>Malformed cards:</strong> {health.malformedCards.map((c) => c.id || "(blank)").join(", ")}</p>
+                )}
+                {health.orphanRedemptions.length > 0 && (
+                  <p><strong>Orphan redemption entries:</strong> {health.orphanRedemptions.join(", ")}</p>
+                )}
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
       </Tabs>
     </div>
