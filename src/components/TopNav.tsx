@@ -1,11 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
 const TopNav = () => {
   const location = useLocation();
   const isRedeem = location.pathname === '/redeem';
+  const isCards = location.pathname === '/cards';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
@@ -22,6 +23,18 @@ const TopNav = () => {
           SpendSmart
         </Link>
         <div className="flex items-center gap-1 min-w-0">
+          <Link
+            to="/cards"
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
+              isCards
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+            }`}
+          >
+            <CardsIcon className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Browse Cards</span>
+            <span className="sm:hidden">Cards</span>
+          </Link>
           <Link
             to="/redeem"
             className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${

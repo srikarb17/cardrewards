@@ -11,6 +11,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import CategoryLanding from "./pages/CategoryLanding";
+import Cards from "./pages/Cards";
 import { landingPages } from "./data/landingPages";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/spend" element={<SpendFlow />} />
           <Route path="/redeem" element={<RedeemFlow />} />
+          <Route path="/cards" element={<Cards />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
           {landingPages.map((cfg) => (
