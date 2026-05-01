@@ -267,6 +267,7 @@ export default function Admin() {
         <TabsList>
           <TabsTrigger value="pending">Pending ({reports.length})</TabsTrigger>
           <TabsTrigger value="audit">Audit log ({audit.length})</TabsTrigger>
+          <TabsTrigger value="health">Data health ({healthSummary.warnings + healthSummary.errors})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="pending" className="space-y-4 mt-4">
