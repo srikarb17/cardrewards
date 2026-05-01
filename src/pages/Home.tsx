@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { CreditCard, Gift, ArrowRight, ListChecks, Calculator, Trophy, ShieldCheck, Sparkles } from 'lucide-react';
+import { CreditCard, Gift, ArrowRight, ListChecks, Calculator, Trophy, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
 import { landingPages } from '@/data/landingPages';
+import { allCards } from '@/data/cards';
+import { popularCards, formatAnnualFee } from '@/lib/cardDiscovery';
 
 const Home = () => {
   useSeo({
@@ -101,6 +103,41 @@ const Home = () => {
             body="Get the winning card, your effective return percentage, and a ranked breakdown of every card you own."
           />
         </ol>
+      </section>
+
+      {/* Popular cards */}
+      <section className="w-full max-w-5xl mx-auto px-5 sm:px-8 pb-12 md:pb-16">
+        <div className="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <p className="section-label mb-2">Popular cards</p>
+            <h2 className="font-display text-2xl sm:text-3xl text-foreground tracking-tight">
+              Browse before you apply
+            </h2>
+          </div>
+          <Link
+            to="/cards"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors shrink-0"
+          >
+            See all cards <ChevronRight aria-hidden className="w-4 h-4" />
+          </Link>
+        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" role="list">
+          {popularCards(allCards, 6).map((c) => (
+            <li key={c.id}>
+              <Link
+                to="/cards"
+                className="block premium-card-interactive p-4 sm:p-5 h-full"
+                aria-label={`Browse ${c.name}`}
+              >
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{c.issuer}</p>
+                <p className="font-display text-base sm:text-lg text-foreground tracking-tight truncate">{c.name}</p>
+                <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  {c.type === 'cashback' ? 'Cashback' : c.type === 'travel' ? 'Travel' : 'Rewards'} · {formatAnnualFee(c.annualFee)}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Sample preview */}
