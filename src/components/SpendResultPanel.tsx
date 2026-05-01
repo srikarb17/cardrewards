@@ -270,17 +270,34 @@ const SpendResultPanel = ({ result, amount }: Props) => {
         </div>
       )}
 
-      {bestOwned?.card.lastVerified && (
-        <div className="flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/50 pt-2">
-          <ShieldCheck className="w-3 h-3" />
-          <span>Data verified {new Date(bestOwned.card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-        </div>
-      )}
-      {bestOwned && (
-        <p className="text-[10px] text-muted-foreground/60 leading-relaxed text-center px-2">
-          Issuer terms vary by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card's MITC before relying on these estimates.
-        </p>
-      )}
+      {bestOwned && (() => {
+        const v = describeVerification(bestOwned.card.lastVerified);
+        const tone =
+          v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
+          v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
+          v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
+          'text-muted-foreground border-border bg-secondary/30';
+        return (
+          <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
+            <div className="flex items-center gap-2 text-[11px]">
+              {v.freshness === 'unknown' ? (
+                <Clock className="w-3.5 h-3.5 flex-shrink-0" />
+              ) : (
+                <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
+              )}
+              <span className="font-medium">{v.label}</span>
+              {v.absolute && (
+                <span className="text-muted-foreground">
+                  · {v.absolute} ({v.relative})
+                </span>
+              )}
+            </div>
+            <p className="text-[10px] text-muted-foreground leading-relaxed">
+              Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
+            </p>
+          </div>
+        );
+      })()}
       <p className="text-[10px] text-muted-foreground/40 text-center pt-1 leading-relaxed">
         Reward rates are indicative and may change. Verify with your card issuer.
       </p>
