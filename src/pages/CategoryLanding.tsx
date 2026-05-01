@@ -35,8 +35,8 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://cardrewards.lovable.app/" },
-          { "@type": "ListItem", position: 2, name: config.title, item: `https://cardrewards.lovable.app${path}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bsrikar.com/" },
+          { "@type": "ListItem", position: 2, name: config.title, item: `https://www.bsrikar.com${path}` },
         ],
       },
     ],

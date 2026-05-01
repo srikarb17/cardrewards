@@ -7,7 +7,7 @@ interface SeoOptions {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const SITE_ORIGIN = "https://cardrewards.lovable.app";
+const SITE_ORIGIN = "https://www.bsrikar.com";
 const JSON_LD_ID = "page-jsonld";
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
