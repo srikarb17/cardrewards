@@ -26,21 +26,40 @@ export type AnalyticsEvent =
   | "seo_page_cta_clicked"
   | "feedback_submitted";
 
+// Keys that must NEVER be sent as analytics properties (PII / financial / free-text).
+const FORBIDDEN_KEYS = new Set([
+  "email", "amount", "spend", "card_number", "cardnumber", "pan",
+  "cvv", "cvc", "otp", "password", "phone", "mobile",
+  "message", "note", "notes",
+]);
+
+const CARD_NUMBER_LIKE = /\d{12,}/;
+
+export function sanitizeProperties(
+  properties: Record<string, string | number | boolean | null>,
+): Record<string, string | number | boolean | null> {
+  const safe: Record<string, string | number | boolean | null> = {};
+  for (const [k, v] of Object.entries(properties)) {
+    if (!k || k.length > 40) continue;
+    if (FORBIDDEN_KEYS.has(k.toLowerCase())) continue;
+    if (typeof v === "string") {
+      const trimmed = v.length > 120 ? v.slice(0, 120) : v;
+      // Drop strings that look like card numbers
+      if (CARD_NUMBER_LIKE.test(trimmed.replace(/[\s-]/g, ""))) continue;
+      safe[k] = trimmed;
+    } else if (v === null || typeof v === "number" || typeof v === "boolean") {
+      safe[k] = v;
+    }
+  }
+  return safe;
+}
+
 export async function track(
   event: AnalyticsEvent,
   properties: Record<string, string | number | boolean | null> = {},
 ): Promise<void> {
   try {
-    // Whitelist primitive values only; drop anything that looks personal.
-    const safe: Record<string, string | number | boolean | null> = {};
-    for (const [k, v] of Object.entries(properties)) {
-      if (k.length > 40) continue;
-      if (typeof v === "string" && v.length > 120) {
-        safe[k] = v.slice(0, 120);
-      } else if (v === null || ["string", "number", "boolean"].includes(typeof v)) {
-        safe[k] = v;
-      }
-    }
+    const safe = sanitizeProperties(properties);
     await supabase.from("client_events").insert({
       event_name: event,
       session_id: getSessionId(),

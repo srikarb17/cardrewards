@@ -7,8 +7,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { MessageSquareWarning, Loader2 } from "lucide-react";
+import { MessageSquareWarning, Loader2, ShieldAlert } from "lucide-react";
 import { track } from "@/lib/analytics";
+import {
+  containsSensitiveData,
+  isHttpUrl,
+  isDuplicateSubmission,
+  rememberSubmission,
+  getCooldownRemaining,
+  markSubmitted,
+  FEEDBACK_COOLDOWN_MS,
+} from "@/lib/feedbackValidation";
 
 interface Props {
   cardId?: string;
@@ -63,9 +72,32 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
   };
 
   async function handleSubmit() {
+    if (submitting) return; // double-click guard
     const parsed = schema.safeParse({ issueType, message, sourceUrl, email });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Please review your input");
+      return;
+    }
+    // Sensitive-data check on free-text fields
+    const sensitive = containsSensitiveData(`${parsed.data.message} ${parsed.data.sourceUrl ?? ""}`);
+    if (!sensitive.ok) {
+      toast.error(sensitive.reason ?? "Please remove sensitive data");
+      return;
+    }
+    if (parsed.data.sourceUrl && !isHttpUrl(parsed.data.sourceUrl)) {
+      toast.error("Source link must start with http:// or https://");
+      return;
+    }
+    // Cooldown
+    const remaining = getCooldownRemaining();
+    if (remaining > 0) {
+      toast.error(`Please wait ${Math.ceil(remaining / 1000)}s before submitting again`);
+      return;
+    }
+    // Duplicate detection
+    const dedupeKey = { cardId: cardId ?? null, issueType: parsed.data.issueType, message: parsed.data.message };
+    if (isDuplicateSubmission(dedupeKey)) {
+      toast.error("You've already sent this feedback. Thanks!");
       return;
     }
     setSubmitting(true);
@@ -81,13 +113,23 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent : null,
       });
       if (error) throw error;
+      markSubmitted();
+      rememberSubmission(dedupeKey);
+      // Analytics: only safe, low-cardinality fields
       track("feedback_submitted", { issue_type: parsed.data.issueType, card_id: cardId ?? null });
       toast.success("Thanks! We'll review this against the issuer's terms.");
       reset();
       setOpen(false);
-    } catch (e) {
+    } catch (e: unknown) {
       console.error("feedback submit failed", e);
-      toast.error("Couldn't send feedback. Please try again in a moment.");
+      const msg = (e as { message?: string })?.message ?? "";
+      if (/too many feedback/i.test(msg)) {
+        toast.error("You've sent a lot of feedback recently. Please try again in a few minutes.");
+      } else if (/card number|CVV|OTP|PIN|credentials/i.test(msg)) {
+        toast.error("Please remove card numbers, CVV, OTP, PIN, or banking credentials.");
+      } else {
+        toast.error("Couldn't send feedback. Please try again in a moment.");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -113,6 +155,11 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
         </DialogHeader>
 
         <div className="space-y-3">
+          <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-[11px] text-destructive">
+            <ShieldAlert aria-hidden className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+            <span>Never share card numbers, CVV, OTP, PIN, or banking passwords. Submissions with sensitive data are blocked.</span>
+          </div>
+
           {(cardName || category) && (
             <div className="rounded-lg border border-border bg-secondary/30 px-3 py-2 text-xs text-muted-foreground">
               {cardName && <div><span className="text-foreground font-medium">{cardName}</span></div>}
