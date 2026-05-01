@@ -185,12 +185,14 @@ const SpendFlow = () => {
                   <div className="premium-card-elevated p-5 sm:p-7">
                     {/* Amount */}
                     <div className="mb-6">
-                      <label className="section-label mb-3 block">Amount</label>
+                      <label htmlFor="spend-amount" className="section-label mb-3 block">Amount</label>
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none">₹</span>
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none" aria-hidden>₹</span>
                         <input
+                          id="spend-amount"
                           type="text"
                           inputMode="numeric"
+                          aria-label="Spend amount in rupees"
                           value={amount ? Number(amount).toLocaleString('en-IN') : ''}
                           onChange={(e) => {
                             const raw = e.target.value.replace(/[^0-9]/g, '');
