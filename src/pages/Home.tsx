@@ -1,8 +1,25 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CreditCard, Gift, ArrowRight } from 'lucide-react';
+import { useSeo } from '@/hooks/useSeo';
+import { landingPages } from '@/data/landingPages';
 
 const Home = () => {
+  useSeo({
+    title: 'SpendSmart — Best Credit Card Rewards Calculator India',
+    description: 'Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 80+ Indian credit cards.',
+    canonicalPath: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'SpendSmart',
+      url: 'https://cardrewards.lovable.app/',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web',
+      description: 'Indian credit card rewards calculator. Compare your own cards by real estimated reward value for every spend and redemption.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    },
+  });
   return (
     <div className="min-h-screen bg-background flex flex-col pt-14">
       {/* Hero */}
