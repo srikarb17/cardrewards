@@ -88,8 +88,10 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       {/* Sticky search + issuer chips */}
       <div className="sticky top-0 z-10 -mx-1 px-1 pt-1 pb-2 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
         <div className="relative mb-3">
-          <Search className="card-search-icon" />
+          <Search aria-hidden className="card-search-icon" />
+          <label htmlFor="card-search" className="sr-only">Search cards by name or issuer</label>
           <input
+            id="card-search"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
