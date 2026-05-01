@@ -36,6 +36,19 @@ interface AuditEntry {
   applied_at: string;
 }
 
+interface FeedbackRow {
+  id: string;
+  card_id: string | null;
+  card_name: string | null;
+  category: string | null;
+  issue_type: string | null;
+  message: string;
+  source_url: string | null;
+  email: string | null;
+  status: string;
+  created_at: string;
+}
+
 const sortedCards = [...allCards].sort((a, b) => a.name.localeCompare(b.name));
 
 function formatRelative(iso: string | null): string {
