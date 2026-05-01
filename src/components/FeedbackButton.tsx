@@ -7,8 +7,17 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { MessageSquareWarning, Loader2 } from "lucide-react";
+import { MessageSquareWarning, Loader2, ShieldAlert } from "lucide-react";
 import { track } from "@/lib/analytics";
+import {
+  containsSensitiveData,
+  isHttpUrl,
+  isDuplicateSubmission,
+  rememberSubmission,
+  getCooldownRemaining,
+  markSubmitted,
+  FEEDBACK_COOLDOWN_MS,
+} from "@/lib/feedbackValidation";
 
 interface Props {
   cardId?: string;
