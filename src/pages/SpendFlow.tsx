@@ -83,6 +83,15 @@ const SpendFlow = () => {
               Syncing latest card data…
             </span>
           )}
+          {step === 'evaluate' && (
+            <button
+              onClick={() => setStep('cards')}
+              className="ml-auto premium-btn-outline px-3 py-1.5 text-xs"
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5" />
+              Change selected cards
+            </button>
+          )}
         </div>
 
         <AnimatePresence mode="wait">
@@ -96,7 +105,7 @@ const SpendFlow = () => {
               className="max-w-2xl"
             >
               <div className="premium-card-elevated p-5 sm:p-7">
-                <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={clearAll} />
+                <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={handleClearAll} />
                 <button
                   onClick={() => setStep('evaluate')}
                   disabled={ownedIds.size === 0}
@@ -126,9 +135,14 @@ const SpendFlow = () => {
                       <div className="relative">
                         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground font-mono text-lg z-10 pointer-events-none">₹</span>
                         <input
-                          type="number"
-                          value={amount}
-                          onChange={(e) => { setAmount(e.target.value); setResult(null); }}
+                          type="text"
+                          inputMode="numeric"
+                          value={amount ? Number(amount).toLocaleString('en-IN') : ''}
+                          onChange={(e) => {
+                            const raw = e.target.value.replace(/[^0-9]/g, '');
+                            setAmount(raw);
+                            setResult(null);
+                          }}
                           placeholder="0"
                           className="w-full bg-secondary/40 border border-border rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
                         />
