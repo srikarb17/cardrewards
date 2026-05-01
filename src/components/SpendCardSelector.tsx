@@ -84,43 +84,45 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
         )}
       </AnimatePresence>
 
-      {/* Search */}
-      <div className="relative mb-4">
-        <Search className="card-search-icon" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search cards..."
-          className="card-search-input"
-        />
-      </div>
+      {/* Sticky search + issuer chips */}
+      <div className="sticky top-0 z-10 -mx-1 px-1 pt-1 pb-2 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
+        <div className="relative mb-3">
+          <Search className="card-search-icon" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search cards..."
+            className="card-search-input"
+          />
+        </div>
 
-      {/* Issuer filter */}
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        <button
-          onClick={() => setIssuerFilter(null)}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
-            !issuerFilter ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-          }`}
-        >
-          All
-        </button>
-        {issuers.map(issuer => (
+        {/* Issuer filter */}
+        <div className="flex flex-nowrap gap-1.5 overflow-x-auto custom-scroll pb-1 -mx-1 px-1">
           <button
-            key={issuer}
-            onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
-              issuerFilter === issuer ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+            onClick={() => setIssuerFilter(null)}
+            className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+              !issuerFilter ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
             }`}
           >
-            {issuer}
+            All
           </button>
-        ))}
+          {issuers.map(issuer => (
+            <button
+              key={issuer}
+              onClick={() => setIssuerFilter(issuerFilter === issuer ? null : issuer)}
+              className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+                issuerFilter === issuer ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+              }`}
+            >
+              {issuer}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Card list */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[400px] overflow-y-auto custom-scroll pr-0.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[60vh] sm:max-h-[400px] overflow-y-auto custom-scroll pr-0.5 mt-3">
         {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           return (
@@ -152,8 +154,9 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                     {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
                   </p>
                   {card.lastVerified && (
-                    <span className="flex items-center gap-0.5 text-[10px] text-emerald/70 flex-shrink-0" title={`Data verified ${new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}>
+                    <span className="flex items-center gap-0.5 text-[10px] text-emerald/80 flex-shrink-0" title={`Data verified ${new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}>
                       <ShieldCheck className="w-3 h-3" />
+                      <span className="hidden sm:inline">{new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                     </span>
                   )}
                 </div>
