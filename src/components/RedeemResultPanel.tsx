@@ -48,6 +48,18 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
   const bestOption = sortedOptions[0];
   const bestValuePerPoint = bestOption.valuePerPoint;
 
+  // Trust summary across all options.
+  const counts = sortedOptions.reduce(
+    (acc, o) => {
+      acc[o.valueType] = (acc[o.valueType] ?? 0) + 1;
+      return acc;
+    },
+    {} as Record<ValueType, number>
+  );
+  const verifiedCount = counts.verified ?? 0;
+  const estimatedCount = (counts.estimated ?? 0) + (counts.partial ?? 0);
+  const needsCount = counts.needs_verification ?? 0;
+
   return (
     <div className="space-y-4">
       {/* Hero Best Redemption */}
