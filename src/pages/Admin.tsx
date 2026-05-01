@@ -62,6 +62,46 @@ function StatTile({ icon: Icon, label, value }: { icon: typeof Inbox; label: str
   );
 }
 
+function HealthGroup({
+  title,
+  cards,
+  emptyText,
+}: {
+  title: string;
+  cards: { id: string; name: string; issuer: string; lastVerified?: string }[];
+  emptyText: string;
+}) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base flex items-center justify-between">
+          <span>{title}</span>
+          <Badge variant={cards.length === 0 ? "secondary" : "outline"}>{cards.length}</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {cards.length === 0 ? (
+          <p className="text-xs text-muted-foreground">{emptyText}</p>
+        ) : (
+          <ul className="divide-y divide-border text-sm">
+            {cards.map((c) => (
+              <li key={c.id} className="py-2 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate font-medium">{c.name}</p>
+                  <p className="text-[11px] text-muted-foreground truncate">{c.issuer} · {c.id}</p>
+                </div>
+                <span className="text-[11px] text-muted-foreground flex-shrink-0">
+                  {c.lastVerified ? `verified ${c.lastVerified}` : "no date"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 interface DiffRow {
   label: string;
   before: string;
