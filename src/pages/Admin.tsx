@@ -488,8 +488,29 @@ export default function Admin() {
         </TabsContent>
 
         <TabsContent value="feedback" className="space-y-3 mt-4">
-          {feedback.length === 0 && (
-            <p className="text-muted-foreground text-center py-12">No feedback submitted yet.</p>
+          <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+            <ShieldAlert aria-hidden className="h-4 w-4 mt-0.5 shrink-0" />
+            <span>
+              Do not store or request card numbers, CVV, OTP, or banking credentials. Submissions containing these are blocked at insert time. If a row appears to contain sensitive data, dismiss it immediately.
+            </span>
+          </div>
+          {feedbackLoading && (
+            <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 py-12 text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading feedback…
+            </div>
+          )}
+          {feedbackError && !feedbackLoading && (
+            <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+              Couldn't load feedback: {feedbackError}
+              <Button size="sm" variant="outline" className="ml-3" onClick={() => loadAll()}>Retry</Button>
+            </div>
+          )}
+          {!feedbackLoading && !feedbackError && feedback.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground">
+              <Inbox className="h-6 w-6 mx-auto mb-2 opacity-60" aria-hidden />
+              <p className="text-sm">No feedback submitted yet.</p>
+              <p className="text-xs mt-1">User reports about wrong reward rates will appear here.</p>
+            </div>
           )}
           {feedback.map((f) => (
             <Card key={f.id}>
