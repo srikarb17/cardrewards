@@ -248,7 +248,7 @@ const SpendFlow = () => {
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
-                      className="premium-btn w-full py-3.5 hidden lg:inline-flex"
+                      className="premium-btn w-full py-3.5 hidden md:inline-flex"
                     >
                       <Sparkles aria-hidden className="w-4 h-4" />
                       Reveal best card
@@ -275,7 +275,7 @@ const SpendFlow = () => {
                         key="empty"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="premium-card p-8 sm:p-12 text-center hidden lg:block"
+                        className="premium-card p-8 sm:p-12 text-center hidden md:block"
                       >
                         <p className="text-muted-foreground/40 text-sm">
                           Enter a transaction amount and category, then click "Reveal best card" to see your results.
@@ -288,7 +288,7 @@ const SpendFlow = () => {
 
               {/* Mobile sticky CTA */}
               <div
-                className="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border"
+                className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] bg-background/90 backdrop-blur border-t border-border"
                 role="region"
                 aria-label="Reveal best card"
               >
@@ -303,7 +303,7 @@ const SpendFlow = () => {
                 </button>
               </div>
               {/* Spacer to prevent the sticky CTA from covering the last result row */}
-              <div className="h-24 lg:hidden" aria-hidden />
+              <div className="h-24 md:hidden" aria-hidden />
             </motion.div>
           )}
         </AnimatePresence>
