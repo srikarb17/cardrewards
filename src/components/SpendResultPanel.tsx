@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
 import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
-  Sparkles, Plane, Calculator, ArrowDownRight, Flame, ArrowRight, BookmarkPlus,
+  Sparkles, Plane, Calculator, ArrowDownRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { describeVerification } from '@/lib/verification';
 import FeedbackButton from '@/components/FeedbackButton';
-import ShareActions from '@/components/ShareActions';
 import { track } from '@/lib/analytics';
 
 interface Props {
@@ -203,15 +201,6 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
   const bestOwned = allOwned.find(r => !r.excluded) ?? null;
   const runnerUp = allOwned.find(r => r !== bestOwned && !r.excluded) ?? null;
 
-  // Worst (lowest non-excluded) owned card — for "what you avoided" comparison.
-  const nonExcluded = allOwned.filter(r => !r.excluded);
-  const worstOwned = nonExcluded.length > 1
-    ? nonExcluded.reduce((acc, r) => (r.rewardValue < acc.rewardValue ? r : acc), nonExcluded[nonExcluded.length - 1])
-    : null;
-  const savingsDelta = bestOwned && worstOwned && worstOwned !== bestOwned
-    ? bestOwned.rewardValue - worstOwned.rewardValue
-    : 0;
-
   const isLossInsight = insight.includes('leaving') || insight.includes('losing');
   const isTipInsight = insight.includes('Tip');
 
@@ -267,13 +256,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
           className="premium-card-elevated p-5 sm:p-7 space-y-5"
         >
           <div>
-            <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <p className="section-label">Best card for this spend</p>
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald/10 text-emerald text-[10px] font-bold uppercase tracking-wide">
-                <Flame className="w-3 h-3" aria-hidden />
-                Best choice
-              </span>
-            </div>
+            <p className="section-label mb-3">Best card for this spend</p>
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
@@ -288,23 +271,6 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                 <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
               </div>
             </div>
-            {worstOwned && savingsDelta > 0 && (
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                You earn{' '}
-                <span className="font-mono font-semibold text-emerald">
-                  ₹{bestOwned.rewardValue.toLocaleString('en-IN')}
-                </span>{' '}
-                instead of{' '}
-                <span className="font-mono text-foreground/80">
-                  ₹{worstOwned.rewardValue.toLocaleString('en-IN')}
-                </span>{' '}
-                →{' '}
-                <span className="font-mono font-semibold text-emerald">
-                  +₹{savingsDelta.toLocaleString('en-IN')}
-                </span>{' '}
-                more rewards.
-              </p>
-            )}
           </div>
 
           {effectiveReturn && (
@@ -316,64 +282,6 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
               </p>
             </div>
           )}
-
-          {/* Worst-card comparison */}
-          {worstOwned && savingsDelta > 0 && (
-            <div className="rounded-xl border border-border bg-secondary/30 p-3.5">
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1.5">
-                If you used your lowest card
-              </p>
-              <div className="flex items-baseline justify-between gap-3 mb-1">
-                <p className="text-sm text-foreground truncate">{worstOwned.card.name}</p>
-                <p className="font-mono text-sm text-foreground/70 tabular-nums flex-shrink-0">
-                  ₹{worstOwned.rewardValue.toLocaleString('en-IN')}
-                </p>
-              </div>
-              <p className="text-xs text-emerald">
-                You gained{' '}
-                <span className="font-mono font-semibold">
-                  ₹{savingsDelta.toLocaleString('en-IN')}
-                </span>{' '}
-                extra by picking the right card.
-              </p>
-            </div>
-          )}
-
-          {/* Share actions */}
-          <ShareActions
-            amount={amount}
-            category={category}
-            cardName={bestOwned.card.name}
-            reward={bestOwned.rewardValue}
-            cardId={bestOwned.card.id}
-          />
-
-          {/* Follow-up CTAs + soft growth-loop prompt */}
-          <div className="border-t border-border pt-4">
-            <p className="section-label mb-3">What next?</p>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                to="/spend"
-                onClick={() => track('result_followup_clicked', { kind: 'try_another_category' })}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-secondary hover:bg-accent text-foreground text-xs font-medium transition-colors"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-                Try another category
-              </Link>
-              <Link
-                to="/redeem"
-                onClick={() => track('result_followup_clicked', { kind: 'check_redemption' })}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-secondary hover:bg-accent text-foreground text-xs font-medium transition-colors"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-                Check redemption value
-              </Link>
-            </div>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <BookmarkPlus className="w-3.5 h-3.5" aria-hidden />
-              Your selected cards are saved in this browser — always get the best suggestion next time.
-            </p>
-          </div>
 
           {/* Why this card wins */}
           {winReasons.length > 0 && (
