@@ -203,6 +203,15 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
   const bestOwned = allOwned.find(r => !r.excluded) ?? null;
   const runnerUp = allOwned.find(r => r !== bestOwned && !r.excluded) ?? null;
 
+  // Worst (lowest non-excluded) owned card — for "what you avoided" comparison.
+  const nonExcluded = allOwned.filter(r => !r.excluded);
+  const worstOwned = nonExcluded.length > 1
+    ? nonExcluded.reduce((acc, r) => (r.rewardValue < acc.rewardValue ? r : acc), nonExcluded[nonExcluded.length - 1])
+    : null;
+  const savingsDelta = bestOwned && worstOwned && worstOwned !== bestOwned
+    ? bestOwned.rewardValue - worstOwned.rewardValue
+    : 0;
+
   const isLossInsight = insight.includes('leaving') || insight.includes('losing');
   const isTipInsight = insight.includes('Tip');
 
