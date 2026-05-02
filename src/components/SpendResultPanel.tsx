@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { EngineOutput, CardResult } from '@/lib/rewardEngine';
 import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
-  Sparkles, Plane, Calculator, ArrowDownRight,
+  Sparkles, Plane, Calculator, ArrowDownRight, Flame, ArrowRight, BookmarkPlus,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { describeVerification } from '@/lib/verification';
 import FeedbackButton from '@/components/FeedbackButton';
+import ShareActions from '@/components/ShareActions';
 import { track } from '@/lib/analytics';
 
 interface Props {
