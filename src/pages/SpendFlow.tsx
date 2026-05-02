@@ -248,11 +248,17 @@ const SpendFlow = () => {
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
-                      className="premium-btn w-full py-3.5 hidden md:inline-flex"
+                      aria-disabled={!isValid}
+                      className="premium-btn w-full py-3.5 hidden md:inline-flex disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Sparkles aria-hidden className="w-4 h-4" />
                       Reveal best card
                     </button>
+                    {!isValid && (
+                      <p className="mt-2 text-xs text-muted-foreground hidden md:block" aria-live="polite">
+                        Enter an amount and pick a category to continue.
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -296,10 +302,10 @@ const SpendFlow = () => {
                   onClick={handleEvaluate}
                   disabled={!isValid}
                   aria-disabled={!isValid}
-                  className="premium-btn w-full py-3.5"
+                  className="premium-btn w-full py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Sparkles aria-hidden className="w-4 h-4" />
-                  Reveal best card
+                  {isValid ? 'Reveal best card' : 'Enter amount & category'}
                 </button>
               </div>
               {/* Spacer to prevent the sticky CTA from covering the last result row */}
