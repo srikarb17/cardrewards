@@ -2328,6 +2328,7 @@ export const allCards: CreditCard[] = [
   },
 
   // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
+  // Verified against official SBI Card product page + BPCL Octane T&C PDF.
   {
     id: 'sbi-bpcl-octane',
     name: 'BPCL SBI Card Octane',
@@ -2341,12 +2342,13 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 2500, period: 'monthly', unit: 'points', note: '25 RP per ₹100 on BPCL fuel capped at 2,500 RP per statement cycle (~₹625 value at ₹0.25/RP).' },
     ],
-    warningNote: 'Held back from market recommendations. Best modeled for BPCL fuel; reward earn rate, surcharge waiver, eligible merchants and statement-cycle caps have not been re-confirmed against a current SBI Card BPCL Octane MITC PDF.',
-    needsLiveMITCFetch: true,
+    warningNote: 'Accelerated 25 RP/₹100 applies only at BPCL fuel outlets where the merchant MID is recognised as BPCL; capped at 2,500 RP per statement cycle.',
+    sourceUrl: 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/BPCLOctanetnc.pdf',
     lastVerified: '2026-05-03',
   },
 
-  // Axis Horizon — 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends.
+  // Axis Horizon — 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on Axis Travel EDGE portal & direct airline sites.
+  // Verified against official Axis Horizon product page.
   {
     id: 'axis-horizon',
     name: 'Axis Horizon',
@@ -2358,24 +2360,29 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: 'Held back from market recommendations. Public Axis copy shows 2 EDGE Miles/₹100 base and 5 EDGE Miles/₹100 on eligible Travel Edge / airline spends, but no-earn categories, eligible travel merchants and per-mile transfer value have not been re-confirmed against a current Axis Horizon MITC PDF.',
-    needsLiveMITCFetch: true,
+    warningNote: '5 EDGE Miles/₹100 applies only on the Axis Travel EDGE portal and direct airline websites; other spends earn 2 EDGE Miles/₹100. Rent, wallet loads, fuel, insurance and government payments do not earn.',
+    sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-horizon-credit-card',
     lastVerified: '2026-05-03',
   },
 
-  // IDFC FIRST WOW — secured card. Base 4 RP per ₹150 ≈ ₹0.25/pt redemption.
+  // IDFC FIRST WOW — secured card. 4X = 4 RP per ₹200 (₹50/pt). 1 RP = ₹0.25.
+  // Insurance / utilities / FASTag / railway earn 1X (1 RP per ₹200 = ₹200/pt).
+  // Verified against official IDFC FIRST WOW product page.
   {
     id: 'idfc-wow',
     name: 'IDFC FIRST WOW',
     issuer: 'IDFC First',
     type: 'rewards',
     annualFee: 0,
-    defaultRate: 200,
-    categoryRates: {},
+    defaultRate: 50, // 4 RP per ₹200 → ₹50 per RP spend ratio
+    categoryRates: {
+      insurance: 200, // 1X
+      utilities: 200, // 1X
+    },
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Held back from market recommendations. Secured card backed by an FD; per-point value, redemption fee and accelerated categories have not been re-confirmed against a current IDFC FIRST WOW MITC PDF.',
-    needsLiveMITCFetch: true,
+    warningNote: 'Online, offline and international spends earn 4X (4 RP per ₹200). Insurance, utilities, FASTag and railway earn 1X. Fuel, EMI and cash withdrawals earn nothing. Reward redemption carries a ₹99 + taxes fee.',
+    sourceUrl: 'https://www.idfcfirstbank.com/credit-card/wow',
     lastVerified: '2026-05-03',
   },
 ];
