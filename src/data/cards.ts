@@ -273,8 +273,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'], // v3 audit: jewellery excluded per HDFC Swiggy T&C
-    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery', 'giftCards'], // v3 audit + gift cards/vouchers excluded per HDFC Swiggy T&C
+    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C. Wallet loads, gift cards / vouchers, EMI and jewellery do not earn cashback.',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
