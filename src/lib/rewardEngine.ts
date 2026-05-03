@@ -235,10 +235,10 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
     .map(c => calculateReward(c, amount, category))
-    .filter(r => !r.excluded);
+    .filter(r => !r.excluded && !r.unverifiedForCategory);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  const bestOwned = allOwned.find(r => !r.excluded) ?? null;
+  const bestOwned = allOwned.find(r => !r.excluded && !r.unverifiedForCategory) ?? null;
   let bestMarket: CardResult | null = null;
 
   // STEP 6: Only show market card if ≥1.5x better
