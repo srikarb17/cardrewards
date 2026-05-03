@@ -61,21 +61,36 @@ describe('rewardEngine — giftCards category', () => {
     expect(r.allOwned[0].excluded).toBeFalsy();
   });
 
-  it('falls back to defaultRate when no giftCards category rate is set', () => {
+  it('does NOT fall back to defaultRate — flags as unverified instead', () => {
     const owned = baseCard({
       id: 'def', type: 'cashback', defaultRate: 1,
     });
     const r = evaluate(1000, 'giftCards', new Set(['def']), [owned]);
-    expect(r.allOwned[0].rewardValue).toBe(10);
+    expect(r.allOwned[0].rewardValue).toBe(0);
+    expect(r.allOwned[0].excluded).toBe(false);
+    expect(r.allOwned[0].unverifiedForCategory).toBe(true);
+    expect(r.allOwned[0].breakdown.warning).toMatch(/not verified/i);
   });
 
-  it('ranks the full owned list for giftCards category', () => {
-    const a = baseCard({ id: 'a', type: 'cashback', defaultRate: 1 });
-    const b = baseCard({ id: 'b', type: 'cashback', defaultRate: 2, categoryRates: { giftCards: 4 } });
-    const c = baseCard({ id: 'c', type: 'cashback', defaultRate: 1.5 });
+  it('does not pick an unverified card as bestMarket', () => {
+    const owned = baseCard({ id: 'owned', type: 'cashback', defaultRate: 1, categoryRates: { giftCards: 1 } });
+    const market = baseCard({ id: 'market', type: 'cashback', defaultRate: 10 }); // would dominate but no giftCards rate
+    const r = evaluate(5000, 'giftCards', new Set(['owned']), [owned, market]);
+    expect(r.bestMarket).toBeNull();
+  });
+
+  it('ranks verified card above unverified card in full owned list', () => {
+    const a = baseCard({ id: 'a', type: 'cashback', defaultRate: 5 }); // unverified
+    const b = baseCard({ id: 'b', type: 'cashback', defaultRate: 1, categoryRates: { giftCards: 2 } });
+    const c = baseCard({ id: 'c', type: 'cashback', defaultRate: 3 }); // unverified
     const r = evaluate(1000, 'giftCards', new Set(['a', 'b', 'c']), [a, b, c]);
     expect(r.allOwned).toHaveLength(3);
+    // verified card 'b' must rank first
     expect(r.allOwned[0].card.id).toBe('b');
+    expect(r.allOwned[0].unverifiedForCategory).toBeFalsy();
+    // remaining are unverified (rewardValue 0)
+    expect(r.allOwned[1].unverifiedForCategory).toBe(true);
+    expect(r.allOwned[2].unverifiedForCategory).toBe(true);
   });
 });
 
