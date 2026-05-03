@@ -88,7 +88,7 @@ export const landingPages: LandingConfig[] = [
       "Restaurant MCCs (5812/5814) are rewarded by most premium cards — typically 3–5x.",
       "Swiggy and Zomato often code as online merchants, not dining — check your statement.",
       "EazyDiner Prime via Axis can stack a flat 25% off with card rewards on partner restaurants.",
-      "Co-brand cards (HDFC Swiggy, Kotak Zomato) win on their home app but underperform elsewhere.",
+      "Co-brand cards (HDFC Swiggy, RBL Zomato) win on their home app but underperform elsewhere.",
     ],
     faqs: [
       { q: "Which credit card gives the best dining rewards?", a: "For Swiggy: HDFC Swiggy. For restaurants: HDFC Diners Black or Axis Magnus. SpendSmart shows which one wins for the cards you actually hold." },
