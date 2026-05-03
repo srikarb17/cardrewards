@@ -343,8 +343,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Freedom: ChatGPT — actual product is CashPoints (not 1%/5% cashback).
-  // 1 CashPoint/₹150 base = ₹150/pt; 10X on selected partner online MCCs = ₹15/pt. 1 CP ≈ ₹0.25.
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15 for Freedom statement-credit redemption (verified).
+  // 1 CashPoint/₹150 base; 10X on selected partner online MCCs = ₹15/pt spend ratio.
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
@@ -353,9 +353,10 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 15 }, // 10X partner online
     defaultRate: 150,
-    pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
-    lastVerified: '2026-04-30',
+    pointConversion: 0.15,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'giftCards', 'emi', 'government'],
+    warningNote: '1 CashPoint is generally worth ₹0.15 for Freedom redemption. Accelerated partner earn, wallet/gift/prepaid loads, vouchers, Easy EMI, fuel, rent and government spends should be verified against current HDFC terms.',
+    lastVerified: '2026-05-03',
   },
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
@@ -548,6 +549,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
+    needsLiveMITCFetch: true,
+    warningNote: '[NEEDS HUMAN VERIFICATION] Axis Magnus earn, milestone and transfer rules have changed materially after devaluations. Verify current MITC and partner transfer limits before recommendations.',
     lastVerified: '2026-04-01',
   },
   {
@@ -632,13 +635,14 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 1500,
     categoryRates: { travel: 75, dining: 100 },
-    defaultRate: 100, // v3 audit: post-migration earn is 2 Maharaja Points / ₹200 = ₹100/point (was 200, understating earn 2×)
+    defaultRate: 100,
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     needsLiveMITCFetch: true,
-    warningNote: 'Vistara → Air India migration in progress. Maharaja Points: Base 2 / Signature 4 / Infinite 6 per ₹200. Conversion ratio still pending official MITC.',
-    lastVerified: '2026-04-30',
+    discontinued: true,
+    warningNote: 'Vistara operations and Club Vistara benefits migrated into Air India / Maharaja Club after 12 Nov 2024. Treat legacy Vistara cards as discontinued or migration-only.',
+    lastVerified: '2026-05-03',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
@@ -732,8 +736,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
+    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time. Verify current excluded MCC list before high-value spends.',
+    lastVerified: '2026-05-03',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
   // No broad airline transfer — flat point value applies.
@@ -1930,7 +1935,7 @@ export const allCards: CreditCard[] = [
     name: 'HSBC TravelOne',
     issuer: 'HSBC',
     type: 'travel',
-    annualFee: 2999,
+    annualFee: 4999,
     categoryRates: { travel: 25, international: 25 },
     defaultRate: 50,
     pointConversion: 0.50,
@@ -1943,7 +1948,8 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
     ],
-    lastVerified: '2026-04-30',
+    warningNote: 'TravelOne has travel-focused accelerated earn and transfer-led redemption value. Joining/annual fee ₹4,999 with annual-fee waiver around ₹8 lakh spend. Fee waiver, eligible travel merchants and transfer ratios should be verified against current HSBC terms.',
+    lastVerified: '2026-05-03',
   },
   // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
   // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
@@ -2141,14 +2147,16 @@ export const allCards: CreditCard[] = [
     name: 'ICICI Emeralde Private Metal',
     issuer: 'ICICI',
     type: 'rewards',
-    annualFee: 12000,
+    annualFee: 12499,
     categoryRates: {},
     defaultRate: 25,
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: '[NEEDS HUMAN VERIFICATION] Current public ICICI wording refers to rewards per ₹200 spend; verify earn rate before using this card in market recommendations.',
+    lastVerified: '2026-05-03',
   },
 
   // SBI Simply Save RuPay: 10x on groceries/dining/dept stores, 1x others
@@ -2314,5 +2322,57 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
+  },
+
+  // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
+  {
+    id: 'sbi-bpcl-octane',
+    name: 'BPCL SBI Card Octane',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 1499,
+    categoryRates: { fuel: 4 }, // 25 RP/₹100 → ₹4 per RP spend ratio
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent'],
+    categoryCaps: [
+      { category: 'fuel', cap: 2500, period: 'monthly', unit: 'points', note: '25 RP per ₹100 on BPCL fuel capped at 2,500 RP per statement cycle (~₹625 value at ₹0.25/RP).' },
+    ],
+    warningNote: 'Best modeled for BPCL fuel. Reward points, surcharge waiver, eligible merchants and statement-cycle caps should be verified against current SBI Card terms.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
+  },
+
+  // Axis Horizon — 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends.
+  {
+    id: 'axis-horizon',
+    name: 'Axis Horizon',
+    issuer: 'Axis',
+    type: 'travel',
+    annualFee: 3000,
+    categoryRates: { travel: 20 }, // 5 EDGE Miles/₹100 → ₹20/Mile spend ratio
+    defaultRate: 50, // 2 EDGE Miles/₹100 → ₹50/Mile spend ratio
+    pointConversion: 1,
+    travelConversion: 1,
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
+    warningNote: 'Public Axis terms show 2 EDGE Miles per ₹100 base and 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends. Verify no-earn categories, eligible travel merchants and transfer value before large spends.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
+  },
+
+  // IDFC FIRST WOW — secured card. Base 4 RP per ₹150 ≈ ₹0.25/pt redemption.
+  {
+    id: 'idfc-wow',
+    name: 'IDFC FIRST WOW',
+    issuer: 'IDFC First',
+    type: 'rewards',
+    annualFee: 0,
+    defaultRate: 200,
+    categoryRates: {},
+    pointConversion: 0.25,
+    excludedCategories: ['fuel', 'emi'],
+    warningNote: 'Secured card. Official reward value and redemption fee should be verified before public recommendation.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
   },
 ];

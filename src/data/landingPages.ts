@@ -66,7 +66,7 @@ export const landingPages: LandingConfig[] = [
     metaDescription: "Compare the best Indian travel credit cards for flights, hotels and transfer partners. See real value-per-point, transfer ratios and which of your cards wins.",
     intro: "Travel is where reward currencies matter most. A 1 RP card might be worth ₹0.25 on cashback but ₹0.50+ when transferred to a partner like Marriott or Singapore KrisFlyer. SpendSmart calculates the real per-rupee value across both spend and redemption.",
     bullets: [
-      "Travel portals (Smartbuy, EazyDiner, Axis Travel Edge) often add a 5–10x multiplier on the base rate.",
+      "Travel portals (Smartbuy, Axis Travel Edge, ixigo) often add a 5–10x multiplier on the base rate.",
       "Transfer partners (Marriott, Accor, Singapore Airlines) typically yield ₹0.50–₹1.20 per point.",
       "Foreign currency markups (FX fee) of 3.5% can wipe out reward value — premium cards drop this to 0–2%.",
       "Lounge access, travel insurance and concierge are real value, but only for frequent travellers.",
