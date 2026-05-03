@@ -584,8 +584,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance', 'wallet', 'giftCards'],
+    warningNote: 'Wallet loads, gift card / voucher purchases, fuel, rent, insurance and government payments are excluded from cashback per Axis Ace T&C.',
+    sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/ace-credit-card',
+    lastVerified: '2026-05-03',
   },
   // Axis Flipkart (Official: axisbank.com)
   // Axis Flipkart — ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
