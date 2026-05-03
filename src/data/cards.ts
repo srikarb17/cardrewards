@@ -2358,7 +2358,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: 'Public Axis terms show 2 EDGE Miles per ₹100 base and 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends. Verify no-earn categories, eligible travel merchants and transfer value before large spends.',
+    warningNote: 'Held back from market recommendations. Public Axis copy shows 2 EDGE Miles/₹100 base and 5 EDGE Miles/₹100 on eligible Travel Edge / airline spends, but no-earn categories, eligible travel merchants and per-mile transfer value have not been re-confirmed against a current Axis Horizon MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
