@@ -47,7 +47,7 @@ describe('rewardEngine — giftCards category', () => {
     });
     const r = evaluate(2000, 'giftCards', new Set(['excl']), [owned]);
     expect(r.allOwned[0].excluded).toBe(true);
-    expect(r.allOwned[0].reward).toBe(0);
+    expect(r.allOwned[0].rewardValue).toBe(0);
   });
 
   it('uses categoryRates.giftCards when present', () => {
@@ -57,7 +57,7 @@ describe('rewardEngine — giftCards category', () => {
     });
     const r = evaluate(1000, 'giftCards', new Set(['gc']), [owned]);
     // 3% of 1000 = 30
-    expect(r.allOwned[0].reward).toBe(30);
+    expect(r.allOwned[0].rewardValue).toBe(30);
     expect(r.allOwned[0].excluded).toBeFalsy();
   });
 
@@ -66,7 +66,7 @@ describe('rewardEngine — giftCards category', () => {
       id: 'def', type: 'cashback', defaultRate: 1,
     });
     const r = evaluate(1000, 'giftCards', new Set(['def']), [owned]);
-    expect(r.allOwned[0].reward).toBe(10);
+    expect(r.allOwned[0].rewardValue).toBe(10);
   });
 
   it('ranks the full owned list for giftCards category', () => {
