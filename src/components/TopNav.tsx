@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, Gift } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
@@ -7,6 +7,7 @@ const TopNav = () => {
   const location = useLocation();
   const isRedeem = location.pathname === '/redeem';
   const isCards = location.pathname === '/cards';
+  const isGiftCards = location.pathname === '/gift-cards';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
