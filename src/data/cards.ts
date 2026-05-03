@@ -551,7 +551,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     needsLiveMITCFetch: true,
-    warningNote: '[NEEDS HUMAN VERIFICATION] Axis Magnus earn, milestone and transfer rules have changed materially after devaluations. Verify current MITC and partner transfer limits before recommendations.',
+    warningNote: 'Held back from market recommendations. Axis Magnus earn rate, milestone benefits and partner transfer caps were materially devalued; values shown are last-known and have not been re-confirmed against a current Axis MITC PDF.',
     lastVerified: '2026-04-01',
   },
   {
