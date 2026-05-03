@@ -264,7 +264,12 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   } else if (bestOwned) {
     insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {
-    insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
+    const anyUnverified = allOwned.some(r => r.unverifiedForCategory);
+    if (category === 'giftCards' && anyUnverified) {
+      insight = `None of your selected cards have verified gift-card rules. SpendSmart won't recommend a winner here until issuer terms are confirmed.`;
+    } else {
+      insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
+    }
   }
 
   return { allOwned, bestMarket, insight };
