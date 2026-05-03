@@ -401,8 +401,10 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international'], // v3 audit: int'l confirmed excluded; insurance unverified, dropped pending live MITC
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet', 'giftCards'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
+    warningNote: 'Amazon Pay balance loads, gift cards / vouchers, rent, fuel, education and utilities do not earn cashback per ICICI Amazon Pay T&C.',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
+    lastVerified: '2026-05-03',
   },
   {
     id: 'icici-emeralde',
