@@ -2374,7 +2374,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Secured card. Official reward value and redemption fee should be verified before public recommendation.',
+    warningNote: 'Held back from market recommendations. Secured card backed by an FD; per-point value, redemption fee and accelerated categories have not been re-confirmed against a current IDFC FIRST WOW MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
