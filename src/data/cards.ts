@@ -68,6 +68,7 @@ export const categoryLabels: Record<Category, string> = {
   telecom: 'Telecom',
   departmental_stores: 'Dept. Stores',
   international: 'International',
+  giftCards: 'Gift Cards / Vouchers',
 };
 
 // ============================================================
