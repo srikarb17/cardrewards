@@ -29,6 +29,7 @@ const App = () => (
           <Route path="/spend" element={<SpendFlow />} />
           <Route path="/redeem" element={<RedeemFlow />} />
           <Route path="/cards" element={<Cards />} />
+          <Route path="/gift-cards" element={<GiftCardDealFlow />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
           {landingPages.map((cfg) => (
