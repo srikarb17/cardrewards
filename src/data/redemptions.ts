@@ -1183,9 +1183,41 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'union-regalia', options: genericRewardOptions },
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
-  { cardId: 'hsbc-travelone', options: genericRewardOptions },
+  { cardId: 'hsbc-travelone', options: genericRewardOptions, notes: 'TravelOne accelerated earn redeems best via airline/hotel transfers; rupee value depends on partner availability — verify before large spends.' },
   { cardId: 'hsbc-premier', options: genericRewardOptions },
   { cardId: 'bob-irctc', options: genericRewardOptions },
+
+  // HDFC Freedom — CashPoints redeem at ₹0.15 each for Freedom statement-credit.
+  {
+    cardId: 'hdfc-freedom',
+    options: [
+      {
+        method: 'Statement Credit (CashPoints)',
+        description: '1 CashPoint = ₹0.15 against statement balance for HDFC Freedom.',
+        valuePerPoint: 0.15,
+        officialVpp: 0.15,
+        estimatedVpp: 0.15,
+        valueType: 'verified',
+        confidence: 'medium',
+        sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom',
+        sourceLabel: 'HDFC Freedom T&C',
+        conditions: ['1 CashPoint = ₹0.15 for Freedom statement credit'],
+        warningNote: 'CashPoint value of ₹0.15 applies for Freedom redemption; partner / catalog values may differ — verify against current HDFC terms.',
+        icon: 'credit-card',
+        isBest: true,
+        steps: ['NetBanking → Cards → CashPoints → Statement Credit', 'Confirm'],
+      },
+    ],
+  },
+  { cardId: 'hdfc-moneyback-plus', options: hdfcBasicOptions, notes: 'MoneyBack+ uses CashPoints; verify current per-point redemption value with HDFC.' },
+
+  // AU Zenith+ / RBL Insignia / Equitas Selfe / Axis Horizon / SBI BPCL Octane / IDFC WOW
+  { cardId: 'au-zenith', options: genericRewardOptions, notes: 'AU rewards catalog redemption ≈ ₹0.20/pt; verify partner transfer paths before relying on higher values.' },
+  { cardId: 'rbl-insignia', options: rblOptions, notes: 'RBL Insignia catalog redemption ≈ ₹0.25/pt; international transfer value varies — verify partner ratios.' },
+  { cardId: 'equitas-selfe', options: genericRewardOptions, notes: 'Blue tier: 1 RP ≈ ₹0.35 vouchers / ₹0.15 cashback. Verify tier and current redemption rates.' },
+  { cardId: 'axis-horizon', options: axisEdgeMilesOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Partner transfers are estimates — verify ratios.' },
+  { cardId: 'sbi-bpcl-octane', options: sbiStandardOptions, notes: 'BPCL fuel earn caps at 2,500 RP per statement cycle. Verify current RP value and surcharge waiver.' },
+  { cardId: 'idfc-wow', options: idfcBasicOptions, notes: 'Secured card; verify redemption fee and per-point value with IDFC FIRST.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
