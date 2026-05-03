@@ -600,7 +600,7 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery'], // v3 audit: per Axis cashback T&C
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery', 'giftCards'], // v3 audit: per Axis cashback T&C; gift card / voucher purchases also excluded
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
