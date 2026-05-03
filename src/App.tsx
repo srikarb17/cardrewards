@@ -12,6 +12,7 @@ import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import CategoryLanding from "./pages/CategoryLanding";
 import Cards from "./pages/Cards";
+import GiftCardDealFlow from "./pages/GiftCardDealFlow";
 import { landingPages } from "./data/landingPages";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/spend" element={<SpendFlow />} />
           <Route path="/redeem" element={<RedeemFlow />} />
           <Route path="/cards" element={<Cards />} />
+          <Route path="/gift-cards" element={<GiftCardDealFlow />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
           {landingPages.map((cfg) => (
