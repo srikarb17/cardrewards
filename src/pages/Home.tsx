@@ -55,7 +55,7 @@ const Home = () => {
         </motion.div>
 
         {/* Mode Cards */}
-        <div className="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        <div className="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <ModeCard
             to="/spend"
             icon={<CreditCard className="w-5 h-5" />}
@@ -71,14 +71,6 @@ const Home = () => {
             description="See which redemption path gives your points, miles, or cashback the highest real value."
             cta="Compare redemption value"
             delay={0.25}
-          />
-          <ModeCard
-            to="/gift-cards"
-            icon={<Gift className="w-5 h-5" />}
-            title="Buying gift cards?"
-            description="Compare platform discounts + credit card rewards across HDFC SmartBuy, Gyftr, Woohoo, CRED and more."
-            cta="Find the best gift-card deal"
-            delay={0.35}
           />
         </div>
       </div>
