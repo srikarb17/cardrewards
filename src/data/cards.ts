@@ -2156,7 +2156,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
     needsLiveMITCFetch: true,
-    warningNote: '[NEEDS HUMAN VERIFICATION] Current public ICICI wording refers to rewards per ₹200 spend; verify earn rate before using this card in market recommendations.',
+    warningNote: 'Held back from market recommendations. ICICI public wording references rewards per ₹200 spend; exact earn rate, caps and per-point value have not been re-confirmed against a current ICICI MITC PDF.',
     lastVerified: '2026-05-03',
   },
 
