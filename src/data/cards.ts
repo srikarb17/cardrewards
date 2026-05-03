@@ -253,9 +253,11 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'giftCards'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    lastVerified: '2026-04-29',
+    warningNote: 'Wallet loads, gift card / voucher purchases and EMI are excluded from cashback per HDFC Millennia T&C.',
+    sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
+    lastVerified: '2026-05-03',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
@@ -271,8 +273,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'], // v3 audit: jewellery excluded per HDFC Swiggy T&C
-    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery', 'giftCards'], // v3 audit + gift cards/vouchers excluded per HDFC Swiggy T&C
+    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C. Wallet loads, gift cards / vouchers, EMI and jewellery do not earn cashback.',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
@@ -399,8 +401,10 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international'], // v3 audit: int'l confirmed excluded; insurance unverified, dropped pending live MITC
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet', 'giftCards'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
+    warningNote: 'Amazon Pay balance loads, gift cards / vouchers, rent, fuel, education and utilities do not earn cashback per ICICI Amazon Pay T&C.',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
+    lastVerified: '2026-05-03',
   },
   {
     id: 'icici-emeralde',
@@ -582,8 +586,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance', 'wallet', 'giftCards'],
+    warningNote: 'Wallet loads, gift card / voucher purchases, fuel, rent, insurance and government payments are excluded from cashback per Axis Ace T&C.',
+    sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/ace-credit-card',
+    lastVerified: '2026-05-03',
   },
   // Axis Flipkart (Official: axisbank.com)
   // Axis Flipkart — ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
@@ -596,7 +602,7 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery'], // v3 audit: per Axis cashback T&C
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery', 'giftCards'], // v3 audit: per Axis cashback T&C; gift card / voucher purchases also excluded
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
@@ -738,8 +744,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
-    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time. Verify current excluded MCC list before high-value spends.',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway', 'giftCards'],
+    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
     lastVerified: '2026-05-03',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).

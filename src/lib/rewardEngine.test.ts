@@ -94,6 +94,31 @@ describe('rewardEngine — giftCards category', () => {
   });
 });
 
+describe('rewardEngine — verified giftCards exclusions in dataset', () => {
+  it('excludes verified cards (Millennia, Swiggy, Ace, Flipkart, SBI Cashback, Amazon Pay) on giftCards', async () => {
+    const { allCards } = await import('@/data/cards');
+    const ids = ['hdfc-millennia', 'hdfc-swiggy', 'axis-ace', 'axis-flipkart', 'sbi-cashback', 'icici-amazon-pay'];
+    for (const id of ids) {
+      const card = allCards.find(c => c.id === id);
+      expect(card, `${id} present`).toBeTruthy();
+      expect(card!.excludedCategories, `${id} has giftCards excluded`).toContain('giftCards');
+    }
+  });
+
+  it('best card on giftCards never comes from an unverified card', async () => {
+    const { allCards } = await import('@/data/cards');
+    const owned = new Set(allCards.map(c => c.id));
+    const r = evaluate(5000, 'giftCards', owned, allCards);
+    const best = r.allOwned.find(x => !x.excluded && !x.unverifiedForCategory);
+    if (best) {
+      expect(typeof best.card.categoryRates.giftCards).toBe('number');
+    }
+    if (r.bestMarket) {
+      expect(typeof r.bestMarket.card.categoryRates.giftCards).toBe('number');
+    }
+  });
+});
+
 describe('rewardEngine — cashback calculation', () => {
   it('uses category-specific rate when present', () => {
     const card = baseCard({
