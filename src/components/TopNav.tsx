@@ -37,6 +37,18 @@ const TopNav = () => {
             <span className="sm:hidden">Cards</span>
           </Link>
           <Link
+            to="/gift-cards"
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
+              isGiftCards
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+            }`}
+          >
+            <Gift className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Gift Cards</span>
+            <span className="sm:hidden">Gifts</span>
+          </Link>
+          <Link
             to="/redeem"
             className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
               isRedeem
