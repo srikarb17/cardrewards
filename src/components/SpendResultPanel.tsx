@@ -201,8 +201,10 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
-  const bestOwned = allOwned.find(r => !r.excluded) ?? null;
-  const runnerUp = allOwned.find(r => r !== bestOwned && !r.excluded) ?? null;
+  const rankableOwned = allOwned.filter(r => !r.excluded && !r.unverifiedForCategory);
+  const unverifiedOwned = allOwned.filter(r => r.unverifiedForCategory);
+  const bestOwned = rankableOwned[0] ?? null;
+  const runnerUp = rankableOwned[1] ?? null;
 
   const isLossInsight = insight.includes('leaving') || insight.includes('losing');
   const isTipInsight = insight.includes('Tip');
@@ -211,7 +213,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
     ? ((bestOwned.rewardValue / amount) * 100).toFixed(2)
     : null;
 
-  const allExcluded = allOwned.length > 0 && !bestOwned;
+  const allExcluded = allOwned.length > 0 && !bestOwned && unverifiedOwned.length === 0;
   const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
 
   const [calcOpen, setCalcOpen] = useState(false);
