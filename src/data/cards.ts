@@ -740,8 +740,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
-    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time. Verify current excluded MCC list before high-value spends.',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway', 'giftCards'],
+    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
     lastVerified: '2026-05-03',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
