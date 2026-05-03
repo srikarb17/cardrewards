@@ -127,13 +127,7 @@ export const needsVerificationCards: NeedsVerificationCard[] = [
     reason: 'Reward Points earn per ₹150, accelerated category list and partner transfer values need official MITC.',
     officialSourceCandidates: ['https://www.idfcfirstbank.com/credit-card'],
   },
-  {
-    id: 'idfc-mayura',
-    name: 'IDFC FIRST Mayura',
-    issuer: 'IDFC First',
-    reason: 'A placeholder Mayura entry exists in cards.ts — full earn matrix, exclusions and redemption value still need fresh MITC verification.',
-    officialSourceCandidates: ['https://www.idfcfirstbank.com/credit-card/mayura-credit-card'],
-  },
+  // idfc-mayura: verified from official IDFC FIRST Mayura product brochure (2026-05-03) — promoted to cards.ts.
   {
     id: 'idfc-diamond-reserve',
     name: 'IDFC FIRST Diamond Reserve',
