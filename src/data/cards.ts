@@ -1910,25 +1910,36 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
-  // IDFC First Mayura — ChatGPT: travelConversion 1.0→0.50; annual milestones 7,500 RP @ ₹8L, 15,000 RP @ ₹15L.
+  // IDFC First Mayura — verified against official IDFC FIRST Mayura product brochure (PDCOC).
+  // Earn: 5X per ₹150 base on spends up to ₹20K/cycle and on international (5 pts/₹150 → ₹30/pt).
+  // 10X on incremental spends above ₹20K/cycle and birthday spends. 1X on Insurance, Utilities,
+  // Railways, FASTag (1 pt/₹150 → ₹150/pt). 3X on Rent, Education, Wallet Load, Government
+  // (3 pts/₹150 → ₹50/pt). 50X hotel / 30X flight bookings via IDFC FIRST app are channel-specific
+  // and not modeled as a category accelerator. Redemption: 1 pt = ₹0.50 travel via app, ₹0.25 other.
   {
     id: 'idfc-mayura',
     name: 'IDFC First Mayura',
     issuer: 'IDFC First',
     type: 'rewards',
-    annualFee: 2999,
-    categoryRates: { utilities: 150, insurance: 150 }, // 1X reduced earn
+    annualFee: 5999,
+    categoryRates: {
+      utilities: 150,
+      insurance: 150,
+      rent: 50,
+      education: 50,
+      wallet: 50,
+      government: 50,
+    },
     defaultRate: 30, // 5X regular = 5 pts/₹150 → ₹30/pt
-    pointConversion: 0.25, // ₹0.25 non-travel; travel goes through travelConversion
+    pointConversion: 0.25,
     travelConversion: 0.50,
-    excludedCategories: ['fuel', 'emi'],
     milestones: [
-      { spendRequired: 800000, benefit: 7500, period: 'yearly' },
-      { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
+      { spendRequired: 800000, benefit: 7500, period: 'yearly', note: 'one-time per customer' },
+      { spendRequired: 1500000, benefit: 15000, period: 'yearly', note: 'one-time per customer' },
     ],
-    needsLiveMITCFetch: true,
-    warningNote: 'Held back from market recommendations. Earn matrix, exclusions, milestone thresholds and partner transfer values have not been re-confirmed against a current IDFC FIRST Mayura MITC PDF.',
-    lastVerified: '2026-04-30',
+    sourceUrl: 'https://www.idfcfirstbank.com/credit-card/mayura-credit-card',
+    warningNote: '50X hotel / 30X flight bonus points apply only on bookings via the IDFC FIRST Bank Mobile App. Travel redemption value (₹0.50/pt) requires booking through the IDFC FIRST app; other redemptions are valued at ₹0.25/pt. Annual fee waiver / milestone reward (7,500 RP @ ₹8L or 15,000 RP @ ₹15L spend) is one-time per customer.',
+    lastVerified: '2026-05-03',
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
