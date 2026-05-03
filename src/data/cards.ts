@@ -2341,7 +2341,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 2500, period: 'monthly', unit: 'points', note: '25 RP per ₹100 on BPCL fuel capped at 2,500 RP per statement cycle (~₹625 value at ₹0.25/RP).' },
     ],
-    warningNote: 'Best modeled for BPCL fuel. Reward points, surcharge waiver, eligible merchants and statement-cycle caps should be verified against current SBI Card terms.',
+    warningNote: 'Held back from market recommendations. Best modeled for BPCL fuel; reward earn rate, surcharge waiver, eligible merchants and statement-cycle caps have not been re-confirmed against a current SBI Card BPCL Octane MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
