@@ -36,7 +36,8 @@ export interface CreditCard {
   needsLiveMITCFetch?: boolean;      // dataset flagged as stale; do not show as market recommendation
   discontinued?: boolean;            // card has been withdrawn / migrated; exclude from recommendations
   warningNote?: string;              // optional text the UI surfaces alongside the card
-  lastVerified?: string; // ISO date string e.g. '2026-04-01'
+  lastVerified?: string;             // ISO date string e.g. '2026-04-01'
+  sourceUrl?: string;                // official issuer page / MITC PDF that backs the data
 }
 
 export const categories = [
