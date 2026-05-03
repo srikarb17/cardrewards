@@ -19,6 +19,7 @@ export interface CardResult {
   rewardValue: number;
   breakdown: RewardBreakdown;
   excluded: boolean;
+  unverifiedForCategory?: boolean;  // true when the card has no verified rule for this category (e.g. giftCards)
 }
 
 export interface EngineOutput {
@@ -65,7 +66,9 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       excluded: true,
       breakdown: {
         baseReward: 0,
-        baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
+        baseExplanation: category === 'giftCards'
+          ? 'Gift-card/voucher purchases are excluded for this card.'
+          : `This card does not earn rewards on ${catLabel} transactions.`,
         totalValue: 0,
       },
     };
@@ -74,6 +77,26 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
   // STEP 2b: Determine reward rate — category-specific > default
   const categoryRate = card.categoryRates[category];
   const hasSpecificRate = categoryRate !== undefined;
+
+  // STRICT CATEGORY: gift cards require an explicit verified rule. Without one,
+  // we do NOT fall back to defaultRate (issuers commonly exclude vouchers/MCCs
+  // even when nothing is in excludedCategories). Surface as "needs verification"
+  // so the UI can keep it out of ranked recommendations.
+  if (category === 'giftCards' && !hasSpecificRate) {
+    return {
+      card,
+      rewardValue: 0,
+      excluded: false,
+      unverifiedForCategory: true,
+      breakdown: {
+        baseReward: 0,
+        baseExplanation:
+          'Gift-card eligibility not verified for this card. Issuers often exclude vouchers, prepaid instruments and wallet loads. Confirm with the issuer before purchasing.',
+        totalValue: 0,
+        warning: 'Gift-card eligibility not verified',
+      },
+    };
+  }
 
   let baseReward = 0;
   let baseExplanation = '';
@@ -212,10 +235,10 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
     .map(c => calculateReward(c, amount, category))
-    .filter(r => !r.excluded);
+    .filter(r => !r.excluded && !r.unverifiedForCategory);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  const bestOwned = allOwned.find(r => !r.excluded) ?? null;
+  const bestOwned = allOwned.find(r => !r.excluded && !r.unverifiedForCategory) ?? null;
   let bestMarket: CardResult | null = null;
 
   // STEP 6: Only show market card if ≥1.5x better
@@ -241,7 +264,12 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   } else if (bestOwned) {
     insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {
-    insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
+    const anyUnverified = allOwned.some(r => r.unverifiedForCategory);
+    if (category === 'giftCards' && anyUnverified) {
+      insight = `None of your selected cards have verified gift-card rules. SpendSmart won't recommend a winner here until issuer terms are confirmed.`;
+    } else {
+      insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
+    }
   }
 
   return { allOwned, bestMarket, insight };
