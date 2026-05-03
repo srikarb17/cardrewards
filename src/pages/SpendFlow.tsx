@@ -245,6 +245,12 @@ const SpendFlow = () => {
                       </div>
                     </fieldset>
 
+                    {category === 'giftCards' && (
+                      <div className="mb-6 -mt-2 rounded-lg border border-border bg-secondary/40 p-3 text-xs text-muted-foreground leading-relaxed" role="note">
+                        Gift-card rewards can vary by source, merchant category code, voucher type, and issuer exclusions. SpendSmart uses verified card rules where available, but verify issuer terms before large purchases.
+                      </div>
+                    )}
+
                     <button
                       onClick={handleEvaluate}
                       disabled={!isValid}
