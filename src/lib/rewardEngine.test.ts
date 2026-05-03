@@ -28,6 +28,54 @@ describe('rewardEngine — normalizeCategory', () => {
   it('passes through direct category matches', () => {
     expect(normalizeCategory('travel')).toBe('travel');
     expect(normalizeCategory('FUEL')).toBe('fuel');
+    expect(normalizeCategory('giftCards')).toBe('giftCards');
+  });
+
+  it('maps gift-card aliases to giftCards', () => {
+    expect(normalizeCategory('Gift Cards')).toBe('giftCards');
+    expect(normalizeCategory('voucher')).toBe('giftCards');
+    expect(normalizeCategory('Gift Cards / Vouchers')).toBe('giftCards');
+    expect(normalizeCategory('prepaid')).toBe('giftCards');
+  });
+});
+
+describe('rewardEngine — giftCards category', () => {
+  it('marks card excluded when giftCards is in excludedCategories', () => {
+    const owned = baseCard({
+      id: 'excl', type: 'cashback', defaultRate: 5,
+      excludedCategories: ['giftCards'],
+    });
+    const r = evaluate(2000, 'giftCards', new Set(['excl']), [owned]);
+    expect(r.allOwned[0].excluded).toBe(true);
+    expect(r.allOwned[0].rewardValue).toBe(0);
+  });
+
+  it('uses categoryRates.giftCards when present', () => {
+    const owned = baseCard({
+      id: 'gc', type: 'cashback', defaultRate: 1,
+      categoryRates: { giftCards: 3 },
+    });
+    const r = evaluate(1000, 'giftCards', new Set(['gc']), [owned]);
+    // 3% of 1000 = 30
+    expect(r.allOwned[0].rewardValue).toBe(30);
+    expect(r.allOwned[0].excluded).toBeFalsy();
+  });
+
+  it('falls back to defaultRate when no giftCards category rate is set', () => {
+    const owned = baseCard({
+      id: 'def', type: 'cashback', defaultRate: 1,
+    });
+    const r = evaluate(1000, 'giftCards', new Set(['def']), [owned]);
+    expect(r.allOwned[0].rewardValue).toBe(10);
+  });
+
+  it('ranks the full owned list for giftCards category', () => {
+    const a = baseCard({ id: 'a', type: 'cashback', defaultRate: 1 });
+    const b = baseCard({ id: 'b', type: 'cashback', defaultRate: 2, categoryRates: { giftCards: 4 } });
+    const c = baseCard({ id: 'c', type: 'cashback', defaultRate: 1.5 });
+    const r = evaluate(1000, 'giftCards', new Set(['a', 'b', 'c']), [a, b, c]);
+    expect(r.allOwned).toHaveLength(3);
+    expect(r.allOwned[0].card.id).toBe('b');
   });
 });
 

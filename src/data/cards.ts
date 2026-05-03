@@ -44,7 +44,7 @@ export const categories = [
   'online', 'groceries', 'dining', 'travel', 'utilities',
   'insurance', 'rent', 'upi', 'fuel', 'entertainment',
   'fashion', 'electronics', 'pharmacy', 'education', 'government',
-  'telecom', 'departmental_stores', 'international'
+  'telecom', 'departmental_stores', 'international', 'giftCards'
 ] as const;
 
 export type Category = typeof categories[number];
@@ -68,6 +68,7 @@ export const categoryLabels: Record<Category, string> = {
   telecom: 'Telecom',
   departmental_stores: 'Dept. Stores',
   international: 'International',
+  giftCards: 'Gift Cards / Vouchers',
 };
 
 // ============================================================
