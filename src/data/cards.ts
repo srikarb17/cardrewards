@@ -1926,6 +1926,8 @@ export const allCards: CreditCard[] = [
       { spendRequired: 800000, benefit: 7500, period: 'yearly' },
       { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
     ],
+    needsLiveMITCFetch: true,
+    warningNote: 'Held back from market recommendations. Earn matrix, exclusions, milestone thresholds and partner transfer values have not been re-confirmed against a current IDFC FIRST Mayura MITC PDF.',
     lastVerified: '2026-04-30',
   },
 
