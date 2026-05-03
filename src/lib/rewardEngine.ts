@@ -35,6 +35,14 @@ const categoryAliases: Record<string, Category> = {
   'grocery_online': 'online',
   'subscriptions': 'online',
   'others': 'online', // fallback to general-purpose
+  'gift cards': 'giftCards',
+  'gift card': 'giftCards',
+  'vouchers': 'giftCards',
+  'voucher': 'giftCards',
+  'gift cards / vouchers': 'giftCards',
+  'giftcards': 'giftCards',
+  'gift_cards': 'giftCards',
+  'prepaid': 'giftCards',
 };
 
 export function normalizeCategory(input: string): Category {
