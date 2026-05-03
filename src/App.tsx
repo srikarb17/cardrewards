@@ -12,6 +12,7 @@ import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import CategoryLanding from "./pages/CategoryLanding";
 import Cards from "./pages/Cards";
+import GiftCardDealFlow from "./pages/GiftCardDealFlow";
 import { landingPages } from "./data/landingPages";
 
 const queryClient = new QueryClient();
