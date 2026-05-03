@@ -253,9 +253,11 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'giftCards'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    lastVerified: '2026-04-29',
+    warningNote: 'Wallet loads, gift card / voucher purchases and EMI are excluded from cashback per HDFC Millennia T&C.',
+    sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
+    lastVerified: '2026-05-03',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
