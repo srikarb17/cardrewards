@@ -448,6 +448,49 @@ export default function Admin() {
             </span>
           </div>
 
+          <div className="rounded-lg border border-border bg-card p-3 text-xs flex items-start gap-2">
+            <FileCheck2 className="h-4 w-4 mt-0.5 flex-shrink-0 text-reward" />
+            <span className="text-foreground">{ADMIN_INGESTION_NOTE}</span>
+          </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base flex items-center justify-between">
+                <span>Verification queue</span>
+                <Badge variant="outline">{getVerificationQueue().length}</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-[11px] text-muted-foreground mb-3">
+                These cards are tracked but withheld from rankings until each field (earn rate, caps, exclusions, fee, redemption value) is verified from an official issuer source.
+              </p>
+              <ul className="divide-y divide-border text-sm">
+                {getVerificationQueue().map((c) => (
+                  <li key={c.id} className="py-2 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{c.name}</p>
+                      <p className="text-[11px] text-muted-foreground">{c.issuer} · {c.id}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">{c.reason}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                      {c.officialSourceCandidates.map((url) => (
+                        <a
+                          key={url}
+                          href={url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                        >
+                          <ExternalLink className="h-3 w-3" /> source
+                        </a>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <StatTile icon={FileCheck2} label="Total cards" value={healthSummary.total} />
             <StatTile icon={Clock} label="Missing verified date" value={healthSummary.missingVerified} />
