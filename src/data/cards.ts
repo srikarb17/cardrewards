@@ -2323,4 +2323,56 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     lastVerified: '2026-04-01',
   },
+
+  // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
+  {
+    id: 'sbi-bpcl-octane',
+    name: 'BPCL SBI Card Octane',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 1499,
+    categoryRates: { fuel: 4 }, // 25 RP/₹100 → ₹4 per RP spend ratio
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent'],
+    categoryCaps: [
+      { category: 'fuel', cap: 2500, period: 'monthly', unit: 'points', note: '25 RP per ₹100 on BPCL fuel capped at 2,500 RP per statement cycle (~₹625 value at ₹0.25/RP).' },
+    ],
+    warningNote: 'Best modeled for BPCL fuel. Reward points, surcharge waiver, eligible merchants and statement-cycle caps should be verified against current SBI Card terms.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
+  },
+
+  // Axis Horizon — 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends.
+  {
+    id: 'axis-horizon',
+    name: 'Axis Horizon',
+    issuer: 'Axis',
+    type: 'travel',
+    annualFee: 3000,
+    categoryRates: { travel: 20 }, // 5 EDGE Miles/₹100 → ₹20/Mile spend ratio
+    defaultRate: 50, // 2 EDGE Miles/₹100 → ₹50/Mile spend ratio
+    pointConversion: 1,
+    travelConversion: 1,
+    excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
+    warningNote: 'Public Axis terms show 2 EDGE Miles per ₹100 base and 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends. Verify no-earn categories, eligible travel merchants and transfer value before large spends.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
+  },
+
+  // IDFC FIRST WOW — secured card. Base 4 RP per ₹150 ≈ ₹0.25/pt redemption.
+  {
+    id: 'idfc-wow',
+    name: 'IDFC FIRST WOW',
+    issuer: 'IDFC First',
+    type: 'rewards',
+    annualFee: 0,
+    defaultRate: 200,
+    categoryRates: {},
+    pointConversion: 0.25,
+    excludedCategories: ['fuel', 'emi'],
+    warningNote: 'Secured card. Official reward value and redemption fee should be verified before public recommendation.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-05-03',
+  },
 ];
