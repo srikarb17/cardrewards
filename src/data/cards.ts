@@ -551,7 +551,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     needsLiveMITCFetch: true,
-    warningNote: '[NEEDS HUMAN VERIFICATION] Axis Magnus earn, milestone and transfer rules have changed materially after devaluations. Verify current MITC and partner transfer limits before recommendations.',
+    warningNote: 'Held back from market recommendations. Axis Magnus earn rate, milestone benefits and partner transfer caps were materially devalued; values shown are last-known and have not been re-confirmed against a current Axis MITC PDF.',
     lastVerified: '2026-04-01',
   },
   {
@@ -1926,6 +1926,8 @@ export const allCards: CreditCard[] = [
       { spendRequired: 800000, benefit: 7500, period: 'yearly' },
       { spendRequired: 1500000, benefit: 15000, period: 'yearly' },
     ],
+    needsLiveMITCFetch: true,
+    warningNote: 'Held back from market recommendations. Earn matrix, exclusions, milestone thresholds and partner transfer values have not been re-confirmed against a current IDFC FIRST Mayura MITC PDF.',
     lastVerified: '2026-04-30',
   },
 
@@ -2156,7 +2158,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
     needsLiveMITCFetch: true,
-    warningNote: '[NEEDS HUMAN VERIFICATION] Current public ICICI wording refers to rewards per ₹200 spend; verify earn rate before using this card in market recommendations.',
+    warningNote: 'Held back from market recommendations. ICICI public wording references rewards per ₹200 spend; exact earn rate, caps and per-point value have not been re-confirmed against a current ICICI MITC PDF.',
     lastVerified: '2026-05-03',
   },
 
@@ -2339,7 +2341,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 2500, period: 'monthly', unit: 'points', note: '25 RP per ₹100 on BPCL fuel capped at 2,500 RP per statement cycle (~₹625 value at ₹0.25/RP).' },
     ],
-    warningNote: 'Best modeled for BPCL fuel. Reward points, surcharge waiver, eligible merchants and statement-cycle caps should be verified against current SBI Card terms.',
+    warningNote: 'Held back from market recommendations. Best modeled for BPCL fuel; reward earn rate, surcharge waiver, eligible merchants and statement-cycle caps have not been re-confirmed against a current SBI Card BPCL Octane MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
@@ -2356,7 +2358,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: 'Public Axis terms show 2 EDGE Miles per ₹100 base and 5 EDGE Miles per ₹100 on eligible Travel Edge / airline spends. Verify no-earn categories, eligible travel merchants and transfer value before large spends.',
+    warningNote: 'Held back from market recommendations. Public Axis copy shows 2 EDGE Miles/₹100 base and 5 EDGE Miles/₹100 on eligible Travel Edge / airline spends, but no-earn categories, eligible travel merchants and per-mile transfer value have not been re-confirmed against a current Axis Horizon MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
@@ -2372,7 +2374,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Secured card. Official reward value and redemption fee should be verified before public recommendation.',
+    warningNote: 'Held back from market recommendations. Secured card backed by an FD; per-point value, redemption fee and accelerated categories have not been re-confirmed against a current IDFC FIRST WOW MITC PDF.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-05-03',
   },
