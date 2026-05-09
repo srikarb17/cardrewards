@@ -24,13 +24,10 @@ interface RowReason {
 }
 
 function getRowReason(result: CardResult, isBest: boolean): RowReason | null {
-  const { card, breakdown, excluded, unverifiedForCategory } = result;
+  const { card, breakdown, excluded } = result;
 
   if (excluded) {
     return { label: 'Category excluded', tone: 'block', Icon: Ban };
-  }
-  if (unverifiedForCategory) {
-    return { label: 'Gift-card eligibility not verified', tone: 'caution', Icon: AlertTriangle };
   }
   if (breakdown.warning) {
     return { label: breakdown.warning, tone: 'caution', Icon: AlertTriangle };
@@ -201,8 +198,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
-  const rankableOwned = allOwned.filter(r => !r.excluded && !r.unverifiedForCategory);
-  const unverifiedOwned = allOwned.filter(r => r.unverifiedForCategory);
+  const rankableOwned = allOwned.filter(r => !r.excluded);
   const bestOwned = rankableOwned[0] ?? null;
   const runnerUp = rankableOwned[1] ?? null;
 
@@ -213,7 +209,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
     ? ((bestOwned.rewardValue / amount) * 100).toFixed(2)
     : null;
 
-  const allExcluded = allOwned.length > 0 && !bestOwned && unverifiedOwned.length === 0;
+  const allExcluded = allOwned.length > 0 && !bestOwned;
   const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
 
   const [calcOpen, setCalcOpen] = useState(false);
@@ -417,28 +413,6 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         );
       })()}
 
-      {/* Needs verification (e.g. gift cards without verified rule) */}
-      {unverifiedOwned.length > 0 && (
-        <div className="pt-2">
-          <div className="flex items-baseline justify-between mb-3 px-1">
-            <p className="section-label text-reward inline-flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Needs verification
-            </p>
-            <span className="text-[10px] text-muted-foreground/70">
-              {unverifiedOwned.length} card{unverifiedOwned.length === 1 ? '' : 's'}
-            </span>
-          </div>
-          <p className="text-[11px] text-muted-foreground leading-relaxed mb-3 px-1">
-            These cards don't have a verified rule for this category yet, so SpendSmart won't recommend them as the best pick. Confirm with your issuer before purchasing.
-          </p>
-          <div className="space-y-2">
-            {unverifiedOwned.map(r => (
-              <CardBreakdown key={r.card.id} result={r} rank={0} isBest={false} />
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Better Market Card */}
       {bestMarket && (

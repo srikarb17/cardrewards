@@ -44,7 +44,7 @@ export const categories = [
   'online', 'groceries', 'dining', 'travel', 'utilities',
   'insurance', 'rent', 'upi', 'fuel', 'entertainment',
   'fashion', 'electronics', 'pharmacy', 'education', 'government',
-  'telecom', 'departmental_stores', 'international', 'giftCards'
+  'telecom', 'departmental_stores', 'international'
 ] as const;
 
 export type Category = typeof categories[number];
@@ -68,7 +68,6 @@ export const categoryLabels: Record<Category, string> = {
   telecom: 'Telecom',
   departmental_stores: 'Dept. Stores',
   international: 'International',
-  giftCards: 'Gift Cards / Vouchers',
 };
 
 // ============================================================
@@ -253,7 +252,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'giftCards'],
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
     warningNote: 'Wallet loads, gift card / voucher purchases and EMI are excluded from cashback per HDFC Millennia T&C.',
     sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
@@ -273,7 +272,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { dining: 10, online: 5 },
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery', 'giftCards'], // v3 audit + gift cards/vouchers excluded per HDFC Swiggy T&C
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'], // v3 audit + gift cards/vouchers excluded per HDFC Swiggy T&C
     warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C. Wallet loads, gift cards / vouchers, EMI and jewellery do not earn cashback.',
     categoryCaps: [
       { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
@@ -358,7 +357,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 15 }, // 10X partner online
     defaultRate: 150,
     pointConversion: 0.15,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'giftCards', 'emi', 'government'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
     warningNote: '1 CashPoint is generally worth ₹0.15 for Freedom redemption. Accelerated partner earn, wallet/gift/prepaid loads, vouchers, Easy EMI, fuel, rent and government spends should be verified against current HDFC terms.',
     lastVerified: '2026-05-03',
   },
@@ -401,7 +400,7 @@ export const allCards: CreditCard[] = [
     annualFee: 0,
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet', 'giftCards'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
     warningNote: 'Amazon Pay balance loads, gift cards / vouchers, rent, fuel, education and utilities do not earn cashback per ICICI Amazon Pay T&C.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-05-03',
@@ -586,7 +585,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { utilities: 5, telecom: 5, dining: 4 },
     defaultRate: 1.5,
     cashbackCap: 500,
-    excludedCategories: ['rent', 'fuel', 'government', 'insurance', 'wallet', 'giftCards'],
+    excludedCategories: ['rent', 'fuel', 'government', 'insurance', 'wallet'],
     warningNote: 'Wallet loads, gift card / voucher purchases, fuel, rent, insurance and government payments are excluded from cashback per Axis Ace T&C.',
     sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/ace-credit-card',
     lastVerified: '2026-05-03',
@@ -602,7 +601,7 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { online: 5, fashion: 7.5, dining: 4, entertainment: 4, travel: 5 },
     defaultRate: 1,
-    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery', 'giftCards'], // v3 audit: per Axis cashback T&C; gift card / voucher purchases also excluded
+    excludedCategories: ['rent', 'fuel', 'utilities', 'telecom', 'insurance', 'government', 'education', 'wallet', 'financialInstitutions', 'jewellery'], // v3 audit: per Axis cashback T&C; gift card / voucher purchases also excluded
     categoryCaps: [
       { category: 'fashion', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Myntra cap' },
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
@@ -744,7 +743,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway', 'giftCards'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
     warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
     lastVerified: '2026-05-03',
@@ -1785,7 +1784,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 10, // 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
     pointConversion: 0.20,
     travelConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi', 'cash', 'moneyTransfer', 'forex', 'giftCards', 'creditCardRepayment', 'cryptoDigitalAssets'], // v3 audit: full Federal/Scapia exclusion list
+    excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi', 'cash', 'moneyTransfer', 'forex', 'creditCardRepayment', 'cryptoDigitalAssets'], // v3 audit: full Federal/Scapia exclusion list
     lastVerified: '2026-04-30',
   },
 
