@@ -250,10 +250,10 @@ function calculateReward(
 
   // Merchant fallback note (only when user picked a merchant but no rule matched)
   let merchantNote: string | undefined;
-  if (merchantId && merchantResolution.kind !== 'apply' && merchantResolution.kind !== 'exclude') {
+  if (merchantId) {
     if (merchantResolution.kind === 'do_not_apply') {
       merchantNote = `${merchantResolution.reason} Using category/default reward.`;
-    } else {
+    } else if (merchantResolution.kind === 'fallback') {
       merchantNote = 'No verified merchant-specific rule found; using category/default reward.';
     }
   }
