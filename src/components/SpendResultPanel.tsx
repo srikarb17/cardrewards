@@ -24,13 +24,10 @@ interface RowReason {
 }
 
 function getRowReason(result: CardResult, isBest: boolean): RowReason | null {
-  const { card, breakdown, excluded, unverifiedForCategory } = result;
+  const { card, breakdown, excluded } = result;
 
   if (excluded) {
     return { label: 'Category excluded', tone: 'block', Icon: Ban };
-  }
-  if (unverifiedForCategory) {
-    return { label: 'Gift-card eligibility not verified', tone: 'caution', Icon: AlertTriangle };
   }
   if (breakdown.warning) {
     return { label: breakdown.warning, tone: 'caution', Icon: AlertTriangle };
