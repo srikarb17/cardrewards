@@ -413,28 +413,6 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         );
       })()}
 
-      {/* Needs verification (e.g. gift cards without verified rule) */}
-      {unverifiedOwned.length > 0 && (
-        <div className="pt-2">
-          <div className="flex items-baseline justify-between mb-3 px-1">
-            <p className="section-label text-reward inline-flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Needs verification
-            </p>
-            <span className="text-[10px] text-muted-foreground/70">
-              {unverifiedOwned.length} card{unverifiedOwned.length === 1 ? '' : 's'}
-            </span>
-          </div>
-          <p className="text-[11px] text-muted-foreground leading-relaxed mb-3 px-1">
-            These cards don't have a verified rule for this category yet, so SpendSmart won't recommend them as the best pick. Confirm with your issuer before purchasing.
-          </p>
-          <div className="space-y-2">
-            {unverifiedOwned.map(r => (
-              <CardBreakdown key={r.card.id} result={r} rank={0} isBest={false} />
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Better Market Card */}
       {bestMarket && (
