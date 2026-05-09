@@ -57,9 +57,7 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       excluded: true,
       breakdown: {
         baseReward: 0,
-        baseExplanation: category === 'giftCards'
-          ? 'Gift-card/voucher purchases are excluded for this card.'
-          : `This card does not earn rewards on ${catLabel} transactions.`,
+        baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
         totalValue: 0,
       },
     };
@@ -68,26 +66,6 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
   // STEP 2b: Determine reward rate — category-specific > default
   const categoryRate = card.categoryRates[category];
   const hasSpecificRate = categoryRate !== undefined;
-
-  // STRICT CATEGORY: gift cards require an explicit verified rule. Without one,
-  // we do NOT fall back to defaultRate (issuers commonly exclude vouchers/MCCs
-  // even when nothing is in excludedCategories). Surface as "needs verification"
-  // so the UI can keep it out of ranked recommendations.
-  if (category === 'giftCards' && !hasSpecificRate) {
-    return {
-      card,
-      rewardValue: 0,
-      excluded: false,
-      unverifiedForCategory: true,
-      breakdown: {
-        baseReward: 0,
-        baseExplanation:
-          'Gift-card eligibility not verified for this card. Issuers often exclude vouchers, prepaid instruments and wallet loads. Confirm with the issuer before purchasing.',
-        totalValue: 0,
-        warning: 'Gift-card eligibility not verified',
-      },
-    };
-  }
 
   let baseReward = 0;
   let baseExplanation = '';
