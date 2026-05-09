@@ -1,11 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { evaluate, normalizeCategory } from './rewardEngine';
 import type { CreditCard } from '@/data/cards';
-
-vi.mock('@/data/merchants', async () => {
-  const actual = await vi.importActual<typeof import('@/data/merchants')>('@/data/merchants');
-  return actual;
-});
 
 // ─── Fixture builders ────────────────────────────────────
 const baseCard = (overrides: Partial<CreditCard>): CreditCard => ({
