@@ -200,14 +200,14 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   const allOwned = ownedCards.map(c => calculateReward(c, amount, category));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  // Calculate for market cards — exclude discontinued / unverified cards from recommendations.
+  // Calculate for market cards — exclude discontinued cards from recommendations.
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
     .map(c => calculateReward(c, amount, category))
-    .filter(r => !r.excluded && !r.unverifiedForCategory);
+    .filter(r => !r.excluded);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  const bestOwned = allOwned.find(r => !r.excluded && !r.unverifiedForCategory) ?? null;
+  const bestOwned = allOwned.find(r => !r.excluded) ?? null;
   let bestMarket: CardResult | null = null;
 
   // STEP 6: Only show market card if ≥1.5x better
@@ -233,12 +233,7 @@ export function evaluate(amount: number, category: Category, ownedIds: Set<strin
   } else if (bestOwned) {
     insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {
-    const anyUnverified = allOwned.some(r => r.unverifiedForCategory);
-    if (category === 'giftCards' && anyUnverified) {
-      insight = `None of your selected cards have verified gift-card rules. SpendSmart won't recommend a winner here until issuer terms are confirmed.`;
-    } else {
-      insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
-    }
+    insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
   }
 
   return { allOwned, bestMarket, insight };
