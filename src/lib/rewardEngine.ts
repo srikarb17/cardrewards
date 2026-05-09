@@ -19,7 +19,6 @@ export interface CardResult {
   rewardValue: number;
   breakdown: RewardBreakdown;
   excluded: boolean;
-  unverifiedForCategory?: boolean;  // true when the card has no verified rule for this category (e.g. giftCards)
 }
 
 export interface EngineOutput {
