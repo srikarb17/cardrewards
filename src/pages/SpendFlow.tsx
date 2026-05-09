@@ -63,7 +63,7 @@ const SpendFlow = () => {
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds, cards));
+    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined));
   };
 
   const isValid = parseFloat(amount) > 0 && category !== '';
