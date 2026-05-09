@@ -248,6 +248,16 @@ function calculateReward(
   if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
   else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
 
+  // Merchant fallback note (only when user picked a merchant but no rule matched)
+  let merchantNote: string | undefined;
+  if (merchantId && merchantResolution.kind !== 'apply' && merchantResolution.kind !== 'exclude') {
+    if (merchantResolution.kind === 'do_not_apply') {
+      merchantNote = `${merchantResolution.reason} Using category/default reward.`;
+    } else {
+      merchantNote = 'No verified merchant-specific rule found; using category/default reward.';
+    }
+  }
+
   return {
     card,
     rewardValue: totalValue,
@@ -263,23 +273,31 @@ function calculateReward(
       redeemViaTravelBetter,
       warning,
       capApplied,
+      merchantApplied: merchantId ? merchantDisplay : undefined,
+      merchantNote,
     },
   };
 }
 
 // ─── STEP 5–7: EVALUATE & RANK ──────────────────────────
-export function evaluate(amount: number, category: Category, ownedIds: Set<string>, cards: CreditCard[]): EngineOutput {
+export function evaluate(
+  amount: number,
+  category: Category,
+  ownedIds: Set<string>,
+  cards: CreditCard[],
+  merchantId?: string,
+): EngineOutput {
   const ownedCards = cards.filter(c => ownedIds.has(c.id));
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
-  const allOwned = ownedCards.map(c => calculateReward(c, amount, category));
+  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
   // Calculate for market cards — exclude discontinued cards from recommendations.
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
-    .map(c => calculateReward(c, amount, category))
+    .map(c => calculateReward(c, amount, category, merchantId))
     .filter(r => !r.excluded);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 
