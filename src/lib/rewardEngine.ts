@@ -1,4 +1,6 @@
 import { CreditCard, Category, categoryLabels } from '@/data/cards';
+import { resolveMerchantRule } from './merchantRuleResolver';
+import { getMerchant } from '@/data/merchants';
 
 // ─── TYPES ───────────────────────────────────────────────
 export interface RewardBreakdown {
@@ -12,6 +14,8 @@ export interface RewardBreakdown {
   redeemViaTravelBetter?: boolean;
   warning?: string;             // surfaced in UI as amber chip (discontinued / pending T&C)
   capApplied?: string;          // human-readable note when a per-category cap clipped the reward
+  merchantApplied?: string;     // display name when a verified merchant-specific rule was used
+  merchantNote?: string;        // explanation for merchant rule status (applied / fallback / warning)
 }
 
 export interface CardResult {
