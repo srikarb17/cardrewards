@@ -238,7 +238,7 @@ const SpendFlow = () => {
                         {categories.map((cat) => (
                           <button
                             key={cat}
-                            onClick={() => { setCategory(cat); setResult(null); }}
+                            onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); }}
                             role="radio"
                             aria-checked={category === cat}
                             className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
@@ -252,6 +252,32 @@ const SpendFlow = () => {
                         ))}
                       </div>
                     </fieldset>
+
+                    {/* Merchant / App (optional) */}
+                    {category && (
+                      <div className="mb-6">
+                        <label htmlFor="spend-merchant" className="section-label mb-3 block">
+                          Merchant / App <span className="text-muted-foreground font-normal normal-case tracking-normal">— optional</span>
+                        </label>
+                        <select
+                          id="spend-merchant"
+                          value={merchantId}
+                          onChange={(e) => { setMerchantId(e.target.value); setResult(null); }}
+                          className="w-full bg-secondary/40 border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
+                        >
+                          <option value="">No specific merchant</option>
+                          {eligibleMerchants.map((m) => (
+                            <option key={m.merchantId} value={m.merchantId}>
+                              {m.displayName}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed flex items-start gap-1.5">
+                          <Info aria-hidden className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                          <span>Merchant rewards can vary by MCC, payment path, wallet/voucher use, issuer exclusions, and caps. SpendSmart applies merchant-specific rules only when verified.</span>
+                        </p>
+                      </div>
+                    )}
 
 
                     <button
