@@ -245,11 +245,6 @@ const SpendFlow = () => {
                       </div>
                     </fieldset>
 
-                    {category === 'giftCards' && (
-                      <div className="mb-6 -mt-2 rounded-lg border border-reward/30 bg-reward/5 p-3 text-xs text-foreground/80 leading-relaxed" role="note">
-                        Gift-card rewards can vary by source, merchant category code, voucher type, and issuer exclusions. Cards without verified gift-card rules are not recommended until verified.
-                      </div>
-                    )}
 
                     <button
                       onClick={handleEvaluate}
