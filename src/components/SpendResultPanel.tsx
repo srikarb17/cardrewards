@@ -198,8 +198,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
-  const rankableOwned = allOwned.filter(r => !r.excluded && !r.unverifiedForCategory);
-  const unverifiedOwned = allOwned.filter(r => r.unverifiedForCategory);
+  const rankableOwned = allOwned.filter(r => !r.excluded);
   const bestOwned = rankableOwned[0] ?? null;
   const runnerUp = rankableOwned[1] ?? null;
 
@@ -210,7 +209,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
     ? ((bestOwned.rewardValue / amount) * 100).toFixed(2)
     : null;
 
-  const allExcluded = allOwned.length > 0 && !bestOwned && unverifiedOwned.length === 0;
+  const allExcluded = allOwned.length > 0 && !bestOwned;
   const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
 
   const [calcOpen, setCalcOpen] = useState(false);
