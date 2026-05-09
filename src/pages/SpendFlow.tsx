@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
+import { merchants, merchantsForCategory } from '@/data/merchants';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2 } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
@@ -18,10 +19,17 @@ const SpendFlow = () => {
   const [searchParams] = useSearchParams();
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category | ''>('');
+  const [merchantId, setMerchantId] = useState<string>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
+
+  const eligibleMerchants = useMemo(() => {
+    if (!category) return [] as typeof merchants;
+    const filtered = merchantsForCategory(category);
+    return filtered.length > 0 ? filtered : merchants.filter((m) => m.active);
+  }, [category]);
 
   useSeo({
     title: 'Spend Optimizer — Best card for this purchase | SpendSmart',
