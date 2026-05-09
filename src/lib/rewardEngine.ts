@@ -1,4 +1,6 @@
 import { CreditCard, Category, categoryLabels } from '@/data/cards';
+import { resolveMerchantRule } from './merchantRuleResolver';
+import { getMerchant } from '@/data/merchants';
 
 // ─── TYPES ───────────────────────────────────────────────
 export interface RewardBreakdown {
@@ -12,6 +14,8 @@ export interface RewardBreakdown {
   redeemViaTravelBetter?: boolean;
   warning?: string;             // surfaced in UI as amber chip (discontinued / pending T&C)
   capApplied?: string;          // human-readable note when a per-category cap clipped the reward
+  merchantApplied?: string;     // display name when a verified merchant-specific rule was used
+  merchantNote?: string;        // explanation for merchant rule status (applied / fallback / warning)
 }
 
 export interface CardResult {
@@ -46,10 +50,23 @@ export function normalizeCategory(input: string): Category {
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
-function calculateReward(card: CreditCard, amount: number, category: Category): CardResult {
+function calculateReward(
+  card: CreditCard,
+  amount: number,
+  category: Category,
+  merchantId?: string,
+): CardResult {
   const catLabel = categoryLabels[category];
 
-  // STEP 2a: Check exclusions
+  // ── Merchant-specific rule resolution (optional, conservative) ──
+  // If merchantId is not provided, this returns { kind: 'fallback' } and the
+  // existing category/default logic runs unchanged.
+  const merchantResolution = merchantId
+    ? resolveMerchantRule({ cardId: card.id, category, merchantId })
+    : { kind: 'fallback' as const };
+  const merchantDisplay = merchantId ? getMerchant(merchantId)?.displayName : undefined;
+
+  // STEP 2a: Check exclusions (card-level OR merchant-level)
   if (card.excludedCategories?.includes(category)) {
     return {
       card,
@@ -59,6 +76,65 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
         baseReward: 0,
         baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
         totalValue: 0,
+      },
+    };
+  }
+  if (merchantResolution.kind === 'exclude') {
+    return {
+      card,
+      rewardValue: 0,
+      excluded: true,
+      breakdown: {
+        baseReward: 0,
+        baseExplanation: merchantResolution.reason,
+        totalValue: 0,
+        merchantApplied: merchantDisplay,
+        merchantNote: 'Excluded for this merchant/source.',
+      },
+    };
+  }
+
+  // ── Apply merchant rule directly when verified ──
+  if (merchantResolution.kind === 'apply') {
+    const rule = merchantResolution.rule;
+    let baseReward = 0;
+    let baseExplanation = '';
+    if (rule.rewardType === 'cashback' && rule.cashbackPercent !== undefined) {
+      baseReward = amount * (rule.cashbackPercent / 100);
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rule.cashbackPercent}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback at ${merchantDisplay ?? 'this merchant'}`;
+    } else if (rule.rewardType === 'reward_points' && rule.pointsPerSpend && rule.pointValue) {
+      const pts = (amount / rule.pointsPerSpend.spendAmount) * rule.pointsPerSpend.points;
+      baseReward = pts * rule.pointValue;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} → ${Math.round(pts).toLocaleString('en-IN')} pts × ₹${rule.pointValue}/pt = ₹${Math.round(baseReward).toLocaleString('en-IN')} at ${merchantDisplay ?? 'this merchant'}`;
+    }
+
+    let capApplied: string | undefined;
+    if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
+      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${rule.cap.period.replace('_', ' ')} for this merchant`;
+      baseReward = rule.cap.amount;
+      baseExplanation += ` · ${capApplied}`;
+    }
+
+    let warning: string | undefined;
+    if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
+    else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
+
+    const merchantNote = merchantResolution.warning
+      ? `Merchant-specific reward applied for ${merchantDisplay ?? 'merchant'}. ${merchantResolution.warning}`
+      : `Merchant-specific reward applied for ${merchantDisplay ?? 'merchant'}.`;
+
+    return {
+      card,
+      rewardValue: Math.round(baseReward),
+      excluded: false,
+      breakdown: {
+        baseReward: Math.round(baseReward),
+        baseExplanation,
+        totalValue: Math.round(baseReward),
+        warning,
+        capApplied,
+        merchantApplied: merchantDisplay,
+        merchantNote,
       },
     };
   }
@@ -172,6 +248,16 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
   if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
   else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
 
+  // Merchant fallback note (only when user picked a merchant but no rule matched)
+  let merchantNote: string | undefined;
+  if (merchantId) {
+    if (merchantResolution.kind === 'do_not_apply') {
+      merchantNote = `${merchantResolution.reason} Using category/default reward.`;
+    } else if (merchantResolution.kind === 'fallback') {
+      merchantNote = 'No verified merchant-specific rule found; using category/default reward.';
+    }
+  }
+
   return {
     card,
     rewardValue: totalValue,
@@ -187,23 +273,31 @@ function calculateReward(card: CreditCard, amount: number, category: Category): 
       redeemViaTravelBetter,
       warning,
       capApplied,
+      merchantApplied: merchantId ? merchantDisplay : undefined,
+      merchantNote,
     },
   };
 }
 
 // ─── STEP 5–7: EVALUATE & RANK ──────────────────────────
-export function evaluate(amount: number, category: Category, ownedIds: Set<string>, cards: CreditCard[]): EngineOutput {
+export function evaluate(
+  amount: number,
+  category: Category,
+  ownedIds: Set<string>,
+  cards: CreditCard[],
+  merchantId?: string,
+): EngineOutput {
   const ownedCards = cards.filter(c => ownedIds.has(c.id));
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
-  const allOwned = ownedCards.map(c => calculateReward(c, amount, category));
+  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
   // Calculate for market cards — exclude discontinued cards from recommendations.
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
-    .map(c => calculateReward(c, amount, category))
+    .map(c => calculateReward(c, amount, category, merchantId))
     .filter(r => !r.excluded);
   marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
 

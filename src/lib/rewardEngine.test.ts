@@ -207,3 +207,79 @@ describe('rewardEngine — best market suggestion', () => {
     expect(r.bestMarket).toBeNull();
   });
 });
+
+describe('rewardEngine — merchant-based rewards', () => {
+  it('leaves category-only behavior unchanged when no merchantId is passed', () => {
+    const card = baseCard({ id: 'cat-only', type: 'cashback', defaultRate: 2 });
+    const r = evaluate(1000, 'online', new Set(['cat-only']), [card]);
+    expect(r.allOwned[0].rewardValue).toBe(20);
+    expect(r.allOwned[0].breakdown.merchantApplied).toBeUndefined();
+    expect(r.allOwned[0].breakdown.merchantNote).toBeUndefined();
+  });
+
+  it('applies a verified merchant rule overriding categoryRates', () => {
+    // ICICI Amazon Pay → Amazon: 3% cashback (verified rule)
+    const card = baseCard({
+      id: 'icici-amazon-pay',
+      name: 'Amazon Pay ICICI',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 1 }, // would be 1% category, rule should give 3%
+    });
+    const r = evaluate(1000, 'online', new Set(['icici-amazon-pay']), [card], 'amazon');
+    expect(r.allOwned[0].rewardValue).toBe(30);
+    expect(r.allOwned[0].breakdown.merchantApplied).toBe('Amazon');
+    expect(r.allOwned[0].breakdown.merchantNote).toMatch(/Merchant-specific reward applied/);
+  });
+
+  it('falls back to existing category/default reward when no merchant rule exists', () => {
+    const card = baseCard({
+      id: 'icici-amazon-pay',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 3 },
+    });
+    // No rule for icici-amazon-pay + flipkart → fallback to category 3%
+    const r = evaluate(1000, 'online', new Set(['icici-amazon-pay']), [card], 'flipkart');
+    expect(r.allOwned[0].rewardValue).toBe(30);
+    expect(r.allOwned[0].breakdown.merchantNote).toMatch(/No verified merchant-specific rule/);
+  });
+
+  it('applies merchant cap when present', () => {
+    // HDFC Swiggy → Swiggy: 10% capped ₹1,500/month
+    const card = baseCard({
+      id: 'hdfc-swiggy',
+      name: 'HDFC Swiggy',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { dining: 10 },
+    });
+    // ₹50,000 × 10% = ₹5,000 → capped at ₹1,500
+    const r = evaluate(50000, 'dining', new Set(['hdfc-swiggy']), [card], 'swiggy');
+    expect(r.allOwned[0].rewardValue).toBe(1500);
+    expect(r.allOwned[0].breakdown.capApplied).toMatch(/Capped at ₹1,500/);
+  });
+
+  it('best card uses merchant rule when available', () => {
+    const winner = baseCard({
+      id: 'hdfc-swiggy',
+      name: 'HDFC Swiggy',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { dining: 1 }, // category-only would only earn 1%
+    });
+    const other = baseCard({ id: 'other', type: 'cashback', defaultRate: 5 });
+    // Without merchant: other (5%) wins; with Swiggy: hdfc-swiggy (10%) wins
+    const r = evaluate(1000, 'dining', new Set(['hdfc-swiggy', 'other']), [winner, other], 'swiggy');
+    expect(r.allOwned[0].card.id).toBe('hdfc-swiggy');
+    expect(r.allOwned[0].rewardValue).toBe(100);
+  });
+
+  it('does not affect normal categories for cards without merchant rules', () => {
+    const card = baseCard({ id: 'unrelated', type: 'cashback', defaultRate: 2 });
+    // No rule exists for this cardId at all → fallback path
+    const r = evaluate(1000, 'online', new Set(['unrelated']), [card], 'amazon');
+    expect(r.allOwned[0].rewardValue).toBe(20);
+    expect(r.allOwned[0].breakdown.merchantNote).toMatch(/No verified merchant-specific rule/);
+  });
+});
