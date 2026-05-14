@@ -5,6 +5,7 @@ interface SeoOptions {
   description: string;
   canonicalPath?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const SITE_ORIGIN = "https://www.bsrikar.com";
@@ -20,10 +21,11 @@ function setMeta(name: string, content: string, attr: "name" | "property" = "nam
   el.setAttribute("content", content);
 }
 
-export function useSeo({ title, description, canonicalPath, jsonLd }: SeoOptions) {
+export function useSeo({ title, description, canonicalPath, jsonLd, noindex }: SeoOptions) {
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
+    setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
     setMeta("twitter:title", title);
@@ -52,5 +54,5 @@ export function useSeo({ title, description, canonicalPath, jsonLd }: SeoOptions
     return () => {
       document.getElementById(JSON_LD_ID)?.remove();
     };
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, jsonLd, noindex]);
 }

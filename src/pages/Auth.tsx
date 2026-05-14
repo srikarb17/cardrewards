@@ -4,8 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
+import { useSeo } from "@/hooks/useSeo";
 
 export default function Auth() {
   const navigate = useNavigate();
@@ -13,6 +14,13 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useSeo({
+    title: mode === "signin" ? "Sign In | SpendSmart" : "Create Account | SpendSmart",
+    description: "Sign in to SpendSmart to manage your saved cards and admin tools for the Indian credit card rewards calculator.",
+    canonicalPath: "/auth",
+    noindex: true,
+  });
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -48,10 +56,10 @@ export default function Auth() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-background">
+    <main className="min-h-screen flex items-center justify-center px-4 bg-background">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="font-display text-2xl">{mode === "signin" ? "Sign in" : "Create account"}</CardTitle>
+          <h1 className="font-display text-2xl text-foreground tracking-tight">{mode === "signin" ? "Sign in" : "Create account"}</h1>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -72,6 +80,6 @@ export default function Auth() {
           </form>
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

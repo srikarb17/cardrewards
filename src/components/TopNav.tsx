@@ -14,7 +14,7 @@ const TopNav = () => {
         <Link to="/" className="flex items-center gap-2 sm:gap-2.5 font-display text-base sm:text-lg text-foreground tracking-tight shrink-0">
           <img
             src={logo}
-            alt="SpendSmart logo"
+            alt="SpendSmart credit card rewards calculator logo"
             width={32}
             height={32}
             loading="lazy"

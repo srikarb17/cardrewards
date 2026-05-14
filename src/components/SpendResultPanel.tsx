@@ -273,9 +273,9 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
             <p className="section-label mb-3">Best card for this spend</p>
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
+                <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
                   {bestOwned.card.name}
-                </h3>
+                </h2>
                 <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
               </div>
               <div className="text-right flex-shrink-0">
