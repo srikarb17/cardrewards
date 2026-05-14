@@ -23,22 +23,24 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <TopNav />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/spend" element={<SpendFlow />} />
-          <Route path="/redeem" element={<RedeemFlow />} />
-          <Route path="/cards" element={<Cards />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/admin" element={<Admin />} />
-          {landingPages.map((cfg) => (
-            <Route
-              key={cfg.slug}
-              path={`/best-credit-card-for-${cfg.slug}`}
-              element={<CategoryLanding config={cfg} />}
-            />
-          ))}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/spend" element={<SpendFlow />} />
+            <Route path="/redeem" element={<RedeemFlow />} />
+            <Route path="/cards" element={<Cards />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/admin" element={<Admin />} />
+            {landingPages.map((cfg) => (
+              <Route
+                key={cfg.slug}
+                path={`/best-credit-card-for-${cfg.slug}`}
+                element={<CategoryLanding config={cfg} />}
+              />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

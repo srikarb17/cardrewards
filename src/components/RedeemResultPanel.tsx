@@ -72,9 +72,9 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
         <p className="section-label mb-4">Best redemption path</p>
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h3 className="font-display text-xl sm:text-2xl text-foreground tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight">
               {bestOption.method}
-            </h3>
+            </h2>
             <div className="flex items-center gap-2 mt-1.5 flex-wrap">
               <p className="text-sm text-muted-foreground">₹{bestValuePerPoint}/point</p>
               <ValueTypeBadge type={bestOption.valueType} />

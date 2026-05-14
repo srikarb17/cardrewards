@@ -1,0 +1,20 @@
+# SpendSmart
+
+> Indian credit card rewards calculator. Pick the cards you own and instantly see which one gives the best return for any spend or redemption.
+
+SpendSmart compares 80+ Indian credit cards from HDFC, ICICI, Axis, SBI, Amex, IDFC and more. It applies real category rates, monthly caps, exclusions, milestone bonuses and point conversion to rank the cards a user actually holds — for both spend optimisation and reward redemption.
+
+## Pages
+
+- [Home](/): Overview of SpendSmart and entry into the Spend and Redeem optimisers.
+- [Spend Optimizer](/spend): Enter a spend amount, category and optional merchant; see your best card ranked against your full wallet.
+- [Redeem Optimizer](/redeem): Pick a rewards card and points balance; see redemption paths ranked by real rupee value per point.
+- [Browse Cards](/cards): Searchable directory of supported Indian credit cards with fees, reward styles and verification status.
+
+## Guides
+
+- [Best credit card for online shopping](/best-credit-card-for-online-shopping): Online spends, wallet-load exclusions, co-brand vs flat-rate cards.
+- [Best credit card for groceries](/best-credit-card-for-groceries): Supermarkets, BigBasket, Blinkit, Zepto and grocery accelerators.
+- [Best credit card for fuel](/best-credit-card-for-fuel): Surcharge waivers and accelerated fuel reward co-brands (BPCL, IOCL).
+- [Best credit card for travel](/best-credit-card-for-travel): Travel portals, transfer partners, FX markup and value-per-point.
+- [Best credit card for dining](/best-credit-card-for-dining): Restaurants, Swiggy, Zomato and dining-portal stacks.

@@ -13,6 +13,7 @@ import { getVerificationQueue, ADMIN_INGESTION_NOTE } from "@/data/ingestionWork
 import { invalidateCardCache } from "@/hooks/useCardOverrides";
 import { auditCardData, summariseReport, STALE_DAYS } from "@/lib/dataAudit";
 import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2, ShieldAlert, AlertTriangle, Info } from "lucide-react";
+import { useSeo } from "@/hooks/useSeo";
 
 interface Report {
   id: string;
@@ -150,6 +151,12 @@ function buildDiff(rep: Report): DiffRow[] {
 }
 
 export default function Admin() {
+  useSeo({
+    title: "Admin Console | SpendSmart",
+    description: "Internal admin dashboard for SpendSmart card data ingestion, verification queue, and reward feedback review.",
+    canonicalPath: "/admin",
+    noindex: true,
+  });
   const navigate = useNavigate();
   const [authChecked, setAuthChecked] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
