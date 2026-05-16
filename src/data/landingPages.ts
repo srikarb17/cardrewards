@@ -6,7 +6,7 @@ export const landingPages: LandingConfig[] = [
     category: "online",
     title: "Best credit card for online shopping in India",
     metaTitle: "Best Credit Card for Online Shopping in India (2026)",
-    metaDescription: "Compare the top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which card you already own gives the best return.",
+    metaDescription: "Compare top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which of your cards wins.",
     intro: "Online spends are the easiest place to leak rewards — most cards quietly cap or exclude wallet-loads, gift cards and certain merchants. SpendSmart compares the cards you already own against your actual spend to show which one wins this transaction.",
     bullets: [
       "Look for cards with a true online accelerator (5%+ on most e-commerce MCCs), not just a Amazon/Flipkart co-brand.",
