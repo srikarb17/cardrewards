@@ -6,7 +6,7 @@ export const landingPages: LandingConfig[] = [
     category: "online",
     title: "Best credit card for online shopping in India",
     metaTitle: "Best Credit Card for Online Shopping in India (2026)",
-    metaDescription: "Compare the top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which card you already own gives the best return.",
+    metaDescription: "Compare top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which of your cards wins.",
     intro: "Online spends are the easiest place to leak rewards — most cards quietly cap or exclude wallet-loads, gift cards and certain merchants. SpendSmart compares the cards you already own against your actual spend to show which one wins this transaction.",
     bullets: [
       "Look for cards with a true online accelerator (5%+ on most e-commerce MCCs), not just a Amazon/Flipkart co-brand.",
@@ -63,7 +63,7 @@ export const landingPages: LandingConfig[] = [
     category: "travel",
     title: "Best credit card for travel in India",
     metaTitle: "Best Credit Card for Travel & Flights in India (2026)",
-    metaDescription: "Compare the best Indian travel credit cards for flights, hotels and transfer partners. See real value-per-point, transfer ratios and which of your cards wins.",
+    metaDescription: "Compare the best Indian travel credit cards for flights, hotels and transfer partners. See value-per-point and which of your cards wins.",
     intro: "Travel is where reward currencies matter most. A 1 RP card might be worth ₹0.25 on cashback but ₹0.50+ when transferred to a partner like Marriott or Singapore KrisFlyer. SpendSmart calculates the real per-rupee value across both spend and redemption.",
     bullets: [
       "Travel portals (Smartbuy, Axis Travel Edge, ixigo) often add a 5–10x multiplier on the base rate.",
