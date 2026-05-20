@@ -233,7 +233,10 @@ export default function Admin() {
         headers: { Authorization: `Bearer ${accessToken}` },
         body: { knownCards: allCards.map((c) => ({ id: c.id, name: c.name })) },
       });
-      if (error) throw error;
+      if (error) {
+        const body = await (error as { context?: Response }).context?.clone().text().catch(() => "");
+        throw new Error(body || error.message);
+      }
       if (data?.error) throw new Error(data.error);
       toast("Scan complete", { description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
       await loadAll();

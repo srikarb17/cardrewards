@@ -59,7 +59,10 @@ export default function SeoStats() {
       const { data: res, error: err } = await supabase.functions.invoke("gsc-stats", {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
-      if (err) throw err;
+      if (err) {
+        const body = await (err as { context?: Response }).context?.clone().text().catch(() => "");
+        throw new Error(body || err.message);
+      }
       if (res?.error) throw new Error(res.error);
       setData(res as GscData);
     } catch (e) {
