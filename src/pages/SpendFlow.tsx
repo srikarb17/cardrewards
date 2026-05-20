@@ -8,6 +8,7 @@ import SpendCardSelector from '@/components/SpendCardSelector';
 import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import CardDataBanner from '@/components/CardDataBanner';
 import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
@@ -72,6 +73,7 @@ const SpendFlow = () => {
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-12">
+        <CardDataBanner />
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -8 }}
