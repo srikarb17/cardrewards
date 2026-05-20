@@ -8,6 +8,9 @@ import TopNav from "@/components/TopNav";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import SiteFooter from "@/components/SiteFooter";
 import { landingPages } from "./data/landingPages";
 
 const SpendFlow = lazy(() => import("./pages/SpendFlow"));
@@ -41,6 +44,8 @@ const App = () => (
                 <Route path="/cards" element={<Cards />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/admin" element={<Admin />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
                 {landingPages.map((cfg) => (
                   <Route
                     key={cfg.slug}
@@ -53,6 +58,7 @@ const App = () => (
             </Suspense>
           </ErrorBoundary>
         </main>
+        <SiteFooter />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
