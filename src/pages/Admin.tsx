@@ -614,6 +614,10 @@ export default function Admin() {
             </Card>
           ))}
         </TabsContent>
+
+        <TabsContent value="seo" className="mt-4">
+          <SeoStats />
+        </TabsContent>
       </Tabs>
     </div>
   );
