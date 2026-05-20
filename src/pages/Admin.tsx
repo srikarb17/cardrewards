@@ -373,7 +373,7 @@ export default function Admin() {
                         <Badge variant="outline">{formatRelative(rep.created_at)}</Badge>
                       </div>
                     </div>
-                    <a href={rep.source_url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">
+                    <a href={rep.source_url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   </div>
@@ -495,7 +495,7 @@ export default function Admin() {
                           key={url}
                           href={url}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
                         >
                           <ExternalLink className="h-3 w-3" /> source
@@ -589,7 +589,7 @@ export default function Admin() {
                     </div>
                   </div>
                   {f.source_url && (
-                    <a href={f.source_url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground" aria-label="Open source link">
+                    <a href={f.source_url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground" aria-label="Open source link">
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   )}

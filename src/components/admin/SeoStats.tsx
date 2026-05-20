@@ -188,7 +188,7 @@ export default function SeoStats() {
                     return (
                       <div key={s.path} className="flex items-center justify-between gap-3 text-xs border border-border rounded p-3">
                         <div className="min-w-0">
-                          <a href={s.path} target="_blank" rel="noreferrer" className="font-mono truncate block hover:underline">
+                          <a href={s.path} target="_blank" rel="noopener noreferrer" className="font-mono truncate block hover:underline">
                             {s.path.replace(/^https?:\/\//, "")}
                           </a>
                           <div className="text-muted-foreground mt-1">
@@ -243,7 +243,7 @@ function TopList({ title, rows, keyLabel, isUrl }: { title: string; rows?: SaRow
               return (
                 <div key={k} className="grid grid-cols-[1fr_auto_auto_auto] gap-3 text-xs items-center py-1">
                   {isUrl ? (
-                    <a href={k} target="_blank" rel="noreferrer" className="truncate hover:underline flex items-center gap-1">
+                    <a href={k} target="_blank" rel="noopener noreferrer" className="truncate hover:underline flex items-center gap-1">
                       {k.replace(/^https?:\/\/(www\.)?/, "")}
                       <ExternalLink className="w-3 h-3 shrink-0 opacity-60" />
                     </a>

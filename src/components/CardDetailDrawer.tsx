@@ -130,7 +130,7 @@ export default function CardDetailDrawer({ card, open, onOpenChange, onSelectFor
                 </div>
                 <p className="text-xs text-muted-foreground">{bestRedemption.description}</p>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  Source: <a href={bestRedemption.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-foreground inline-flex items-center gap-0.5">
+                  Source: <a href={bestRedemption.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground inline-flex items-center gap-0.5">
                     {bestRedemption.sourceLabel}<ExternalLink aria-hidden className="h-3 w-3" />
                   </a>
                 </p>
