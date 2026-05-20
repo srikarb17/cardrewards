@@ -113,22 +113,21 @@ Deno.serve(async (req) => {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Unauthorized: missing auth header" }), {
-        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const ANON_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-    const userClient = createClient(SUPABASE_URL, ANON_KEY, {
-      global: { headers: { Authorization: authHeader } },
-    });
     const token = authHeader.replace(/^Bearer\s+/i, "");
-    const { data: claimsData, error: claimsErr } = await userClient.auth.getClaims(token);
-    if (claimsErr || !claimsData?.claims?.sub) {
-      console.error("auth.getClaims failed", claimsErr);
-      return new Response(JSON.stringify({ error: `Unauthorized: ${claimsErr?.message ?? "invalid token"}` }), {
-        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    const serviceClient = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
+      auth: { persistSession: false },
+    });
+    const { data: userData, error: userErr } = await serviceClient.auth.getUser(token);
+    if (userErr || !userData.user) {
+      console.error("auth.getUser failed", userErr);
+      return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "invalid token"}` }), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const user = { id: claimsData.claims.sub as string, email: claimsData.claims.email as string | undefined };
+    const user = { id: userData.user.id, email: userData.user.email };
     const sql = postgres(DATABASE_URL, { prepare: false, max: 1 });
     const roleRows = await sql<{ role: string }[]>`
       select role::text as role
@@ -141,7 +140,7 @@ Deno.serve(async (req) => {
     if (!roleRows || roleRows.length === 0) {
       await sql.end({ timeout: 1 });
       return new Response(JSON.stringify({ error: `Forbidden: admin only (user ${user.email})` }), {
-        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
@@ -211,7 +210,7 @@ Deno.serve(async (req) => {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("scan-devaluations error:", msg);
     return new Response(JSON.stringify({ error: msg }), {
-      status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
 });

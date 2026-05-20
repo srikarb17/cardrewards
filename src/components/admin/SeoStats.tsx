@@ -52,8 +52,17 @@ export default function SeoStats() {
     setLoading(true);
     setError(null);
     try {
-      const { data: res, error: err } = await supabase.functions.invoke("gsc-stats");
-      if (err) throw err;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) throw new Error("Please sign in again to load Search Console data.");
+
+      const { data: res, error: err } = await supabase.functions.invoke("gsc-stats", {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (err) {
+        const body = await (err as { context?: Response }).context?.clone().text().catch(() => "");
+        throw new Error(body || err.message);
+      }
       if (res?.error) throw new Error(res.error);
       setData(res as GscData);
     } catch (e) {
