@@ -14,6 +14,7 @@ import { invalidateCardCache } from "@/hooks/useCardOverrides";
 import { auditCardData, summariseReport, STALE_DAYS } from "@/lib/dataAudit";
 import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2, ShieldAlert, AlertTriangle, Info } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
+import SeoStats from "@/components/admin/SeoStats";
 
 interface Report {
   id: string;
@@ -339,6 +340,7 @@ export default function Admin() {
           <TabsTrigger value="audit">Audit log ({audit.length})</TabsTrigger>
           <TabsTrigger value="health">Data health ({healthSummary.warnings + healthSummary.errors})</TabsTrigger>
           <TabsTrigger value="feedback">Feedback ({feedback.filter((f) => f.status === 'new').length})</TabsTrigger>
+          <TabsTrigger value="seo">SEO</TabsTrigger>
         </TabsList>
 
         <TabsContent value="pending" className="space-y-4 mt-4">
@@ -611,6 +613,10 @@ export default function Admin() {
               </CardContent>
             </Card>
           ))}
+        </TabsContent>
+
+        <TabsContent value="seo" className="mt-4">
+          <SeoStats />
         </TabsContent>
       </Tabs>
     </div>
