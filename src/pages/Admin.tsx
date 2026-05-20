@@ -14,6 +14,7 @@ import { invalidateCardCache } from "@/hooks/useCardOverrides";
 import { auditCardData, summariseReport, STALE_DAYS } from "@/lib/dataAudit";
 import { Loader2, ExternalLink, Check, X, RefreshCw, Inbox, Clock, FileCheck2, ShieldAlert, AlertTriangle, Info } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
+import SeoStats from "@/components/admin/SeoStats";
 
 interface Report {
   id: string;
