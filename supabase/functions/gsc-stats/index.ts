@@ -56,8 +56,8 @@ Deno.serve(async (req) => {
 
     const { data: userData, error: userErr } = await supabase.auth.getUser();
     if (userErr || !userData.user) {
-      return new Response(JSON.stringify({ error: "Unauthorized", detail: userErr?.message ?? "no user" }), {
-        status: 401,
+      return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "no user"}` }), {
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -68,8 +68,8 @@ Deno.serve(async (req) => {
       .eq("role", "admin")
       .maybeSingle();
     if (roleErr || !role) {
-      return new Response(JSON.stringify({ error: "Forbidden", detail: roleErr?.message ?? `no admin role for ${userData.user.email}` }), {
-        status: 403,
+      return new Response(JSON.stringify({ error: `Forbidden: ${roleErr?.message ?? `no admin role for ${userData.user.email} (id ${userData.user.id})`}` }), {
+        status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
