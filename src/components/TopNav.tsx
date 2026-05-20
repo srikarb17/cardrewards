@@ -17,7 +17,10 @@ const TopNav = () => {
             alt="SpendSmart credit card rewards calculator logo"
             width={32}
             height={32}
-            loading="lazy"
+            loading="eager"
+            decoding="async"
+            // @ts-expect-error fetchpriority is a valid HTML attribute
+            fetchpriority="high"
             className="w-6 h-6 sm:w-7 sm:h-7 dark:invert"
           />
           SpendSmart

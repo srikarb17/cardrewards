@@ -60,3 +60,16 @@ Deleted:
 - Round 3: Network-resilience banner, sitemap `<lastmod>` + generator, NotFound refresh, skip-to-main, README
 
 Approve to implement Round 1.
+
+---
+
+# Round 4 — Performance & a11y polish
+
+- TopNav logo: `loading="eager"` + `fetchpriority="high"` + `decoding="async"` (above-fold LCP candidate).
+- Moved Google Fonts out of CSS `@import` (render-blocking) into `<head>`:
+  - `preconnect` to `fonts.googleapis.com` and `fonts.gstatic.com`
+  - `preload as=style` + `onload` swap to stylesheet (non-blocking)
+  - `<noscript>` fallback for users without JS
+- All external links now use `rel="noopener noreferrer"` (security + perf).
+
+Out of scope: PWA/service-worker, analytics, web-vitals reporting.
