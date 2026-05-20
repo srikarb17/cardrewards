@@ -340,6 +340,7 @@ export default function Admin() {
           <TabsTrigger value="audit">Audit log ({audit.length})</TabsTrigger>
           <TabsTrigger value="health">Data health ({healthSummary.warnings + healthSummary.errors})</TabsTrigger>
           <TabsTrigger value="feedback">Feedback ({feedback.filter((f) => f.status === 'new').length})</TabsTrigger>
+          <TabsTrigger value="seo">SEO</TabsTrigger>
         </TabsList>
 
         <TabsContent value="pending" className="space-y-4 mt-4">
