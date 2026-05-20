@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { allCards } from "@/data/cards";
 import { cardRedemptions } from "@/data/redemptions";
 import { getVerificationQueue, ADMIN_INGESTION_NOTE } from "@/data/ingestionWorkflow";
