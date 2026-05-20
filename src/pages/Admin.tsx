@@ -187,7 +187,7 @@ export default function Admin() {
     const { data: ok, error } = await supabase.rpc("is_admin");
     if (error) {
       console.error("is_admin check failed", error);
-      toast({ title: "Permission check failed", description: error.message, variant: "destructive" });
+      toast.error("Permission check failed", { description: error.message });
     }
     const admin = !!ok;
     setIsAdmin(admin);
@@ -233,7 +233,7 @@ export default function Admin() {
       await loadAll();
     } catch (e) {
       console.error("Scan failed", e);
-      toast({ title: "Scan failed", description: e instanceof Error ? e.message : "Unable to scan right now", variant: "destructive" });
+      toast.error("Scan failed", { description: e instanceof Error ? e.message : "Unable to scan right now" });
     } finally {
       setScanning(false);
     }
@@ -242,7 +242,7 @@ export default function Admin() {
   async function applyReport(rep: Report) {
     const cardId = rep.card_id ?? linkOverrides[rep.id];
     if (!cardId) {
-      toast({ title: "No card linked", description: "Pick a card from the dropdown first.", variant: "destructive" });
+      toast.error("No card linked", { description: "Pick a card from the dropdown first." });
       return;
     }
     const sc = (rep.suggested_changes ?? {}) as Record<string, unknown>;
@@ -280,7 +280,7 @@ export default function Admin() {
     };
 
     const { error: upErr } = await supabase.from("card_overrides").upsert([payload]);
-    if (upErr) { toast({ title: "Apply failed", description: upErr.message, variant: "destructive" }); return; }
+    if (upErr) { toast.error("Apply failed", { description: upErr.message }); return; }
 
     await supabase.from("rate_change_log").insert([{
       card_id: cardId,
@@ -296,7 +296,7 @@ export default function Admin() {
 
   async function dismissReport(rep: Report) {
     await supabase.from("devaluation_reports").update({ status: "dismissed", reviewed_at: new Date().toISOString() }).eq("id", rep.id);
-    toast({ title: "Dismissed" });
+    toast("Dismissed" );
     await loadAll();
   }
 
