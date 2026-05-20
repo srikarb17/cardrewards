@@ -229,7 +229,7 @@ export default function Admin() {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      toast({ title: "Scan complete", description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
+      toast("Scan complete", { description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
       await loadAll();
     } catch (e) {
       console.error("Scan failed", e);
@@ -290,7 +290,7 @@ export default function Admin() {
 
     await supabase.from("devaluation_reports").update({ status: "applied", reviewed_at: new Date().toISOString(), card_id: cardId }).eq("id", rep.id);
     invalidateCardCache();
-    toast({ title: "Applied", description: `${seed.name} updated.` });
+    toast("Applied", { description: `${seed.name} updated.` });
     await loadAll();
   }
 
