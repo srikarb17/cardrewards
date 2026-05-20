@@ -1,5 +1,5 @@
 import { useSeo } from "@/hooks/useSeo";
-import SiteFooter from "@/components/SiteFooter";
+
 
 const LAST_UPDATED = "May 20, 2026";
 
@@ -11,7 +11,7 @@ export default function Privacy() {
   });
 
   return (
-    <>
+
       <div className="min-h-screen bg-background pt-20 pb-16 px-5 sm:px-8">
         <article className="max-w-3xl mx-auto premium-card-elevated p-8 sm:p-12 prose prose-neutral dark:prose-invert prose-headings:font-display prose-headings:text-foreground prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground prose-a:text-foreground">
           <p className="section-label !mb-2">Legal</p>
@@ -47,7 +47,7 @@ export default function Privacy() {
           <p>If we update this policy we will revise the "Last updated" date above. Material changes will be highlighted on the homepage.</p>
         </article>
       </div>
-      <SiteFooter />
-    </>
+
+
   );
 }
