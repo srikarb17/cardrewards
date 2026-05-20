@@ -32,38 +32,52 @@ function applyOverride(card: CreditCard, ov: CardOverride): CreditCard {
   };
 }
 
-let cached: CreditCard[] | null = null;
-let cachePromise: Promise<CreditCard[]> | null = null;
-const listeners = new Set<(cards: CreditCard[]) => void>();
+interface LoadResult {
+  cards: CreditCard[];
+  error: boolean;
+}
 
-async function loadMerged(): Promise<CreditCard[]> {
+let cached: CreditCard[] | null = null;
+let cachedError = false;
+let cachePromise: Promise<LoadResult> | null = null;
+const listeners = new Set<(result: LoadResult) => void>();
+
+async function loadMerged(): Promise<LoadResult> {
   try {
     const { data, error } = await supabase.from("card_overrides").select("*");
-    if (error || !data) return seedCards;
+    if (error || !data) return { cards: seedCards, error: true };
     const map = new Map(data.map((o) => [o.card_id, o as unknown as CardOverride]));
-    return seedCards.map((c) => (map.has(c.id) ? applyOverride(c, map.get(c.id)!) : c));
+    return {
+      cards: seedCards.map((c) => (map.has(c.id) ? applyOverride(c, map.get(c.id)!) : c)),
+      error: false,
+    };
   } catch {
-    return seedCards;
+    return { cards: seedCards, error: true };
   }
 }
 
-export function useMergedCards(): { cards: CreditCard[]; loading: boolean } {
+export function useMergedCards(): { cards: CreditCard[]; loading: boolean; error: boolean } {
   const [cards, setCards] = useState<CreditCard[]>(cached ?? seedCards);
   const [loading, setLoading] = useState(!cached);
+  const [error, setError] = useState(cachedError);
 
   useEffect(() => {
     let mounted = true;
-    const listener = (next: CreditCard[]) => {
-      if (mounted) setCards(next);
+    const listener = (next: LoadResult) => {
+      if (!mounted) return;
+      setCards(next.cards);
+      setError(next.error);
     };
     listeners.add(listener);
 
     if (!cached) {
       if (!cachePromise) cachePromise = loadMerged();
-      cachePromise.then((merged) => {
-        cached = merged;
+      cachePromise.then((result) => {
+        cached = result.cards;
+        cachedError = result.error;
         if (mounted) {
-          setCards(merged);
+          setCards(result.cards);
+          setError(result.error);
           setLoading(false);
         }
       });
@@ -75,14 +89,16 @@ export function useMergedCards(): { cards: CreditCard[]; loading: boolean } {
     };
   }, []);
 
-  return { cards, loading };
+  return { cards, loading, error };
 }
 
 export async function invalidateCardCache() {
   cached = null;
+  cachedError = false;
   cachePromise = loadMerged();
-  const merged = await cachePromise;
-  cached = merged;
-  listeners.forEach((l) => l(merged));
-  return merged;
+  const result = await cachePromise;
+  cached = result.cards;
+  cachedError = result.error;
+  listeners.forEach((l) => l(result));
+  return result.cards;
 }

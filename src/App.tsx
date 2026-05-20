@@ -33,8 +33,14 @@ const App = () => (
     <TooltipProvider>
       <Sonner />
       <BrowserRouter>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:border focus:border-foreground focus:rounded"
+        >
+          Skip to main content
+        </a>
         <TopNav />
-        <main>
+        <main id="main">
           <ErrorBoundary>
             <Suspense fallback={<RouteFallback />}>
               <Routes>
