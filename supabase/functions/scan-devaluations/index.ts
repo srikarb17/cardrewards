@@ -186,18 +186,25 @@ Deno.serve(async (req) => {
     for (const r of fresh.slice(0, 25)) {
       const extracted = await extractWithAI(LOVABLE_API_KEY, r.title, r.markdown);
       if (!extracted) { skipped++; continue; }
-      const cardId = fuzzyMatchCardId(extracted.card_name, knownCards);
+      const cardId = fuzzyMatchCardId(extracted.card_name, knownCards) ?? null;
+      const nz = <T,>(v: T | undefined | null) => (v === undefined ? null : v);
+      const summary = nz(extracted.summary);
+      const cardName = nz(extracted.card_name);
+      const issuer = nz(extracted.issuer);
+      const changeType = nz(extracted.change_type);
+      const confidence = nz(extracted.confidence);
+      const suggested = extracted.suggested_changes == null ? null : sql.json(extracted.suggested_changes);
       try {
         await sql`
           insert into public.devaluation_reports
             (source_url, source_name, headline, summary, card_id, card_name_raw, issuer, change_type, suggested_changes, confidence)
           values
-            (${r.url}, ${r.source}, ${r.title.slice(0, 500)}, ${extracted.summary}, ${cardId}, ${extracted.card_name}, ${extracted.issuer}, ${extracted.change_type}, ${extracted.suggested_changes === null ? null : sql.json(extracted.suggested_changes)}, ${extracted.confidence})
+            (${r.url}, ${r.source}, ${r.title.slice(0, 500)}, ${summary}, ${cardId}, ${cardName}, ${issuer}, ${changeType}, ${suggested}, ${confidence})
           on conflict (source_url, card_id) do nothing
         `;
         inserted++;
       } catch (error) {
-        console.error("Insert error:", error);
+        console.error("Insert error:", error, { url: r.url, extracted });
         skipped++;
       }
     }
