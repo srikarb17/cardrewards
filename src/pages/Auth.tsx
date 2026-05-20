@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 
 export default function Auth() {
@@ -42,14 +42,14 @@ export default function Auth() {
           options: { emailRedirectTo: `${window.location.origin}/admin` },
         });
         if (error) throw error;
-        toast({ title: "Check your email", description: "Confirm your address to sign in." });
+        toast("Check your email", { description: "Confirm your address to sign in." });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         navigate("/admin");
       }
     } catch (err) {
-      toast({ title: "Error", description: err instanceof Error ? err.message : "Failed", variant: "destructive" });
+      toast.error("Error", { description: err instanceof Error ? err.message : "Failed" });
     } finally {
       setLoading(false);
     }

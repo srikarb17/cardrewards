@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { allCards } from "@/data/cards";
 import { cardRedemptions } from "@/data/redemptions";
 import { getVerificationQueue, ADMIN_INGESTION_NOTE } from "@/data/ingestionWorkflow";
@@ -187,7 +187,7 @@ export default function Admin() {
     const { data: ok, error } = await supabase.rpc("is_admin");
     if (error) {
       console.error("is_admin check failed", error);
-      toast({ title: "Permission check failed", description: error.message, variant: "destructive" });
+      toast.error("Permission check failed", { description: error.message });
     }
     const admin = !!ok;
     setIsAdmin(admin);
@@ -229,11 +229,11 @@ export default function Admin() {
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
-      toast({ title: "Scan complete", description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
+      toast("Scan complete", { description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
       await loadAll();
     } catch (e) {
       console.error("Scan failed", e);
-      toast({ title: "Scan failed", description: e instanceof Error ? e.message : "Unable to scan right now", variant: "destructive" });
+      toast.error("Scan failed", { description: e instanceof Error ? e.message : "Unable to scan right now" });
     } finally {
       setScanning(false);
     }
@@ -242,7 +242,7 @@ export default function Admin() {
   async function applyReport(rep: Report) {
     const cardId = rep.card_id ?? linkOverrides[rep.id];
     if (!cardId) {
-      toast({ title: "No card linked", description: "Pick a card from the dropdown first.", variant: "destructive" });
+      toast.error("No card linked", { description: "Pick a card from the dropdown first." });
       return;
     }
     const sc = (rep.suggested_changes ?? {}) as Record<string, unknown>;
@@ -280,7 +280,7 @@ export default function Admin() {
     };
 
     const { error: upErr } = await supabase.from("card_overrides").upsert([payload]);
-    if (upErr) { toast({ title: "Apply failed", description: upErr.message, variant: "destructive" }); return; }
+    if (upErr) { toast.error("Apply failed", { description: upErr.message }); return; }
 
     await supabase.from("rate_change_log").insert([{
       card_id: cardId,
@@ -290,13 +290,13 @@ export default function Admin() {
 
     await supabase.from("devaluation_reports").update({ status: "applied", reviewed_at: new Date().toISOString(), card_id: cardId }).eq("id", rep.id);
     invalidateCardCache();
-    toast({ title: "Applied", description: `${seed.name} updated.` });
+    toast("Applied", { description: `${seed.name} updated.` });
     await loadAll();
   }
 
   async function dismissReport(rep: Report) {
     await supabase.from("devaluation_reports").update({ status: "dismissed", reviewed_at: new Date().toISOString() }).eq("id", rep.id);
-    toast({ title: "Dismissed" });
+    toast("Dismissed" );
     await loadAll();
   }
 

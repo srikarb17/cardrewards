@@ -8,7 +8,10 @@ interface SeoOptions {
   noindex?: boolean;
 }
 
-const SITE_ORIGIN = "https://www.bsrikar.com";
+const SITE_ORIGIN =
+  typeof window !== "undefined" && window.location?.origin
+    ? window.location.origin
+    : "https://www.bsrikar.com";
 const JSON_LD_ID = "page-jsonld";
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
