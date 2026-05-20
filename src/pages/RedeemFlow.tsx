@@ -5,6 +5,7 @@ import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import CardDataBanner from '@/components/CardDataBanner';
 import { useSeo } from '@/hooks/useSeo';
 import { track } from '@/lib/analytics';
 
@@ -54,6 +55,7 @@ const RedeemFlow = () => {
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-12">
+        <CardDataBanner />
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -8 }}
