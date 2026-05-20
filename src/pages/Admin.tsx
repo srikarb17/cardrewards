@@ -225,7 +225,12 @@ export default function Admin() {
   async function runScan() {
     setScanning(true);
     try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) throw new Error("Please sign in again before running a scan.");
+
       const { data, error } = await supabase.functions.invoke("scan-devaluations", {
+        headers: { Authorization: `Bearer ${accessToken}` },
         body: { knownCards: allCards.map((c) => ({ id: c.id, name: c.name })) },
       });
       if (error) throw error;
