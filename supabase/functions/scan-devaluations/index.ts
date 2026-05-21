@@ -106,46 +106,68 @@ Deno.serve(async (req) => {
     if (!FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY not configured");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY not configured");
 
-    // Verify caller is admin
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
-      return new Response(JSON.stringify({ error: "Unauthorized: missing auth header" }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    const token = authHeader.replace(/^Bearer\s+/i, "");
     const serviceClient = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
       auth: { persistSession: false },
     });
-    const { data: userData, error: userErr } = await serviceClient.auth.getUser(token);
-    if (userErr || !userData.user) {
-      console.error("auth.getUser failed", userErr);
-      return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "invalid token"}` }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    const user = { id: userData.user.id, email: userData.user.email };
-    const { data: roleRows, error: roleErr } = await serviceClient
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", user.id)
-      .eq("role", "admin")
-      .limit(1);
-    if (roleErr) {
-      console.error("role check failed", roleErr);
-      return new Response(JSON.stringify({ error: `Role check failed: ${roleErr.message}` }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    console.log("admin check", { userId: user.id, email: user.email, roleRows });
-    if (!roleRows || roleRows.length === 0) {
-      return new Response(JSON.stringify({ error: `Forbidden: admin only (user ${user.email})` }), {
-        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+
+    // Two ways to authorize this function:
+    //   1. A signed-in admin user (manual button in the admin UI)
+    //   2. A scheduled cron call that presents the shared CRON_SECRET header
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const presentedCron = req.headers.get("x-cron-secret");
+    const isCron = !!cronSecret && !!presentedCron && presentedCron === cronSecret;
+
+    if (!isCron) {
+      const authHeader = req.headers.get("Authorization");
+      if (!authHeader) {
+        return new Response(JSON.stringify({ error: "Unauthorized: missing auth header" }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const token = authHeader.replace(/^Bearer\s+/i, "");
+      const { data: userData, error: userErr } = await serviceClient.auth.getUser(token);
+      if (userErr || !userData.user) {
+        console.error("auth.getUser failed", userErr);
+        return new Response(JSON.stringify({ error: `Unauthorized: ${userErr?.message ?? "invalid token"}` }), {
+          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const user = { id: userData.user.id, email: userData.user.email };
+      const { data: roleRows, error: roleErr } = await serviceClient
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .limit(1);
+      if (roleErr) {
+        console.error("role check failed", roleErr);
+        return new Response(JSON.stringify({ error: `Role check failed: ${roleErr.message}` }), {
+          status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      console.log("admin check", { userId: user.id, email: user.email, roleRows });
+      if (!roleRows || roleRows.length === 0) {
+        return new Response(JSON.stringify({ error: `Forbidden: admin only (user ${user.email})` }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+    } else {
+      console.log("scheduled cron invocation");
     }
 
     const body = await req.json().catch(() => ({}));
-    const knownCards: { id: string; name: string }[] = body.knownCards ?? [];
+    let knownCards: { id: string; name: string }[] = Array.isArray(body.knownCards) ? body.knownCards : [];
+
+    // Fallback to the denormalized cards_seed table when no list is supplied
+    // (scheduled cron runs, or any other caller that didn't include knownCards).
+    if (knownCards.length === 0) {
+      const { data: seedRows, error: seedErr } = await serviceClient
+        .from("cards_seed")
+        .select("id, name");
+      if (seedErr) console.error("cards_seed fetch failed", seedErr);
+      knownCards = seedRows ?? [];
+      console.log(`loaded ${knownCards.length} cards from cards_seed`);
+    }
 
     // Collect search results
     const seen = new Set<string>();
