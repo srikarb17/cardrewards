@@ -245,10 +245,11 @@ function TopList({ title, rows, keyLabel, isUrl }: { title: string; rows?: SaRow
               <span className="text-right">Impr.</span>
               <span className="text-right">Pos.</span>
             </div>
-            {rows.map((r) => {
+            {rows.map((r, idx) => {
               const k = r.keys[0] ?? "";
               return (
-                <div key={k} className="grid grid-cols-[1fr_auto_auto_auto] gap-3 text-xs items-center py-1">
+                <div key={k || idx} className="grid grid-cols-[1fr_auto_auto_auto] gap-3 text-xs items-center py-1">
+
                   {isUrl ? (
                     <a href={k} target="_blank" rel="noopener noreferrer" className="truncate hover:underline flex items-center gap-1">
                       {k.replace(/^https?:\/\/(www\.)?/, "")}
