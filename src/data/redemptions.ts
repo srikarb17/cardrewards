@@ -80,7 +80,9 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     conditions: [
       'Flights/hotels via SmartBuy',
       'Maximum 70% of booking value can be paid with points',
-      'Monthly cap: Infinia 15,000 RP; Diners Black Metal/BizBlack Metal 10,000 RP; Diners Black 7,500 RP',
+      'Monthly redemption cap (flights/hotels/airmiles): Infinia 1,50,000 RP; Diners Black 75,000 RP',
+      'Per statement cycle ceiling: 2,00,000 RP (effective Feb 1, 2026)',
+      'Note: 15,000 RP/month is the SmartBuy 10X accelerated *earning* cap — not a redemption cap',
     ],
     icon: 'plane',
     isBest: true,
