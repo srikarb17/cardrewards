@@ -95,11 +95,19 @@ export const merchants: Merchant[] = [
     active: true,
   },
   {
-    merchantId: 'makemytrip',
-    displayName: 'MakeMyTrip',
+    merchantId: 'makemytrip-hotels',
+    displayName: 'MakeMyTrip — Hotels',
     defaultCategory: 'travel',
-    aliases: ['mmt'],
-    warningNote: 'Travel portal rewards depend on booking type (flight/hotel) and payment path.',
+    aliases: ['mmt hotels', 'makemytrip hotel'],
+    warningNote: 'Hotel bookings via the MakeMyTrip app/website. Card rewards differ from flight bookings.',
+    active: true,
+  },
+  {
+    merchantId: 'makemytrip-flights',
+    displayName: 'MakeMyTrip — Flights',
+    defaultCategory: 'travel',
+    aliases: ['mmt flights', 'makemytrip flight'],
+    warningNote: 'Flight bookings via the MakeMyTrip app/website. Card rewards differ from hotel bookings.',
     active: true,
   },
   {
