@@ -83,9 +83,13 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-              ₹{Math.round(bestValue).toLocaleString('en-IN')}
-            </p>
+            <span className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+              {prefersReducedMotion ? (
+                <>₹{Math.round(bestValue).toLocaleString('en-IN')}</>
+              ) : (
+                <CountUp end={Math.round(bestValue)} duration={0.7} separator="," prefix="₹" preserveValue />
+              )}
+            </span>
             <p className="text-xs text-muted-foreground mt-0.5">estimated value</p>
           </div>
         </div>
