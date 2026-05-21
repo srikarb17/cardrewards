@@ -83,7 +83,7 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <span className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+            <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
               {prefersReducedMotion ? (
                 <>₹{Math.round(bestValue).toLocaleString('en-IN')}</>
               ) : (
