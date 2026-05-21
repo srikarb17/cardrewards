@@ -182,7 +182,7 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 
