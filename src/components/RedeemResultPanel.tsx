@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { RedemptionOption, ValueType } from '@/data/redemptions';
 import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ExternalLink, ShieldCheck, Clock, HelpCircle, Ban } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import CountUp from 'react-countup';
 
 const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
   verified:           { label: 'Bank-confirmed value',      cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
