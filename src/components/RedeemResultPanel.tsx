@@ -356,7 +356,7 @@ const RedemptionOptionCard = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 
