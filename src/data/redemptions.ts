@@ -91,10 +91,10 @@ const hdfcPremiumOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airlines / Marriott Bonvoy',
-    description: 'Transfer to airline programs (KrisFlyer, Air India Maharaja Club) or Marriott Bonvoy at the published ratio.',
-    valuePerPoint: 0.80,
+    description: 'Transfer to airline programs (KrisFlyer 1:1 is the sweet spot — 1 RP ≈ ₹1) or Marriott Bonvoy at 2:1 (worth ~₹0.50/RP — weaker route).',
+    valuePerPoint: 1.00,
     officialVpp: null,
-    estimatedVpp: 0.80,
+    estimatedVpp: 1.00,
     valueType: 'estimated',
     confidence: 'medium',
     sourceUrl: SRC.hdfcInfinia,
@@ -102,7 +102,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     conditions: ['Transfer ratio published by HDFC', 'Realised rupee value depends on partner'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, hotel/date and partner devaluation.',
     icon: 'transfer',
-    tip: 'Best for international premium cabin awards.',
+    tip: 'KrisFlyer 1:1 is the most reliable route — Singapore Airlines, Star Alliance partners. Marriott direct at 2:1 is significantly weaker per point.',
     steps: ['HDFC NetBanking → Cards → Reward Points → Transfer', 'Pick airline/Marriott', 'Enter loyalty ID', 'Transfer (1:1 or published ratio)', 'Book award on partner site'],
   },
   {
