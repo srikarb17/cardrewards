@@ -886,7 +886,7 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 190000, benefit: 7500, period: 'yearly' },
       { spendRequired: 400000, benefit: 10000, period: 'yearly' },
-      { spendRequired: 700000, benefit: 0, period: 'yearly', note: 'Taj voucher' },
+      { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
     ],
     warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via airline/hotel transfer partners only',
     lastVerified: '2026-04-30',
