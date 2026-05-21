@@ -65,6 +65,24 @@ export type Database = {
         }
         Relationships: []
       }
+      cards_seed: {
+        Row: {
+          id: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          id: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       client_events: {
         Row: {
           created_at: string
