@@ -1059,11 +1059,11 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
 
 export const cardRedemptions: CardRedemption[] = [
   // HDFC Premium
-  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel (cap 15,000 RP/month, 70% of booking).' },
-  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia.' },
-  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 7,500 RP/month cap.' },
-  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
-  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
+  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel. Travel redemption cap 1,50,000 RP/month; 2,00,000 RP per statement cycle overall ceiling.' },
+  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia (1,50,000 RP/mo travel cap; 2,00,000 RP/cycle ceiling).' },
+  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 75,000 RP/month cap.' },
+  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
+  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
 
   // HDFC Mid
   { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions },
