@@ -111,7 +111,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -131,7 +131,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
   {
@@ -152,7 +152,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -172,7 +172,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -542,7 +542,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     needsLiveMITCFetch: true,
     warningNote: 'Axis Bank removed Accor ALL, Marriott Bonvoy and Qatar Privilege Club from EDGE Miles transfer partners (April 2, 2026). New annual transfer caps: Group A (KrisFlyer/Aeroplan/JAL) 30k EM/yr; Group B (Air India/ITC/IHG/Flying Blue) 1.2L EM/yr. BA/Finnair/Vietnam transfer at 2:1 (worse). Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-magnus',
@@ -558,7 +558,7 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     needsLiveMITCFetch: true,
     warningNote: 'Held back from market recommendations. Axis Magnus earn rate, milestone benefits and partner transfer caps were materially devalued; values shown are last-known and have not been re-confirmed against a current Axis MITC PDF.',
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-01',
   },
   {
     id: 'axis-reserve',
@@ -571,7 +571,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel'],
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-01',
   },
   // Axis Ace (Official: axisbank.com)
   // 5% on utility bills & recharges via Google Pay only (cap ₹500/statement)
@@ -664,7 +664,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 20, // Verified 2026-04-30 via dual LLM audit: 10 EDGE pts/₹200 base
     pointConversion: 0.20, // ChatGPT correction: ₹0.20/pt (Gemini's 0.40 was wrong)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   // Axis Select: 10 EDGE pts/₹200 base = 1% effective; 1 pt = ₹0.20 (ChatGPT corrected from 0.30).
   {
@@ -677,7 +677,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 20, // Verified 2026-04-30 via dual LLM audit: 10 EDGE pts/₹200 base
     pointConversion: 0.20, // ChatGPT correction: ₹0.20/pt
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
   // LIC Axis Bank Signature: 2 RP/₹100 on LIC premium & international, 1 RP/₹100 others.
   // 1 RP = ₹1 (Signature tier). Excluded: fuel, wallet, EMI. Annual fee ₹0 (LTF).
@@ -1562,7 +1562,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'fuel'],
     milestone: { spendRequired: 2000000, benefit: 20000, period: 'yearly' },
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-30',
   },
 
   // ────────────────────── FEDERAL BANK ──────────────────────
@@ -1899,7 +1899,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.0,
     excludedCategories: ['rent', 'upi', 'fuel'],
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
-    lastVerified: '2026-05-21',
+    lastVerified: '2026-04-01',
   },
   // HDFC Swiggy Ornge — ChatGPT: current values are placeholders (defaultRate=100% impossible).
   // Flagged for live MITC fetch; excluded from market recommendations until corrected.
