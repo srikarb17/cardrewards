@@ -275,8 +275,23 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
       {bestOwned && (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1, scale: 1 }
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  boxShadow: [
+                    '0 0 0 0 transparent',
+                    '0 0 0 1.5px hsl(160 50% 38% / 0.2), 0 4px 16px -4px hsl(160 50% 38% / 0.08)',
+                  ],
+                }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0.3 }
+              : { duration: 0.6, delay: 0.4 }
+          }
           className="premium-card-elevated p-5 sm:p-7 space-y-5"
         >
           <div>
@@ -289,9 +304,13 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                 <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
               </div>
               <div className="text-right flex-shrink-0">
-                <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-                  ₹{bestOwned.rewardValue.toLocaleString('en-IN')}
-                </p>
+                <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+                  {prefersReducedMotion ? (
+                    <>₹{bestOwned.rewardValue.toLocaleString('en-IN')}</>
+                  ) : (
+                    <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
+                  )}
+                </span>
                 <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
               </div>
             </div>
