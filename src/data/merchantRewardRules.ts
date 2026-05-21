@@ -109,6 +109,26 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: 'Cashback excludes wallet loads, gift cards, EMI, fuel, rent, utilities, insurance and a few other MCCs.',
     active: true,
   },
+  // ICICI MakeMyTrip card on MMT app — 6% myCash on hotels, 3% on flights
+  // when booked via the MakeMyTrip app/website. Modeled at the 3% floor
+  // and we surface the hotel uplift via warningNote since the resolver has
+  // no flight-vs-hotel subcategory signal.
+  {
+    ruleId: 'icici-makemytrip__makemytrip',
+    cardId: 'icici-makemytrip',
+    merchantId: 'makemytrip',
+    category: 'travel',
+    rewardType: 'cashback',
+    cashbackPercent: 3,
+    mccBasis: 'merchant_specific',
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/makemytrip-icici-bank-credit-card',
+    lastVerified: '2026-05-21',
+    confidence: 'official',
+    warningNote: 'Earns 6% MMT myCash on hotels and 3% on flights when booked via the MakeMyTrip app/website. Shown as 3% floor; hotel bookings earn 2× this. myCash is redeemable only on MakeMyTrip.',
+    active: true,
+  },
 ];
 
 export function getActiveRules(): MerchantRewardRule[] {
