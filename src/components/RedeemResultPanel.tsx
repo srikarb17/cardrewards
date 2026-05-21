@@ -197,17 +197,37 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
 };
 
 const RedemptionOptionCard = ({
-  option, rank, points, isBest, bestValue
+  option, rank, points, isBest, bestValue, idx, prefersReducedMotion,
 }: {
   option: RedemptionOption; rank: number; points: number; isBest: boolean; bestValue: number;
+  idx: number; prefersReducedMotion: boolean;
 }) => {
   const [expanded, setExpanded] = useState(isBest);
   const value = Math.round(option.valuePerPoint * points);
   const IconComp = iconMap[option.icon] || Coins;
   const loss = Math.round(bestValue - value);
 
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: isBest
+          ? {
+              opacity: 1,
+              y: 0,
+              boxShadow: [
+                '0 0 0 0 transparent',
+                '0 0 0 1.5px hsl(160 50% 38% / 0.2), 0 4px 16px -4px hsl(160 50% 38% / 0.08)',
+              ],
+            }
+          : { opacity: 1, y: 0 },
+        transition: isBest
+          ? { duration: 0.6, delay: 0.4 }
+          : { duration: 0.3, delay: Math.min(idx * 0.04, 0.4), ease: [0.25, 0.46, 0.45, 0.94] as const },
+      };
+
   return (
-    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''}`}>
+    <motion.div {...motionProps} className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''}`}>
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full p-4 flex items-center gap-3 text-left"
