@@ -234,8 +234,15 @@ export default function Admin() {
         body: { knownCards: allCards.map((c) => ({ id: c.id, name: c.name })) },
       });
       if (error) {
-        const body = await (error as { context?: Response }).context?.clone().text().catch(() => "");
-        throw new Error(body || error.message);
+        const rawBody = (await (error as { context?: Response }).context?.clone().text().catch(() => "")) ?? "";
+        let message = error.message;
+        try {
+          const parsed = JSON.parse(rawBody);
+          if (parsed?.error) message = parsed.error;
+        } catch {
+          if (rawBody) message = rawBody;
+        }
+        throw new Error(message);
       }
       if (data?.error) throw new Error(data.error);
       toast("Scan complete", { description: `Inserted ${data?.inserted ?? 0} new reports (${data?.scanned ?? 0} scanned).` });
