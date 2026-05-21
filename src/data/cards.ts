@@ -111,7 +111,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -131,7 +131,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
   {
@@ -152,7 +152,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -172,7 +172,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -542,7 +542,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     needsLiveMITCFetch: true,
     warningNote: 'Axis Bank removed Accor ALL, Marriott Bonvoy and Qatar Privilege Club from EDGE Miles transfer partners (April 2, 2026). New annual transfer caps: Group A (KrisFlyer/Aeroplan/JAL) 30k EM/yr; Group B (Air India/ITC/IHG/Flying Blue) 1.2L EM/yr. BA/Finnair/Vietnam transfer at 2:1 (worse). Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
-    lastVerified: '2026-04-01',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'axis-magnus',
@@ -889,7 +889,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
     ],
     warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via airline/hotel transfer partners only',
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'amex-mrcc',
@@ -906,7 +906,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '4 × ₹1,500 txns' },
       { spendRequired: 20000, benefit: 1000, period: 'monthly' },
     ],
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'amex-gold',
@@ -925,7 +925,7 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
     ],
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'amex-smartearn',
@@ -956,7 +956,7 @@ export const allCards: CreditCard[] = [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
     warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-21',
   },
   {
     id: 'amex-plat-reserve',
