@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
     if (roleErr || !role) {
       return new Response(JSON.stringify({ error: `Forbidden: ${roleErr?.message ?? `no admin role for ${userData.user.email} (id ${userData.user.id})`}` }), {
-        status: 200,
+        status: 403,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
