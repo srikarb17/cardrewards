@@ -60,8 +60,15 @@ export default function SeoStats() {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
       if (err) {
-        const body = await (err as { context?: Response }).context?.clone().text().catch(() => "");
-        throw new Error(body || err.message);
+        const rawBody = (await (err as { context?: Response }).context?.clone().text().catch(() => "")) ?? "";
+        let message = err.message;
+        try {
+          const parsed = JSON.parse(rawBody);
+          if (parsed?.error) message = parsed.error;
+        } catch {
+          if (rawBody) message = rawBody;
+        }
+        throw new Error(message);
       }
       if (res?.error) throw new Error(res.error);
       setData(res as GscData);
