@@ -109,14 +109,29 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: 'Cashback excludes wallet loads, gift cards, EMI, fuel, rent, utilities, insurance and a few other MCCs.',
     active: true,
   },
-  // ICICI MakeMyTrip card on MMT app — 6% myCash on hotels, 3% on flights
-  // when booked via the MakeMyTrip app/website. Modeled at the 3% floor
-  // and we surface the hotel uplift via warningNote since the resolver has
-  // no flight-vs-hotel subcategory signal.
+  // ICICI MakeMyTrip card on MMT app — 6% myCash on hotels, 3% on flights.
+  // Split across two merchant entries so the resolver can return the correct
+  // rate per booking type. myCash is redeemable only on MakeMyTrip.
   {
-    ruleId: 'icici-makemytrip__makemytrip',
+    ruleId: 'icici-makemytrip__mmt-hotels',
     cardId: 'icici-makemytrip',
-    merchantId: 'makemytrip',
+    merchantId: 'makemytrip-hotels',
+    category: 'travel',
+    rewardType: 'cashback',
+    cashbackPercent: 6,
+    mccBasis: 'merchant_specific',
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/makemytrip-icici-bank-credit-card',
+    lastVerified: '2026-05-21',
+    confidence: 'official',
+    warningNote: '6% MMT myCash on hotel bookings via the MakeMyTrip app/website. myCash is redeemable only on MakeMyTrip.',
+    active: true,
+  },
+  {
+    ruleId: 'icici-makemytrip__mmt-flights',
+    cardId: 'icici-makemytrip',
+    merchantId: 'makemytrip-flights',
     category: 'travel',
     rewardType: 'cashback',
     cashbackPercent: 3,
@@ -126,7 +141,7 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/makemytrip-icici-bank-credit-card',
     lastVerified: '2026-05-21',
     confidence: 'official',
-    warningNote: 'Earns 6% MMT myCash on hotels and 3% on flights when booked via the MakeMyTrip app/website. Shown as 3% floor; hotel bookings earn 2× this. myCash is redeemable only on MakeMyTrip.',
+    warningNote: '3% MMT myCash on flight bookings via the MakeMyTrip app/website. myCash is redeemable only on MakeMyTrip.',
     active: true,
   },
 ];
