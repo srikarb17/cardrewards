@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { RedemptionOption, ValueType } from '@/data/redemptions';
 import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ExternalLink, ShieldCheck, Clock, HelpCircle, Ban } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import CountUp from 'react-countup';
 
 const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
   verified:           { label: 'Bank-confirmed value',      cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
@@ -43,6 +44,7 @@ interface Props {
 }
 
 const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes, warning }: Props) => {
+  const prefersReducedMotion = useReducedMotion();
   if (sortedOptions.length === 0) return null;
 
   const bestOption = sortedOptions[0];
@@ -81,9 +83,13 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             </div>
           </div>
           <div className="text-right flex-shrink-0">
-            <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-              ₹{Math.round(bestValue).toLocaleString('en-IN')}
-            </p>
+            <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+              {prefersReducedMotion ? (
+                <>₹{Math.round(bestValue).toLocaleString('en-IN')}</>
+              ) : (
+                <CountUp end={Math.round(bestValue)} duration={0.7} separator="," prefix="₹" preserveValue />
+              )}
+            </span>
             <p className="text-xs text-muted-foreground mt-0.5">estimated value</p>
           </div>
         </div>
@@ -176,6 +182,8 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
               points={points}
               isBest={i === 0}
               bestValue={bestValue}
+              idx={i}
+              prefersReducedMotion={!!prefersReducedMotion}
             />
           ))}
         </div>
@@ -189,17 +197,37 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
 };
 
 const RedemptionOptionCard = ({
-  option, rank, points, isBest, bestValue
+  option, rank, points, isBest, bestValue, idx, prefersReducedMotion,
 }: {
   option: RedemptionOption; rank: number; points: number; isBest: boolean; bestValue: number;
+  idx: number; prefersReducedMotion: boolean;
 }) => {
   const [expanded, setExpanded] = useState(isBest);
   const value = Math.round(option.valuePerPoint * points);
   const IconComp = iconMap[option.icon] || Coins;
   const loss = Math.round(bestValue - value);
 
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: isBest
+          ? {
+              opacity: 1,
+              y: 0,
+              boxShadow: [
+                '0 0 0 0 transparent',
+                '0 0 0 1.5px hsl(160 50% 38% / 0.2), 0 4px 16px -4px hsl(160 50% 38% / 0.08)',
+              ],
+            }
+          : { opacity: 1, y: 0 },
+        transition: isBest
+          ? { duration: 0.6, delay: 0.4 }
+          : { duration: 0.3, delay: Math.min(idx * 0.04, 0.4), ease: [0.25, 0.46, 0.45, 0.94] as const },
+      };
+
   return (
-    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''}`}>
+    <motion.div {...motionProps} className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''}`}>
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full p-4 flex items-center gap-3 text-left"
@@ -328,7 +356,7 @@ const RedemptionOptionCard = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 

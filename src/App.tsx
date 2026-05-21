@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -28,6 +29,49 @@ const RouteFallback = () => (
   </div>
 );
 
+const PageTransition = ({ children }: { children: React.ReactNode }) => {
+  const prefersReducedMotion = useReducedMotion();
+  if (prefersReducedMotion) return <>{children}</>;
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Suspense fallback={<RouteFallback />} key={location.pathname}>
+        <Routes location={location}>
+          <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+          <Route path="/spend" element={<PageTransition><SpendFlow /></PageTransition>} />
+          <Route path="/redeem" element={<PageTransition><RedeemFlow /></PageTransition>} />
+          <Route path="/cards" element={<PageTransition><Cards /></PageTransition>} />
+          <Route path="/auth" element={<PageTransition><Auth /></PageTransition>} />
+          <Route path="/admin" element={<PageTransition><Admin /></PageTransition>} />
+          <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
+          <Route path="/terms" element={<PageTransition><Terms /></PageTransition>} />
+          {landingPages.map((cfg) => (
+            <Route
+              key={cfg.slug}
+              path={`/best-credit-card-for-${cfg.slug}`}
+              element={<PageTransition><CategoryLanding config={cfg} /></PageTransition>}
+            />
+          ))}
+          <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
+        </Routes>
+      </Suspense>
+    </AnimatePresence>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -42,26 +86,7 @@ const App = () => (
         <TopNav />
         <main id="main">
           <ErrorBoundary>
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/spend" element={<SpendFlow />} />
-                <Route path="/redeem" element={<RedeemFlow />} />
-                <Route path="/cards" element={<Cards />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/admin" element={<Admin />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/terms" element={<Terms />} />
-                {landingPages.map((cfg) => (
-                  <Route
-                    key={cfg.slug}
-                    path={`/best-credit-card-for-${cfg.slug}`}
-                    element={<CategoryLanding config={cfg} />}
-                  />
-                ))}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
+            <AnimatedRoutes />
           </ErrorBoundary>
         </main>
         <SiteFooter />

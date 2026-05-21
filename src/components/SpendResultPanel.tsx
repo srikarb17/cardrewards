@@ -4,7 +4,8 @@ import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
   Sparkles, Plane, Calculator, ArrowDownRight,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import CountUp from 'react-countup';
 import { describeVerification } from '@/lib/verification';
 import FeedbackButton from '@/components/FeedbackButton';
 import { track } from '@/lib/analytics';
@@ -67,13 +68,21 @@ const reasonToneClass: Record<ReasonTone, string> = {
 };
 
 // ─── Per-card row ───────────────────────────────────────────────────
-const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: number; isBest: boolean }) => {
+const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
   const reason = getRowReason(result, isBest);
 
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.3, delay: Math.min(idx * 0.04, 0.4), ease: [0.25, 0.46, 0.45, 0.94] as const },
+      };
+
   return (
-    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-60' : ''}`}>
+    <motion.div {...motionProps} className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-60' : ''}`}>
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full p-4 sm:p-5 flex items-start gap-3 sm:gap-4 text-left"
@@ -173,7 +182,7 @@ const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: num
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };
 
@@ -208,6 +217,7 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
 
 // ─── Main panel ────────────────────────────────────────────────────
 const SpendResultPanel = ({ result, amount, category }: Props) => {
+  const prefersReducedMotion = useReducedMotion();
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
@@ -265,8 +275,23 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
       {bestOwned && (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1, scale: 1 }
+              : {
+                  opacity: 1,
+                  scale: 1,
+                  boxShadow: [
+                    '0 0 0 0 transparent',
+                    '0 0 0 1.5px hsl(160 50% 38% / 0.2), 0 4px 16px -4px hsl(160 50% 38% / 0.08)',
+                  ],
+                }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0.3 }
+              : { duration: 0.6, delay: 0.4 }
+          }
           className="premium-card-elevated p-5 sm:p-7 space-y-5"
         >
           <div>
@@ -279,9 +304,13 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                 <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
               </div>
               <div className="text-right flex-shrink-0">
-                <p className="font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-                  ₹{bestOwned.rewardValue.toLocaleString('en-IN')}
-                </p>
+                <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+                  {prefersReducedMotion ? (
+                    <>₹{bestOwned.rewardValue.toLocaleString('en-IN')}</>
+                  ) : (
+                    <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
+                  )}
+                </span>
                 <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
               </div>
             </div>
@@ -419,6 +448,8 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   result={r}
                   rank={r.excluded ? 0 : (allExcluded ? 0 : i + 2)}
                   isBest={false}
+                  idx={i}
+                  prefersReducedMotion={!!prefersReducedMotion}
                 />
               ))}
             </div>
