@@ -1,5 +1,4 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.95.0";
-import postgres from "https://esm.sh/postgres@3.4.7";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
