@@ -80,7 +80,9 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     conditions: [
       'Flights/hotels via SmartBuy',
       'Maximum 70% of booking value can be paid with points',
-      'Monthly cap: Infinia 15,000 RP; Diners Black Metal/BizBlack Metal 10,000 RP; Diners Black 7,500 RP',
+      'Monthly redemption cap (flights/hotels/airmiles): Infinia 1,50,000 RP; Diners Black 75,000 RP',
+      'Per statement cycle ceiling: 2,00,000 RP (effective Feb 1, 2026)',
+      'Note: 15,000 RP/month is the SmartBuy 10X accelerated *earning* cap — not a redemption cap',
     ],
     icon: 'plane',
     isBest: true,
@@ -403,16 +405,20 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Transfer EDGE Miles to airline/hotel partners (Air India Maharaja Club, Marriott Bonvoy, Accor, etc.) at published ratios.',
-    valuePerPoint: 0.80,
+    description: 'Transfer EDGE Miles to remaining airline/hotel partners (KrisFlyer, Aeroplan, JAL, Air India, ITC, IHG, Flying Blue) at published ratios.',
+    valuePerPoint: 1.00,
     officialVpp: null,
-    estimatedVpp: 0.80,
+    estimatedVpp: 1.00,
     valueType: 'estimated',
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeMiles,
     sourceLabel: 'Axis Atlas T&C',
-    conditions: ['Published transfer ratios', 'Vistara → Air India Maharaja Club post Nov 2024'],
-    warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption.',
+    conditions: [
+      'Atlas Group A (KrisFlyer, Aeroplan, JAL): 30,000 EDGE Miles/year cap',
+      'Atlas Group B (Air India, ITC, IHG, Flying Blue): 1,20,000 EDGE Miles/year cap',
+      'British Airways / Finnair / Vietnam Airlines transfer at 2:1 (worse) — generally avoid',
+    ],
+    warningNote: 'Accor ALL, Marriott Bonvoy and Qatar Privilege Club were REMOVED from Atlas transfer partners on April 2, 2026. Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
     icon: 'transfer',
     steps: ['Axis Mobile → Cards → EDGE Miles → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer'],
   },
@@ -1057,11 +1063,11 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
 
 export const cardRedemptions: CardRedemption[] = [
   // HDFC Premium
-  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel (cap 15,000 RP/month, 70% of booking).' },
-  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia.' },
-  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 7,500 RP/month cap.' },
-  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
-  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 10,000 RP/month cap.' },
+  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel. Travel redemption cap 1,50,000 RP/month; 2,00,000 RP per statement cycle overall ceiling.' },
+  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia (1,50,000 RP/mo travel cap; 2,00,000 RP/cycle ceiling).' },
+  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 75,000 RP/month cap.' },
+  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
+  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
 
   // HDFC Mid
   { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions },

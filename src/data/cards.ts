@@ -110,7 +110,7 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page.',
+    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
     lastVerified: '2026-04-30',
   },
   {
@@ -130,7 +130,7 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page.',
+    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
     lastVerified: '2026-04-30',
   },
   // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
@@ -540,6 +540,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
+    needsLiveMITCFetch: true,
+    warningNote: 'Axis Bank removed Accor ALL, Marriott Bonvoy and Qatar Privilege Club from EDGE Miles transfer partners (April 2, 2026). New annual transfer caps: Group A (KrisFlyer/Aeroplan/JAL) 30k EM/yr; Group B (Air India/ITC/IHG/Flying Blue) 1.2L EM/yr. BA/Finnair/Vietnam transfer at 2:1 (worse). Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
     lastVerified: '2026-04-01',
   },
   {
@@ -884,7 +886,7 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 190000, benefit: 7500, period: 'yearly' },
       { spendRequired: 400000, benefit: 10000, period: 'yearly' },
-      { spendRequired: 700000, benefit: 0, period: 'yearly', note: 'Taj voucher' },
+      { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
     ],
     warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via airline/hotel transfer partners only',
     lastVerified: '2026-04-30',
