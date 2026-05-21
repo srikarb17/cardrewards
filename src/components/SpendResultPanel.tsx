@@ -217,6 +217,7 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
 
 // ─── Main panel ────────────────────────────────────────────────────
 const SpendResultPanel = ({ result, amount, category }: Props) => {
+  const prefersReducedMotion = useReducedMotion();
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
   const insight = result.insight ?? '';
