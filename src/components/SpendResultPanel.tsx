@@ -4,7 +4,8 @@ import {
   Zap, TrendingUp, AlertTriangle, ChevronDown, Ban, Trophy, ShieldCheck, Clock, Info,
   Sparkles, Plane, Calculator, ArrowDownRight,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import CountUp from 'react-countup';
 import { describeVerification } from '@/lib/verification';
 import FeedbackButton from '@/components/FeedbackButton';
 import { track } from '@/lib/analytics';
