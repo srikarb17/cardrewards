@@ -68,13 +68,21 @@ const reasonToneClass: Record<ReasonTone, string> = {
 };
 
 // ─── Per-card row ───────────────────────────────────────────────────
-const CardBreakdown = ({ result, rank, isBest }: { result: CardResult; rank: number; isBest: boolean }) => {
+const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
   const reason = getRowReason(result, isBest);
 
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.3, delay: Math.min(idx * 0.04, 0.4), ease: [0.25, 0.46, 0.45, 0.94] as const },
+      };
+
   return (
-    <div className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-60' : ''}`}>
+    <motion.div {...motionProps} className={`premium-card overflow-hidden transition-all duration-200 ${isBest ? 'glow-accent' : ''} ${excluded ? 'opacity-60' : ''}`}>
       <button
         onClick={() => setExpanded(!expanded)}
         className="w-full p-4 sm:p-5 flex items-start gap-3 sm:gap-4 text-left"
