@@ -103,10 +103,8 @@ Deno.serve(async (req) => {
     const FIRECRAWL_API_KEY = Deno.env.get("FIRECRAWL_API_KEY");
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-    const DATABASE_URL = Deno.env.get("SUPABASE_DB_URL");
     if (!FIRECRAWL_API_KEY) throw new Error("FIRECRAWL_API_KEY not configured");
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY not configured");
-    if (!DATABASE_URL) throw new Error("Database connection not configured");
 
     // Verify caller is admin
     const authHeader = req.headers.get("Authorization");
@@ -127,17 +125,20 @@ Deno.serve(async (req) => {
       });
     }
     const user = { id: userData.user.id, email: userData.user.email };
-    const sql = postgres(DATABASE_URL, { prepare: false, max: 1 });
-    const roleRows = await sql<{ role: string }[]>`
-      select role::text as role
-      from public.user_roles
-      where user_id = ${user.id}::uuid
-        and role = 'admin'::public.app_role
-      limit 1
-    `;
+    const { data: roleRows, error: roleErr } = await serviceClient
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .eq("role", "admin")
+      .limit(1);
+    if (roleErr) {
+      console.error("role check failed", roleErr);
+      return new Response(JSON.stringify({ error: `Role check failed: ${roleErr.message}` }), {
+        status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     console.log("admin check", { userId: user.id, email: user.email, roleRows });
     if (!roleRows || roleRows.length === 0) {
-      await sql.end({ timeout: 1 });
       return new Response(JSON.stringify({ error: `Forbidden: admin only (user ${user.email})` }), {
         status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -169,14 +170,12 @@ Deno.serve(async (req) => {
 
     // Skip URLs already in DB
     const existingUrls = new Set<string>();
-    for (const url of seen) {
-      const rows = await sql<{ source_url: string }[]>`
-        select source_url
-        from public.devaluation_reports
-        where source_url = ${url}
-        limit 1
-      `;
-      if (rows.length > 0) existingUrls.add(url);
+    if (seen.size > 0) {
+      const { data: existing } = await serviceClient
+        .from("devaluation_reports")
+        .select("source_url")
+        .in("source_url", Array.from(seen));
+      for (const row of existing ?? []) existingUrls.add(row.source_url);
     }
     const fresh = results.filter((r) => !existingUrls.has(r.url));
 
@@ -186,29 +185,28 @@ Deno.serve(async (req) => {
       const extracted = await extractWithAI(LOVABLE_API_KEY, r.title, r.markdown);
       if (!extracted) { skipped++; continue; }
       const cardId = fuzzyMatchCardId(extracted.card_name, knownCards) ?? null;
-      const nz = <T,>(v: T | undefined | null) => (v === undefined ? null : v);
-      const summary = nz(extracted.summary);
-      const cardName = nz(extracted.card_name);
-      const issuer = nz(extracted.issuer);
-      const changeType = nz(extracted.change_type);
-      const confidence = nz(extracted.confidence);
-      const suggested = extracted.suggested_changes == null ? null : sql.json(extracted.suggested_changes);
-      try {
-        await sql`
-          insert into public.devaluation_reports
-            (source_url, source_name, headline, summary, card_id, card_name_raw, issuer, change_type, suggested_changes, confidence)
-          values
-            (${r.url}, ${r.source}, ${r.title.slice(0, 500)}, ${summary}, ${cardId}, ${cardName}, ${issuer}, ${changeType}, ${suggested}, ${confidence})
-          on conflict (source_url, card_id) do nothing
-        `;
+      const { error: insErr } = await serviceClient
+        .from("devaluation_reports")
+        .insert({
+          source_url: r.url,
+          source_name: r.source,
+          headline: r.title.slice(0, 500),
+          summary: extracted.summary ?? null,
+          card_id: cardId,
+          card_name_raw: extracted.card_name ?? null,
+          issuer: extracted.issuer ?? null,
+          change_type: extracted.change_type ?? null,
+          suggested_changes: extracted.suggested_changes ?? null,
+          confidence: extracted.confidence ?? null,
+        });
+      if (insErr) {
+        if (insErr.code === "23505") { skipped++; } // unique conflict
+        else { console.error("Insert error:", insErr, { url: r.url }); skipped++; }
+      } else {
         inserted++;
-      } catch (error) {
-        console.error("Insert error:", error, { url: r.url, extracted });
-        skipped++;
       }
     }
 
-    await sql.end({ timeout: 1 });
     return new Response(JSON.stringify({ scanned: results.length, fresh: fresh.length, inserted, skipped }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
