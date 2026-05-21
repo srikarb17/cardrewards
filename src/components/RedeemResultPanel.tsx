@@ -182,6 +182,8 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
               points={points}
               isBest={i === 0}
               bestValue={bestValue}
+              idx={i}
+              prefersReducedMotion={!!prefersReducedMotion}
             />
           ))}
         </div>
