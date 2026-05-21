@@ -448,6 +448,8 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   result={r}
                   rank={r.excluded ? 0 : (allExcluded ? 0 : i + 2)}
                   isBest={false}
+                  idx={i}
+                  prefersReducedMotion={!!prefersReducedMotion}
                 />
               ))}
             </div>
