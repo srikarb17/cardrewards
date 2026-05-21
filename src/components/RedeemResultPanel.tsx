@@ -44,6 +44,7 @@ interface Props {
 }
 
 const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes, warning }: Props) => {
+  const prefersReducedMotion = useReducedMotion();
   if (sortedOptions.length === 0) return null;
 
   const bestOption = sortedOptions[0];
