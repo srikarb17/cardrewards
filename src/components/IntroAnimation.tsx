@@ -58,9 +58,11 @@ const Card3D = ({ index, progress, highlight, isMobile = false }: CardProps) => 
   const style = CARD_STYLES[index];
 
   // Fanned-out target positions
-  const targetX = (index - 1) * 1.7;
-  const targetRotZ = (index - 1) * 0.16;
+  const spacing = isMobile ? 1.15 : 1.7;
+  const targetX = (index - 1) * spacing;
+  const targetRotZ = (index - 1) * (isMobile ? 0.2 : 0.16);
   const targetY = index === 1 ? 0.15 : -0.05;
+
 
   useFrame((state) => {
     if (!group.current) return;
