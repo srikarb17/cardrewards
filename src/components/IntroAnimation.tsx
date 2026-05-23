@@ -245,12 +245,8 @@ const IntroAnimation = () => {
       setProgress(p);
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setFadingOut(true);
-          setTimeout(() => setVisible(false), 600);
-        }, HOLD);
       }
+      // No auto-dismiss — user must scroll to continue
     };
     rafRef.current = requestAnimationFrame(tick);
 
