@@ -4,7 +4,8 @@ import { RoundedBox, Text } from '@react-three/drei';
 import * as THREE from 'three';
 
 const STORAGE_KEY = 'spendsmart_intro_seen_v1';
-const DURATION = 3200; // ms
+const DURATION = 5200; // ms — fan out + settle
+const HOLD = 2200; // ms — keep text on screen after animation completes
 
 type CardStyle = {
   body: string;
@@ -245,8 +246,10 @@ const IntroAnimation = () => {
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
-        setFadingOut(true);
-        setTimeout(() => setVisible(false), 500);
+        setTimeout(() => {
+          setFadingOut(true);
+          setTimeout(() => setVisible(false), 600);
+        }, HOLD);
       }
     };
     rafRef.current = requestAnimationFrame(tick);
