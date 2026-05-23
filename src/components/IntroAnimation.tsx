@@ -4,7 +4,7 @@ import { RoundedBox, Text } from '@react-three/drei';
 import * as THREE from 'three';
 import { useIsMobile } from '@/hooks/use-mobile';
 
-import * as THREE from 'three';
+
 
 const STORAGE_KEY = 'spendsmart_intro_seen_v1';
 const DURATION = 5200; // ms — fan out + settle
