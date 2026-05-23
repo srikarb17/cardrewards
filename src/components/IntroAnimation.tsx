@@ -210,7 +210,7 @@ const Card3D = ({ index, progress, highlight, isMobile = false }: CardProps) => 
   );
 };
 
-const Scene = ({ progress }: { progress: number }) => {
+const Scene = ({ progress, isMobile }: { progress: number; isMobile: boolean }) => {
   return (
     <>
       <ambientLight intensity={0.65} />
@@ -218,11 +218,12 @@ const Scene = ({ progress }: { progress: number }) => {
       <directionalLight position={[-3, -2, 2]} intensity={0.35} color="#c9a84c" />
       <pointLight position={[0, 1.2, 2]} intensity={0.4} color="#fff5e0" />
       {[0, 1, 2].map((i) => (
-        <Card3D key={i} index={i} progress={progress} highlight={i === 1} />
+        <Card3D key={i} index={i} progress={progress} highlight={i === 1} isMobile={isMobile} />
       ))}
     </>
   );
 };
+
 
 const IntroAnimation = () => {
   const [visible, setVisible] = useState(false);
