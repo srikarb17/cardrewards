@@ -48,9 +48,11 @@ type CardProps = {
   index: number;
   progress: number;
   highlight: boolean;
+  isMobile?: boolean;
 };
 
-const Card3D = ({ index, progress, highlight }: CardProps) => {
+const Card3D = ({ index, progress, highlight, isMobile = false }: CardProps) => {
+
   const group = useRef<THREE.Group>(null);
   const glow = useRef<THREE.Mesh>(null);
   const style = CARD_STYLES[index];
