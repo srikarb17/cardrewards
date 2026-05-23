@@ -246,8 +246,10 @@ const IntroAnimation = () => {
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
-        setFadingOut(true);
-        setTimeout(() => setVisible(false), 500);
+        setTimeout(() => {
+          setFadingOut(true);
+          setTimeout(() => setVisible(false), 600);
+        }, HOLD);
       }
     };
     rafRef.current = requestAnimationFrame(tick);
