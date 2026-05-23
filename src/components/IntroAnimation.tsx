@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { RoundedBox, Text } from '@react-three/drei';
 import * as THREE from 'three';
+import { useIsMobile } from '@/hooks/use-mobile';
+
+
 
 const STORAGE_KEY = 'spendsmart_intro_seen_v1';
 const DURATION = 5200; // ms — fan out + settle
@@ -48,17 +51,21 @@ type CardProps = {
   index: number;
   progress: number;
   highlight: boolean;
+  isMobile?: boolean;
 };
 
-const Card3D = ({ index, progress, highlight }: CardProps) => {
+const Card3D = ({ index, progress, highlight, isMobile = false }: CardProps) => {
+
   const group = useRef<THREE.Group>(null);
   const glow = useRef<THREE.Mesh>(null);
   const style = CARD_STYLES[index];
 
   // Fanned-out target positions
-  const targetX = (index - 1) * 1.7;
-  const targetRotZ = (index - 1) * 0.16;
+  const spacing = isMobile ? 1.15 : 1.7;
+  const targetX = (index - 1) * spacing;
+  const targetRotZ = (index - 1) * (isMobile ? 0.2 : 0.16);
   const targetY = index === 1 ? 0.15 : -0.05;
+
 
   useFrame((state) => {
     if (!group.current) return;
@@ -206,7 +213,7 @@ const Card3D = ({ index, progress, highlight }: CardProps) => {
   );
 };
 
-const Scene = ({ progress }: { progress: number }) => {
+const Scene = ({ progress, isMobile }: { progress: number; isMobile: boolean }) => {
   return (
     <>
       <ambientLight intensity={0.65} />
@@ -214,18 +221,21 @@ const Scene = ({ progress }: { progress: number }) => {
       <directionalLight position={[-3, -2, 2]} intensity={0.35} color="#c9a84c" />
       <pointLight position={[0, 1.2, 2]} intensity={0.4} color="#fff5e0" />
       {[0, 1, 2].map((i) => (
-        <Card3D key={i} index={i} progress={progress} highlight={i === 1} />
+        <Card3D key={i} index={i} progress={progress} highlight={i === 1} isMobile={isMobile} />
       ))}
     </>
   );
 };
 
+
 const IntroAnimation = () => {
+  const isMobile = useIsMobile();
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const [fadingOut, setFadingOut] = useState(false);
   const startRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -287,23 +297,25 @@ const IntroAnimation = () => {
     >
       <div className="absolute inset-0">
         <Canvas
-          camera={{ position: [0, 0, 5.5], fov: 38 }}
+          camera={{ position: [0, 0, isMobile ? 7 : 5.5], fov: isMobile ? 42 : 38 }}
           dpr={[1, 2]}
           gl={{ antialias: true, alpha: true }}
         >
-          <Scene progress={progress} />
+          <Scene progress={progress} isMobile={isMobile} />
         </Canvas>
       </div>
 
+
       <div
-        className="relative z-10 mt-[30vh] text-center px-6 pointer-events-none"
+        className="relative z-10 mt-[55vh] sm:mt-[30vh] text-center px-6 pointer-events-none"
         style={{ opacity: captionOpacity, transition: 'opacity 300ms ease' }}
       >
         <p className="section-label mb-3">SpendSmart</p>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground tracking-tight">
+        <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-foreground tracking-tight">
           We pick the <span className="italic text-muted-foreground">best card</span> for every spend.
         </h2>
       </div>
+
 
       {/* Scroll hint */}
       <div
