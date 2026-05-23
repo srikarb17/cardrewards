@@ -1,10 +1,38 @@
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { CreditCard, Gift, ArrowRight, ListChecks, Calculator, Trophy, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
 import { landingPages } from '@/data/landingPages';
 import { allCards } from '@/data/cards';
 import { popularCards, formatAnnualFee } from '@/lib/cardDiscovery';
+
+const SAMPLE_SCENARIOS = [
+  {
+    spend: 'Spending ₹2,000 on groceries',
+    best: { rank: 1, name: 'HDFC Millennia', issuer: 'HDFC · cashback', reward: '₹100', reason: 'Best because category multiplier applies' },
+    runners: [
+      { rank: 2, name: 'ICICI Amazon Pay', issuer: 'ICICI · cashback', reward: '₹40' },
+      { rank: 3, name: 'HDFC Infinia', issuer: 'HDFC · rewards', reward: '₹17' },
+    ],
+  },
+  {
+    spend: 'Spending ₹15,000 on flights',
+    best: { rank: 1, name: 'Axis Atlas', issuer: 'Axis · travel', reward: '₹1,500', reason: 'Best because 5x EDGE Miles on travel' },
+    runners: [
+      { rank: 2, name: 'HDFC Infinia', issuer: 'HDFC · rewards', reward: '₹750' },
+      { rank: 3, name: 'Amex Plat Travel', issuer: 'Amex · travel', reward: '₹600' },
+    ],
+  },
+  {
+    spend: 'Spending ₹3,000 on Amazon',
+    best: { rank: 1, name: 'Amazon Pay ICICI', issuer: 'ICICI · cashback', reward: '₹150', reason: 'Best because 5% on Amazon for Prime members' },
+    runners: [
+      { rank: 2, name: 'HDFC Millennia', issuer: 'HDFC · cashback', reward: '₹150' },
+      { rank: 3, name: 'SBI Cashback', issuer: 'SBI · cashback', reward: '₹150' },
+    ],
+  },
+];
 
 const Home = () => {
   useSeo({
