@@ -297,13 +297,14 @@ const IntroAnimation = () => {
     >
       <div className="absolute inset-0">
         <Canvas
-          camera={{ position: [0, 0, 5.5], fov: 38 }}
+          camera={{ position: [0, 0, isMobile ? 7 : 5.5], fov: isMobile ? 42 : 38 }}
           dpr={[1, 2]}
           gl={{ antialias: true, alpha: true }}
         >
-          <Scene progress={progress} />
+          <Scene progress={progress} isMobile={isMobile} />
         </Canvas>
       </div>
+
 
       <div
         className="relative z-10 mt-[30vh] text-center px-6 pointer-events-none"
