@@ -7,6 +7,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import TopNav from "@/components/TopNav";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import IntroAnimation from "@/components/IntroAnimation";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
@@ -84,6 +85,7 @@ const App = () => (
           Skip to main content
         </a>
         <TopNav />
+        <IntroAnimation />
         <main id="main">
           <ErrorBoundary>
             <AnimatedRoutes />
