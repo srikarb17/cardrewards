@@ -307,14 +307,15 @@ const IntroAnimation = () => {
 
 
       <div
-        className="relative z-10 mt-[30vh] text-center px-6 pointer-events-none"
+        className="relative z-10 mt-[55vh] sm:mt-[30vh] text-center px-6 pointer-events-none"
         style={{ opacity: captionOpacity, transition: 'opacity 300ms ease' }}
       >
         <p className="section-label mb-3">SpendSmart</p>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground tracking-tight">
+        <h2 className="font-display text-2xl sm:text-4xl md:text-5xl text-foreground tracking-tight">
           We pick the <span className="italic text-muted-foreground">best card</span> for every spend.
         </h2>
       </div>
+
 
       {/* Scroll hint */}
       <div
