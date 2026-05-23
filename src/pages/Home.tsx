@@ -1,10 +1,38 @@
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { CreditCard, Gift, ArrowRight, ListChecks, Calculator, Trophy, ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
 import { landingPages } from '@/data/landingPages';
 import { allCards } from '@/data/cards';
 import { popularCards, formatAnnualFee } from '@/lib/cardDiscovery';
+
+const SAMPLE_SCENARIOS = [
+  {
+    spend: 'Spending ₹2,000 on groceries',
+    best: { rank: 1, name: 'HDFC Millennia', issuer: 'HDFC · cashback', reward: '₹100', reason: 'Best because category multiplier applies' },
+    runners: [
+      { rank: 2, name: 'ICICI Amazon Pay', issuer: 'ICICI · cashback', reward: '₹40' },
+      { rank: 3, name: 'HDFC Infinia', issuer: 'HDFC · rewards', reward: '₹17' },
+    ],
+  },
+  {
+    spend: 'Spending ₹15,000 on flights',
+    best: { rank: 1, name: 'Axis Atlas', issuer: 'Axis · travel', reward: '₹1,500', reason: 'Best because 5x EDGE Miles on travel' },
+    runners: [
+      { rank: 2, name: 'HDFC Infinia', issuer: 'HDFC · rewards', reward: '₹750' },
+      { rank: 3, name: 'Amex Plat Travel', issuer: 'Amex · travel', reward: '₹600' },
+    ],
+  },
+  {
+    spend: 'Spending ₹3,000 on Amazon',
+    best: { rank: 1, name: 'Amazon Pay ICICI', issuer: 'ICICI · cashback', reward: '₹150', reason: 'Best because 5% on Amazon for Prime members' },
+    runners: [
+      { rank: 2, name: 'HDFC Millennia', issuer: 'HDFC · cashback', reward: '₹150' },
+      { rank: 3, name: 'SBI Cashback', issuer: 'SBI · cashback', reward: '₹150' },
+    ],
+  },
+];
 
 const Home = () => {
   useSeo({
@@ -144,33 +172,7 @@ const Home = () => {
       <section className="w-full max-w-3xl mx-auto px-5 sm:px-8 pb-12 md:pb-16">
         <p className="section-label mb-4 text-center">A peek at the result</p>
         <div className="premium-card-elevated p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-4">
-            Spending ₹2,000 on groceries
-          </p>
-
-          {/* Best card row */}
-          <div className="flex items-start justify-between gap-4 pb-4 mb-3 border-b border-border">
-            <div className="flex items-start gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-emerald text-emerald-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
-                1
-              </div>
-              <div className="min-w-0">
-                <p className="font-medium text-sm text-foreground truncate">HDFC Millennia</p>
-                <p className="text-[11px] text-muted-foreground">HDFC · cashback</p>
-                <span className="mt-1 inline-block text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Best because category multiplier applies
-                </span>
-              </div>
-            </div>
-            <p className="font-mono font-semibold text-lg tabular-nums text-emerald flex-shrink-0">₹100</p>
-          </div>
-
-          {/* Runners-up */}
-          <div className="space-y-2.5">
-            <SampleRow rank={2} name="ICICI Amazon Pay" issuer="ICICI · cashback" reward="₹40" />
-            <SampleRow rank={3} name="HDFC Infinia" issuer="HDFC · rewards" reward="₹17" />
-          </div>
-
+          <PreviewContent />
           <Link
             to="/spend"
             className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
@@ -212,6 +214,77 @@ const Home = () => {
   );
 };
 
+const PreviewContent = () => {
+  const [index, setIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const shouldReduce = useReducedMotion();
+
+  const nextIndex = useCallback(() => {
+    setIndex((prev) => (prev + 1) % SAMPLE_SCENARIOS.length);
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduce) return;
+    if (isPaused) return;
+    const timer = setInterval(nextIndex, 4000);
+    return () => clearInterval(timer);
+  }, [shouldReduce, isPaused, nextIndex]);
+
+  if (shouldReduce) {
+    return <ScenarioView scenario={SAMPLE_SCENARIOS[0]} />;
+  }
+
+  return (
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <ScenarioView scenario={SAMPLE_SCENARIOS[index]} />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+};
+
+const ScenarioView = ({ scenario }: { scenario: typeof SAMPLE_SCENARIOS[number] }) => (
+  <>
+    <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-4">
+      {scenario.spend}
+    </p>
+
+    {/* Best card row */}
+    <div className="flex items-start justify-between gap-4 pb-4 mb-3 border-b border-border">
+      <div className="flex items-start gap-3 min-w-0">
+        <div className="w-8 h-8 rounded-lg bg-emerald text-emerald-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
+          {scenario.best.rank}
+        </div>
+        <div className="min-w-0">
+          <p className="font-medium text-sm text-foreground truncate">{scenario.best.name}</p>
+          <p className="text-[11px] text-muted-foreground">{scenario.best.issuer}</p>
+          <span className="mt-1 inline-block text-[10px] uppercase tracking-wide text-muted-foreground">
+            {scenario.best.reason}
+          </span>
+        </div>
+      </div>
+      <p className="font-mono font-semibold text-lg tabular-nums text-emerald flex-shrink-0">{scenario.best.reward}</p>
+    </div>
+
+    {/* Runners-up */}
+    <div className="space-y-2.5">
+      {scenario.runners.map((r) => (
+        <SampleRow key={r.rank} rank={r.rank} name={r.name} issuer={r.issuer} reward={r.reward} />
+      ))}
+    </div>
+  </>
+);
 const ModeCard = ({
   to, icon, title, description, cta, delay
 }: {
