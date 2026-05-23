@@ -138,6 +138,19 @@ const IntroAnimation = () => {
     setTimeout(() => setVisible(false), 300);
   };
 
+  useEffect(() => {
+    if (!visible) return;
+    const onScroll = () => skip();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onScroll, { passive: true });
+    window.addEventListener('touchmove', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('wheel', onScroll);
+      window.removeEventListener('touchmove', onScroll);
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
   const captionOpacity = Math.max(0, Math.min(1, (progress - 0.6) / 0.2));
