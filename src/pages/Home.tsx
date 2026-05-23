@@ -172,33 +172,7 @@ const Home = () => {
       <section className="w-full max-w-3xl mx-auto px-5 sm:px-8 pb-12 md:pb-16">
         <p className="section-label mb-4 text-center">A peek at the result</p>
         <div className="premium-card-elevated p-5 sm:p-6">
-          <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-4">
-            Spending ₹2,000 on groceries
-          </p>
-
-          {/* Best card row */}
-          <div className="flex items-start justify-between gap-4 pb-4 mb-3 border-b border-border">
-            <div className="flex items-start gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-emerald text-emerald-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
-                1
-              </div>
-              <div className="min-w-0">
-                <p className="font-medium text-sm text-foreground truncate">HDFC Millennia</p>
-                <p className="text-[11px] text-muted-foreground">HDFC · cashback</p>
-                <span className="mt-1 inline-block text-[10px] uppercase tracking-wide text-muted-foreground">
-                  Best because category multiplier applies
-                </span>
-              </div>
-            </div>
-            <p className="font-mono font-semibold text-lg tabular-nums text-emerald flex-shrink-0">₹100</p>
-          </div>
-
-          {/* Runners-up */}
-          <div className="space-y-2.5">
-            <SampleRow rank={2} name="ICICI Amazon Pay" issuer="ICICI · cashback" reward="₹40" />
-            <SampleRow rank={3} name="HDFC Infinia" issuer="HDFC · rewards" reward="₹17" />
-          </div>
-
+          <PreviewContent />
           <Link
             to="/spend"
             className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all"
