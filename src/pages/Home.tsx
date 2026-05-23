@@ -285,6 +285,9 @@ const ScenarioView = ({ scenario }: { scenario: typeof SAMPLE_SCENARIOS[number] 
     </div>
   </>
 );
+const ModeCard = ({
+  to, icon, title, description, cta, delay
+}: {
   to: string; icon: React.ReactNode; title: string; description: string; cta: string; delay: number;
 }) => (
   <motion.div
