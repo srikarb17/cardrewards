@@ -229,11 +229,13 @@ const Scene = ({ progress, isMobile }: { progress: number; isMobile: boolean }) 
 
 
 const IntroAnimation = () => {
+  const isMobile = useIsMobile();
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const [fadingOut, setFadingOut] = useState(false);
   const startRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
