@@ -245,12 +245,8 @@ const IntroAnimation = () => {
       setProgress(p);
       if (p < 1) {
         rafRef.current = requestAnimationFrame(tick);
-      } else {
-        setTimeout(() => {
-          setFadingOut(true);
-          setTimeout(() => setVisible(false), 600);
-        }, HOLD);
       }
+      // No auto-dismiss — user must scroll to continue
     };
     rafRef.current = requestAnimationFrame(tick);
 
@@ -307,6 +303,15 @@ const IntroAnimation = () => {
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-foreground tracking-tight">
           We pick the <span className="italic text-muted-foreground">best card</span> for every spend.
         </h2>
+      </div>
+
+      {/* Scroll hint */}
+      <div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 pointer-events-none"
+        style={{ opacity: captionOpacity, transition: 'opacity 300ms ease' }}
+      >
+        <span className="section-label text-muted-foreground">Scroll down for more</span>
+        <span className="text-foreground/60 animate-bounce text-lg leading-none">↓</span>
       </div>
 
       <button
