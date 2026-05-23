@@ -214,9 +214,77 @@ const Home = () => {
   );
 };
 
-const ModeCard = ({
-  to, icon, title, description, cta, delay
-}: {
+const PreviewContent = () => {
+  const [index, setIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const shouldReduce = useReducedMotion();
+
+  const nextIndex = useCallback(() => {
+    setIndex((prev) => (prev + 1) % SAMPLE_SCENARIOS.length);
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduce) return;
+    if (isPaused) return;
+    const timer = setInterval(nextIndex, 4000);
+    return () => clearInterval(timer);
+  }, [shouldReduce, isPaused, nextIndex]);
+
+  if (shouldReduce) {
+    return <ScenarioView scenario={SAMPLE_SCENARIOS[0]} />;
+  }
+
+  return (
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <ScenarioView scenario={SAMPLE_SCENARIOS[index]} />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+};
+
+const ScenarioView = ({ scenario }: { scenario: typeof SAMPLE_SCENARIOS[number] }) => (
+  <>
+    <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-4">
+      {scenario.spend}
+    </p>
+
+    {/* Best card row */}
+    <div className="flex items-start justify-between gap-4 pb-4 mb-3 border-b border-border">
+      <div className="flex items-start gap-3 min-w-0">
+        <div className="w-8 h-8 rounded-lg bg-emerald text-emerald-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
+          {scenario.best.rank}
+        </div>
+        <div className="min-w-0">
+          <p className="font-medium text-sm text-foreground truncate">{scenario.best.name}</p>
+          <p className="text-[11px] text-muted-foreground">{scenario.best.issuer}</p>
+          <span className="mt-1 inline-block text-[10px] uppercase tracking-wide text-muted-foreground">
+            {scenario.best.reason}
+          </span>
+        </div>
+      </div>
+      <p className="font-mono font-semibold text-lg tabular-nums text-emerald flex-shrink-0">{scenario.best.reward}</p>
+    </div>
+
+    {/* Runners-up */}
+    <div className="space-y-2.5">
+      {scenario.runners.map((r) => (
+        <SampleRow key={r.rank} rank={r.rank} name={r.name} issuer={r.issuer} reward={r.reward} />
+      ))}
+    </div>
+  </>
+);
   to: string; icon: React.ReactNode; title: string; description: string; cta: string; delay: number;
 }) => (
   <motion.div
