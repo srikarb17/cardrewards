@@ -1906,22 +1906,8 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
     lastVerified: '2026-04-01',
   },
-  // HDFC Swiggy Ornge — ChatGPT: current values are placeholders (defaultRate=100% impossible).
-  // Flagged for live MITC fetch; excluded from market recommendations until corrected.
-  {
-    id: 'hdfc-swiggy-ornge',
-    name: 'Swiggy Ornge HDFC',
-    issuer: 'HDFC',
-    type: 'cashback',
-    annualFee: 500,
-    categoryRates: {},
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    needsLiveMITCFetch: true,
-    warningNote: 'Pending issuer T&C verification',
-    lastVerified: '2026-04-30',
-  },
+
+
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
   // IDFC First Mayura — verified against official IDFC FIRST Mayura product brochure (PDCOC).
