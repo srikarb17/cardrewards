@@ -262,27 +262,28 @@ export const allCards: CreditCard[] = [
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   // HDFC Swiggy — ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
-  // other 1% capped ₹500/cycle. Add wallet/EMI/jewellery to excludes.
+  // HDFC Swiggy — per official HDFC product page (verified 2026-05-25):
+  // 10% on Swiggy app (Food/Instamart/Dineout/Genie) capped ₹1,500/cycle;
+  // 5% on 10 specific online MCCs capped ₹1,500/cycle; 1% other capped ₹500/cycle.
+  // Minimum ₹100/txn for any cashback. Note: HDFC is migrating holders to Swiggy Ornge / BLCK.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    // Effective 17 April 2026: 10% is gated on Swiggy app spends with min ₹249/txn,
-    // 5% applies only to 10 specific online MCCs (not all "online"), 1% on everything else.
-    // We intentionally leave categoryRates empty so the category fallback doesn't pay 10%
-    // on non-Swiggy dining or 5% on arbitrary online merchants. Verified rates are surfaced
-    // via merchantRewardRules (Swiggy → 10%, Cleartrip → 5%).
+    // categoryRates left empty so non-Swiggy dining / arbitrary online merchants don't
+    // get the headline rates. Verified rates surfaced via merchantRewardRules (Swiggy → 10%).
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'],
-    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie) with minimum ₹249/transaction (effective April 2026), capped ₹1,500/cycle. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle. Restaurant dining paid outside Swiggy app earns 1%.',
+    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie), capped ₹1,500/cycle. Excludes Swiggy Money wallet, Swiggy Liquor, Swiggy Minis. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle (excludes Fuel, Rent, EMI, Wallet, Jewelry, Govt). Minimum ₹100/transaction for any cashback. HDFC is migrating Swiggy HDFC cardholders to the new Swiggy Ornge / BLCK variants.',
     categoryCaps: [
-      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (app only, ≥₹249/txn)' },
+      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (Swiggy app only)' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: '5% on 10 specific MCCs only' },
     ],
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
     lastVerified: '2026-05-25',
   },
   // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
@@ -292,11 +293,11 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1499,
-    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 1.5 },
+    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     // v3 audit: 5% rate applies only when purchased via the Tata Neu app/website on Tata brand partners.
-    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. Verify current offers at tataneu.com/creditcard. UPI: 1.5% NeuCoins requires Tata Neu UPI ID. Other UPI apps earn 1.5% NeuCoins subject to 500 NeuCoins/month cap.',
+    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. UPI: 1.5% NeuCoins only when paying via the Tata Neu UPI ID (RuPay only); all other UPI apps earn 0.5% w.e.f. 1 Aug 2024. Verify current offers at tataneu.com/creditcard.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
@@ -1727,10 +1728,13 @@ export const allCards: CreditCard[] = [
     type: 'cashback',
     annualFee: 0,
     categoryRates: { upi: 1.5 },
-    defaultRate: 1,
-    cashbackCap: 500,
-    excludedCategories: ['rent', 'insurance', 'fuel'],
-    warningNote: 'Up to 5% UPI cashback via Neon membership (₹999/yr); standard rate 1.5% on offline UPI scans. Read Kiwi\'s tier comparison before assuming the 5% applies.',
+    defaultRate: 0.5,
+    // Per gokiwi.in/rewards-policy-v2 (cards issued via Kiwi App since 4 Jul 2024, non-Neon):
+    // Scan & Pay (UPI) 1.5%, Online 0.5%. Monthly cap = 1% of total credit limit.
+    // Kiwis credited in multiples of ₹100 spend. Min txn ₹50 for non-Kiwi-issued RuPay cards.
+    excludedCategories: ['rent', 'insurance', 'fuel', 'utilities', 'government', 'education', 'wallet'],
+    warningNote: 'Standard rate 1.5% NeuCoins on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Up to 5% UPI cashback requires opting in to Kiwi Neon membership (₹999/yr) — separate T&Cs. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services.',
+    sourceUrl: 'https://gokiwi.in/rewards-policy-v2/',
     lastVerified: '2026-05-25',
   },
 
