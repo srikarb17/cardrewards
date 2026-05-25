@@ -1726,11 +1726,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Kiwi (Yes Bank)',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { upi: 1 },
+    categoryRates: { upi: 1.5 },
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Up to 5% UPI cashback via Neon membership (₹999/yr); standard rate 1.5% on offline UPI scans. Read Kiwi\'s tier comparison before assuming the 5% applies.',
+    lastVerified: '2026-05-25',
   },
 
   // ────────────────────── CASHFREE / JUPITER ──────────────────────
