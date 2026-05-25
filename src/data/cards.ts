@@ -1059,7 +1059,21 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
 
-  // ────────────────────── AU BANK ──────────────────────
+  // IDFC FIRST Digital RuPay — available only to existing IDFC FIRST credit cardholders.
+  // UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP.
+  {
+    id: 'idfc-digital-rupay',
+    name: 'IDFC FIRST Digital RuPay',
+    issuer: 'IDFC FIRST',
+    type: 'rewards',
+    annualFee: 199,
+    categoryRates: { upi: 0.5 }, // 3X RP on ₹150 for UPI ≥ ₹2000 = ~0.5%
+    defaultRate: 0.17, // 1 RP per ₹150 base = ~0.17%
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'fuel'],
+    warningNote: 'Available only to existing IDFC FIRST credit cardholders. UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP. Welcome benefit ₹200 cashback.',
+    lastVerified: '2026-05-26',
+  },
   {
     id: 'au-lit',
     name: 'AU LIT',
@@ -1800,7 +1814,22 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
 
-  // ────────────────────── HSBC LIVE+ ──────────────────────
+  // Scapia Federal RuPay — RuPay variant of Scapia Federal card.
+  // Scapia Coins (1 SC = ₹0.20). 2% on regular spends, 4% on travel via Scapia app, 1% on UPI.
+  {
+    id: 'scapia-federal-rupay',
+    name: 'Scapia Federal RuPay',
+    issuer: 'Federal (Scapia)',
+    type: 'travel',
+    annualFee: 0,
+    categoryRates: { upi: 1, travel: 4 },
+    defaultRate: 2,
+    pointConversion: 0.20,
+    travelConversion: 0.20,
+    excludedCategories: ['rent', 'fuel'],
+    warningNote: 'Scapia Coins (1 SC = ₹0.20). 2% on regular spends, 4% on travel booked through Scapia app, 1% on UPI (RuPay variant only). Zero forex markup. Coins redeemable only via Scapia app for travel.',
+    lastVerified: '2026-05-26',
+  },
   // 10% on dining/grocery (cap ₹1000/month), 1.5% base unlimited.
   {
     id: 'hsbc-live-plus',
@@ -2379,6 +2408,22 @@ export const allCards: CreditCard[] = [
     warningNote: '5 EDGE Miles/₹100 applies only on the Axis Travel EDGE portal and direct airline websites; other spends earn 2 EDGE Miles/₹100. Rent, wallet loads, fuel, insurance and government payments do not earn.',
     sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-horizon-credit-card',
     lastVerified: '2026-05-03',
+  },
+
+  // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
+  // capped at total cashback earned from other UPI + non-UPI spends in the same cycle (min ₹100).
+  // Practical effective rate is 1-2% for most users.
+  {
+    id: 'axis-supermoney-rupay',
+    name: 'Axis super.money RuPay',
+    issuer: 'Axis',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: { upi: 1 },
+    defaultRate: 1,
+    excludedCategories: ['rent', 'fuel'],
+    warningNote: 'Lifetime free. 3% cashback on UPI scans via super.money app, but capped at the total cashback earned from OTHER UPI + non-UPI spends in the same cycle (minimum ₹100). Practical effective rate is 1-2% for most users. Devaluation effective Jan 1, 2026.',
+    lastVerified: '2026-05-26',
   },
 
   // IDFC FIRST WOW — secured card. 4X = 4 RP per ₹200 (₹50/pt). 1 RP = ₹0.25.
