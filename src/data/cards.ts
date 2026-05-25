@@ -292,11 +292,11 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1499,
-    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
+    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 1.5 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     // v3 audit: 5% rate applies only when purchased via the Tata Neu app/website on Tata brand partners.
-    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. Verify current offers at tataneu.com/creditcard.',
+    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. Verify current offers at tataneu.com/creditcard. UPI: 1.5% NeuCoins requires Tata Neu UPI ID. Other UPI apps earn 1.5% NeuCoins subject to 500 NeuCoins/month cap.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
@@ -304,7 +304,7 @@ export const allCards: CreditCard[] = [
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-25',
   },
   // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
   {
