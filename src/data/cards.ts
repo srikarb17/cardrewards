@@ -1724,7 +1724,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'kiwi-rupay',
     name: 'Kiwi RuPay Credit on UPI',
-    issuer: 'Kiwi (Yes Bank)',
+    issuer: 'Kiwi',
     type: 'cashback',
     annualFee: 0,
     categoryRates: { upi: 1.5 },
@@ -1733,7 +1733,7 @@ export const allCards: CreditCard[] = [
     // Scan & Pay (UPI) 1.5%, Online 0.5%. Monthly cap = 1% of total credit limit.
     // Kiwis credited in multiples of ₹100 spend. Min txn ₹50 for non-Kiwi-issued RuPay cards.
     excludedCategories: ['rent', 'insurance', 'fuel', 'utilities', 'government', 'education', 'wallet'],
-    warningNote: 'Standard rate 1.5% NeuCoins on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Up to 5% UPI cashback requires opting in to Kiwi Neon membership (₹999/yr) — separate T&Cs. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services.',
+    warningNote: 'Standard rate 1.5% NeuCoins on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Up to 5% UPI cashback requires opting in to Kiwi Neon membership (₹999/yr) — separate T&Cs. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services. Kiwi partners with multiple issuers: Yes Bank Klick, AU Bank Kosmo, and PNB Kiwi — verify which issuer your card is under as individual T&Cs may vary slightly.',
     sourceUrl: 'https://gokiwi.in/rewards-policy-v2/',
     lastVerified: '2026-05-25',
   },
