@@ -269,16 +269,21 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 10, online: 5 },
+    // Effective 17 April 2026: 10% is gated on Swiggy app spends with min ₹249/txn,
+    // 5% applies only to 10 specific online MCCs (not all "online"), 1% on everything else.
+    // We intentionally leave categoryRates empty so the category fallback doesn't pay 10%
+    // on non-Swiggy dining or 5% on arbitrary online merchants. Verified rates are surfaced
+    // via merchantRewardRules (Swiggy → 10%, Cleartrip → 5%).
+    categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1500,
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'], // v3 audit + gift cards/vouchers excluded per HDFC Swiggy T&C
-    warningNote: 'Other-spend (1%) capped at ₹500/month per HDFC Swiggy T&C. Wallet loads, gift cards / vouchers, EMI and jewellery do not earn cashback.',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'],
+    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie) with minimum ₹249/transaction (effective April 2026), capped ₹1,500/cycle. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle. Restaurant dining paid outside Swiggy app earns 1%.',
     categoryCaps: [
-      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10%' },
-      { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: 'online 5%' },
+      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (app only, ≥₹249/txn)' },
+      { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: '5% on 10 specific MCCs only' },
     ],
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-25',
   },
   // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
   {
