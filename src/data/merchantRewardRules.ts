@@ -73,7 +73,8 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     active: true,
   },
   // HDFC Swiggy on Swiggy — 10% across Swiggy Food/Instamart/Dineout/Genie,
-  // capped at ₹1,500/cycle.
+  // capped at ₹1,500/cycle. Effective 17 April 2026: minimum ₹249/transaction
+  // required to qualify for 10%.
   {
     ruleId: 'hdfc-swiggy__swiggy',
     cardId: 'hdfc-swiggy',
@@ -86,9 +87,28 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning',
     sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-credit-card',
-    lastVerified: '2026-04-30',
+    lastVerified: '2026-05-25',
     confidence: 'official',
-    warningNote: '10% applies on Swiggy Food, Instamart, Dineout and Genie. Capped at ₹1,500 / billing cycle.',
+    warningNote: '10% applies on Swiggy Food, Instamart, Dineout and Genie via the Swiggy app, with a minimum ₹249/transaction (effective 17 April 2026). Capped at ₹1,500 / billing cycle. Swiggy Money wallet loads, liquor and Minis are excluded.',
+    active: true,
+  },
+  // HDFC Swiggy on Cleartrip — 5% cashback on flight & hotel bookings via
+  // Cleartrip app/website, capped ₹1,500/cycle. Effective 17 April 2026.
+  {
+    ruleId: 'hdfc-swiggy__cleartrip',
+    cardId: 'hdfc-swiggy',
+    merchantId: 'cleartrip',
+    category: 'travel',
+    rewardType: 'cashback',
+    cashbackPercent: 5,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 1500, period: 'monthly', type: 'rupee_value' },
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-credit-card',
+    lastVerified: '2026-05-25',
+    confidence: 'cross_checked',
+    warningNote: '5% cashback on flight & hotel bookings via the Cleartrip app/website, plus an additional instant discount. Capped ₹1,500 / billing cycle. Effective 17 April 2026.',
     active: true,
   },
   // Axis Flipkart on Flipkart — 5% cashback, capped at ₹4,000/quarter.
