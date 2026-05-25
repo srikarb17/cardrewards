@@ -302,6 +302,25 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: '5% cashback on travel bookings via easemytrip.com or the EaseMyTrip app. Overall cashback capped at ₹1,000/month.',
     active: true,
   },
+  // Axis super.money RuPay — 3% on UPI scans via super.money app,
+  // capped at total cashback from other spends in same cycle (min ₹100).
+  {
+    ruleId: 'axis-supermoney-rupay__supermoney',
+    cardId: 'axis-supermoney-rupay',
+    merchantId: 'supermoney',
+    category: 'upi',
+    rewardType: 'cashback',
+    cashbackPercent: 3,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 100, period: 'statement_cycle', type: 'rupee_value' }, // min cap; actual is dynamic
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axisbank.com/',
+    lastVerified: '2026-05-26',
+    confidence: 'cross_checked',
+    warningNote: '3% cashback on UPI scans via the super.money app, but capped at the total cashback earned from OTHER UPI + non-UPI spends in the same cycle (minimum ₹100). Practical effective rate is 1-2% for most users.',
+    active: true,
+  },
 ];
 
 export function getActiveRules(): MerchantRewardRule[] {
