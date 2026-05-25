@@ -8,10 +8,10 @@ interface SeoOptions {
   noindex?: boolean;
 }
 
-const SITE_ORIGIN =
-  typeof window !== "undefined" && window.location?.origin
-    ? window.location.origin
-    : "https://www.bsrikar.com";
+const SITE_ORIGIN = "https://www.bsrikar.com";
+const CANONICAL_HOST = "www.bsrikar.com";
+
+
 const JSON_LD_ID = "page-jsonld";
 
 function setMeta(name: string, content: string, attr: "name" | "property" = "name") {
@@ -28,7 +28,13 @@ export function useSeo({ title, description, canonicalPath, jsonLd, noindex }: S
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
-    setMeta("robots", noindex ? "noindex, nofollow" : "index, follow");
+    // Force noindex on non-canonical hosts (lovable.app preview/published, apex bsrikar.com)
+    // to prevent duplicate URLs from being indexed alongside www.bsrikar.com.
+    const onCanonicalHost =
+      typeof window === "undefined" || window.location.hostname === CANONICAL_HOST;
+    const effectiveNoindex = noindex || !onCanonicalHost;
+    setMeta("robots", effectiveNoindex ? "noindex, nofollow" : "index, follow");
+
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
     setMeta("twitter:title", title);

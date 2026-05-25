@@ -1,75 +1,72 @@
-# Round 1 — Production foundation
+# Fix Google's "Alternate page with proper canonical tag"
 
-Implements sections 1–5 of the go-live prompt. Pure frontend + repo-hygiene changes; no DB/auth changes, no design changes.
+## What Google is telling us
 
-## 1. Repo hygiene & site URL
+Google found several URLs on the site that look like duplicates of another page, so it picked one as canonical and dropped the rest from the index. "Alternate page with proper canonical tag" is not an error — it's Google saying *"we obeyed a canonical signal and skipped these"*. The problem is that the wrong pages are being clustered.
 
-- Add `.env`, `.env.local` to `.gitignore` (Lovable Cloud auto-manages `.env`, but we still want it ignored from any local checkout).
-- Create `.env.example` documenting `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` with blank values.
-- Update `src/hooks/useSeo.ts`: replace hardcoded `SITE_ORIGIN = "https://www.bsrikar.com"` with a fallback chain — `window.location.origin` at runtime, default to `https://www.bsrikar.com` during SSR/initial. (Skipping the `VITE_SITE_URL` env-var idea from the source prompt because Lovable Cloud manages `.env` automatically; the constant + `window.location.origin` fallback is the safer pattern.)
+## Root cause
 
-## 2. ErrorBoundary
+The site is a Vite SPA. Every route (`/`, `/spend`, `/cards`, `/best-credit-card-for-fuel`, …) is served by the same `index.html` shell. That shell has:
 
-- New file `src/components/ErrorBoundary.tsx` — React class component using `premium-card` styling and semantic tokens. Fallback UI: "Something went wrong" heading (DM Serif Display), short body copy, "Try again" button (reloads), "Go home" link. Logs `error` + `componentStack` to `console.error` only when `import.meta.env.DEV`.
-- Wrap `<Routes>` in `App.tsx` with `<ErrorBoundary>`.
+- A static `<title>`, `<meta description>`, and `<meta og:url>` that all say "SpendSmart / homepage"
+- **No `<link rel="canonical">` at all** in the raw HTML
+- Per-route canonical/title/description injected client-side by `src/hooks/useSeo.ts` *after* React hydrates
 
-## 3. Code splitting
+When Googlebot fetches `/spend` or `/cards`, the first thing it sees is HTML identical to `/`. Its rendering queue runs JS later (sometimes much later), and in the meantime it clusters these URLs as duplicates of `/` and marks them "Alternate page with proper canonical tag". That's why the indexing report is flagging them despite the sitemap listing all 11 URLs.
 
-- In `src/App.tsx`, convert `Admin`, `Cards`, `RedeemFlow`, `SpendFlow`, `CategoryLanding`, `Auth` to `React.lazy()`. Keep `Home` and `NotFound` eager.
-- Wrap `<Routes>` in `<Suspense>` with a centered `<Loader2 className="animate-spin" />` fallback, min-h matching viewport so there is no layout shift below `TopNav`.
+Secondary contributors:
+- `https://bsrikar.com/` and `https://cardrewards.lovable.app/` 302-redirect to `https://www.bsrikar.com/`. 302 is "temporary" — Google may keep the old URL in the index. Should be 301 (out of our control on the apex/lovable.app hosts; we can only signal canonical from inside the app).
+- No host guard, so if anyone links to `cardrewards.lovable.app/spend` Google may try to index it and pick the bsrikar.com version as canonical (which is what we want, but it shows up as "Alternate" noise).
 
-## 4. Dark-mode FOUC fix
+## The fix: prerender per-route HTML at build time
 
-- Remove `class="dark"` from `<html>` in `index.html`.
-- Add a blocking inline `<script>` in `<head>` (before the Vite module script) that reads `localStorage.theme` and `prefers-color-scheme`, applies `dark` class to `documentElement` synchronously. Wrapped in `try/catch`.
-- Verify `ThemeToggle.tsx` still toggles correctly (no edits expected).
+Add `vite-plugin-prerender` (or `react-snap` — see "Technical details") to snapshot each public route to its own static `index.html` during build. With the existing `useSeo` hook driving `<title>`, `<meta description>`, `<link rel="canonical">`, and JSON-LD, every prerendered file will ship with the *correct* per-route head baked in — exactly what crawlers need on the first byte.
 
-## 5. Toast consolidation
+After this change, when Googlebot fetches `/spend`, the raw HTML response will already contain:
 
-Current shadcn toast usages: `src/pages/Auth.tsx`, `src/pages/Admin.tsx` (plus the shadcn primitive files themselves).
+```html
+<title>Best Card for Any Spend | SpendSmart</title>
+<link rel="canonical" href="https://www.bsrikar.com/spend" />
+<meta property="og:url" content="https://www.bsrikar.com/spend" />
+```
 
-- Remove `<Toaster />` (shadcn) from `App.tsx`; keep only `<Sonner />`.
-- In `Auth.tsx` and `Admin.tsx`: swap `import { toast } from "@/hooks/use-toast"` → `import { toast } from "sonner"`. Convert call sites:
-  - `toast({ title, description })` → `toast(title, { description })`
-  - `toast({ title, description, variant: "destructive" })` → `toast.error(title, { description })`
-- Delete `src/hooks/use-toast.ts`, `src/components/ui/use-toast.ts`, `src/components/ui/toaster.tsx`, `src/components/ui/toast.tsx` once no imports remain.
+No JS execution required. Clusters resolve, the "Alternate" verdict goes away, and each route can be indexed on its own merits.
 
-## Files touched
+## Plan
 
-New:
-- `src/components/ErrorBoundary.tsx`
-- `.env.example`
+1. **Add prerendering to the Vite build.**
+   - Install `vite-plugin-prerender` as a dev dependency.
+   - Configure it in `vite.config.ts` with the 11 routes already in `public/sitemap.xml`:
+     `/`, `/spend`, `/redeem`, `/cards`, `/best-credit-card-for-online-shopping`, `/best-credit-card-for-groceries`, `/best-credit-card-for-fuel`, `/best-credit-card-for-travel`, `/best-credit-card-for-dining`, `/privacy`, `/terms`.
+   - Hook it after the React build so each route gets its own `<route>/index.html` snapshot.
 
-Edited:
-- `.gitignore`
-- `index.html`
-- `src/App.tsx`
-- `src/hooks/useSeo.ts`
-- `src/pages/Auth.tsx`
-- `src/pages/Admin.tsx`
+2. **Remove the static `<link rel="canonical">` risk in `index.html`.**
+   - `index.html` currently has no canonical (good — nothing to remove). Leave the sitewide `og:*` tags as fallbacks for non-JS social crawlers (LinkedIn/Slack). The prerenderer will overwrite `og:url`, `og:title`, `og:description` per route from the `useSeo` output.
 
-Deleted:
-- `src/hooks/use-toast.ts`
-- `src/components/ui/use-toast.ts`
-- `src/components/ui/toaster.tsx`
-- `src/components/ui/toast.tsx`
+3. **Add a host guard for non-canonical domains.**
+   - In `useSeo.ts`, when `window.location.hostname` is not `www.bsrikar.com` (i.e. it's `cardrewards.lovable.app`, the id-preview URL, or `bsrikar.com` apex), inject `<meta name="robots" content="noindex, follow">`. Prerendered output is always for `www.bsrikar.com`, so this only affects live runtime on duplicate hosts.
 
-## Out of scope (later rounds)
+4. **Refresh `sitemap.xml` `<lastmod>` to today** so Google re-crawls promptly.
 
-- Round 2: OG image + favicons + manifest, Privacy/Terms pages, footer
-- Round 3: Network-resilience banner, sitemap `<lastmod>` + generator, NotFound refresh, skip-to-main, README
+5. **After deploy: in Google Search Console**, open the "Alternate page with proper canonical tag" report and click **Validate Fix**. Google will recrawl the flagged URLs; they should re-enter the index over the next 1–4 weeks.
 
-Approve to implement Round 1.
+## What this will NOT do
 
----
+- It won't make Google index every page instantly — recrawl + validation is on Google's schedule.
+- It won't 301 the apex `bsrikar.com` or `cardrewards.lovable.app` (those redirects are managed by Lovable's hosting layer, not the app).
+- It won't change visible UI or any reward-engine behavior.
 
-# Round 4 — Performance & a11y polish
+## Technical details
 
-- TopNav logo: `loading="eager"` + `fetchpriority="high"` + `decoding="async"` (above-fold LCP candidate).
-- Moved Google Fonts out of CSS `@import` (render-blocking) into `<head>`:
-  - `preconnect` to `fonts.googleapis.com` and `fonts.gstatic.com`
-  - `preload as=style` + `onload` swap to stylesheet (non-blocking)
-  - `<noscript>` fallback for users without JS
-- All external links now use `rel="noopener noreferrer"` (security + perf).
+- **Why prerender, not react-helmet-async?** `react-helmet-async` only mutates `document.head` after hydration — same client-side timing problem `useSeo` already has. It wouldn't change what Googlebot sees on first byte.
+- **Why prerender, not full SSR?** SSR would need a Node server; the project is a static SPA on Lovable hosting. Build-time prerendering produces plain `.html` files that Lovable's static host serves directly, so no infra change.
+- **Plugin choice**: `vite-plugin-prerender` is the most maintained option for Vite + React Router. If it proves flaky with our `react-router-dom` setup, fall back to `react-snap` (puppeteer-based, slower but more forgiving). Both run during `bun run build` and write `<route>/index.html` into `dist/`.
+- **Bundle size**: zero runtime cost — prerender is build-time only.
+- **`useSeo` already does the right thing** (sets title, description, canonical, JSON-LD, robots). No changes needed inside it beyond the new host-guard noindex.
+- **404 behavior preserved**: `NotFound.tsx` already calls `useSeo({ noindex: true })`, so prerendering it (if we choose to) emits the noindex meta.
 
-Out of scope: PWA/service-worker, analytics, web-vitals reporting.
+## Estimated impact
+
+- ~5–10 KB extra in `dist/` (one extra `index.html` per route, gzipped).
+- Build time +5–15 s (one headless render per route).
+- Expected GSC recovery: 11 URLs move from "Alternate page with proper canonical tag" to "Indexed" over 1–4 weeks after Validate Fix.
