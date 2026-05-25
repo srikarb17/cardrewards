@@ -262,27 +262,28 @@ export const allCards: CreditCard[] = [
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   // HDFC Swiggy — ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
-  // other 1% capped ₹500/cycle. Add wallet/EMI/jewellery to excludes.
+  // HDFC Swiggy — per official HDFC product page (verified 2026-05-25):
+  // 10% on Swiggy app (Food/Instamart/Dineout/Genie) capped ₹1,500/cycle;
+  // 5% on 10 specific online MCCs capped ₹1,500/cycle; 1% other capped ₹500/cycle.
+  // Minimum ₹100/txn for any cashback. Note: HDFC is migrating holders to Swiggy Ornge / BLCK.
   {
     id: 'hdfc-swiggy',
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    // Effective 17 April 2026: 10% is gated on Swiggy app spends with min ₹249/txn,
-    // 5% applies only to 10 specific online MCCs (not all "online"), 1% on everything else.
-    // We intentionally leave categoryRates empty so the category fallback doesn't pay 10%
-    // on non-Swiggy dining or 5% on arbitrary online merchants. Verified rates are surfaced
-    // via merchantRewardRules (Swiggy → 10%, Cleartrip → 5%).
+    // categoryRates left empty so non-Swiggy dining / arbitrary online merchants don't
+    // get the headline rates. Verified rates surfaced via merchantRewardRules (Swiggy → 10%).
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'],
-    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie) with minimum ₹249/transaction (effective April 2026), capped ₹1,500/cycle. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle. Restaurant dining paid outside Swiggy app earns 1%.',
+    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie), capped ₹1,500/cycle. Excludes Swiggy Money wallet, Swiggy Liquor, Swiggy Minis. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle (excludes Fuel, Rent, EMI, Wallet, Jewelry, Govt). Minimum ₹100/transaction for any cashback. HDFC is migrating Swiggy HDFC cardholders to the new Swiggy Ornge / BLCK variants.',
     categoryCaps: [
-      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (app only, ≥₹249/txn)' },
+      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (Swiggy app only)' },
       { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: '5% on 10 specific MCCs only' },
     ],
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
     lastVerified: '2026-05-25',
   },
   // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
