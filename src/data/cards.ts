@@ -575,8 +575,8 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     needsLiveMITCFetch: true,
-    warningNote: 'Axis Bank removed Accor ALL, Marriott Bonvoy and Qatar Privilege Club from EDGE Miles transfer partners (April 2, 2026). New annual transfer caps: Group A (KrisFlyer/Aeroplan/JAL) 30k EM/yr; Group B (Air India/ITC/IHG/Flying Blue) 1.2L EM/yr. BA/Finnair/Vietnam transfer at 2:1 (worse). Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
-    lastVerified: '2026-05-21',
+    warningNote: 'DISCONTINUED FOR NEW APPLICANTS (early 2026, no public announcement). Existing cardholders keep all benefits, EDGE Miles balances, and lounge access. Atlas-tier replacement for new customers is Axis Olympus (₹20,000 fee). April 2, 2026: Accor ALL, Marriott Bonvoy and Qatar Privilege Club REMOVED from EDGE Miles transfer partners; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) remain at 1:2. Annual caps: Group A 30k EM/yr; Group B 1.2L EM/yr. Realistic point value dropped from ~₹2 to ~₹1-1.3.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'axis-magnus',
@@ -591,8 +591,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     needsLiveMITCFetch: true,
-    warningNote: 'Held back from market recommendations. Axis Magnus earn rate, milestone benefits and partner transfer caps were materially devalued; values shown are last-known and have not been re-confirmed against a current Axis MITC PDF.',
-    lastVerified: '2026-04-01',
+    warningNote: 'Held back from market recommendations. Multiple devaluations 2023-2026. Base 12 EDGE RP per ₹200 for monthly spend ≤₹1.5L; 35 RP per ₹200 above ₹1.5L (Mastercard variant only post-Sep 2023). Travel EDGE portal: 60 RP per ₹200 capped ₹2L spend. Transfer ratio 5:2 to legacy Group A partners (Burgundy variant 5:4 unchanged). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. ₹25L spend required for annual fee waiver.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'axis-reserve',
@@ -605,7 +605,9 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel'],
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Base 12 EDGE RP per ₹200; 20 EDGE RP per ₹200 above ₹6L annual spend. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED from transfer partners; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B).',
+    lastVerified: '2026-05-26',
   },
   // Axis Ace (Official: axisbank.com)
   // 5% on utility bills & recharges via Google Pay only (cap ₹500/statement)
@@ -643,8 +645,8 @@ export const allCards: CreditCard[] = [
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
       { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
     ],
-    warningNote: 'Cashback rates are merchant-specific (Flipkart 5%, Myntra 7.5%, Cleartrip 5%, preferred 4%, others 1%); category bucketing is an approximation.',
-    lastVerified: '2026-04-30',
+    warningNote: 'Major restructuring June 20, 2025. 5% Flipkart (was unlimited; now ₹4,000/QUARTER cap). 5% Cleartrip (₹4,000/quarter cap). 7.5% Myntra (was 1%; now ₹4,000/quarter cap). 4% UNLIMITED on PVR/Swiggy/Cult.fit/Uber. 1.5% other eligible. LOUNGE ACCESS REMOVED. 1% rent surcharge (no cap). Quarterly caps mean ~₹80K/quarter spend per merchant maxes 5% cashback.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'axis-myzone',
@@ -684,8 +686,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     needsLiveMITCFetch: true,
     discontinued: true,
-    warningNote: 'Vistara operations and Club Vistara benefits migrated into Air India / Maharaja Club after 12 Nov 2024. Treat legacy Vistara cards as discontinued or migration-only.',
-    lastVerified: '2026-05-03',
+    warningNote: 'Vistara airline merged into Air India November 12, 2024. Effective April 18, 2025: cardholders due for renewal lose welcome ticket voucher, class upgrade vouchers, tier memberships (Silver/Gold/Platinum), and milestone-spend vouchers. Continue earning Maharaja Points (replacing CV Points) on eligible spends — annual fee waiver continues. Card may be further restructured as integration completes.',
+    lastVerified: '2026-05-26',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
@@ -2505,9 +2507,28 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: '5 EDGE Miles/₹100 applies only on the Axis Travel EDGE portal and direct airline websites; other spends earn 2 EDGE Miles/₹100. Rent, wallet loads, fuel, insurance and government payments do not earn.',
+    warningNote: 'Citi PremierMiles successor. 5 EDGE Miles/₹100 on Travel EDGE portal + direct airline bookings; 2 EDGE Miles/₹100 on other eligible spends. 1:1 transfer to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). Post April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Annual cap 5L EM/year (1L Group A + 4L Group B). Lounge 32 domestic + 8 international (Visa variant). 3.5% forex markup. Excluded: rent, wallet, fuel, insurance, utilities, government, education, transit.',
     sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-horizon-credit-card',
-    lastVerified: '2026-05-03',
+    lastVerified: '2026-05-26',
+  },
+
+  // Axis Olympus — Atlas-tier replacement for new applicants (Atlas discontinued early 2026)
+  // 5 EDGE Miles/₹100 on Travel EDGE/direct airline, 2 EM/₹100 base.
+  // Transfer to legacy Group A partners reduced from 1:4 to 1:2 on April 2, 2026 (50% cut).
+  {
+    id: 'axis-olympus',
+    name: 'Axis Olympus',
+    issuer: 'Axis',
+    type: 'travel',
+    annualFee: 20000,
+    categoryRates: { travel: 20, airlines: 20 }, // 5 EDGE Miles/₹100
+    defaultRate: 50, // 2 EDGE Miles/₹100
+    pointConversion: 1.00,
+    travelConversion: 1.30,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
+    needsLiveMITCFetch: true,
+    warningNote: 'Premium travel card — Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
+    lastVerified: '2026-05-26',
   },
 
   // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
