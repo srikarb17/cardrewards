@@ -16,6 +16,7 @@ export interface RewardBreakdown {
   capApplied?: string;          // human-readable note when a per-category cap clipped the reward
   merchantApplied?: string;     // display name when a verified merchant-specific rule was used
   merchantNote?: string;        // explanation for merchant rule status (applied / fallback / warning)
+  cardNote?: string;            // card-level informational note (e.g. on-app vs off-app earning rules)
 }
 
 export interface CardResult {
