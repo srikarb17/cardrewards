@@ -332,20 +332,21 @@ export const allCards: CreditCard[] = [
     ],
     lastVerified: '2026-04-30',
   },
-  // HDFC MoneyBack+: ChatGPT — actual product is CashPoints, not flat cashback.
-  // 2 CashPoints/₹150 base = ₹50/pt; 20 CashPoints/₹150 (10X) on selected partners = ₹7.5/pt; cap 2,500 CP/mo.
+  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 7.5 }, // 10X on partner online
+    categoryRates: { online: 7.5 }, // 10X on partner online (best-case)
     defaultRate: 75,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    lastVerified: '2026-04-30',
+    warningNote: '10X CashPoints (effective ~3.3%) applies ONLY at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket — capped 2,500 CP/month. Other online merchants earn the 2X base rate (~0.67%). Grocery txns separately capped at 1,000 CP/month.',
+    lastVerified: '2026-05-26',
   },
+
   {
     id: 'hdfc-indianoil',
     name: 'HDFC IndianOil',
