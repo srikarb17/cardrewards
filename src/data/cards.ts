@@ -387,20 +387,23 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     lastVerified: '2026-04-30',
   },
-  // HDFC Marriott Bonvoy: 4 RP per ₹150. Transfer to Marriott Bonvoy.
+  // HDFC Marriott Bonvoy: 8 RP/₹150 at Marriott properties, 4 RP/₹150 travel/dining/entertainment,
+  // 2 RP/₹150 on all other spends (verified against Marriott.com India card page + Vyaya review).
   {
     id: 'hdfc-marriott-bonvoy',
     name: 'HDFC Marriott Bonvoy',
     issuer: 'HDFC',
     type: 'travel',
     annualFee: 3000,
-    categoryRates: { travel: 25, dining: 25 },
-    defaultRate: 37.5,
+    categoryRates: { travel: 37.5, dining: 37.5, entertainment: 37.5 }, // 4 Bonvoy pts per ₹150
+    defaultRate: 75, // 2 Bonvoy pts per ₹150 base (was incorrectly 4 RP/₹150)
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 at Marriott Bonvoy hotels (not modeled as separate category here — apply Marriott merchant rule if needed); 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    lastVerified: '2026-05-26',
   },
+
 
   // ────────────────────── ICICI BANK ──────────────────────
   // ICICI Amazon Pay — ChatGPT: merchant-specific, not generic categories.
