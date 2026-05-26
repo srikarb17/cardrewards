@@ -686,8 +686,8 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     needsLiveMITCFetch: true,
     discontinued: true,
-    warningNote: 'Vistara operations and Club Vistara benefits migrated into Air India / Maharaja Club after 12 Nov 2024. Treat legacy Vistara cards as discontinued or migration-only.',
-    lastVerified: '2026-05-03',
+    warningNote: 'Vistara airline merged into Air India November 12, 2024. Effective April 18, 2025: cardholders due for renewal lose welcome ticket voucher, class upgrade vouchers, tier memberships (Silver/Gold/Platinum), and milestone-spend vouchers. Continue earning Maharaja Points (replacing CV Points) on eligible spends — annual fee waiver continues. Card may be further restructured as integration completes.',
+    lastVerified: '2026-05-26',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
