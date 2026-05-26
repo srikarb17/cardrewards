@@ -376,7 +376,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: '5% earned as Fuel Points ONLY at IndianOil (IOCL) retail outlets — fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1 Fuel Point = ₹0.96 and is redeemable solely for free fuel at IOCL outlets (not statement credit). Monthly cap 250 Fuel Points (~₹240). 1% on groceries/bill-pay (max 100 FP/mo each). Other categories earn nothing in points.',
+    lastVerified: '2026-05-26',
   },
   // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
   {
@@ -404,7 +405,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { fashion: 3, online: 3 }, // 3% at Shoppers Stop
     defaultRate: 1, // 1% on non-Shoppers Stop spends
     excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: '3% rewards (as First Citizen Reward Points) apply ONLY at Shoppers Stop stores or shoppersstop.com when card is paid + First Citizen ID quoted. Purchases of Shoppers Stop merchandise at other retailers (Amazon, Myntra, etc.) earn only the 1% base. Points are redeemable solely against future Shoppers Stop billing — no statement credit.',
+    lastVerified: '2026-05-26',
   },
   // HDFC Marriott Bonvoy: 8 RP/₹150 at Marriott properties, 4 RP/₹150 travel/dining/entertainment,
   // 2 RP/₹150 on all other spends (verified against Marriott.com India card page + Vyaya review).
@@ -529,7 +531,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Fuel rewards earned ONLY at HPCL outlets: 4% back as Payback points + extra 1.5% via HP Pay app + 1% fuel-surcharge waiver (~5–6.5% effective). Fuel at IOCL/BPCL/Shell etc. earns 0. 2% Payback on groceries/departmental stores, 1% on dining and other retail. Payback points redeemable for fuel at HPCL, statement credit, or partner catalogue.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-manchester-united',
@@ -541,7 +544,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '2 PAYBACK pts per ₹100 on dining, departmental stores, entertainment & grocery (≈2% as 1 pt = ₹0.25); 1 pt per ₹100 on all other spends (~0.5%). Cobrand benefits (Old Trafford merchandise vouchers, signed memorabilia raffles) require redemption through the Manchester United official store — not generic rewards.',
+    lastVerified: '2026-05-26',
   },
 
   // Times Black ICICI (Official: timesblack.com / icicibank.com)
@@ -557,7 +561,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '2 RP per ₹100 domestic, 2.5 RP per ₹100 international (1 RP = ₹1 for vouchers, ₹0.40 statement credit). Headline cobrand value comes from the bundled Times Black ID membership (TOI+, ET Prime, Gaana Plus, Disney+ Hotstar, Cult.fit, EazyDiner Prime, ALT Balaji, Docubay, etc.) — those benefits trigger ONLY when redeemed via the Times Black app, not via the card. Bookings on partner OTAs / direct sites earn just the base RP.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── AXIS BANK ──────────────────────
@@ -730,7 +735,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'fuel', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated 2 EDGE RP per ₹100 (~2%) on insurance premiums applies ONLY when paying LIC of India premiums via licindia.in, LIC Customer Portal, LIC Digital app or LIC branch — not other insurers. Base 1 RP per ₹100 (~1%) on other eligible spends. 1 EDGE RP ≈ ₹0.40 (gift voucher catalogue).',
+    lastVerified: '2026-05-26',
   },
   // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
   {
@@ -743,7 +749,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '25% cashback applies ONLY to Airtel Mobile / DTH / Broadband / Black bill payments made via the Airtel Thanks app (capped ₹250/mo). 10% on Swiggy, Zomato and BigBasket only when paid through the merchant app/site (capped ₹500/mo combined). 10% on utility bill payments via Airtel Thanks app (capped ₹500/mo). 1% on every other spend. Telecom/utility bills paid via PhonePe, GPay, Cred or biller direct earn only the base 1%.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'axis-samsung',
@@ -755,7 +762,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 txn). 5% on selected partner merchants (Smart TV / appliances on partner sites). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com.',
+    lastVerified: '2026-05-26',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
   {
@@ -853,7 +861,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated 13 RP per ₹100 on fuel (≈3.25% as 1 RP = ₹0.25) applies ONLY at BPCL retail fuel outlets where the merchant MID is BPCL — plus 4.25% fuel-surcharge waiver. Fuel at HPCL/IOCL/Shell etc. earns 0 (excluded). 5 RP per ₹100 (~1.25%) on groceries, dining, departmental stores & movies. 1 RP per ₹100 base. RPs redeemable for BPCL fuel vouchers or SBI Rewards catalogue.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'sbi-yatra',
@@ -866,7 +875,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'The ₹8,250 worth of Yatra vouchers (welcome benefit) and 6X Reward Points (~6% effective) apply ONLY when booking flights/hotels on yatra.com or the Yatra app using this card. Travel booked via MakeMyTrip, Goibibo, Cleartrip, airline/hotel direct sites or agents earns only the 1 RP per ₹200 base (~0.5%). 1 RP = ₹0.25 generally; Yatra voucher redemptions on Yatra are higher value.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'sbi-pulse',
@@ -1339,7 +1349,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Up to 50% off dining is delivered ONLY when the bill is booked through the EazyDiner app / website at partner restaurants (then paid with this card). Walk-in payments at the same restaurant without an EazyDiner reservation earn only base dining rewards. Includes complimentary EazyDiner Prime membership. 2% reward points on other spends.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── RBL BANK ──────────────────────
@@ -1353,7 +1364,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government', 'wallet'], // v3 audit: per RBL Shoprite T&C
-    lastVerified: '2026-04-01',
+    warningNote: '20 RP per ₹100 (~5%) ONLY at grocery & departmental store MCCs (in-store or online supermarkets — BigBasket / Blinkit / Zepto / DMart Ready / supermarket POS). Grocery purchases on Amazon, Flipkart or Quick-commerce that classify under "online retail" MCC earn only the base 2 RP per ₹100. 1 RP = ₹0.25.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'rbl-world-safari',
@@ -1390,7 +1402,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Headline movie-ticket benefit (Buy 1 Get 1, up to ₹200 off) is delivered ONLY when tickets are booked through BookMyShow using this card. Direct theatre / PVR-INOX app / other ticketing-site bookings earn only the base 5 RP per ₹100 on entertainment MCC, with no BOGO. 1 RP = ₹0.25.',
+    lastVerified: '2026-05-26',
   },
   // RBL Icon: 8 RP/₹100 base, 10 RP/₹100 dining/travel; 1 RP = ₹0.30. Flat point value.
   {
@@ -1810,7 +1823,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 750,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated cashback applies ONLY to spends made within the Paytm app (Paytm Mall, Paytm Travel, Paytm bill payments, Paytm movies/events). 5% on Paytm Mall partner brands, 2% on Paytm bill payments / recharges. The same merchant (e.g. Flipkart, MakeMyTrip, electricity biller) paid outside the Paytm app earns only the 1% base. Wallet loads excluded.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── BAJAJ FINSERV ──────────────────────
@@ -1942,7 +1956,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated 6E Prime rewards (10% as 6E Prime credits) apply ONLY when flights are booked on goindigo.in / IndiGo mobile app using this card. IndiGo tickets booked via MakeMyTrip, Cleartrip, Yatra, EaseMyTrip or travel agents earn only the base 1.5 6E Prime per ₹100 (~1.5%). 6E Prime credits are redeemable solely against IndiGo flight bookings (₹1 = 1 credit). Welcome benefit includes a one-way IndiGo ticket worth up to ₹3,000.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── HDFC (additional) ──────────────────────
@@ -1956,7 +1971,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated 5% (5 6E Rewards per ₹100) applies ONLY on IndiGo flight bookings made via goindigo.in or the IndiGo app. IndiGo tickets booked through OTAs/agents earn only the base 2 6E Rewards per ₹100. 3% on dining/groceries/entertainment partner MCCs. 6E Rewards are redeemable solely for IndiGo flights, seat selection, meals or add-ons (1 reward = ₹1).',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'hdfc-diners-bizblack',
@@ -2213,7 +2229,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 2 },
     defaultRate: 1,
     excludedCategories: ['rent', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Cashback paid as Amazon Pay balance. 3% applies ONLY on business purchases at business.amazon.in for Amazon Business Prime members (2% for non-Prime). Spends on Amazon.in consumer site earn 1% (not 3–5% like the consumer Amazon Pay ICICI card). 2% on Amazon Pay merchant partners; 1% on other spends. Wallet loads, gift cards, rent, fuel, education excluded.',
+    lastVerified: '2026-05-26',
   },
 
   // Axis MyZone KP (Korean Pop edition) — same benefits as MyZone
@@ -2273,7 +2290,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '7% cashback applies ONLY to Ola cab rides booked via the Ola app and paid with this card. 5% on online shopping at select partners (Amazon/Flipkart). Uber/Rapido/auto rickshaw rides earn only the 1% base. Cashback credited as Ola Money wallet balance (now Ola Postpaid).',
+    lastVerified: '2026-05-26',
   },
 
   // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
@@ -2337,7 +2355,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: '20% value back as IOCL Reward Points (~4% effective) applies ONLY at IndianOil (IOCL) retail outlets — plus 1% fuel-surcharge waiver. Fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1% EDGE points on online/offline spends, 1% on groceries/departmental stores. Reward points redeemable for free fuel only at IOCL outlets via XTRAREWARDS portal.',
+    lastVerified: '2026-05-26',
   },
 
   // HDFC BizPower: 5 RP per ₹200 on regular spends (~0.50%), 20 RP per ₹150 (5X) on
@@ -2414,7 +2433,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: '5% Payback points (~2.5%) + 1.5% via HP Pay app (~4% effective) ONLY at HPCL fuel outlets — plus 1% fuel-surcharge waiver. Fuel at IOCL/BPCL/Shell etc. earns 0. 2 PAYBACK pts per ₹100 (~1%) on groceries, departmental stores, dining and online shopping. 1 PAYBACK pt = ₹0.25 redeemable for HPCL fuel, statement credit or PAYBACK catalogue.',
+    lastVerified: '2026-05-26',
   },
 
   // SBI IRCTC Premier — ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
@@ -2475,7 +2495,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Up to 40 RP per ₹100 (~10% as 1 RP = ₹0.25 for IRCTC) applies ONLY on AC1/AC2/AC3/CC/EC train tickets booked on irctc.co.in or the IRCTC Rail Connect app. Tickets booked via travel agents, IXIGO, ConfirmTkt or other apps earn only the 1 RP per ₹100 base. Also includes IRCTC convenience fee waiver. RPs redeemable solely against IRCTC ticket bookings.',
+    lastVerified: '2026-05-26',
   },
 
   // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
