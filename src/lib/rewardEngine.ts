@@ -277,6 +277,7 @@ function calculateReward(
       capApplied,
       merchantApplied: merchantId ? merchantDisplay : undefined,
       merchantNote,
+      cardNote: !warning ? card.warningNote : undefined,
     },
   };
 }
