@@ -359,21 +359,21 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15 for Freedom statement-credit redemption (verified).
-  // 1 CashPoint/₹150 base; 10X on selected partner online MCCs = ₹15/pt spend ratio.
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 15 }, // 10X partner online
+    categoryRates: { online: 15 }, // 10X at partner online (best-case modeling)
     defaultRate: 150,
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: '1 CashPoint is generally worth ₹0.15 for Freedom redemption. Accelerated partner earn, wallet/gift/prepaid loads, vouchers, Easy EMI, fuel, rent and government spends should be verified against current HDFC terms.',
-    lastVerified: '2026-05-03',
+    warningNote: '10X CashPoints (effective ~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the 1 CP per ₹150 base rate (~0.1%). 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    lastVerified: '2026-05-26',
   },
+
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
   {
