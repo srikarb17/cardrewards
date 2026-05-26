@@ -260,9 +260,9 @@ export const allCards: CreditCard[] = [
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    warningNote: 'Wallet loads, gift card / voucher purchases and EMI are excluded from cashback per HDFC Millennia T&C.',
-    sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card',
-    lastVerified: '2026-05-03',
+    warningNote: '5% CashBack applies ONLY at 10 specific online partners: Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber, Zomato (verified via HDFC Millennia FAQ PDF, Apr 2025). Other online merchants (e.g. Nykaa, Ajio, MakeMyTrip) earn only 1% — not 5%. Overall cashback capped at ₹1,000 CashPoints/cycle (5% bucket ₹1,000, 1% bucket ₹1,000). Wallet loads, gift cards/vouchers, EMI, rent, fuel and govt txns excluded.',
+    sourceUrl: 'https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FPersonal%2FPay%2FCards%2FMillennia+Cards%2FCashBack+Credit+Card%2FMillennia-Credit-Card-FAQs.pdf',
+    lastVerified: '2026-05-26',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
