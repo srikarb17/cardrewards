@@ -255,7 +255,7 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 5 },
+    categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
