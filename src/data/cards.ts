@@ -2140,21 +2140,23 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // HDFC Pixel Play: 5% on OTT/gaming platforms, 3% online, 1% others.
+  // HDFC Pixel Play: 5% on 2 user-chosen packs (Dining/Travel/Grocery/Electronics/Fashion),
+  // 3% on 1 user-chosen ecom (Amazon OR Flipkart OR PayZapp). Modeled best-case.
   {
     id: 'hdfc-pixel-play',
     name: 'HDFC Pixel Play',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { entertainment: 5, online: 3 },
+    categoryRates: { dining: 5, online: 3, groceries: 5, electronics: 5, fashion: 5, travel: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'emi'],
+    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining / Travel / Grocery / Electronics / Fashion), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. Other spends earn 1%. RuPay variant adds 1% on UPI. These defaults assume favourable picks — your actual rate depends on the packs you chose at issuance.',
+    lastVerified: '2026-05-26',
   },
 
-  // HDFC Pixel Go: 5% on travel via EaseMyTrip, 2% dining, 1% others.
+  // HDFC Pixel Go: same customisable shell as Pixel Play, narrower benefits. Defaults are best-case.
   {
     id: 'hdfc-pixel-go',
     name: 'HDFC Pixel Go',
@@ -2165,8 +2167,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Pixel Go is customisable like Pixel Play but with narrower packs and lower caps. The modeled 5% travel / 2% dining is a best-case assumption — actual rate depends on the categories you selected at issuance. Verify against your card setup before relying on these estimates.',
+    lastVerified: '2026-05-26',
   },
+
 
   // SBI Ola Money: 7% on Ola, 5% online, 1% others
   {
