@@ -645,8 +645,8 @@ export const allCards: CreditCard[] = [
       { category: 'online', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Flipkart cap' },
       { category: 'travel', cap: 4000, period: 'quarterly', unit: 'rupees', note: 'Cleartrip cap' },
     ],
-    warningNote: 'Cashback rates are merchant-specific (Flipkart 5%, Myntra 7.5%, Cleartrip 5%, preferred 4%, others 1%); category bucketing is an approximation.',
-    lastVerified: '2026-04-30',
+    warningNote: 'Major restructuring June 20, 2025. 5% Flipkart (was unlimited; now ₹4,000/QUARTER cap). 5% Cleartrip (₹4,000/quarter cap). 7.5% Myntra (was 1%; now ₹4,000/quarter cap). 4% UNLIMITED on PVR/Swiggy/Cult.fit/Uber. 1.5% other eligible. LOUNGE ACCESS REMOVED. 1% rent surcharge (no cap). Quarterly caps mean ~₹80K/quarter spend per merchant maxes 5% cashback.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'axis-myzone',
