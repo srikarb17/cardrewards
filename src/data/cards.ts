@@ -348,7 +348,8 @@ export const allCards: CreditCard[] = [
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
-    lastVerified: '2026-04-30',
+    warningNote: 'Accelerated NeuCoins (1.5%) apply ONLY when purchased on the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or at non-Tata merchants earn only the base 1%. UPI: NeuCoins only when paying via the Tata Neu UPI ID (RuPay); other UPI apps earn 0.25%.',
+    lastVerified: '2026-05-26',
   },
   // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
   {
@@ -435,9 +436,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: 'Amazon Pay balance loads, gift cards / vouchers, rent, fuel, education and utilities do not earn cashback per ICICI Amazon Pay T&C.',
+    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    lastVerified: '2026-05-03',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-emeralde',
@@ -515,7 +516,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated myCash (6%/3% effective) apply ONLY on bookings made through the MakeMyTrip app/website (hotels 6%, flights/holidays/bus/cabs 3%). Travel booked outside MMT (other OTAs, airline/hotel direct sites, agents) earns only the base 1 myCash per ₹200 (~0.5%). 1 myCash = ₹1 and is redeemable solely within MMT.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-hpcl-super-saver',
@@ -2097,9 +2099,10 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { travel: 25 }, // accelerated on IRCTC bookings
     defaultRate: 125, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹125 base
-    pointConversion: 1.00, // ChatGPT correction: 1 IRCTC RP = ₹1 (per SBI FAQ) → 0.8% base, not 0.2%
+    pointConversion: 1.00, // 1 IRCTC RP = ₹1 (per SBI FAQ)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Up to 10% value back (as IRCTC RPs, 1 RP = ₹1) ONLY on AC1/AC2/AC3/CC/EC ticket bookings made on the IRCTC website (irctc.co.in) or IRCTC Rail Connect app. Tickets booked via travel agents, other apps, or non-IRCTC channels earn only the 1 RP per ₹125 base (~0.8%). RPs are redeemable solely against IRCTC ticket bookings.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── INDUSIND (additional) ──────────────────────
