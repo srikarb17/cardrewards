@@ -344,6 +344,19 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
             </div>
           )}
 
+          {/* Card-level note (e.g. on-app vs off-app earning rules for co-branded cards) */}
+          {bestOwned.breakdown.cardNote && (
+            <div className="border-t border-border pt-4">
+              <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
+                <Info className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-[11px] uppercase tracking-wide text-reward font-medium mb-1">Important — read before swiping</p>
+                  <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.cardNote}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* How this estimate was calculated */}
           <div className="border-t border-border pt-4">
             <button
