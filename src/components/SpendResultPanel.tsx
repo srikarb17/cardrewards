@@ -141,6 +141,12 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
                   <span>{breakdown.merchantNote}</span>
                 </div>
               )}
+              {breakdown.cardNote && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-reward/5 border border-reward/20 text-foreground/90">
+                  <Info className="w-3 h-3 mt-0.5 flex-shrink-0 text-reward" />
+                  <span>{breakdown.cardNote}</span>
+                </div>
+              )}
               <div className="bg-secondary/30 rounded-xl p-3.5">
                 <p className="text-xs font-medium text-foreground mb-0.5">
                   {card.type === 'cashback' ? 'Cashback' : 'Reward Points'}

@@ -58,6 +58,7 @@ function calculateReward(
   merchantId?: string,
 ): CardResult {
   const catLabel = categoryLabels[category];
+  const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
   // ── Merchant-specific rule resolution (optional, conservative) ──
   // If merchantId is not provided, this returns { kind: 'fallback' } and the
@@ -77,6 +78,7 @@ function calculateReward(
         baseReward: 0,
         baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
         totalValue: 0,
+        cardNote,
       },
     };
   }
@@ -91,6 +93,7 @@ function calculateReward(
         totalValue: 0,
         merchantApplied: merchantDisplay,
         merchantNote: 'Excluded for this merchant/source.',
+        cardNote,
       },
     };
   }
@@ -136,7 +139,7 @@ function calculateReward(
         capApplied,
         merchantApplied: merchantDisplay,
         merchantNote,
-        cardNote: !warning ? card.warningNote : undefined,
+        cardNote,
       },
     };
   }
@@ -277,7 +280,7 @@ function calculateReward(
       capApplied,
       merchantApplied: merchantId ? merchantDisplay : undefined,
       merchantNote,
-      cardNote: !warning ? card.warningNote : undefined,
+      cardNote,
     },
   };
 }
