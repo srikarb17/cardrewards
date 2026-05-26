@@ -292,6 +292,24 @@ export const allCards: CreditCard[] = [
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
     lastVerified: '2026-05-25',
   },
+  // Swiggy BLCK HDFC — successor to Swiggy HDFC.
+  // 10% on Swiggy app ≥₹249 (cap ₹1,500/cycle); 5% on select online merchants + categories ≥₹100 (cap ₹1,500/cycle);
+  // 1% on other spends ≥₹100 (cap ₹1,000/cycle). Total ceiling ₹4,000/cycle.
+  // Source: hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card (verified 2026-05-26).
+  {
+    id: 'hdfc-swiggy-blck',
+    name: 'Swiggy BLCK HDFC',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 1000,
+    categoryRates: {},
+    defaultRate: 1,
+    cashbackCap: 4000,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'government', 'emi'],
+    warningNote: '10% on Swiggy app (Food/Instamart/Dineout) ≥₹249, capped ₹1,500/cycle. 5% on select online merchants (Amazon, Flipkart, Myntra, Nykaa, Ajio, Cleartrip, BookMyShow) and categories (Apparels, Electronics, Personal Care, Pharmacies, Local Cabs, Entertainment, Discount Stores, Pet Stores, Home Décor, Travel) ≥₹100, capped ₹1,500/cycle. 1% on other spends ≥₹100, capped ₹1,000/cycle. Total ceiling ₹4,000/cycle. Includes complimentary 3-month Swiggy BLCK membership.',
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card',
+    lastVerified: '2026-05-26',
+  },
   // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-infinity',
@@ -2113,7 +2131,74 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // ICICI Amazon Pay Business: 2% on Amazon Business, 1% others. LTF.
+  // PhonePe HDFC Bank Uno — RuPay UPI co-brand launched Jun 2025.
+  // 2% RP on PhonePe spends (recharges/bills/travel/Pincode), 1% on select online brands,
+  // 1% on UPI Scan & Pay. Each bucket capped 500 RP/mo. 1 RP = ₹1 statement credit.
+  // Modeled as cashback type since 1 RP = ₹1 redemption is functionally cashback.
+  // Source: hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card (FAQ v.1, 10 Jun 2025).
+  {
+    id: 'hdfc-phonepe-uno',
+    name: 'PhonePe HDFC Bank Uno',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: { upi: 1, online: 1 },
+    defaultRate: 0,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government', 'education', 'insurance', 'jewellery'],
+    categoryCaps: [
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'UPI Scan & Pay 1%' },
+      { category: 'online', cap: 500, period: 'monthly', unit: 'rupees', note: 'Select online brands 1%' },
+    ],
+    warningNote: '2% Reward Points on PhonePe in-app spends (Recharges, Bill Payments, Travel via PhonePe, Pincode), capped 500 RP/mo — NOT modeled here as a category, see PhonePe app spends. 1% on Scan & Pay UPI (capped 500 RP/mo). 1% on select online brands via PhonePe (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber, BookMyShow, Nykaa, MakeMyTrip, Blinkit, Zepto, Rapido + 1,000 brands), capped 500 RP/mo. Other spends earn 0%. Statement credit redemption capped ₹7,500/mo. RuPay only.',
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card',
+    lastVerified: '2026-05-26',
+  },
+
+  // PhonePe HDFC Bank Ultimo — premium variant. 10% RP on PhonePe spends
+  // (Recharge, Bill, Flight, Hotel via PhonePe). 5% RP on Flipkart, Amazon, Swiggy,
+  // Zomato, Uber, Myntra, AJIO. 1% on other UPI. Total monthly RP cap 2,000.
+  // 1 RP = ₹1 statement credit. Modeled as cashback. Merchant rules add 5% for listed brands.
+  // Source: hdfc.bank.in + phonepe.com/credit-cards/phonepe-hdfc-credit-card.
+  {
+    id: 'hdfc-phonepe-ultimo',
+    name: 'PhonePe HDFC Bank Ultimo',
+    issuer: 'HDFC',
+    type: 'cashback',
+    annualFee: 999,
+    categoryRates: { upi: 1 },
+    defaultRate: 1,
+    cashbackCap: 2000,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government', 'education', 'insurance', 'jewellery'],
+    needsLiveMITCFetch: true,
+    warningNote: '10% RP on PhonePe in-app spends (Recharge, Bill Payments, Flight, Hotel via PhonePe) — surfaced via PhonePe-merchant context, not modeled as a category. 5% RP on Flipkart, Amazon, Swiggy, Zomato, Uber, Myntra, AJIO (via merchant rules). 1% on UPI Scan & Pay and other spends. Total monthly accrual capped 2,000 RP / ₹2,000. 1 RP = ₹1 statement credit (min 500 RP), ₹7,500/mo redemption cap. Linkable to any UPI app. RuPay only. needsLiveMITCFetch — verify exact per-category sub-caps against current HDFC T&C PDF.',
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+    lastVerified: '2026-05-26',
+  },
+
+  // IRCTC HDFC Bank — 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
+  // 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy on IRCTC bookings, capped ₹1,000/mo.
+  // 8 IRCTC Executive Lounge visits/yr. Network: RuPay (UPI-linkable).
+  // categoryRates left empty so non-IRCTC travel (flights/hotels) doesn't wrongly inherit 5%.
+  // IRCTC rate surfaced via merchantRewardRules (irctc → 5 RP/₹100 with pointValue ₹1).
+  // Source: hdfc.bank.in/credit-cards/irctc-credit-card + IRCTC FAQ PDF.
+  {
+    id: 'hdfc-irctc',
+    name: 'IRCTC HDFC Bank',
+    issuer: 'HDFC',
+    type: 'rewards',
+    annualFee: 500,
+    categoryRates: {},
+    defaultRate: 100, // 1 RP per ₹100 base
+    pointConversion: 0.30, // non-IRCTC redemption (flights/hotels/cashback via SmartBuy)
+    travelConversion: 1.00, // 1 RP = ₹1 when redeemed for IRCTC railway tickets
+    excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government', 'education'],
+    milestones: [
+      { spendRequired: 30000, benefit: 500, period: 'quarterly', note: '₹500 gift voucher on ₹30K quarterly spend' },
+    ],
+    warningNote: '5 RP per ₹100 (≈5% as 1 RP = ₹1 for IRCTC redemption) ONLY on IRCTC ticketing website / Rail Connect app — surfaced via merchant rule, not a generic travel rate. Additional 5% cashback via HDFC SmartBuy when booking IRCTC tickets through SmartBuy, capped ₹1,000/mo. 1 RP = ₹0.30 for flights/hotels/cashback. 1% IRCTC convenience fee waiver (up to ₹1,000/cycle). 8 IRCTC Executive Lounge visits/yr (max 2/quarter). Renewal fee waived on ₹1.5L annual spend.',
+    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/irctc-credit-card',
+    lastVerified: '2026-05-26',
+  },
   {
     id: 'icici-amazon-business',
     name: 'Amazon Pay ICICI Business',
