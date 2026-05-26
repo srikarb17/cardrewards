@@ -2507,9 +2507,28 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: '5 EDGE Miles/₹100 applies only on the Axis Travel EDGE portal and direct airline websites; other spends earn 2 EDGE Miles/₹100. Rent, wallet loads, fuel, insurance and government payments do not earn.',
+    warningNote: 'Citi PremierMiles successor. 5 EDGE Miles/₹100 on Travel EDGE portal + direct airline bookings; 2 EDGE Miles/₹100 on other eligible spends. 1:1 transfer to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). Post April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Annual cap 5L EM/year (1L Group A + 4L Group B). Lounge 32 domestic + 8 international (Visa variant). 3.5% forex markup. Excluded: rent, wallet, fuel, insurance, utilities, government, education, transit.',
     sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-horizon-credit-card',
-    lastVerified: '2026-05-03',
+    lastVerified: '2026-05-26',
+  },
+
+  // Axis Olympus — Atlas-tier replacement for new applicants (Atlas discontinued early 2026)
+  // 5 EDGE Miles/₹100 on Travel EDGE/direct airline, 2 EM/₹100 base.
+  // Transfer to legacy Group A partners reduced from 1:4 to 1:2 on April 2, 2026 (50% cut).
+  {
+    id: 'axis-olympus',
+    name: 'Axis Olympus',
+    issuer: 'Axis',
+    type: 'travel',
+    annualFee: 20000,
+    categoryRates: { travel: 20, airlines: 20 }, // 5 EDGE Miles/₹100
+    defaultRate: 50, // 2 EDGE Miles/₹100
+    pointConversion: 1.00,
+    travelConversion: 1.30,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
+    needsLiveMITCFetch: true,
+    warningNote: 'Premium travel card — Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
+    lastVerified: '2026-05-26',
   },
 
   // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
