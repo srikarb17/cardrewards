@@ -136,6 +136,7 @@ function calculateReward(
         capApplied,
         merchantApplied: merchantDisplay,
         merchantNote,
+        cardNote: !warning ? card.warningNote : undefined,
       },
     };
   }
