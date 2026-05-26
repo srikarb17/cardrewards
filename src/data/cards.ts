@@ -2432,7 +2432,8 @@ export const allCards: CreditCard[] = [
       { spendRequired: 50000, benefit: 2500, period: 'yearly', note: 'travel spend' },
       { spendRequired: 100000, benefit: 5000, period: 'yearly', note: 'travel spend' },
     ],
-    lastVerified: '2026-04-30',
+    warningNote: 'The 10% effective return (1 RP = ₹1) applies ONLY to AC1/AC2/AC3/CC/EC train ticket bookings made on irctc.co.in or the IRCTC Rail Connect app. Tickets booked via travel agents, other apps, or non-IRCTC channels earn only the base 1 RP per ₹125 (~0.8%). RPs are redeemable solely against IRCTC ticket bookings.',
+    lastVerified: '2026-05-26',
   },
 
   // HDFC BizGrow: 2.5% on business categories
