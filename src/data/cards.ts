@@ -1067,11 +1067,11 @@ export const allCards: CreditCard[] = [
     issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 199,
-    categoryRates: { upi: 0.5 }, // 3X RP on ₹150 for UPI ≥ ₹2000 = ~0.5%
-    defaultRate: 0.17, // 1 RP per ₹150 base = ~0.17%
+    categoryRates: { upi: 50 }, // 3 RP per ₹150 for UPI ≥ ₹2000 → ₹50 per pt (~0.5% at ₹0.25/pt)
+    defaultRate: 150, // 1 RP per ₹150 base → ~0.17% at ₹0.25/pt
     pointConversion: 0.25,
     excludedCategories: ['rent', 'fuel'],
-    warningNote: 'Available only to existing IDFC FIRST credit cardholders. UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP. Welcome benefit ₹200 cashback.',
+    warningNote: 'Available only to existing IDFC FIRST credit cardholders. UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP. For UPI txns under ₹2000, effective rate is ~0.17% (engine assumes the 3X tier). Welcome benefit ₹200 cashback.',
     lastVerified: '2026-05-26',
   },
   {
