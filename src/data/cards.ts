@@ -516,7 +516,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Accelerated myCash (6%/3% effective) apply ONLY on bookings made through the MakeMyTrip app/website (hotels 6%, flights/holidays/bus/cabs 3%). Travel booked outside MMT (other OTAs, airline/hotel direct sites, agents) earns only the base 1 myCash per ₹200 (~0.5%). 1 myCash = ₹1 and is redeemable solely within MMT.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-hpcl-super-saver',
