@@ -436,9 +436,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: 'Amazon Pay balance loads, gift cards / vouchers, rent, fuel, education and utilities do not earn cashback per ICICI Amazon Pay T&C.',
+    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    lastVerified: '2026-05-03',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-emeralde',
