@@ -186,6 +186,35 @@ export const merchants: Merchant[] = [
     warningNote: 'Accelerated rewards on bookings via easemytrip.com or the EaseMyTrip app.',
     active: true,
   },
+  {
+    merchantId: 'bookmyshow',
+    displayName: 'BookMyShow',
+    defaultCategory: 'online',
+    aliases: ['bms', 'bookmyshow.com'],
+    active: true,
+  },
+  {
+    merchantId: 'cultfit',
+    displayName: 'Cult.fit',
+    defaultCategory: 'online',
+    aliases: ['cult.fit', 'curefit', 'cure.fit'],
+    active: true,
+  },
+  {
+    merchantId: 'sonyliv',
+    displayName: 'Sony LIV',
+    defaultCategory: 'online',
+    aliases: ['sony liv', 'sonyliv.com'],
+    active: true,
+  },
+  {
+    merchantId: 'tatacliq',
+    displayName: 'Tata CLiQ',
+    defaultCategory: 'online',
+    aliases: ['tatacliq.com', 'tata cliq'],
+    warningNote: 'Direct purchases on tatacliq.com. Paying via Tata Neu app uses a separate merchant entry.',
+    active: true,
+  },
 ];
 
 export function getMerchant(id: string): Merchant | undefined {
