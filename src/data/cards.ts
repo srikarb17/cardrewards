@@ -2099,9 +2099,10 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: { travel: 25 }, // accelerated on IRCTC bookings
     defaultRate: 125, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹125 base
-    pointConversion: 1.00, // ChatGPT correction: 1 IRCTC RP = ₹1 (per SBI FAQ) → 0.8% base, not 0.2%
+    pointConversion: 1.00, // 1 IRCTC RP = ₹1 (per SBI FAQ)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Up to 10% value back (as IRCTC RPs, 1 RP = ₹1) ONLY on AC1/AC2/AC3/CC/EC ticket bookings made on the IRCTC website (irctc.co.in) or IRCTC Rail Connect app. Tickets booked via travel agents, other apps, or non-IRCTC channels earn only the 1 RP per ₹125 base (~0.8%). RPs are redeemable solely against IRCTC ticket bookings.',
+    lastVerified: '2026-05-26',
   },
 
   // ────────────────────── INDUSIND (additional) ──────────────────────
