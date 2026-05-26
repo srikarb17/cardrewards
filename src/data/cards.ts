@@ -332,20 +332,21 @@ export const allCards: CreditCard[] = [
     ],
     lastVerified: '2026-04-30',
   },
-  // HDFC MoneyBack+: ChatGPT — actual product is CashPoints, not flat cashback.
-  // 2 CashPoints/₹150 base = ₹50/pt; 20 CashPoints/₹150 (10X) on selected partners = ₹7.5/pt; cap 2,500 CP/mo.
+  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 7.5 }, // 10X on partner online
+    categoryRates: { online: 7.5 }, // 10X on partner online (best-case)
     defaultRate: 75,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    lastVerified: '2026-04-30',
+    warningNote: '10X CashPoints (effective ~3.3%) applies ONLY at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket — capped 2,500 CP/month. Other online merchants earn the 2X base rate (~0.67%). Grocery txns separately capped at 1,000 CP/month.',
+    lastVerified: '2026-05-26',
   },
+
   {
     id: 'hdfc-indianoil',
     name: 'HDFC IndianOil',
@@ -358,21 +359,21 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     lastVerified: '2026-04-01',
   },
-  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15 for Freedom statement-credit redemption (verified).
-  // 1 CashPoint/₹150 base; 10X on selected partner online MCCs = ₹15/pt spend ratio.
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 15 }, // 10X partner online
+    categoryRates: { online: 15 }, // 10X at partner online (best-case modeling)
     defaultRate: 150,
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: '1 CashPoint is generally worth ₹0.15 for Freedom redemption. Accelerated partner earn, wallet/gift/prepaid loads, vouchers, Easy EMI, fuel, rent and government spends should be verified against current HDFC terms.',
-    lastVerified: '2026-05-03',
+    warningNote: '10X CashPoints (effective ~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the 1 CP per ₹150 base rate (~0.1%). 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    lastVerified: '2026-05-26',
   },
+
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
   {
@@ -386,20 +387,23 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     lastVerified: '2026-04-30',
   },
-  // HDFC Marriott Bonvoy: 4 RP per ₹150. Transfer to Marriott Bonvoy.
+  // HDFC Marriott Bonvoy: 8 RP/₹150 at Marriott properties, 4 RP/₹150 travel/dining/entertainment,
+  // 2 RP/₹150 on all other spends (verified against Marriott.com India card page + Vyaya review).
   {
     id: 'hdfc-marriott-bonvoy',
     name: 'HDFC Marriott Bonvoy',
     issuer: 'HDFC',
     type: 'travel',
     annualFee: 3000,
-    categoryRates: { travel: 25, dining: 25 },
-    defaultRate: 37.5,
+    categoryRates: { travel: 37.5, dining: 37.5, entertainment: 37.5 }, // 4 Bonvoy pts per ₹150
+    defaultRate: 75, // 2 Bonvoy pts per ₹150 base (was incorrectly 4 RP/₹150)
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 at Marriott Bonvoy hotels (not modeled as separate category here — apply Marriott merchant rule if needed); 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    lastVerified: '2026-05-26',
   },
+
 
   // ────────────────────── ICICI BANK ──────────────────────
   // ICICI Amazon Pay — ChatGPT: merchant-specific, not generic categories.
@@ -2136,21 +2140,23 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // HDFC Pixel Play: 5% on OTT/gaming platforms, 3% online, 1% others.
+  // HDFC Pixel Play: 5% on 2 user-chosen packs (Dining/Travel/Grocery/Electronics/Fashion),
+  // 3% on 1 user-chosen ecom (Amazon OR Flipkart OR PayZapp). Modeled best-case.
   {
     id: 'hdfc-pixel-play',
     name: 'HDFC Pixel Play',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { entertainment: 5, online: 3 },
+    categoryRates: { dining: 5, online: 3, groceries: 5, electronics: 5, fashion: 5, travel: 5 },
     defaultRate: 1,
     cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'emi'],
+    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining / Travel / Grocery / Electronics / Fashion), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. Other spends earn 1%. RuPay variant adds 1% on UPI. These defaults assume favourable picks — your actual rate depends on the packs you chose at issuance.',
+    lastVerified: '2026-05-26',
   },
 
-  // HDFC Pixel Go: 5% on travel via EaseMyTrip, 2% dining, 1% others.
+  // HDFC Pixel Go: same customisable shell as Pixel Play, narrower benefits. Defaults are best-case.
   {
     id: 'hdfc-pixel-go',
     name: 'HDFC Pixel Go',
@@ -2161,8 +2167,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Pixel Go is customisable like Pixel Play but with narrower packs and lower caps. The modeled 5% travel / 2% dining is a best-case assumption — actual rate depends on the categories you selected at issuance. Verify against your card setup before relying on these estimates.',
+    lastVerified: '2026-05-26',
   },
+
 
   // SBI Ola Money: 7% on Ola, 5% online, 1% others
   {
