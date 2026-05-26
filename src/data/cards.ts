@@ -182,7 +182,7 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 2500,
     categoryRates: {},
-    defaultRate: 37.5,
+    defaultRate: 50, // 4 RP/₹200 (revised May 15 2026)
     pointConversion: 0.30,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
@@ -192,7 +192,8 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    lastVerified: '2026-04-30',
+    warningNote: 'Base rate revised May 15, 2026: 4 RP per ₹200 (was 4 RP per ₹150). Lounge access from July 2026: 3 visits/quarter (2 domestic + 1 international) only if ₹60,000+ spent in previous calendar quarter.',
+    lastVerified: '2026-05-26',
   },
   // HDFC Regalia: 4 RP per ₹150. ChatGPT: pointConversion 0.30→0.20 per Nov-2025 cashback redemption update.
   // Multi-tier annual milestones (₹5L → 10k RP, ₹8L → 15k RP).
@@ -227,7 +228,7 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 2500,
     categoryRates: {},
-    defaultRate: 37.5,
+    defaultRate: 40, // 5 RP/₹200 (revised May 15 2026)
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
@@ -237,7 +238,12 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    lastVerified: '2026-04-30',
+    milestones: [
+      { spendRequired: 500000, benefit: 5000, period: 'yearly' },
+      { spendRequired: 750000, benefit: 5000, period: 'yearly' },
+    ],
+    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged.',
+    lastVerified: '2026-05-26',
   },
   // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
@@ -2236,7 +2242,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // HDFC BizPower: 4 RP per ₹150 on regular spends (~0.67%), 20 RP per ₹150 (5X) on
+  // HDFC BizPower: 5 RP per ₹200 on regular spends (~0.50%), 20 RP per ₹150 (5X) on
   // selected business categories like office supplies, business utilities, professional
   // services (~3.33%, monthly cap applies). Verified 2026-04-30 via official HDFC MITC PDF.
   // HDFC BizPower — ChatGPT: from 1 Nov 2025 statement-cashback redemption is ₹0.20/pt (was ₹0.25).
@@ -2247,10 +2253,11 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 1000,
     categoryRates: { utilities: 7.5, telecom: 7.5, online: 7.5, business: 7.5 },
-    defaultRate: 37.5, // 4 RP/₹150 → ~0.53% base after devaluation
+    defaultRate: 40, // 5 RP/₹200 (revised May 15 2026)
     pointConversion: 0.20,
     excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Income Tax and GST transactions earn reward points only on the first 2 IT and first 2 GST transactions per cycle each — additional tax transactions earn 0 RP. 5X accelerated rewards require ₹25,000+ monthly spend (excluding tax). Quarterly milestone increased to ₹5,000 voucher on ₹2.5L spend effective July 1, 2026. Lounge: 2 domestic visits per quarter.',
+    lastVerified: '2026-05-26',
   },
 
   // RBL Zomato Edition — DISCONTINUED. Migrated to RBL Shoprite from 15 May 2023.
