@@ -924,23 +924,25 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // Apollo SBI Card SELECT — health-focused co-brand (verified via sbicard.com + apollo247.com FAQ, May 2026)
-  // 10X SBI RP on Apollo 24|7 diagnostics + up to 20% "Circle Cashback" Health Credits
-  // 2X on travel/dining/movies/entertainment, 0.5X on other spends. 1 SBI RP = ₹0.25
+  // Apollo SBI Card SELECT — verified against sbicard.com (May 2026)
+  // 10 RP/₹100 on Apollo 24|7 & Apollo Pharmacy; 2 RP/₹100 on Dining/Movies/Entertainment/Travel; 1 RP/₹200 on others
+  // 1 RP = 1 Apollo Health Credit = ₹1, REDEEMABLE ONLY FOR APOLLO HEALTH CREDITS
   {
     id: 'sbi-apollo',
     name: 'Apollo SBI Card SELECT',
     issuer: 'SBI',
     type: 'rewards',
-    annualFee: 499,
-    categoryRates: { health: 10, dining: 50, entertainment: 50, travel: 50 }, // 10X = 1 RP per ₹10 on Apollo health; 2X = 1 RP per ₹50 on dining/travel/movies
-    defaultRate: 200, // 0.5X = 1 RP per ₹200 on other spends
-    pointConversion: 0.25,
+    annualFee: 1499,
+    categoryRates: { health: 10, dining: 50, entertainment: 50, travel: 50 }, // 10X = 1 RP per ₹10 on Apollo; 2X = 1 RP per ₹50
+    defaultRate: 200, // 1 RP per ₹200 on other spends
+    pointConversion: 1.00, // 1 RP = ₹1 Health Credit (Apollo-only redemption)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
-    warningNote: 'Best for Apollo ecosystem users. 10X SBI Reward Points on Apollo 24|7 diagnostic tests, doctor consultations, Apollo Pharmacy and Apollo Hospitals — PLUS "Circle Cashback" (Health Credits redeemable within Apollo): up to 20% on diagnostics, 10% on doctor consultations, 5% on Apollo Pharmacy. 2X on travel/dining/movies/entertainment. 0.5X on all other spends (much lower than typical SBI cards). 1 SBI RP = ₹0.25. Welcome benefit: Noise smartwatch on first spend. Annual fee reversal on ₹2L spend. 4 domestic lounge visits/year (1/quarter). Health Credits expire and are redeemable ONLY at Apollo — not cash-equivalent.',
+    milestone: { spendRequired: 300000, benefit: 1499, period: 'yearly', note: 'Renewal fee reversal on ₹3L annual spend; complimentary Noise Smartwatch worth ₹7,999 on ₹6L annual spend' },
+    warningNote: 'Best for Apollo ecosystem users. 10 RP per ₹100 on Apollo 24|7 & Apollo Pharmacy (effective ~10% as Health Credits). 2 RP per ₹100 on Dining, Movies, Entertainment & Travel. 1 RP per ₹200 on all other spends (~0.5%). CRITICAL: 1 Reward Point = 1 Apollo Health Credit = ₹1 — REDEEMABLE ONLY for Apollo Health Credits (medicines, diagnostics, consultations at Apollo 24|7 / Apollo Pharmacy / Apollo Hospitals). NOT redeemable as statement credit, vouchers or cash. Welcome: ₹1,500 Apollo 24|7 e-voucher + in-built Apollo Circle Benefits (up to 25% value back on medicines). Health Benefits: 1-year FITPASS PRO + Comprehensive Health Check-up on ₹50K within 90 days. Milestones: renewal fee reversal on ₹3L spend; Noise Smartwatch (₹7,999) on ₹6L. Lounge: 4 domestic/year (1/quarter) + 2-year Priority Pass membership.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html',
     lastVerified: '2026-05-26',
   },
+
 
 
 
