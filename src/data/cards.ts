@@ -454,7 +454,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Verify whether the regular Emeralde (non-Metal) is still being issued — some sources suggest new issuances have shifted to Emeralde Private Metal (separate entry). Existing holders likely retain card. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
@@ -468,7 +470,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Dual network: Mastercard + Amex. Amex variant cashback offers revoked Jan 1, 2025. Domestic lounge access requires ₹35,000 previous-quarter spend. BookMyShow B1G1 up to ₹500/ticket (twice/month) requires the same spend threshold. International lounge via DragonPass. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
   {
@@ -481,7 +484,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit (Gemini+ChatGPT): 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Dual network: Mastercard + Amex. Amex variant cashback offers revoked Jan 1, 2025. BookMyShow second-ticket 25% off (twice/month) subject to ICICI spend criteria. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-coral',
@@ -493,7 +497,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'BookMyShow offer (effective April 1, 2026): requires ₹25,000 previous-quarter spend (previously unconditional). Domestic lounge access requires ₹75,000 previous-quarter spend for next-quarter benefit. ICICI-wide (Jan 15, 2026): transportation reward cap ₹10,000/month, insurance reward earning capped ₹40,000/month, 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo. Amex variant cashback offers revoked Jan 1, 2025.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-platinum',
@@ -505,7 +510,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'ICICI Bank Instant Platinum: complimentary BookMyShow benefit DISCONTINUED effective February 1, 2026. ICICI-wide (Jan 15, 2026): transportation reward cap ₹10,000/month, insurance reward earning capped ₹40,000/month, 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-makemytrip',
