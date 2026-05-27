@@ -421,7 +421,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 at Marriott Bonvoy hotels (not modeled as separate category here — apply Marriott merchant rule if needed); 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels — marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
     lastVerified: '2026-05-26',
   },
 
@@ -1956,7 +1956,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Accelerated 6E Prime rewards (10% as 6E Prime credits) apply ONLY when flights are booked on goindigo.in / IndiGo mobile app using this card. IndiGo tickets booked via MakeMyTrip, Cleartrip, Yatra, EaseMyTrip or travel agents earn only the base 1.5 6E Prime per ₹100 (~1.5%). 6E Prime credits are redeemable solely against IndiGo flight bookings (₹1 = 1 credit). Welcome benefit includes a one-way IndiGo ticket worth up to ₹3,000.',
+    warningNote: 'Accelerated 6E Prime rewards (10% as 6E Prime credits) apply ONLY on IndiGo FLIGHT tickets booked on goindigo.in or the IndiGo mobile app using this card. 6E Holidays packages, hotel bookings, bus/cab add-ons or third-party products sold on goindigo.in do NOT qualify for the accelerated rate. IndiGo tickets booked via MakeMyTrip, Cleartrip, Yatra, EaseMyTrip or travel agents earn only the base 1.5 6E Prime per ₹100 (~1.5%). 6E Prime credits are redeemable solely against IndiGo flight bookings (₹1 = 1 credit). Welcome benefit includes a one-way IndiGo ticket worth up to ₹3,000.',
     lastVerified: '2026-05-26',
   },
 
@@ -1971,7 +1971,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Accelerated 5% (5 6E Rewards per ₹100) applies ONLY on IndiGo flight bookings made via goindigo.in or the IndiGo app. IndiGo tickets booked through OTAs/agents earn only the base 2 6E Rewards per ₹100. 3% on dining/groceries/entertainment partner MCCs. 6E Rewards are redeemable solely for IndiGo flights, seat selection, meals or add-ons (1 reward = ₹1).',
+    warningNote: 'Accelerated 5% (5 6E Rewards per ₹100) applies ONLY on IndiGo FLIGHT tickets booked via goindigo.in or the IndiGo app. 6E Holidays packages, hotels, bus/cab add-ons or third-party products sold on the same site/app do NOT qualify and earn the base 2 6E Rewards per ₹100. IndiGo flights booked through OTAs (MMT, Cleartrip, Yatra, EaseMyTrip) or agents also earn only the base rate. 3% on dining/groceries/entertainment partner MCCs. 6E Rewards are redeemable solely for IndiGo flights, seat selection, meals or add-ons (1 reward = ₹1).',
     lastVerified: '2026-05-26',
   },
   {
