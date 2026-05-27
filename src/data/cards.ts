@@ -438,7 +438,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback.',
+    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback. ICICI-wide (Jan 15, 2026): 2% fee on online gaming (Dream11/RummyCulture/Junglee/MPL), 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-05-26',
   },
