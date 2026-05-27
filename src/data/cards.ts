@@ -2324,15 +2324,14 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'rewards',
     annualFee: 12499,
-    categoryRates: {},
-    defaultRate: 25,
-    pointConversion: 0.50,
+    categoryRates: { travel: 33, online: 33 }, // 12X hotels / 6X flights via iShop (accelerated bonus capped 18,000 RP/mo)
+    defaultRate: 33, // 6 RP per ₹200 = 3% base rate, including groceries/education/insurance/utilities
+    pointConversion: 1.00, // 1 RP = ₹1 for flights/hotels/vouchers
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'fuel'],
-    milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    needsLiveMITCFetch: true,
-    warningNote: 'Held back from market recommendations. ICICI public wording references rewards per ₹200 spend; exact earn rate, caps and per-point value have not been re-confirmed against a current ICICI MITC PDF.',
-    lastVerified: '2026-05-03',
+    excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    milestone: { spendRequired: 800000, benefit: 6000, period: 'yearly', note: '+ ₹6,000 EaseMyTrip vouchers; fee waiver on ₹10L annual spend' },
+    warningNote: 'INVITE-ONLY (min ~₹36L post-tax annual income). 6 RP per ₹200 (~3%) on retail INCLUDING groceries/education/insurance/utilities (rare for premium cards). 12X on hotels and 6X on flights via iShop — accelerated bonus capped at 18,000 RP/month. 1 RP = ₹1 for flights/hotels/vouchers; ₹0.60 catalogue; ₹0.40 statement credit. Welcome: 12,500 RP + Taj Epicure Plus + EazyDiner Prime. Unlimited domestic + international lounge (Priority Pass). Air India Maharaja Club is the only airline transfer partner (1:1). 1.99% forex. ICICI-wide (Jan 15, 2026): insurance reward earning capped ₹40,000/mo; 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    lastVerified: '2026-05-26',
   },
 
   // SBI Simply Save RuPay: 10x on groceries/dining/dept stores, 1x others
