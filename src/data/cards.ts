@@ -2117,7 +2117,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 125, // Verified 2026-04-30 via dual LLM audit: 1 RP/₹125 base
     pointConversion: 1.00, // 1 IRCTC RP = ₹1 (per SBI FAQ)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Up to 10% value back (as IRCTC RPs, 1 RP = ₹1) ONLY on AC1/AC2/AC3/CC/EC ticket bookings made on the IRCTC website (irctc.co.in) or IRCTC Rail Connect app. Tickets booked via travel agents, other apps, or non-IRCTC channels earn only the 1 RP per ₹125 base (~0.8%). RPs are redeemable solely against IRCTC ticket bookings.',
+    warningNote: 'Up to 10% value back (as IRCTC RPs, 1 RP = ₹1) ONLY on AC1/AC2/AC3/CC/EC TRAIN ticket bookings on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the 1 RP per ₹125 base (~0.8%). Same applies to tickets booked via travel agents, IXIGO, ConfirmTkt or other apps. RPs are redeemable solely against IRCTC train ticket bookings.',
     lastVerified: '2026-05-26',
   },
 
@@ -2216,7 +2216,7 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 30000, benefit: 500, period: 'quarterly', note: '₹500 gift voucher on ₹30K quarterly spend' },
     ],
-    warningNote: '5 RP per ₹100 (≈5% as 1 RP = ₹1 for IRCTC redemption) ONLY on IRCTC ticketing website / Rail Connect app — surfaced via merchant rule, not a generic travel rate. Additional 5% cashback via HDFC SmartBuy when booking IRCTC tickets through SmartBuy, capped ₹1,000/mo. 1 RP = ₹0.30 for flights/hotels/cashback. 1% IRCTC convenience fee waiver (up to ₹1,000/cycle). 8 IRCTC Executive Lounge visits/yr (max 2/quarter). Renewal fee waived on ₹1.5L annual spend.',
+    warningNote: '5 RP per ₹100 (≈5% as 1 RP = ₹1 for IRCTC train redemption) ONLY on TRAIN ticket bookings via the IRCTC ticketing website / Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify — they earn only the 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy when booking IRCTC train tickets through SmartBuy, capped ₹1,000/mo. 1 RP = ₹0.30 for flights/hotels/cashback redemption. 1% IRCTC convenience fee waiver (up to ₹1,000/cycle). 8 IRCTC Executive Lounge visits/yr (max 2/quarter). Renewal fee waived on ₹1.5L annual spend.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/irctc-credit-card',
     lastVerified: '2026-05-26',
   },
@@ -2452,7 +2452,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 50000, benefit: 2500, period: 'yearly', note: 'travel spend' },
       { spendRequired: 100000, benefit: 5000, period: 'yearly', note: 'travel spend' },
     ],
-    warningNote: 'The 10% effective return (1 RP = ₹1) applies ONLY to AC1/AC2/AC3/CC/EC train ticket bookings made on irctc.co.in or the IRCTC Rail Connect app. Tickets booked via travel agents, other apps, or non-IRCTC channels earn only the base 1 RP per ₹125 (~0.8%). RPs are redeemable solely against IRCTC ticket bookings.',
+    warningNote: 'The 10% effective return (1 RP = ₹1) applies ONLY to AC1/AC2/AC3/CC/EC TRAIN ticket bookings on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the base 1 RP per ₹125 (~0.8%). Same applies to tickets via travel agents or other apps. RPs are redeemable solely against IRCTC train ticket bookings.',
     lastVerified: '2026-05-26',
   },
 
@@ -2495,7 +2495,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Up to 40 RP per ₹100 (~10% as 1 RP = ₹0.25 for IRCTC) applies ONLY on AC1/AC2/AC3/CC/EC train tickets booked on irctc.co.in or the IRCTC Rail Connect app. Tickets booked via travel agents, IXIGO, ConfirmTkt or other apps earn only the 1 RP per ₹100 base. Also includes IRCTC convenience fee waiver. RPs redeemable solely against IRCTC ticket bookings.',
+    warningNote: 'Up to 40 RP per ₹100 (~10% as 1 RP = ₹0.25 for IRCTC) applies ONLY on AC1/AC2/AC3/CC/EC TRAIN tickets booked on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the 1 RP per ₹100 base. Same applies to tickets via travel agents, IXIGO, ConfirmTkt or other apps. Also includes IRCTC convenience fee waiver. RPs redeemable solely against IRCTC train ticket bookings.',
     lastVerified: '2026-05-26',
   },
 
