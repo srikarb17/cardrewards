@@ -2442,6 +2442,57 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
+  // ICICI Diamant — invite-only super-premium (₹1,25,000 joining fee)
+  // 6 RP per ₹100 international, 3 RP per ₹100 domestic; 1 RP = ₹0.25
+  {
+    id: 'icici-diamant',
+    name: 'ICICI Diamant',
+    issuer: 'ICICI',
+    type: 'rewards',
+    annualFee: 1000, // Year 2 onwards; ₹1,25,000 joining fee separate (one-time)
+    categoryRates: { international: 16.67 }, // 6 RP per ₹100 intl = ₹16.67 per RP
+    defaultRate: 33.33, // 3 RP per ₹100 domestic
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'fuel'],
+    warningNote: 'INVITE-ONLY super-premium. Joining fee ₹1,25,000 + GST (year 2 onwards ₹1,000). 6 RP per ₹100 international, 3 RP per ₹100 domestic. 1 RP = ₹0.25 (much lower than Emeralde Private Metal''s ₹1). Welcome: Apple MacBook Air. Unlimited domestic + international lounge access. Unlimited complimentary golf. Taj Epicure Plus + Inner Circle Gold. ₹3 crore air-accident cover. ₹99 redemption fee per request. Fee waiver on ₹25L annual spend. Mathematically, Emeralde Private Metal (₹12,499 fee, 1 RP = ₹1) usually beats Diamant on rewards efficiency — Diamant is about status + perks (MacBook, golf), not point value.',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card',
+    lastVerified: '2026-05-26',
+  },
+
+  // Adani One ICICI Signature — co-brand, up to 7% on Adani ecosystem
+  {
+    id: 'icici-adani-signature',
+    name: 'Adani One ICICI Signature',
+    issuer: 'ICICI',
+    type: 'rewards',
+    annualFee: 5000,
+    categoryRates: { travel: 14.29, utilities: 14.29 }, // 7 RP per ₹100 on Adani ecosystem = ₹14.29 per RP
+    defaultRate: 100, // 1 RP per ₹100 on general spends
+    pointConversion: 1.00, // Adani Reward Points = ₹1 on Adani One app
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'fuel', 'upi'],
+    warningNote: '7% Adani Reward Points apply ONLY on the Adani Group ecosystem: Adani One app (flights/hotels/trains/buses/cabs), Adani-managed airports (Mumbai, Ahmedabad, Lucknow, Mangalore, Jaipur, Guwahati, Thiruvananthapuram), Adani CNG pumps, Adani Electricity bills, Trainman. 5% on groceries/dining/utilities/international. 1% on all other spends. Adani Reward Points redeemable at face value (1 RP = ₹1) only within the Adani One app. Lounge, meet-and-greet & priority parking at Adani airports. ICICI-wide (Jan 15, 2026) fees apply (gaming 2%, wallet ≥ ₹5,000 1%, transportation > ₹50,000/mo 1%).',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card',
+    lastVerified: '2026-05-26',
+  },
+
+  // Adani One ICICI Platinum — entry-tier co-brand
+  {
+    id: 'icici-adani-platinum',
+    name: 'Adani One ICICI Platinum',
+    issuer: 'ICICI',
+    type: 'rewards',
+    annualFee: 750,
+    categoryRates: { travel: 20, utilities: 20 }, // 5 RP per ₹100 on Adani ecosystem
+    defaultRate: 200, // 0.5 RP per ₹100 base
+    pointConversion: 1.00,
+    travelConversion: 1.00,
+    excludedCategories: ['rent', 'fuel', 'upi'],
+    warningNote: 'Up to 5% Adani Reward Points on the Adani Group ecosystem (Adani One app, Adani-managed airports, Adani Electricity, CNG pumps, Trainman). 2% on groceries/dining/utilities. 0.5% on all other spends. 1 Adani RP = ₹1 redeemable only within the Adani One app. Best fit if you frequently transact within the Adani ecosystem; otherwise reward rate is below most generic cashback cards. ICICI-wide (Jan 15, 2026) fees apply (gaming 2%, wallet ≥ ₹5,000 1%, transportation > ₹50,000/mo 1%).',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card',
+    lastVerified: '2026-05-26',
+  },
+
   // SBI IRCTC Premier — ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
   {
     id: 'sbi-irctc-premier',
