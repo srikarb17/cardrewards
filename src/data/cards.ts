@@ -2454,7 +2454,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 33.33, // 3 RP per ₹100 domestic
     pointConversion: 0.25,
     excludedCategories: ['rent', 'fuel'],
-    warningNote: 'INVITE-ONLY super-premium. Joining fee ₹1,25,000 + GST (year 2 onwards ₹1,000). 6 RP per ₹100 international, 3 RP per ₹100 domestic. 1 RP = ₹0.25 (much lower than Emeralde Private Metal''s ₹1). Welcome: Apple MacBook Air. Unlimited domestic + international lounge access. Unlimited complimentary golf. Taj Epicure Plus + Inner Circle Gold. ₹3 crore air-accident cover. ₹99 redemption fee per request. Fee waiver on ₹25L annual spend. Mathematically, Emeralde Private Metal (₹12,499 fee, 1 RP = ₹1) usually beats Diamant on rewards efficiency — Diamant is about status + perks (MacBook, golf), not point value.',
+    warningNote: 'INVITE-ONLY super-premium. Joining fee ₹1,25,000 + GST (year 2 onwards ₹1,000). 6 RP per ₹100 international, 3 RP per ₹100 domestic. 1 RP = ₹0.25 (much lower than Emeralde Private Metal at ₹1). Welcome: Apple MacBook Air. Unlimited domestic + international lounge access. Unlimited complimentary golf. Taj Epicure Plus + Inner Circle Gold. ₹3 crore air-accident cover. ₹99 redemption fee per request. Fee waiver on ₹25L annual spend. Mathematically, Emeralde Private Metal (₹12,499 fee, 1 RP = ₹1) usually beats Diamant on rewards efficiency — Diamant is about status + perks (MacBook, golf), not point value.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card',
     lastVerified: '2026-05-26',
   },
