@@ -438,7 +438,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime 5% modeled via warning text
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback.',
+    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC, bill payments paid via Amazon Pay balance) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and utilities do not earn cashback. ICICI-wide (Jan 15, 2026): 2% fee on online gaming (Dream11/RummyCulture/Junglee/MPL), 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-05-26',
   },
@@ -454,7 +454,9 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    needsLiveMITCFetch: true,
+    warningNote: 'Verify whether the regular Emeralde (non-Metal) is still being issued — some sources suggest new issuances have shifted to Emeralde Private Metal (separate entry). Existing holders likely retain card. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
@@ -468,7 +470,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Dual network: Mastercard + Amex. Amex variant cashback offers revoked Jan 1, 2025. Domestic lounge access requires ₹35,000 previous-quarter spend. BookMyShow B1G1 up to ₹500/ticket (twice/month) requires the same spend threshold. International lounge via DragonPass. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   // ICICI Rubyx: 2 RP/₹100 base; 1 RP = ₹0.25. No broad travel partner transfer.
   {
@@ -481,7 +484,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit (Gemini+ChatGPT): 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Dual network: Mastercard + Amex. Amex variant cashback offers revoked Jan 1, 2025. BookMyShow second-ticket 25% off (twice/month) subject to ICICI spend criteria. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-coral',
@@ -493,7 +497,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'BookMyShow offer (effective April 1, 2026): requires ₹25,000 previous-quarter spend (previously unconditional). Domestic lounge access requires ₹75,000 previous-quarter spend for next-quarter benefit. ICICI-wide (Jan 15, 2026): transportation reward cap ₹10,000/month, insurance reward earning capped ₹40,000/month, 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo. Amex variant cashback offers revoked Jan 1, 2025.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-platinum',
@@ -505,7 +510,8 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // Verified 2026-04-30 via dual LLM audit: 2 RP/₹100 base
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'ICICI Bank Instant Platinum: complimentary BookMyShow benefit DISCONTINUED effective February 1, 2026. ICICI-wide (Jan 15, 2026): transportation reward cap ₹10,000/month, insurance reward earning capped ₹40,000/month, 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    lastVerified: '2026-05-26',
   },
   {
     id: 'icici-makemytrip',
@@ -2318,15 +2324,14 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'rewards',
     annualFee: 12499,
-    categoryRates: {},
-    defaultRate: 25,
-    pointConversion: 0.50,
+    categoryRates: { travel: 33, online: 33 }, // 12X hotels / 6X flights via iShop (accelerated bonus capped 18,000 RP/mo)
+    defaultRate: 33, // 6 RP per ₹200 = 3% base rate, including groceries/education/insurance/utilities
+    pointConversion: 1.00, // 1 RP = ₹1 for flights/hotels/vouchers
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'fuel'],
-    milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    needsLiveMITCFetch: true,
-    warningNote: 'Held back from market recommendations. ICICI public wording references rewards per ₹200 spend; exact earn rate, caps and per-point value have not been re-confirmed against a current ICICI MITC PDF.',
-    lastVerified: '2026-05-03',
+    excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
+    milestone: { spendRequired: 800000, benefit: 6000, period: 'yearly', note: '+ ₹6,000 EaseMyTrip vouchers; fee waiver on ₹10L annual spend' },
+    warningNote: 'INVITE-ONLY (min ~₹36L post-tax annual income). 6 RP per ₹200 (~3%) on retail INCLUDING groceries/education/insurance/utilities (rare for premium cards). 12X on hotels and 6X on flights via iShop — accelerated bonus capped at 18,000 RP/month. 1 RP = ₹1 for flights/hotels/vouchers; ₹0.60 catalogue; ₹0.40 statement credit. Welcome: 12,500 RP + Taj Epicure Plus + EazyDiner Prime. Unlimited domestic + international lounge (Priority Pass). Air India Maharaja Club is the only airline transfer partner (1:1). 1.99% forex. ICICI-wide (Jan 15, 2026): insurance reward earning capped ₹40,000/mo; 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    lastVerified: '2026-05-26',
   },
 
   // SBI Simply Save RuPay: 10x on groceries/dining/dept stores, 1x others
