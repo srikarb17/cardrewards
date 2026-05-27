@@ -924,6 +924,26 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
+  // Apollo SBI Card SELECT — health-focused co-brand (verified via sbicard.com + apollo247.com FAQ, May 2026)
+  // 10X SBI RP on Apollo 24|7 diagnostics + up to 20% "Circle Cashback" Health Credits
+  // 2X on travel/dining/movies/entertainment, 0.5X on other spends. 1 SBI RP = ₹0.25
+  {
+    id: 'sbi-apollo',
+    name: 'Apollo SBI Card SELECT',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 499,
+    categoryRates: { health: 10, dining: 50, entertainment: 50, travel: 50 }, // 10X = 1 RP per ₹10 on Apollo health; 2X = 1 RP per ₹50 on dining/travel/movies
+    defaultRate: 200, // 0.5X = 1 RP per ₹200 on other spends
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
+    warningNote: 'Best for Apollo ecosystem users. 10X SBI Reward Points on Apollo 24|7 diagnostic tests, doctor consultations, Apollo Pharmacy and Apollo Hospitals — PLUS "Circle Cashback" (Health Credits redeemable within Apollo): up to 20% on diagnostics, 10% on doctor consultations, 5% on Apollo Pharmacy. 2X on travel/dining/movies/entertainment. 0.5X on all other spends (much lower than typical SBI cards). 1 SBI RP = ₹0.25. Welcome benefit: Noise smartwatch on first spend. Annual fee reversal on ₹2L spend. 4 domestic lounge visits/year (1/quarter). Health Credits expire and are redeemable ONLY at Apollo — not cash-equivalent.',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html',
+    lastVerified: '2026-05-26',
+  },
+
+
+
   // ────────────────────── AMEX ──────────────────────
   {
     id: 'amex-platinum-travel',
