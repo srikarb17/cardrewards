@@ -203,16 +203,23 @@ const RedeemFlow = () => {
                 </div>
               )}
 
-              {/* Cashback notice */}
+              {/* Case A: Cashback card — no redemption decision to make */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
                 <div className="premium-card p-5 space-y-3 border-emerald/20 bg-emerald/5">
                   <div className="flex items-start gap-2.5">
                     <span className="text-base leading-none mt-0.5">💳</span>
                     <div className="space-y-1.5">
-                      <p className="text-sm font-medium text-foreground">This is a cashback card</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        Rewards on <span className="font-medium text-foreground">{selectedCard.name}</span> are credited directly to your statement — there are no points to redeem or transfer.
+                      <p className="text-sm font-medium text-foreground">
+                        {selectedCard.name} gives direct cashback
                       </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
+                      </p>
+                      {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          You earn {selectedCard.defaultRate}% back on most spends, credited to your card statement.
+                        </p>
+                      )}
                       <Link
                         to={`/spend`}
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:gap-2 transition-all pt-1"
@@ -224,24 +231,38 @@ const RedeemFlow = () => {
                 </div>
               )}
 
-              {selectedCardId && selectedCard?.type !== 'cashback' && !redemption && (
+              {/* Case B: Rewards/travel card with no redemption mapping yet */}
+              {selectedCardId && selectedCard && selectedCard.type !== 'cashback' && !redemption && (
                 <div className="premium-card p-5 space-y-3 border-reward/20 bg-reward/5">
                   <div className="flex items-start gap-2.5">
                     <Loader2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-reward" />
-                    <div className="space-y-1.5">
-                      <p className="text-sm font-medium text-foreground">Redemption data pending verification</p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        We haven't finished verifying redemption paths for <span className="font-medium text-foreground">{selectedCard?.name}</span> against the issuer's MITC. Spend rewards still work — redemption guidance will be added shortly.
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <p className="text-sm font-medium text-foreground">
+                        Redemption guide coming soon for {selectedCard.name}
                       </p>
-                      {selectedCard?.lastVerified && (
-                        <p className="text-[10px] text-muted-foreground/70">
-                          Card data last reviewed {new Date(selectedCard.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                        </p>
-                      )}
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        We haven't mapped this card's point-redemption options yet. As a general rule: statement credit and vouchers give a guaranteed value, while airline/hotel transfers can be worth more but depend on availability.
+                      </p>
+                      <div className="pt-1">
+                        <RequestCardDialog
+                          prefillCardName={selectedCard.name}
+                          prefillIssuer={selectedCard.issuer}
+                          prefillComments={`[redemption_guide] Requesting redemption mapping for ${selectedCard.name} (${selectedCard.id}).`}
+                          trigger={
+                            <button
+                              type="button"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md text-xs font-medium bg-foreground text-background hover:bg-foreground/90 transition-colors"
+                            >
+                              Request this card's redemption guide
+                            </button>
+                          }
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
+
             </div>
           </div>
 
