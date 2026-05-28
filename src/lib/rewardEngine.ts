@@ -212,7 +212,7 @@ function calculateReward(
     // ── C. Travel Cards ──
     // Travel cards use spend_ratio (defaultRate/categoryRates = ₹ per point)
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = amount / spendRatio;
+    const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
 
