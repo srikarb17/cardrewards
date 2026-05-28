@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import RequestCardDialog from './RequestCardDialog';
 
 interface Props {
   selectedIds: Set<string>;
@@ -199,6 +200,10 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           Loading cards…
         </div>
       )}
+
+      <div className="mt-4 pt-3 border-t border-border flex justify-center">
+        <RequestCardDialog />
+      </div>
     </div>
   );
 };

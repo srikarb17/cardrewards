@@ -52,6 +52,15 @@ interface FeedbackRow {
   created_at: string;
 }
 
+interface CardRequestRow {
+  id: string;
+  card_name: string;
+  issuer: string;
+  comments: string | null;
+  status: string;
+  created_at: string;
+}
+
 const sortedCards = [...allCards].sort((a, b) => a.name.localeCompare(b.name));
 
 function formatRelative(iso: string | null): string {
@@ -168,19 +177,22 @@ export default function Admin() {
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [feedbackLoading, setFeedbackLoading] = useState(false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const [cardRequests, setCardRequests] = useState<CardRequestRow[]>([]);
 
   const loadAll = useCallback(async () => {
     setFeedbackLoading(true);
     setFeedbackError(null);
-    const [r, a, f] = await Promise.all([
+    const [r, a, f, cr] = await Promise.all([
       supabase.from("devaluation_reports").select("*").eq("status", "pending").order("created_at", { ascending: false }),
       supabase.from("rate_change_log").select("*").order("applied_at", { ascending: false }).limit(50),
       supabase.from("reward_feedback").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("request_card_submissions").select("*").order("created_at", { ascending: false }).limit(200),
     ]);
     if (r.data) setReports(r.data as Report[]);
     if (a.data) setAudit(a.data as AuditEntry[]);
     if (f.error) setFeedbackError(f.error.message);
     if (f.data) setFeedback(f.data as FeedbackRow[]);
+    if (cr.data) setCardRequests(cr.data as CardRequestRow[]);
     setFeedbackLoading(false);
   }, []);
 
@@ -355,6 +367,7 @@ export default function Admin() {
           <TabsTrigger value="audit">Audit log ({audit.length})</TabsTrigger>
           <TabsTrigger value="health">Data health ({healthSummary.warnings + healthSummary.errors})</TabsTrigger>
           <TabsTrigger value="feedback">Feedback ({feedback.filter((f) => f.status === 'new').length})</TabsTrigger>
+          <TabsTrigger value="requests">Card requests ({cardRequests.filter((r) => r.status === 'new').length})</TabsTrigger>
           <TabsTrigger value="seo">SEO</TabsTrigger>
         </TabsList>
 
@@ -626,6 +639,53 @@ export default function Admin() {
                   )}
                 </div>
               </CardContent>
+            </Card>
+          ))}
+        </TabsContent>
+
+        <TabsContent value="requests" className="space-y-3 mt-4">
+          {cardRequests.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground">
+              <Inbox className="h-6 w-6 mx-auto mb-2 opacity-60" aria-hidden />
+              <p className="text-sm">No card requests yet.</p>
+              <p className="text-xs mt-1">Submissions from "Can't find your card?" will appear here, newest first.</p>
+            </div>
+          )}
+          {cardRequests.map((req) => (
+            <Card key={req.id}>
+              <CardHeader>
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div className="min-w-0">
+                    <CardTitle className="text-base truncate">{req.card_name}</CardTitle>
+                    <div className="flex flex-wrap gap-2 mt-1.5 text-xs">
+                      <Badge variant="secondary">{req.issuer}</Badge>
+                      <Badge variant={req.status === 'new' ? 'default' : 'outline'}>{req.status}</Badge>
+                      <Badge variant="outline">{formatRelative(req.created_at)}</Badge>
+                    </div>
+                  </div>
+                </div>
+              </CardHeader>
+              {(req.comments || req.status === 'new') && (
+                <CardContent className="space-y-2 text-sm">
+                  {req.comments && <p className="whitespace-pre-wrap">{req.comments}</p>}
+                  {req.status === 'new' && (
+                    <div className="flex gap-2 pt-2">
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'reviewed' }).eq('id', req.id);
+                        loadAll();
+                      }}>Mark reviewed</Button>
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'actioned' }).eq('id', req.id);
+                        loadAll();
+                      }}>Mark actioned</Button>
+                      <Button size="sm" variant="ghost" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'dismissed' }).eq('id', req.id);
+                        loadAll();
+                      }}>Dismiss</Button>
+                    </div>
+                  )}
+                </CardContent>
+              )}
             </Card>
           ))}
         </TabsContent>

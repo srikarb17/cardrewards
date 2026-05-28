@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Check, Plus, Search, X, Trash2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import RequestCardDialog from './RequestCardDialog';
 
 interface Props {
   selectedIds: Set<string>;
@@ -159,6 +160,10 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       {filtered.length === 0 && (
         <p className="text-sm text-muted-foreground text-center py-8">No cards found</p>
       )}
+
+      <div className="mt-3 pt-3 border-t border-border flex justify-center">
+        <RequestCardDialog />
+      </div>
     </div>
   );
 };

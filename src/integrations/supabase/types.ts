@@ -202,6 +202,36 @@ export type Database = {
           },
         ]
       }
+      request_card_submissions: {
+        Row: {
+          card_name: string
+          comments: string | null
+          created_at: string
+          id: string
+          issuer: string
+          status: string
+          user_agent: string | null
+        }
+        Insert: {
+          card_name: string
+          comments?: string | null
+          created_at?: string
+          id?: string
+          issuer: string
+          status?: string
+          user_agent?: string | null
+        }
+        Update: {
+          card_name?: string
+          comments?: string | null
+          created_at?: string
+          id?: string
+          issuer?: string
+          status?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       reward_feedback: {
         Row: {
           card_id: string | null
