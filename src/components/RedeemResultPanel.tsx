@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { RedemptionOption, ValueType } from '@/data/redemptions';
 import { Trophy, Info, ChevronDown, Sparkles, AlertTriangle, ExternalLink, ShieldCheck, Clock, HelpCircle, Ban } from 'lucide-react';
 import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins } from 'lucide-react';
