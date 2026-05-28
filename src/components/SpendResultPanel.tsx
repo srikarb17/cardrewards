@@ -542,11 +542,15 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
           <p className="text-[10px] text-muted-foreground leading-relaxed">
             Reward rates are indicative and may change. Verify with your card issuer.
           </p>
-          <FeedbackButton
-            cardId={bestOwned?.card.id}
-            cardName={bestOwned?.card.name}
-            category={category}
-          />
+          {bestOwned && (
+            <ReportRewardDialog
+              cardId={bestOwned.card.id}
+              cardName={bestOwned.card.name}
+              category={category}
+              amount={amount}
+              shownReward={bestOwned.rewardValue}
+            />
+          )}
         </div>
       </div>
     </div>
