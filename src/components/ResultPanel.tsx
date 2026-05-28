@@ -163,7 +163,7 @@ const ResultPanel = ({ result }: Props) => {
         </div>
       )}
 
-      <p className="text-[10px] text-muted-foreground/40 text-center pt-2 leading-relaxed">
+      <p className="text-[10px] text-muted-foreground text-center pt-2 leading-relaxed">
         Reward rates are indicative and may change. Verify with your card issuer.
       </p>
     </div>
