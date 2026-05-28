@@ -12,6 +12,7 @@ import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import Methodology from "./pages/Methodology";
 import SiteFooter from "@/components/SiteFooter";
 import { landingPages } from "./data/landingPages";
 
@@ -59,6 +60,7 @@ const AnimatedRoutes = () => {
           <Route path="/admin" element={<PageTransition><Admin /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
           <Route path="/terms" element={<PageTransition><Terms /></PageTransition>} />
+          <Route path="/methodology" element={<PageTransition><Methodology /></PageTransition>} />
           {landingPages.map((cfg) => (
             <Route
               key={cfg.slug}
