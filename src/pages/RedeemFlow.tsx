@@ -124,7 +124,7 @@ const RedeemFlow = () => {
                               value={searchQuery}
                               onChange={(e) => setSearchQuery(e.target.value)}
                               placeholder="Search cards..."
-                              className="w-full bg-secondary/50 rounded-lg pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                              className="w-full bg-secondary/50 rounded-lg pl-9 pr-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                               autoFocus
                               onKeyDown={(e) => { if (e.key === 'Escape') setShowCardDropdown(false); }}
                             />
