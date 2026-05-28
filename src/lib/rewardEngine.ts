@@ -196,16 +196,21 @@ function calculateReward(
   if (card.type === 'cashback') {
     // ── A. Cashback Cards ──
     const rate = hasSpecificRate ? categoryRate : card.defaultRate;
-    baseReward = amount * (rate / 100);
+    const rawCashback = amount * (rate / 100);
+    baseReward = rawCashback;
 
     // STEP 4: Apply cap
-    if (card.cashbackCap && baseReward > card.cashbackCap) {
-      const uncappedRupees = Math.round(amount * rate / 100);
+    if (card.cashbackCap && rawCashback > card.cashbackCap) {
+      const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} (capped at ₹${card.cashbackCap.toLocaleString('en-IN')}/month — assumes the monthly cap has not already been used)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap (assumes cap unused this cycle)`;
     } else {
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback on ${catLabel}`;
-      if (!card.cashbackCap) baseExplanation += ' (uncapped)';
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
+      if (!card.cashbackCap) {
+        baseExplanation += ' (uncapped)';
+      } else if (rawCashback > card.cashbackCap * 0.5) {
+        baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap)`;
+      }
     }
 
   } else if (card.type === 'travel') {
@@ -261,7 +266,7 @@ function calculateReward(
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
       const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
-      capApplied = `Capped at ${capLabel}/${periodLabel} on ${catLabel} (assumes the ${periodLabel}ly cap has not already been used)`;
+      capApplied = `${capLabel}/${periodLabel} cap on ${catLabel} — assumes unused this cycle`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
