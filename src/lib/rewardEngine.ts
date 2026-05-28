@@ -51,12 +51,46 @@ export function normalizeCategory(input: string): Category {
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
+// Safe divide helper — returns 0 when divisor is invalid (0, NaN, negative, Infinity).
+// Prevents NaN/Infinity from propagating into reward math.
+function safeDivide(numerator: number, divisor: number): number {
+  if (!Number.isFinite(divisor) || divisor <= 0) return 0;
+  if (!Number.isFinite(numerator)) return 0;
+  return numerator / divisor;
+}
+
+// Validates a transaction amount. Rejects negatives, NaN, Infinity, and non-numbers.
+// Zero is allowed (rewards correctly compute to 0) but treated as a valid input.
+function isValidAmount(amount: number): boolean {
+  return typeof amount === 'number' && Number.isFinite(amount) && amount >= 0;
+}
+
+function buildInvalidAmountResult(card: CreditCard, amount: number): CardResult {
+  const reason = !Number.isFinite(amount)
+    ? (Number.isNaN(amount) ? 'amount is not a number' : 'amount is infinite')
+    : 'amount is negative';
+  return {
+    card,
+    rewardValue: 0,
+    excluded: true,
+    breakdown: {
+      baseReward: 0,
+      baseExplanation: `Invalid transaction amount (${reason}). Enter a positive ₹ value to calculate rewards.`,
+      totalValue: 0,
+    },
+  };
+}
+
 function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
 ): CardResult {
+  // ── Guard: reject invalid amounts before any math ──
+  if (!isValidAmount(amount)) {
+    return buildInvalidAmountResult(card, amount);
+  }
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
