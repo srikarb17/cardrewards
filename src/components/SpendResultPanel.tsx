@@ -541,7 +541,8 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         })()}
         <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
           <p className="text-[10px] text-muted-foreground leading-relaxed">
-            Reward rates are indicative and may change. Verify with your card issuer.
+            Reward rates are indicative and may change.{" "}
+            <Link to="/methodology" className="underline hover:text-foreground transition-colors">How we calculate</Link>
           </p>
           {bestOwned && (
             <ReportRewardDialog
