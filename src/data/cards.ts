@@ -1056,7 +1056,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-select',
     name: 'IDFC First Select',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 0,
     categoryRates: { insurance: 200, utilities: 200 },
@@ -1071,7 +1071,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-classic',
     name: 'IDFC First Classic',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 0,
     categoryRates: { insurance: 200, utilities: 200 },
@@ -1084,7 +1084,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-wealth',
     name: 'IDFC First Wealth',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 0,
     categoryRates: { insurance: 200, utilities: 200 },
@@ -1100,7 +1100,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-millennia',
     name: 'IDFC First Millennia',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 0,
     categoryRates: { utilities: 200, insurance: 200 },
@@ -1119,7 +1119,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-power-plus',
     name: 'IDFC First Power+',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'cashback',
     annualFee: 499,
     categoryRates: { fuel: 5, groceries: 5, utilities: 5, upi: 0.5 },
@@ -1606,7 +1606,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'sc-ultimate',
     name: 'Standard Chartered Ultimate',
-    issuer: 'StanChart',
+    issuer: 'Standard Chartered',
     type: 'cashback',
     annualFee: 5000,
     categoryRates: {},
@@ -1619,7 +1619,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'sc-smart',
     name: 'Standard Chartered Smart',
-    issuer: 'StanChart',
+    issuer: 'Standard Chartered',
     type: 'cashback',
     annualFee: 499,
     categoryRates: { online: 2, insurance: 2 },
@@ -1631,7 +1631,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'sc-digismart',
     name: 'Standard Chartered DigiSmart',
-    issuer: 'StanChart',
+    issuer: 'Standard Chartered',
     type: 'cashback',
     annualFee: 0,
     categoryRates: { online: 5, telecom: 5, utilities: 5 },
@@ -1728,7 +1728,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'uni-credit-card',
     name: 'Uni GoldX Credit Card',
-    issuer: 'Uni (YES Bank)',
+    issuer: 'Uni (Yes Bank)',
     type: 'cashback',
     annualFee: 0,
     categoryRates: { travel: 7, upi: 1 },
@@ -1976,7 +1976,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'indigo-idfc',
     name: 'IndiGo IDFC First Bank',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'travel',
     annualFee: 4999,
     categoryRates: { travel: 50 },
@@ -2029,7 +2029,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-mayura',
     name: 'IDFC First Mayura',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 5999,
     categoryRates: {
@@ -2656,7 +2656,7 @@ export const allCards: CreditCard[] = [
   {
     id: 'idfc-wow',
     name: 'IDFC FIRST WOW',
-    issuer: 'IDFC First',
+    issuer: 'IDFC FIRST',
     type: 'rewards',
     annualFee: 0,
     defaultRate: 50, // 4 RP per ₹200 → ₹50 per RP spend ratio
