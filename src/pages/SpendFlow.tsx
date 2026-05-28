@@ -320,7 +320,7 @@ const SpendFlow = () => {
                         animate={{ opacity: 1 }}
                         className="premium-card p-8 sm:p-12 text-center hidden md:block"
                       >
-                        <p className="text-muted-foreground/40 text-sm">
+                        <p className="text-muted-foreground text-sm">
                           Enter a transaction amount and category, then click "Reveal best card" to see your results.
                         </p>
                       </motion.div>
