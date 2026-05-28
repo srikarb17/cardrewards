@@ -4,6 +4,7 @@ import { getRedemptionForCard } from '@/data/redemptions';
 import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
+import RequestCardDialog from '@/components/RequestCardDialog';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
 import { useSeo } from '@/hooks/useSeo';
