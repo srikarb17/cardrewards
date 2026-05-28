@@ -330,6 +330,15 @@ export function evaluate(
   cards: CreditCard[],
   merchantId?: string,
 ): EngineOutput {
+  // ── Guard: invalid amount or empty card list → safe empty result ──
+  if (!Number.isFinite(amount) || amount < 0 || !Array.isArray(cards) || cards.length === 0) {
+    return {
+      allOwned: [],
+      bestMarket: null,
+      insight: 'Enter a valid amount to see recommendations.',
+    };
+  }
+
   const ownedCards = cards.filter(c => ownedIds.has(c.id));
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
