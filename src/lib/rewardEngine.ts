@@ -51,12 +51,46 @@ export function normalizeCategory(input: string): Category {
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
+// Safe divide helper — returns 0 when divisor is invalid (0, NaN, negative, Infinity).
+// Prevents NaN/Infinity from propagating into reward math.
+function safeDivide(numerator: number, divisor: number): number {
+  if (!Number.isFinite(divisor) || divisor <= 0) return 0;
+  if (!Number.isFinite(numerator)) return 0;
+  return numerator / divisor;
+}
+
+// Validates a transaction amount. Rejects negatives, NaN, Infinity, and non-numbers.
+// Zero is allowed (rewards correctly compute to 0) but treated as a valid input.
+function isValidAmount(amount: number): boolean {
+  return typeof amount === 'number' && Number.isFinite(amount) && amount >= 0;
+}
+
+function buildInvalidAmountResult(card: CreditCard, amount: number): CardResult {
+  const reason = !Number.isFinite(amount)
+    ? (Number.isNaN(amount) ? 'amount is not a number' : 'amount is infinite')
+    : 'amount is negative';
+  return {
+    card,
+    rewardValue: 0,
+    excluded: true,
+    breakdown: {
+      baseReward: 0,
+      baseExplanation: `Invalid transaction amount (${reason}). Enter a positive ₹ value to calculate rewards.`,
+      totalValue: 0,
+    },
+  };
+}
+
 function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
 ): CardResult {
+  // ── Guard: reject invalid amounts before any math ──
+  if (!isValidAmount(amount)) {
+    return buildInvalidAmountResult(card, amount);
+  }
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
@@ -107,14 +141,15 @@ function calculateReward(
       baseReward = amount * (rule.cashbackPercent / 100);
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rule.cashbackPercent}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback at ${merchantDisplay ?? 'this merchant'}`;
     } else if (rule.rewardType === 'reward_points' && rule.pointsPerSpend && rule.pointValue) {
-      const pts = (amount / rule.pointsPerSpend.spendAmount) * rule.pointsPerSpend.points;
+      const pts = safeDivide(amount, rule.pointsPerSpend.spendAmount) * rule.pointsPerSpend.points;
       baseReward = pts * rule.pointValue;
       baseExplanation = `₹${amount.toLocaleString('en-IN')} → ${Math.round(pts).toLocaleString('en-IN')} pts × ₹${rule.pointValue}/pt = ₹${Math.round(baseReward).toLocaleString('en-IN')} at ${merchantDisplay ?? 'this merchant'}`;
     }
 
     let capApplied: string | undefined;
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
-      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${rule.cap.period.replace('_', ' ')} for this merchant`;
+      const periodWord = rule.cap.period.replace('_', ' ');
+      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     }
@@ -165,8 +200,9 @@ function calculateReward(
 
     // STEP 4: Apply cap
     if (card.cashbackCap && baseReward > card.cashbackCap) {
+      const uncappedRupees = Math.round(amount * rate / 100);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(amount * rate / 100).toLocaleString('en-IN')} cashback on ${catLabel} (capped at ₹${card.cashbackCap.toLocaleString('en-IN')}/month)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} (capped at ₹${card.cashbackCap.toLocaleString('en-IN')}/month — assumes the monthly cap has not already been used)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (!card.cashbackCap) baseExplanation += ' (uncapped)';
@@ -176,7 +212,7 @@ function calculateReward(
     // ── C. Travel Cards ──
     // Travel cards use spend_ratio (defaultRate/categoryRates = ₹ per point)
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = amount / spendRatio;
+    const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
 
@@ -193,7 +229,7 @@ function calculateReward(
   } else {
     // ── B. Reward Point Cards ──
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = amount / spendRatio;
+    const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
 
     baseReward = cashbackVal;
@@ -224,7 +260,8 @@ function calculateReward(
     const capInRupees = matchingCap.unit === 'points' ? matchingCap.cap * pointVal : matchingCap.cap;
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
-      capApplied = `Capped at ${matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`}/${periodLabel} on ${catLabel}`;
+      const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
+      capApplied = `Capped at ${capLabel}/${periodLabel} on ${catLabel} (assumes the ${periodLabel}ly cap has not already been used)`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
