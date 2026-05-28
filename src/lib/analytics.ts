@@ -24,7 +24,8 @@ export type AnalyticsEvent =
   | "redeem_result_viewed"
   | "sample_cards_used"
   | "seo_page_cta_clicked"
-  | "feedback_submitted";
+  | "feedback_submitted"
+  | "reward_report_submitted";
 
 // Keys that must NEVER be sent as analytics properties (PII / financial / free-text).
 const FORBIDDEN_KEYS = new Set([
