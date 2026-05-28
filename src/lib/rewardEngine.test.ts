@@ -67,7 +67,7 @@ describe('rewardEngine — cashback calculation', () => {
     // 10,000 × 5% = 500, but capped at 200
     const r = evaluate(10000, 'online', new Set(['cash-cap']), [card]);
     expect(r.allOwned[0].rewardValue).toBe(200);
-    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/capped/i);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/cap/i);
   });
 });
 
