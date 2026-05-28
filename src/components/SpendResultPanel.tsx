@@ -7,7 +7,6 @@ import {
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import CountUp from 'react-countup';
 import { describeVerification } from '@/lib/verification';
-import FeedbackButton from '@/components/FeedbackButton';
 import ReportRewardDialog from '@/components/ReportRewardDialog';
 import { track } from '@/lib/analytics';
 
