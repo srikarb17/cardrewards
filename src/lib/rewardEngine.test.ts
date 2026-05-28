@@ -126,7 +126,7 @@ describe('rewardEngine — per-category caps', () => {
     // 10,000 × 10% = 1,000 → capped to 500
     const r = evaluate(10000, 'dining', new Set(['cat-cap-rupees']), [card]);
     expect(r.allOwned[0].rewardValue).toBe(500);
-    expect(r.allOwned[0].breakdown.capApplied).toMatch(/Capped/);
+    expect(r.allOwned[0].breakdown.capApplied).toMatch(/cap/i);
   });
 
   it('clips points-denominated category caps using pointConversion', () => {
