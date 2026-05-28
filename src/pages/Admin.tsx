@@ -643,6 +643,53 @@ export default function Admin() {
           ))}
         </TabsContent>
 
+        <TabsContent value="requests" className="space-y-3 mt-4">
+          {cardRequests.length === 0 && (
+            <div className="text-center py-12 text-muted-foreground">
+              <Inbox className="h-6 w-6 mx-auto mb-2 opacity-60" aria-hidden />
+              <p className="text-sm">No card requests yet.</p>
+              <p className="text-xs mt-1">Submissions from "Can't find your card?" will appear here, newest first.</p>
+            </div>
+          )}
+          {cardRequests.map((req) => (
+            <Card key={req.id}>
+              <CardHeader>
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div className="min-w-0">
+                    <CardTitle className="text-base truncate">{req.card_name}</CardTitle>
+                    <div className="flex flex-wrap gap-2 mt-1.5 text-xs">
+                      <Badge variant="secondary">{req.issuer}</Badge>
+                      <Badge variant={req.status === 'new' ? 'default' : 'outline'}>{req.status}</Badge>
+                      <Badge variant="outline">{formatRelative(req.created_at)}</Badge>
+                    </div>
+                  </div>
+                </div>
+              </CardHeader>
+              {(req.comments || req.status === 'new') && (
+                <CardContent className="space-y-2 text-sm">
+                  {req.comments && <p className="whitespace-pre-wrap">{req.comments}</p>}
+                  {req.status === 'new' && (
+                    <div className="flex gap-2 pt-2">
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'reviewed' }).eq('id', req.id);
+                        loadAll();
+                      }}>Mark reviewed</Button>
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'actioned' }).eq('id', req.id);
+                        loadAll();
+                      }}>Mark actioned</Button>
+                      <Button size="sm" variant="ghost" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'dismissed' }).eq('id', req.id);
+                        loadAll();
+                      }}>Dismiss</Button>
+                    </div>
+                  )}
+                </CardContent>
+              )}
+            </Card>
+          ))}
+        </TabsContent>
+
         <TabsContent value="seo" className="mt-4">
           <SeoStats />
         </TabsContent>
