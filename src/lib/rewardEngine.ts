@@ -260,7 +260,8 @@ function calculateReward(
     const capInRupees = matchingCap.unit === 'points' ? matchingCap.cap * pointVal : matchingCap.cap;
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
-      capApplied = `Capped at ${matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`}/${periodLabel} on ${catLabel}`;
+      const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
+      capApplied = `Capped at ${capLabel}/${periodLabel} on ${catLabel} (assumes the ${periodLabel}ly cap has not already been used)`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
