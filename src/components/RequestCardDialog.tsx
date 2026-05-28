@@ -8,22 +8,31 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
+export type RequestCardSource = 'card_picker' | 'redemption_guide' | 'other';
+
 interface Props {
   /** Optional custom trigger; defaults to a subtle inline button. */
   trigger?: React.ReactNode;
   prefillCardName?: string;
   prefillIssuer?: string;
   prefillComments?: string;
+  /** Tags the submission with where it came from. Defaults to 'card_picker'. */
+  source?: RequestCardSource;
 }
 
 const MAX_NAME = 160;
 const MAX_ISSUER = 120;
 const MAX_COMMENTS = 1000;
+const MAX_EMAIL = 254;
+// Pragmatic email regex — full RFC validation is brittle; this catches obvious mistakes.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments }: Props) => {
+const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments, source = 'card_picker' }: Props) => {
   const [open, setOpen] = useState(false);
   const [cardName, setCardName] = useState(prefillCardName ?? '');
   const [issuer, setIssuer] = useState(prefillIssuer ?? '');
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [comments, setComments] = useState(prefillComments ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -31,6 +40,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
   const reset = () => {
     setCardName(prefillCardName ?? '');
     setIssuer(prefillIssuer ?? '');
+    setEmail('');
+    setEmailError(null);
     setComments(prefillComments ?? '');
     setDone(false);
   };
@@ -43,25 +54,38 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     }
   };
 
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = cardName.trim();
     const trimmedIssuer = issuer.trim();
-    if (!trimmedName || !trimmedIssuer) {
-      toast.error('Card name and issuer are required.');
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      toast.error('Card name is required.');
       return;
     }
-    if (trimmedName.length > MAX_NAME || trimmedIssuer.length > MAX_ISSUER || comments.length > MAX_COMMENTS) {
+    if (
+      trimmedName.length > MAX_NAME ||
+      trimmedIssuer.length > MAX_ISSUER ||
+      comments.length > MAX_COMMENTS ||
+      trimmedEmail.length > MAX_EMAIL
+    ) {
       toast.error('One of the fields is too long.');
       return;
     }
+    if (trimmedEmail && !EMAIL_RE.test(trimmedEmail)) {
+      setEmailError('Please enter a valid email address.');
+      return;
+    }
+    setEmailError(null);
 
     setSubmitting(true);
     const { error } = await supabase.from('request_card_submissions').insert({
       card_name: trimmedName,
-      issuer: trimmedIssuer,
+      issuer: trimmedIssuer || null,
       comments: comments.trim() || null,
+      email: trimmedEmail || null,
+      source,
       user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
     });
     setSubmitting(false);
@@ -83,11 +107,11 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
           >
             <Plus className="w-3 h-3" />
-            Can't find your card?
+            Can't find your card? Request it
           </button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md sm:max-w-md max-h-[90vh] overflow-y-auto">
         {done ? (
           <div className="py-4 text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 mx-auto text-foreground" />
@@ -97,7 +121,7 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
                 Thanks for the suggestion — we'll review it and add it to the database soon.
               </DialogDescription>
             </DialogHeader>
-            <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto">Close</Button>
+            <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto min-h-[44px]">Close</Button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -118,19 +142,47 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
                 maxLength={MAX_NAME}
                 required
                 autoFocus
+                className="min-h-[44px]"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="req-issuer">Issuer / Bank</Label>
+              <Label htmlFor="req-issuer">
+                Issuer / Bank <span className="text-muted-foreground font-normal">(optional)</span>
+              </Label>
               <Input
                 id="req-issuer"
                 value={issuer}
                 onChange={(e) => setIssuer(e.target.value)}
                 placeholder="e.g. HDFC Bank"
                 maxLength={MAX_ISSUER}
-                required
+                className="min-h-[44px]"
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="req-email">
+                Email <span className="text-muted-foreground font-normal">(optional, so we can follow up)</span>
+              </Label>
+              <Input
+                id="req-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) setEmailError(null);
+                }}
+                placeholder="you@example.com"
+                maxLength={MAX_EMAIL}
+                aria-invalid={emailError ? true : undefined}
+                aria-describedby={emailError ? 'req-email-error' : undefined}
+                className="min-h-[44px]"
+              />
+              {emailError && (
+                <p id="req-email-error" className="text-[11px] text-destructive">{emailError}</p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -152,10 +204,11 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
                 variant="ghost"
                 onClick={() => handleOpenChange(false)}
                 disabled={submitting}
+                className="min-h-[44px]"
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={submitting}>
+              <Button type="submit" disabled={submitting} className="min-h-[44px]">
                 {submitting && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 Submit request
               </Button>

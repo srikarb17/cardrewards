@@ -207,8 +207,10 @@ export type Database = {
           card_name: string
           comments: string | null
           created_at: string
+          email: string | null
           id: string
-          issuer: string
+          issuer: string | null
+          source: string
           status: string
           user_agent: string | null
         }
@@ -216,8 +218,10 @@ export type Database = {
           card_name: string
           comments?: string | null
           created_at?: string
+          email?: string | null
           id?: string
-          issuer: string
+          issuer?: string | null
+          source?: string
           status?: string
           user_agent?: string | null
         }
@@ -225,8 +229,10 @@ export type Database = {
           card_name?: string
           comments?: string | null
           created_at?: string
+          email?: string | null
           id?: string
-          issuer?: string
+          issuer?: string | null
+          source?: string
           status?: string
           user_agent?: string | null
         }
