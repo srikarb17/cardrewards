@@ -246,9 +246,10 @@ const RedeemFlow = () => {
                       </p>
                       <div className="pt-1">
                         <RequestCardDialog
+                          source="redemption_guide"
                           prefillCardName={selectedCard.name}
                           prefillIssuer={selectedCard.issuer}
-                          prefillComments={`[redemption_guide] Requesting redemption mapping for ${selectedCard.name} (${selectedCard.id}).`}
+                          prefillComments={`Requesting redemption mapping for ${selectedCard.name} (${selectedCard.id}).`}
                           trigger={
                             <button
                               type="button"
