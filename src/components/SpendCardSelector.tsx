@@ -200,6 +200,10 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
           Loading cards…
         </div>
       )}
+
+      <div className="mt-4 pt-3 border-t border-border flex justify-center">
+        <RequestCardDialog />
+      </div>
     </div>
   );
 };
