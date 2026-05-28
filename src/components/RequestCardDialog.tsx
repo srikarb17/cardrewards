@@ -11,24 +11,27 @@ import { toast } from 'sonner';
 interface Props {
   /** Optional custom trigger; defaults to a subtle inline button. */
   trigger?: React.ReactNode;
+  prefillCardName?: string;
+  prefillIssuer?: string;
+  prefillComments?: string;
 }
 
 const MAX_NAME = 160;
 const MAX_ISSUER = 120;
 const MAX_COMMENTS = 1000;
 
-const RequestCardDialog = ({ trigger }: Props) => {
+const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments }: Props) => {
   const [open, setOpen] = useState(false);
-  const [cardName, setCardName] = useState('');
-  const [issuer, setIssuer] = useState('');
-  const [comments, setComments] = useState('');
+  const [cardName, setCardName] = useState(prefillCardName ?? '');
+  const [issuer, setIssuer] = useState(prefillIssuer ?? '');
+  const [comments, setComments] = useState(prefillComments ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
   const reset = () => {
-    setCardName('');
-    setIssuer('');
-    setComments('');
+    setCardName(prefillCardName ?? '');
+    setIssuer(prefillIssuer ?? '');
+    setComments(prefillComments ?? '');
     setDone(false);
   };
 
@@ -39,6 +42,7 @@ const RequestCardDialog = ({ trigger }: Props) => {
       setTimeout(reset, 200);
     }
   };
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
