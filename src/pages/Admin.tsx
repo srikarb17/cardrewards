@@ -177,19 +177,22 @@ export default function Admin() {
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [feedbackLoading, setFeedbackLoading] = useState(false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const [cardRequests, setCardRequests] = useState<CardRequestRow[]>([]);
 
   const loadAll = useCallback(async () => {
     setFeedbackLoading(true);
     setFeedbackError(null);
-    const [r, a, f] = await Promise.all([
+    const [r, a, f, cr] = await Promise.all([
       supabase.from("devaluation_reports").select("*").eq("status", "pending").order("created_at", { ascending: false }),
       supabase.from("rate_change_log").select("*").order("applied_at", { ascending: false }).limit(50),
       supabase.from("reward_feedback").select("*").order("created_at", { ascending: false }).limit(100),
+      supabase.from("request_card_submissions").select("*").order("created_at", { ascending: false }).limit(200),
     ]);
     if (r.data) setReports(r.data as Report[]);
     if (a.data) setAudit(a.data as AuditEntry[]);
     if (f.error) setFeedbackError(f.error.message);
     if (f.data) setFeedback(f.data as FeedbackRow[]);
+    if (cr.data) setCardRequests(cr.data as CardRequestRow[]);
     setFeedbackLoading(false);
   }, []);
 
