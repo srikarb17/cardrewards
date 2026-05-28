@@ -289,6 +289,51 @@ export type Database = {
         }
         Relationships: []
       }
+      reward_reports: {
+        Row: {
+          amount: number | null
+          card_id: string | null
+          card_name: string | null
+          category: string | null
+          comment: string | null
+          created_at: string
+          email: string | null
+          expected_reward: string | null
+          id: string
+          shown_reward: number | null
+          status: string
+          user_agent: string | null
+        }
+        Insert: {
+          amount?: number | null
+          card_id?: string | null
+          card_name?: string | null
+          category?: string | null
+          comment?: string | null
+          created_at?: string
+          email?: string | null
+          expected_reward?: string | null
+          id?: string
+          shown_reward?: number | null
+          status?: string
+          user_agent?: string | null
+        }
+        Update: {
+          amount?: number | null
+          card_id?: string | null
+          card_name?: string | null
+          category?: string | null
+          comment?: string | null
+          created_at?: string
+          email?: string | null
+          expected_reward?: string | null
+          id?: string
+          shown_reward?: number | null
+          status?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
