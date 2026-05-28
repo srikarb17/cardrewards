@@ -229,7 +229,7 @@ function calculateReward(
   } else {
     // ── B. Reward Point Cards ──
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = amount / spendRatio;
+    const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
 
     baseReward = cashbackVal;
