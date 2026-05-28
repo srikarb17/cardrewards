@@ -52,6 +52,15 @@ interface FeedbackRow {
   created_at: string;
 }
 
+interface CardRequestRow {
+  id: string;
+  card_name: string;
+  issuer: string;
+  comments: string | null;
+  status: string;
+  created_at: string;
+}
+
 const sortedCards = [...allCards].sort((a, b) => a.name.localeCompare(b.name));
 
 function formatRelative(iso: string | null): string {
