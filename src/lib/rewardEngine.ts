@@ -200,8 +200,9 @@ function calculateReward(
 
     // STEP 4: Apply cap
     if (card.cashbackCap && baseReward > card.cashbackCap) {
+      const uncappedRupees = Math.round(amount * rate / 100);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(amount * rate / 100).toLocaleString('en-IN')} cashback on ${catLabel} (capped at ₹${card.cashbackCap.toLocaleString('en-IN')}/month)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} (capped at ₹${card.cashbackCap.toLocaleString('en-IN')}/month — assumes the monthly cap has not already been used)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (!card.cashbackCap) baseExplanation += ' (uncapped)';
