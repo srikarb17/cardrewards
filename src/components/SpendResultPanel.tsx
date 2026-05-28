@@ -319,6 +319,15 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   )}
                 </span>
                 <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
+                <div className="mt-1.5 flex justify-end">
+                  <ReportRewardDialog
+                    cardId={bestOwned.card.id}
+                    cardName={bestOwned.card.name}
+                    category={category}
+                    amount={amount}
+                    shownReward={bestOwned.rewardValue}
+                  />
+                </div>
               </div>
             </div>
           </div>
