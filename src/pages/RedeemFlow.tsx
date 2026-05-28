@@ -273,7 +273,7 @@ const RedeemFlow = () => {
                   animate={{ opacity: 1 }}
                   className="premium-card p-8 sm:p-12 text-center hidden lg:block"
                 >
-                  <p className="text-muted-foreground/40 text-sm">
+                  <p className="text-muted-foreground text-sm">
                     Select a card and enter your points balance to see the best redemption strategy.
                   </p>
                 </motion.div>
