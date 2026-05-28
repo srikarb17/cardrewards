@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Check, Plus, Search, X, Trash2, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMergedCards } from '@/hooks/useCardOverrides';
+import RequestCardDialog from './RequestCardDialog';
 
 interface Props {
   selectedIds: Set<string>;
