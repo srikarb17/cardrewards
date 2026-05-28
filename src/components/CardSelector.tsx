@@ -160,6 +160,10 @@ const CardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
       {filtered.length === 0 && (
         <p className="text-sm text-muted-foreground text-center py-8">No cards found</p>
       )}
+
+      <div className="mt-3 pt-3 border-t border-border flex justify-center">
+        <RequestCardDialog />
+      </div>
     </div>
   );
 };
