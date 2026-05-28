@@ -49,10 +49,10 @@ const routes: RouteMeta[] = [
       "How SpendSmart handles your data: what we collect, what we don't, and your rights under India's DPDPA.",
   },
   {
-    path: "/terms",
-    title: "Terms of Use | SpendSmart",
+    path: "/methodology",
+    title: "How SpendSmart works | Methodology",
     description:
-      "Terms of use for SpendSmart — a free Indian credit card rewards research tool. Not financial advice.",
+      "How SpendSmart calculates credit card rewards, where our data comes from, what we don't do, and the limits of our estimates.",
   },
   {
     path: "/best-credit-card-for-online-shopping",
