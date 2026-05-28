@@ -283,3 +283,52 @@ describe('rewardEngine — merchant-based rewards', () => {
     expect(r.allOwned[0].breakdown.merchantNote).toMatch(/No verified merchant-specific rule/);
   });
 });
+
+describe('rewardEngine — defensive input guards', () => {
+  it('returns safe empty result for negative amount via evaluate()', () => {
+    const card = baseCard({ id: 'c1', type: 'cashback', defaultRate: 5 });
+    const r = evaluate(-500, 'online', new Set(['c1']), [card]);
+    expect(r.allOwned).toEqual([]);
+    expect(r.bestMarket).toBeNull();
+    expect(r.insight).toMatch(/valid amount/i);
+  });
+
+  it('returns finite zero results for amount = 0', () => {
+    const card = baseCard({ id: 'c2', type: 'cashback', defaultRate: 5 });
+    const r = evaluate(0, 'online', new Set(['c2']), [card]);
+    // amount 0 is valid; reward is naturally 0 and finite
+    expect(r.allOwned[0].rewardValue).toBe(0);
+    expect(Number.isFinite(r.allOwned[0].rewardValue)).toBe(true);
+  });
+
+  it('returns safe empty result for empty card list', () => {
+    const r = evaluate(1000, 'online', new Set(), []);
+    expect(r.allOwned).toEqual([]);
+    expect(r.bestMarket).toBeNull();
+  });
+
+  it('returns finite zero for rewards card with defaultRate = 0 (no divide-by-zero)', () => {
+    const card = baseCard({
+      id: 'zero-rate',
+      type: 'rewards',
+      defaultRate: 0,
+      pointConversion: 0.25,
+    });
+    const r = evaluate(10000, 'online', new Set(['zero-rate']), [card]);
+    const v = r.allOwned[0].rewardValue;
+    expect(Number.isFinite(v)).toBe(true);
+    expect(v).toBe(0);
+  });
+
+  it('returns finite zero for NaN amount via evaluate()', () => {
+    const card = baseCard({ id: 'c3', type: 'cashback', defaultRate: 5 });
+    const r = evaluate(NaN, 'online', new Set(['c3']), [card]);
+    expect(r.allOwned).toEqual([]);
+  });
+
+  it('returns finite zero for Infinity amount via evaluate()', () => {
+    const card = baseCard({ id: 'c4', type: 'cashback', defaultRate: 5 });
+    const r = evaluate(Infinity, 'online', new Set(['c4']), [card]);
+    expect(r.allOwned).toEqual([]);
+  });
+});
