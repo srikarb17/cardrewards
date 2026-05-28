@@ -141,14 +141,15 @@ function calculateReward(
       baseReward = amount * (rule.cashbackPercent / 100);
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rule.cashbackPercent}% = ₹${Math.round(baseReward).toLocaleString('en-IN')} cashback at ${merchantDisplay ?? 'this merchant'}`;
     } else if (rule.rewardType === 'reward_points' && rule.pointsPerSpend && rule.pointValue) {
-      const pts = (amount / rule.pointsPerSpend.spendAmount) * rule.pointsPerSpend.points;
+      const pts = safeDivide(amount, rule.pointsPerSpend.spendAmount) * rule.pointsPerSpend.points;
       baseReward = pts * rule.pointValue;
       baseExplanation = `₹${amount.toLocaleString('en-IN')} → ${Math.round(pts).toLocaleString('en-IN')} pts × ₹${rule.pointValue}/pt = ₹${Math.round(baseReward).toLocaleString('en-IN')} at ${merchantDisplay ?? 'this merchant'}`;
     }
 
     let capApplied: string | undefined;
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
-      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${rule.cap.period.replace('_', ' ')} for this merchant`;
+      const periodWord = rule.cap.period.replace('_', ' ');
+      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     }
