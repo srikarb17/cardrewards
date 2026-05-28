@@ -189,7 +189,7 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
         </div>
       </div>
 
-      <p className="text-[10px] text-muted-foreground/40 text-center pt-2 leading-relaxed">
+      <p className="text-[10px] text-muted-foreground text-center pt-2 leading-relaxed">
         Redemption values are indicative and may vary. Check your card issuer's portal for exact rates.
       </p>
     </div>
