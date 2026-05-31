@@ -220,8 +220,10 @@ function calculateReward(
     };
   }
 
-  // STEP 2b: Determine reward rate — category-specific > default
-  const categoryRate = card.categoryRates[category];
+  // STEP 2b: Determine reward rate — preference override > category-specific > default
+  const baseCategoryRate = card.categoryRates[category];
+  const categoryRate =
+    prefOverride?.rate !== undefined ? prefOverride.rate : baseCategoryRate;
   const hasSpecificRate = categoryRate !== undefined;
 
   let baseReward = 0;
