@@ -24,8 +24,18 @@ const SpendFlow = () => {
   const [merchantId, setMerchantId] = useState<string>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
+  const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
+
+  // Hydrate preferences from DB on mount (best-effort; localStorage is authoritative).
+  useEffect(() => {
+    let cancelled = false;
+    hydratePreferencesFromRemote().then((p) => { if (!cancelled) setPreferences(p); });
+    const onChange = () => setPreferences(loadPreferences());
+    window.addEventListener('ss:preferences-changed', onChange);
+    return () => { cancelled = true; window.removeEventListener('ss:preferences-changed', onChange); };
+  }, []);
 
   const eligibleMerchants = useMemo(() => {
     if (!category) return [] as typeof merchants;
