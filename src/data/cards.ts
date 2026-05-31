@@ -317,11 +317,11 @@ export const allCards: CreditCard[] = [
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 1499,
-    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0.5 },
+    categoryRates: { online: 5, travel: 5, groceries: 5, pharmacy: 5, upi: 0 },
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     // v3 audit: 5% rate applies only when purchased via the Tata Neu app/website on Tata brand partners.
-    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. UPI: 1.5% NeuCoins only when paying via the Tata Neu UPI ID (RuPay only); all other UPI apps earn 0.5% w.e.f. 1 Aug 2024. Verify current offers at tataneu.com/creditcard.',
+    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. UPI earns 1.5% NeuCoins only when paying via the Tata Neu UPI ID (RuPay only) — set this preference on your card to see the higher rate; all other UPI apps earn 0% on this card w.e.f. 1 Aug 2024. Verify current offers at tataneu.com/creditcard.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
