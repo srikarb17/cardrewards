@@ -165,7 +165,17 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                   <p className="text-[11px] text-muted-foreground truncate">
                     {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
                   </p>
-                  {card.lastVerified && (
+                  {card.discontinued ? (
+                    <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Card discontinued for new applicants — existing holders only">
+                      <AlertTriangle aria-hidden className="w-3 h-3" />
+                      <span className="hidden sm:inline">Existing holders only</span>
+                    </span>
+                  ) : card.needsLiveMITCFetch ? (
+                    <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Verification pending — confirm current rate with issuer">
+                      <AlertTriangle aria-hidden className="w-3 h-3" />
+                      <span className="hidden sm:inline">Verification pending</span>
+                    </span>
+                  ) : card.lastVerified && (
                     <span className="flex items-center gap-0.5 text-[10px] text-emerald/80 flex-shrink-0" title={`Data verified ${new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`}>
                       <ShieldCheck aria-hidden className="w-3 h-3" />
                       <span className="hidden sm:inline">{new Date(card.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
