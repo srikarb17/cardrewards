@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2 } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import RequestCardDialog from './RequestCardDialog';
