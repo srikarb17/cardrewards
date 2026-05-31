@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { Search, X, ChevronRight, ShieldCheck, ArrowRight } from "lucide-react";
+import { Search, X, ChevronRight, ShieldCheck, ArrowRight, AlertTriangle } from "lucide-react";
 import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
