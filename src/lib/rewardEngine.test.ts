@@ -284,6 +284,65 @@ describe('rewardEngine — merchant-based rewards', () => {
   });
 });
 
+describe('rewardEngine — per-card preferences', () => {
+  it('uses conservative default when no preferences passed (backward-compat)', () => {
+    const card = baseCard({
+      id: 'icici-amazon-pay', type: 'cashback', defaultRate: 1,
+      categoryRates: { online: 3 },
+    });
+    const r = evaluate(10000, 'online', new Set(['icici-amazon-pay']), [card]);
+    // 10000 × 3% = 300 (no preference → conservative default)
+    expect(r.allOwned[0].rewardValue).toBe(300);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Prime member/i);
+  });
+
+  it('lifts ICICI Amazon Pay rate to 5% when amazon_prime_member = true', () => {
+    const card = baseCard({
+      id: 'icici-amazon-pay', type: 'cashback', defaultRate: 1,
+      categoryRates: { online: 3 },
+    });
+    const r = evaluate(10000, 'online', new Set(['icici-amazon-pay']), [card], undefined, {
+      'icici-amazon-pay': { amazon_prime_member: true },
+    });
+    expect(r.allOwned[0].rewardValue).toBe(500);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Amazon Prime member rate applied/);
+  });
+
+  it('lifts HDFC Tata Neu Infinity UPI rate to 1.5% when tata_neu_upi_id = true', () => {
+    const card = baseCard({
+      id: 'hdfc-tata-neu-infinity', type: 'cashback', defaultRate: 1.5,
+      categoryRates: { upi: 0 },
+    });
+    const r = evaluate(10000, 'upi', new Set(['hdfc-tata-neu-infinity']), [card], undefined, {
+      'hdfc-tata-neu-infinity': { tata_neu_upi_id: true },
+    });
+    expect(r.allOwned[0].rewardValue).toBe(150);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Tata Neu UPI ID/);
+  });
+
+  it('lifts Kiwi RuPay UPI rate to 5% when kiwi_neon_member = true', () => {
+    const card = baseCard({
+      id: 'kiwi-rupay', type: 'cashback', defaultRate: 0.5,
+      categoryRates: { upi: 1.5 },
+    });
+    const r = evaluate(10000, 'upi', new Set(['kiwi-rupay']), [card], undefined, {
+      'kiwi-rupay': { kiwi_neon_member: true },
+    });
+    expect(r.allOwned[0].rewardValue).toBe(500);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Kiwi Neon member rate applied/);
+  });
+
+  it('empty preferences object behaves like no preferences', () => {
+    const card = baseCard({
+      id: 'icici-amazon-pay', type: 'cashback', defaultRate: 1,
+      categoryRates: { online: 3 },
+    });
+    const r = evaluate(10000, 'online', new Set(['icici-amazon-pay']), [card], undefined, {});
+    expect(r.allOwned[0].rewardValue).toBe(300);
+  });
+});
+
+
 describe('rewardEngine — defensive input guards', () => {
   it('returns safe empty result for negative amount via evaluate()', () => {
     const card = baseCard({ id: 'c1', type: 'cashback', defaultRate: 5 });

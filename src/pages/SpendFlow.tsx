@@ -13,6 +13,7 @@ import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 import { track } from '@/lib/analytics';
+import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -23,8 +24,18 @@ const SpendFlow = () => {
   const [merchantId, setMerchantId] = useState<string>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
   const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
+  const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
+
+  // Hydrate preferences from DB on mount (best-effort; localStorage is authoritative).
+  useEffect(() => {
+    let cancelled = false;
+    hydratePreferencesFromRemote().then((p) => { if (!cancelled) setPreferences(p); });
+    const onChange = () => setPreferences(loadPreferences());
+    window.addEventListener('ss:preferences-changed', onChange);
+    return () => { cancelled = true; window.removeEventListener('ss:preferences-changed', onChange); };
+  }, []);
 
   const eligibleMerchants = useMemo(() => {
     if (!category) return [] as typeof merchants;
@@ -64,8 +75,17 @@ const SpendFlow = () => {
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined));
+    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
   };
+
+  // Re-run evaluation automatically when preferences change while a result is visible.
+  useEffect(() => {
+    if (!result) return;
+    const num = parseFloat(amount);
+    if (!num || num <= 0 || !category) return;
+    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preferences]);
 
   const isValid = parseFloat(amount) > 0 && category !== '';
   const amountNum = parseFloat(amount) || 0;

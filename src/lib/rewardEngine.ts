@@ -81,16 +81,57 @@ function buildInvalidAmountResult(card: CreditCard, amount: number): CardResult 
   };
 }
 
+export type PreferencesMap = Record<string, Record<string, unknown>>;
+
+// Per-card preference overrides: when the user opts in to a membership/variant,
+// the engine should apply the elevated rate instead of the conservative default.
+// Returns { rate, note } when a preference applies for (card, category); otherwise null.
+// Also returns a "hint" when no preference is set but one is available — surfaced
+// so the user discovers the upside.
+interface PreferenceRateOverride {
+  rate?: number;
+  appliedNote?: string;
+  hint?: string;
+}
+function resolvePreferenceOverride(
+  cardId: string,
+  category: Category,
+  preferences: PreferencesMap | undefined,
+): PreferenceRateOverride | null {
+  const prefs = preferences?.[cardId] ?? {};
+  if (cardId === 'icici-amazon-pay' && category === 'online') {
+    if (prefs.amazon_prime_member === true) {
+      return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in.' };
+    }
+    return { hint: "Get 5% if you're a Prime member — set preferences on your card." };
+  }
+  if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
+    if (prefs.tata_neu_upi_id === true) {
+      return { rate: 1.5, appliedNote: 'Tata Neu UPI ID rate applied — 1.5% NeuCoins (capped 500/mo).' };
+    }
+    return { hint: 'Pay via the Tata Neu UPI ID to earn 1.5% — set preferences on your card.' };
+  }
+  if (cardId === 'kiwi-rupay' && category === 'upi') {
+    if (prefs.kiwi_neon_member === true) {
+      return { rate: 5, appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans (subject to cap).' };
+    }
+    return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
+  }
+  return null;
+}
+
 function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
+  preferences?: PreferencesMap,
 ): CardResult {
   // ── Guard: reject invalid amounts before any math ──
   if (!isValidAmount(amount)) {
     return buildInvalidAmountResult(card, amount);
   }
+  const prefOverride = resolvePreferenceOverride(card.id, category, preferences);
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
@@ -179,8 +220,10 @@ function calculateReward(
     };
   }
 
-  // STEP 2b: Determine reward rate — category-specific > default
-  const categoryRate = card.categoryRates[category];
+  // STEP 2b: Determine reward rate — preference override > category-specific > default
+  const baseCategoryRate = card.categoryRates[category];
+  const categoryRate =
+    prefOverride?.rate !== undefined ? prefOverride.rate : baseCategoryRate;
   const hasSpecificRate = categoryRate !== undefined;
 
   let baseReward = 0;
@@ -305,13 +348,22 @@ function calculateReward(
     }
   }
 
+  // Append preference-driven note to baseExplanation so the user sees why the
+  // number is higher than the default, or what the upside would be if they opted in.
+  let baseExplanationWithPref = baseExplanation;
+  if (prefOverride?.appliedNote) {
+    baseExplanationWithPref += ` · ${prefOverride.appliedNote}`;
+  } else if (prefOverride?.hint) {
+    baseExplanationWithPref += ` · ${prefOverride.hint}`;
+  }
+
   return {
     card,
     rewardValue: totalValue,
     excluded: false,
     breakdown: {
       baseReward: Math.round(baseReward),
-      baseExplanation,
+      baseExplanation: baseExplanationWithPref,
       travelValue,
       travelExplanation,
       milestoneBonus,
@@ -334,6 +386,7 @@ export function evaluate(
   ownedIds: Set<string>,
   cards: CreditCard[],
   merchantId?: string,
+  preferences?: PreferencesMap,
 ): EngineOutput {
   // ── Guard: invalid amount or empty card list → safe empty result ──
   if (!Number.isFinite(amount) || amount < 0 || !Array.isArray(cards) || cards.length === 0) {
@@ -348,7 +401,7 @@ export function evaluate(
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
-  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId));
+  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId, preferences));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
   // Calculate for market cards — exclude discontinued cards from recommendations.

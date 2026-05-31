@@ -334,6 +334,39 @@ export type Database = {
         }
         Relationships: []
       }
+      user_card_preferences: {
+        Row: {
+          card_id: string
+          created_at: string
+          id: string
+          preference_key: string
+          preference_value: Json
+          session_id: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          card_id: string
+          created_at?: string
+          id?: string
+          preference_key: string
+          preference_value: Json
+          session_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          card_id?: string
+          created_at?: string
+          id?: string
+          preference_key?: string
+          preference_value?: Json
+          session_id?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
