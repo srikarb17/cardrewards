@@ -75,8 +75,17 @@ const SpendFlow = () => {
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined));
+    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
   };
+
+  // Re-run evaluation automatically when preferences change while a result is visible.
+  useEffect(() => {
+    if (!result) return;
+    const num = parseFloat(amount);
+    if (!num || num <= 0 || !category) return;
+    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preferences]);
 
   const isValid = parseFloat(amount) > 0 && category !== '';
   const amountNum = parseFloat(amount) || 0;
