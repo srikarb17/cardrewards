@@ -348,13 +348,22 @@ function calculateReward(
     }
   }
 
+  // Append preference-driven note to baseExplanation so the user sees why the
+  // number is higher than the default, or what the upside would be if they opted in.
+  let baseExplanationWithPref = baseExplanation;
+  if (prefOverride?.appliedNote) {
+    baseExplanationWithPref += ` · ${prefOverride.appliedNote}`;
+  } else if (prefOverride?.hint) {
+    baseExplanationWithPref += ` · ${prefOverride.hint}`;
+  }
+
   return {
     card,
     rewardValue: totalValue,
     excluded: false,
     breakdown: {
       baseReward: Math.round(baseReward),
-      baseExplanation,
+      baseExplanation: baseExplanationWithPref,
       travelValue,
       travelExplanation,
       milestoneBonus,
@@ -377,6 +386,7 @@ export function evaluate(
   ownedIds: Set<string>,
   cards: CreditCard[],
   merchantId?: string,
+  preferences?: PreferencesMap,
 ): EngineOutput {
   // ── Guard: invalid amount or empty card list → safe empty result ──
   if (!Number.isFinite(amount) || amount < 0 || !Array.isArray(cards) || cards.length === 0) {
@@ -391,7 +401,7 @@ export function evaluate(
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
-  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId));
+  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId, preferences));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
   // Calculate for market cards — exclude discontinued cards from recommendations.
