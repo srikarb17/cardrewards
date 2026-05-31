@@ -81,16 +81,57 @@ function buildInvalidAmountResult(card: CreditCard, amount: number): CardResult 
   };
 }
 
+export type PreferencesMap = Record<string, Record<string, unknown>>;
+
+// Per-card preference overrides: when the user opts in to a membership/variant,
+// the engine should apply the elevated rate instead of the conservative default.
+// Returns { rate, note } when a preference applies for (card, category); otherwise null.
+// Also returns a "hint" when no preference is set but one is available — surfaced
+// so the user discovers the upside.
+interface PreferenceRateOverride {
+  rate?: number;
+  appliedNote?: string;
+  hint?: string;
+}
+function resolvePreferenceOverride(
+  cardId: string,
+  category: Category,
+  preferences: PreferencesMap | undefined,
+): PreferenceRateOverride | null {
+  const prefs = preferences?.[cardId] ?? {};
+  if (cardId === 'icici-amazon-pay' && category === 'online') {
+    if (prefs.amazon_prime_member === true) {
+      return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in.' };
+    }
+    return { hint: "Get 5% if you're a Prime member — set preferences on your card." };
+  }
+  if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
+    if (prefs.tata_neu_upi_id === true) {
+      return { rate: 1.5, appliedNote: 'Tata Neu UPI ID rate applied — 1.5% NeuCoins (capped 500/mo).' };
+    }
+    return { hint: 'Pay via the Tata Neu UPI ID to earn 1.5% — set preferences on your card.' };
+  }
+  if (cardId === 'kiwi-rupay' && category === 'upi') {
+    if (prefs.kiwi_neon_member === true) {
+      return { rate: 5, appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans (subject to cap).' };
+    }
+    return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
+  }
+  return null;
+}
+
 function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
+  preferences?: PreferencesMap,
 ): CardResult {
   // ── Guard: reject invalid amounts before any math ──
   if (!isValidAmount(amount)) {
     return buildInvalidAmountResult(card, amount);
   }
+  const prefOverride = resolvePreferenceOverride(card.id, category, preferences);
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
