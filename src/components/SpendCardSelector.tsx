@@ -25,7 +25,30 @@ interface Props {
 const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
   const [search, setSearch] = useState('');
   const [issuerFilter, setIssuerFilter] = useState<string | null>(null);
+  const [expandedPrefs, setExpandedPrefs] = useState<Set<string>>(new Set());
+  const [preferences, setPreferencesState] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading } = useMergedCards();
+
+  useEffect(() => {
+    const onChange = () => setPreferencesState(loadPreferences());
+    window.addEventListener('ss:preferences-changed', onChange);
+    return () => window.removeEventListener('ss:preferences-changed', onChange);
+  }, []);
+
+  const togglePrefPanel = (cardId: string) => {
+    setExpandedPrefs((prev) => {
+      const next = new Set(prev);
+      next.has(cardId) ? next.delete(cardId) : next.add(cardId);
+      return next;
+    });
+  };
+
+  const handlePrefChange = (cardId: string, key: PreferenceKey, value: boolean) => {
+    const next = setPreference(preferences, cardId, key, value);
+    setPreferencesState(next);
+    window.dispatchEvent(new Event('ss:preferences-changed'));
+    toast.success('Preference saved — your rates updated.');
+  };
 
   const issuers = useMemo(
     () => [...new Set(cards.map(c => c.issuer))].sort(),
