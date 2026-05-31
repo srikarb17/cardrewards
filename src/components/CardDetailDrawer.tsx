@@ -19,7 +19,10 @@ interface Props {
 
 export default function CardDetailDrawer({ card, open, onOpenChange, onSelectForSpend }: Props) {
   if (!card) return null;
-  const verification = describeVerification(card.lastVerified);
+  const verification = describeVerification(card.lastVerified, {
+    needsLiveMITCFetch: card.needsLiveMITCFetch,
+    discontinued: card.discontinued,
+  });
   const top = topCategoriesFor(card, 6);
   const redemption = cardRedemptions.find((r) => r.cardId === card.id);
   const bestRedemption = redemption?.options.find((o) => o.isBest) ?? redemption?.options[0];

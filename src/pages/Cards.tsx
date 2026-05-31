@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { Search, X, ChevronRight, ShieldCheck, ArrowRight } from "lucide-react";
+import { Search, X, ChevronRight, ShieldCheck, ArrowRight, AlertTriangle } from "lucide-react";
 import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -256,7 +256,15 @@ export default function Cards() {
                   <div className="flex flex-wrap gap-1.5 mb-3">
                     <Badge variant="secondary" className="text-[10px] uppercase tracking-wider">{c.type}</Badge>
                     <Badge variant="outline" className="text-[10px]">{formatAnnualFee(c.annualFee)}</Badge>
-                    {c.lastVerified && (
+                    {c.discontinued ? (
+                      <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1 border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10">
+                        <AlertTriangle aria-hidden className="h-3 w-3" /> Existing holders only
+                      </Badge>
+                    ) : c.needsLiveMITCFetch ? (
+                      <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1 border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10">
+                        <AlertTriangle aria-hidden className="h-3 w-3" /> Verification pending
+                      </Badge>
+                    ) : c.lastVerified && (
                       <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1">
                         <ShieldCheck aria-hidden className="h-3 w-3" /> Verified
                       </Badge>

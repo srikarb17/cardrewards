@@ -512,19 +512,24 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
       {/* ─── TIER 3: Issuer terms disclaimer ─── */}
       <div className="pt-2 space-y-2">
         {bestOwned && (() => {
-          const v = describeVerification(bestOwned.card.lastVerified);
+          const v = describeVerification(bestOwned.card.lastVerified, {
+            needsLiveMITCFetch: bestOwned.card.needsLiveMITCFetch,
+            discontinued: bestOwned.card.discontinued,
+          });
+          const isWarning = v.freshness === 'pending' || v.freshness === 'discontinued';
           const tone =
             v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
             v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
             v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
+            isWarning ? 'text-amber-700 dark:text-amber-300 border-amber-500/40 bg-amber-500/10' :
             'text-muted-foreground border-border bg-secondary/30';
           return (
             <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
-              <div className="flex items-center gap-2 text-[11px] flex-wrap">
-                {v.freshness === 'unknown' ? (
-                  <Clock className="w-3.5 h-3.5 flex-shrink-0" />
+              <div className="flex items-start gap-2 text-[11px] flex-wrap">
+                {isWarning || v.freshness === 'unknown' ? (
+                  <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                 ) : (
-                  <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" />
+                  <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
                 )}
                 <span className="font-medium">{v.label}</span>
                 {v.absolute && (
