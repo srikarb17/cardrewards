@@ -1,7 +1,7 @@
 // Display-only helpers for "last verified" trust indicators.
 // No engine logic — purely formatting + freshness classification.
 
-export type Freshness = 'fresh' | 'recent' | 'stale' | 'unknown';
+export type Freshness = 'fresh' | 'recent' | 'stale' | 'unknown' | 'pending' | 'discontinued';
 
 export interface VerificationDisplay {
   freshness: Freshness;
@@ -13,9 +13,47 @@ export interface VerificationDisplay {
   label: string;
 }
 
+export interface VerificationFlags {
+  needsLiveMITCFetch?: boolean;
+  discontinued?: boolean;
+}
+
 const DAY = 1000 * 60 * 60 * 24;
 
-export function describeVerification(lastVerified?: string, now: Date = new Date()): VerificationDisplay {
+export function describeVerification(
+  lastVerified?: string,
+  flagsOrNow: VerificationFlags | Date = {},
+  now: Date = new Date(),
+): VerificationDisplay {
+  // Back-compat: previous signature was (lastVerified, now)
+  let flags: VerificationFlags;
+  let nowDate: Date;
+  if (flagsOrNow instanceof Date) {
+    flags = {};
+    nowDate = flagsOrNow;
+  } else {
+    flags = flagsOrNow;
+    nowDate = now;
+  }
+
+  // Discontinued takes precedence over pending — it's the more important signal.
+  if (flags.discontinued) {
+    return {
+      freshness: 'discontinued',
+      absolute: '',
+      relative: '',
+      label: 'Card discontinued for new applicants — existing holders only',
+    };
+  }
+  if (flags.needsLiveMITCFetch) {
+    return {
+      freshness: 'pending',
+      absolute: '',
+      relative: '',
+      label: 'Verification pending — confirm current rate with issuer',
+    };
+  }
+
   if (!lastVerified) {
     return {
       freshness: 'unknown',
@@ -26,7 +64,7 @@ export function describeVerification(lastVerified?: string, now: Date = new Date
   }
 
   const verified = new Date(lastVerified);
-  const diffDays = Math.max(0, Math.floor((now.getTime() - verified.getTime()) / DAY));
+  const diffDays = Math.max(0, Math.floor((nowDate.getTime() - verified.getTime()) / DAY));
 
   let freshness: Freshness = 'fresh';
   if (diffDays > 180) freshness = 'stale';
