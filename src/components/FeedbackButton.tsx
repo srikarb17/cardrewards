@@ -68,6 +68,20 @@ export default function FeedbackButton({ cardId, cardName, category, surface, va
   const [sourceUrl, setSourceUrl] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Hide the floating pill when the page footer scrolls into view so it never
+  // covers footer nav links (Terms, Cards, etc.).
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    if (variant !== "floating" || typeof window === "undefined") return;
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => setFooterVisible(entries.some((e) => e.isIntersecting)),
+      { rootMargin: "0px 0px -8px 0px", threshold: 0 },
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [variant]);
 
   const reset = () => {
     setIssueType("");
