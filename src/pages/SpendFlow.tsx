@@ -13,7 +13,9 @@ import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 import { track } from '@/lib/analytics';
+import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
+
 
 const amountPresets = [500, 2000, 5000, 10000];
 
