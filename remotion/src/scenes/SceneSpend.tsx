@@ -79,10 +79,9 @@ export const SceneSpend: React.FC = () => {
       {/* Cards */}
       {cards.map((c, i) => {
         const appear = spring({ frame: frame - 10 - i * 4, fps, config: { damping: 18, stiffness: 200 } });
-        const selectIdx = SELECT_FRAMES.indexOf(i < 3 ? SELECT_FRAMES[i] : -1);
-        const selectFrame = i < 3 ? SELECT_FRAMES[i] : Infinity;
-        const isSelected = frame >= selectFrame;
-        const selectAnim = spring({ frame: frame - selectFrame, fps, config: { damping: 14, stiffness: 220 } });
+        const selectFrame = i < 3 ? SELECT_FRAMES[i] : null;
+        const isSelected = selectFrame !== null && frame >= selectFrame;
+        const selectAnim = selectFrame !== null ? spring({ frame: frame - selectFrame, fps, config: { damping: 14, stiffness: 220 } }) : 0;
         const scale = isSelected ? interpolate(selectAnim, [0, 1], [1.08, 1]) : 1;
         return (
           <div
