@@ -218,18 +218,19 @@ describe('rewardEngine — merchant-based rewards', () => {
   });
 
   it('applies a verified merchant rule overriding categoryRates', () => {
-    // ICICI Amazon Pay → Amazon: 3% cashback (verified rule)
+    // ICICI Amazon Pay → Amazon: 3% non-Prime baseline (via preference override).
+    // Prime members get 5%; here we model the non-Prime floor.
     const card = baseCard({
       id: 'icici-amazon-pay',
       name: 'Amazon Pay ICICI',
       type: 'cashback',
       defaultRate: 1,
-      categoryRates: { online: 1 }, // would be 1% category, rule should give 3%
+      categoryRates: { online: 1 }, // would be 1% category, override should give 3%
     });
     const r = evaluate(1000, 'online', new Set(['icici-amazon-pay']), [card], 'amazon');
     expect(r.allOwned[0].rewardValue).toBe(30);
     expect(r.allOwned[0].breakdown.merchantApplied).toBe('Amazon');
-    expect(r.allOwned[0].breakdown.merchantNote).toMatch(/Merchant-specific reward applied/);
+    expect(r.allOwned[0].breakdown.preferenceHint).toMatch(/Prime member/);
   });
 
   it('falls back to existing category/default reward when no merchant rule exists', () => {

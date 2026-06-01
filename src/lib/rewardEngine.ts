@@ -100,13 +100,21 @@ function resolvePreferenceOverride(
   cardId: string,
   category: Category,
   preferences: PreferencesMap | undefined,
+  merchantId?: string,
 ): PreferenceRateOverride | null {
   const prefs = preferences?.[cardId] ?? {};
-  if (cardId === 'icici-amazon-pay' && category === 'online') {
-    if (prefs.amazon_prime_member === true) {
-      return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in.' };
+  if (cardId === 'icici-amazon-pay') {
+    // ICICI Amazon Pay earns 5% (Prime) / 3% (non-Prime) on ALL Amazon.in
+    // purchases — flights, recharges, shopping, anything billed via Amazon.in.
+    // So fire whenever the user picked Amazon as the merchant, OR when no
+    // merchant is set but the category is 'online' (legacy default behaviour).
+    const isAmazonContext = merchantId === 'amazon' || (!merchantId && category === 'online');
+    if (isAmazonContext) {
+      if (prefs.amazon_prime_member === true) {
+        return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in.' };
+      }
+      return { rate: 3, hint: "Get 5% if you're a Prime member — set preferences on your card." };
     }
-    return { hint: "Get 5% if you're a Prime member — set preferences on your card." };
   }
   if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
     if (prefs.tata_neu_upi_id === true) {
@@ -134,7 +142,7 @@ function calculateReward(
   if (!isValidAmount(amount)) {
     return buildInvalidAmountResult(card, amount);
   }
-  const prefOverride = resolvePreferenceOverride(card.id, category, preferences);
+  const prefOverride = resolvePreferenceOverride(card.id, category, preferences, merchantId);
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
@@ -177,7 +185,10 @@ function calculateReward(
   }
 
   // ── Apply merchant rule directly when verified ──
-  if (merchantResolution.kind === 'apply') {
+  // Skip when a preference override has produced an explicit rate (e.g. Amazon
+  // Prime on ICICI Amazon Pay) so the user-specific rate wins over the generic
+  // merchant-level rule.
+  if (merchantResolution.kind === 'apply' && prefOverride?.rate === undefined) {
     const rule = merchantResolution.rule;
     let baseReward = 0;
     let baseExplanation = '';
