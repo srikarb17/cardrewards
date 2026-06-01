@@ -170,8 +170,11 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
         {filtered.map((card) => {
           const selected = selectedIds.has(card.id);
           const hasPrefs = CARDS_WITH_PREFS.has(card.id);
-          const prefsExpanded = expandedPrefs.has(card.id);
           const cardPrefs = hasPrefs ? getPreferencesForCard(card.id) : [];
+          // Show prefs inline whenever the card has them and is either selected or
+          // surfaced by an active search/issuer filter (so the toggle is discoverable
+          // without an extra click).
+          const showPrefsInline = hasPrefs && (selected || search.trim().length > 0 || !!issuerFilter);
           return (
             <div key={card.id} className="contents">
               <div
@@ -225,58 +228,33 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                     </div>
                   </div>
                 </motion.button>
-                {hasPrefs && (
-                  <button
-                    type="button"
-                    onClick={(e) => { e.stopPropagation(); togglePrefPanel(card.id); }}
-                    aria-expanded={prefsExpanded}
-                    aria-label={`${prefsExpanded ? 'Hide' : 'Show'} preferences for ${card.name}`}
-                    className="flex items-center justify-center px-3 min-w-[44px] text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-r-xl"
-                  >
-                    <ChevronDown
-                      aria-hidden
-                      className={`w-4 h-4 transition-transform duration-200 ${prefsExpanded ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                )}
               </div>
-              <AnimatePresence initial={false}>
-                {hasPrefs && prefsExpanded && (
-                  <motion.div
-                    key={`prefs-${card.id}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden sm:col-span-2"
-                  >
-                    <div className="mt-1 mb-2 mx-1 p-4 rounded-xl bg-secondary/40 border border-border space-y-3">
-                      {cardPrefs.map((pref) => {
-                        const checked = preferences[card.id]?.[pref.key] === true;
-                        const inputId = `pref-${card.id}-${pref.key}`;
-                        return (
-                          <div key={pref.key} className="flex items-start justify-between gap-3 min-h-[44px]">
-                            <div className="flex-1 min-w-0">
-                              <label htmlFor={inputId} className="text-sm font-medium text-foreground cursor-pointer">
-                                {pref.label}
-                              </label>
-                              <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
-                                {pref.helper}
-                              </p>
-                            </div>
-                            <Switch
-                              id={inputId}
-                              checked={checked}
-                              onCheckedChange={(v) => handlePrefChange(card.id, pref.key, v)}
-                              aria-label={pref.label}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {showPrefsInline && (
+                <div className="sm:col-span-2 mt-1 mb-2 mx-1 p-4 rounded-xl bg-secondary/40 border border-border space-y-3">
+                  {cardPrefs.map((pref) => {
+                    const checked = preferences[card.id]?.[pref.key] === true;
+                    const inputId = `pref-${card.id}-${pref.key}`;
+                    return (
+                      <div key={pref.key} className="flex items-start justify-between gap-3 min-h-[44px]">
+                        <div className="flex-1 min-w-0">
+                          <label htmlFor={inputId} className="text-sm font-medium text-foreground cursor-pointer">
+                            {pref.label}
+                          </label>
+                          <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                            {pref.helper}
+                          </p>
+                        </div>
+                        <Switch
+                          id={inputId}
+                          checked={checked}
+                          onCheckedChange={(v) => handlePrefChange(card.id, pref.key, v)}
+                          aria-label={pref.label}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           );
         })}
