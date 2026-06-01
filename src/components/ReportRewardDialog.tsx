@@ -41,8 +41,13 @@ const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, t
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
-    if (!next) setTimeout(reset, 200);
+    if (next) {
+      track('feedback_opened', { surface: 'report_reward', card_id: cardId, category: category ?? null });
+    } else {
+      setTimeout(reset, 200);
+    }
   };
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
