@@ -146,18 +146,22 @@ function main() {
 
   let count = 0;
   for (const route of routes) {
+    // Skip writing the root shell with a static canonical.
+    // Lovable hosting serves dist/index.html for ALL unknown URLs (404s, junk
+    // paths, scraper params). If that shell hard-codes canonical="/", Google
+    // reports every junk URL as an "Alternate page with proper canonical tag"
+    // pointing at the homepage. Leave the root shell with no static canonical
+    // and let useSeo set the right one client-side per route (incl. noindex
+    // on unknown routes via NotFound).
+    if (route.path === "/") continue;
+
     const html = rewriteHead(shell, route);
-    let out: string;
-    if (route.path === "/") {
-      out = SHELL; // overwrite root with canonical-bearing version
-    } else {
-      out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
-      mkdirSync(dirname(out), { recursive: true });
-    }
+    const out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
+    mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html, "utf8");
     count++;
   }
-  console.log(`[prerender-seo] wrote ${count} route HTML files with per-route canonicals.`);
+  console.log(`[prerender-seo] wrote ${count} per-route HTML files with static canonicals; root shell left canonical-free for catch-all safety.`);
 }
 
 main();
