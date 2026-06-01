@@ -208,7 +208,7 @@ const SpendFlow = () => {
               )}
 
               <div className="premium-card-elevated p-5 sm:p-7">
-                <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={handleClearAll} />
+                <SpendCardSelector selectedIds={ownedIds} onToggle={handleToggleCard} onClearAll={handleClearAll} />
                 <button
                   onClick={() => setStep('evaluate')}
                   disabled={ownedIds.size === 0}
