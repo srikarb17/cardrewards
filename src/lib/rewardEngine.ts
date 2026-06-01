@@ -17,7 +17,10 @@ export interface RewardBreakdown {
   merchantApplied?: string;     // display name when a verified merchant-specific rule was used
   merchantNote?: string;        // explanation for merchant rule status (applied / fallback / warning)
   cardNote?: string;            // card-level informational note (e.g. on-app vs off-app earning rules)
+  preferenceHint?: string;      // surfaced when user has NOT set a rate-elevating preference
+  preferenceApplied?: string;   // surfaced when user HAS set a rate-elevating preference (quiet ack)
 }
+
 
 export interface CardResult {
   card: CreditCard;
@@ -375,9 +378,12 @@ function calculateReward(
       merchantApplied: merchantId ? merchantDisplay : undefined,
       merchantNote,
       cardNote,
+      preferenceHint: prefOverride?.hint,
+      preferenceApplied: prefOverride?.appliedNote,
     },
   };
 }
+
 
 // ─── STEP 5–7: EVALUATE & RANK ──────────────────────────
 export function evaluate(
