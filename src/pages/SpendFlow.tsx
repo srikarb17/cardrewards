@@ -39,6 +39,21 @@ const SpendFlow = () => {
     return () => { cancelled = true; window.removeEventListener('ss:preferences-changed', onChange); };
   }, []);
 
+  // Funnel: user landed on /spend.
+  useEffect(() => {
+    track('spend_flow_started', {});
+  }, []);
+
+  // Wrap toggle so we can emit card_selected on additions (count only — no card id needed).
+  const handleToggleCard = (id: string) => {
+    const wasSelected = ownedIds.has(id);
+    toggleCard(id);
+    if (!wasSelected) {
+      track('card_selected', { count: ownedIds.size + 1, action: 'added' });
+    }
+  };
+
+
   const eligibleMerchants = useMemo(() => {
     if (!category) return [] as typeof merchants;
     const filtered = merchantsForCategory(category);
