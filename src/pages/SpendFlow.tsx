@@ -388,6 +388,7 @@ const SpendFlow = () => {
           )}
         </AnimatePresence>
       </div>
+      <FeedbackButton variant="floating" surface="spend_flow" />
     </div>
   );
 };
