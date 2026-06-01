@@ -23,7 +23,12 @@ interface Props {
   cardId?: string;
   cardName?: string;
   category?: string;
+  /** Where this button is rendered — sent with `feedback_opened` for funnel analytics. */
+  surface?: string;
+  /** Visual variant. `floating` renders a fixed bottom-right pill. */
+  variant?: "inline" | "floating";
 }
+
 
 const ISSUE_TYPES = [
   { value: "wrong_rate", label: "Reward rate looks wrong" },
@@ -56,7 +61,7 @@ const schema = z.object({
     .or(z.literal("")),
 });
 
-export default function FeedbackButton({ cardId, cardName, category }: Props) {
+export default function FeedbackButton({ cardId, cardName, category, surface, variant = "inline" }: Props) {
   const [open, setOpen] = useState(false);
   const [issueType, setIssueType] = useState("");
   const [message, setMessage] = useState("");
@@ -70,6 +75,7 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
     setSourceUrl("");
     setEmail("");
   };
+
 
   async function handleSubmit() {
     if (submitting) return; // double-click guard
@@ -136,15 +142,37 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
   }
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        setOpen(v);
+        if (v) {
+          track("feedback_opened", { surface: surface ?? null, card_id: cardId ?? null });
+        } else {
+          reset();
+        }
+      }}
+    >
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded"
-        >
-          <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
-          Is this reward estimate wrong?
-        </button>
+        {variant === "floating" ? (
+          <button
+            type="button"
+            aria-label="Send feedback about SpendSmart"
+            className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
+            Feedback
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded"
+          >
+            <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
+            Is this reward estimate wrong?
+          </button>
+        )}
+
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>

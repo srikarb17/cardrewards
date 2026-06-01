@@ -17,6 +17,7 @@ import {
   type CardFilters,
 } from "@/lib/cardDiscovery";
 import CardDetailDrawer from "@/components/CardDetailDrawer";
+import FeedbackButton from "@/components/FeedbackButton";
 import type { CreditCard } from "@/data/cards";
 
 const STORAGE_KEY = "spendsmart.ownedCards.v1";
@@ -364,6 +365,7 @@ export default function Cards() {
           Reward rates are estimates compiled from publicly available issuer terms. Always verify with the issuer before applying.
         </p>
       </footer>
+      <FeedbackButton variant="floating" surface="cards_directory" />
     </div>
   );
 }

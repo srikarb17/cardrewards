@@ -5,10 +5,12 @@ import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
 import RequestCardDialog from '@/components/RequestCardDialog';
+import FeedbackButton from '@/components/FeedbackButton';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
 import { useSeo } from '@/hooks/useSeo';
 import { track } from '@/lib/analytics';
+
 
 const RedeemFlow = () => {
   const [selectedCardId, setSelectedCardId] = useState('');
@@ -52,6 +54,12 @@ const RedeemFlow = () => {
       options_count: sortedOptions.length,
     });
   }, [hasResults, selectedCardId, sortedOptions.length]);
+
+  // Funnel: user landed on /redeem.
+  useEffect(() => {
+    track('redeem_flow_started', {});
+  }, []);
+
 
   return (
     <div className="min-h-screen bg-background pt-14">
@@ -307,6 +315,7 @@ const RedeemFlow = () => {
         {/* Mobile bottom safe-area spacer (parity with SpendFlow) */}
         <div className="h-6 lg:hidden" aria-hidden />
       </div>
+      <FeedbackButton variant="floating" surface="redeem_flow" cardId={selectedCardId || undefined} />
     </div>
   );
 };

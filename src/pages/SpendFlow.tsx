@@ -13,7 +13,9 @@ import { useOwnedCards } from '@/hooks/useOwnedCards';
 import { useSeo } from '@/hooks/useSeo';
 import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 import { track } from '@/lib/analytics';
+import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
+
 
 const amountPresets = [500, 2000, 5000, 10000];
 
@@ -36,6 +38,21 @@ const SpendFlow = () => {
     window.addEventListener('ss:preferences-changed', onChange);
     return () => { cancelled = true; window.removeEventListener('ss:preferences-changed', onChange); };
   }, []);
+
+  // Funnel: user landed on /spend.
+  useEffect(() => {
+    track('spend_flow_started', {});
+  }, []);
+
+  // Wrap toggle so we can emit card_selected on additions (count only — no card id needed).
+  const handleToggleCard = (id: string) => {
+    const wasSelected = ownedIds.has(id);
+    toggleCard(id);
+    if (!wasSelected) {
+      track('card_selected', { count: ownedIds.size + 1, action: 'added' });
+    }
+  };
+
 
   const eligibleMerchants = useMemo(() => {
     if (!category) return [] as typeof merchants;
@@ -191,7 +208,7 @@ const SpendFlow = () => {
               )}
 
               <div className="premium-card-elevated p-5 sm:p-7">
-                <SpendCardSelector selectedIds={ownedIds} onToggle={toggleCard} onClearAll={handleClearAll} />
+                <SpendCardSelector selectedIds={ownedIds} onToggle={handleToggleCard} onClearAll={handleClearAll} />
                 <button
                   onClick={() => setStep('evaluate')}
                   disabled={ownedIds.size === 0}
@@ -371,6 +388,7 @@ const SpendFlow = () => {
           )}
         </AnimatePresence>
       </div>
+      <FeedbackButton variant="floating" surface="spend_flow" />
     </div>
   );
 };
