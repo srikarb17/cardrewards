@@ -8,7 +8,7 @@ export const RemotionRoot = () => (
     id="main"
     component={MainVideo}
     durationInFrames={640}
-    fps={30}
+    fps={22}
     width={1920}
     height={1080}
   />
