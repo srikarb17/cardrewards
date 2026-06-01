@@ -55,6 +55,12 @@ const RedeemFlow = () => {
     });
   }, [hasResults, selectedCardId, sortedOptions.length]);
 
+  // Funnel: user landed on /redeem.
+  useEffect(() => {
+    track('redeem_flow_started', {});
+  }, []);
+
+
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 md:py-12">
