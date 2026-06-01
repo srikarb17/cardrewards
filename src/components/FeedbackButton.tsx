@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
@@ -68,6 +68,20 @@ export default function FeedbackButton({ cardId, cardName, category, surface, va
   const [sourceUrl, setSourceUrl] = useState("");
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // Hide the floating pill when the page footer scrolls into view so it never
+  // covers footer nav links (Terms, Cards, etc.).
+  const [footerVisible, setFooterVisible] = useState(false);
+  useEffect(() => {
+    if (variant !== "floating" || typeof window === "undefined") return;
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => setFooterVisible(entries.some((e) => e.isIntersecting)),
+      { rootMargin: "0px 0px -8px 0px", threshold: 0 },
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [variant]);
 
   const reset = () => {
     setIssueType("");
@@ -158,7 +172,11 @@ export default function FeedbackButton({ cardId, cardName, category, surface, va
           <button
             type="button"
             aria-label="Send feedback about SpendSmart"
-            className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            aria-hidden={footerVisible || undefined}
+            tabIndex={footerVisible ? -1 : 0}
+            className={`fixed right-4 bottom-20 sm:bottom-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-all duration-200 ${
+              footerVisible ? "opacity-0 pointer-events-none translate-y-2" : "opacity-100"
+            }`}
           >
             <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
             Feedback
