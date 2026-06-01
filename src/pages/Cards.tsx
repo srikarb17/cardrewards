@@ -17,6 +17,7 @@ import {
   type CardFilters,
 } from "@/lib/cardDiscovery";
 import CardDetailDrawer from "@/components/CardDetailDrawer";
+import FeedbackButton from "@/components/FeedbackButton";
 import type { CreditCard } from "@/data/cards";
 
 const STORAGE_KEY = "spendsmart.ownedCards.v1";
