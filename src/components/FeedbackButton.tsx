@@ -142,15 +142,37 @@ export default function FeedbackButton({ cardId, cardName, category, surface, va
   }
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        setOpen(v);
+        if (v) {
+          track("feedback_opened", { surface: surface ?? null, card_id: cardId ?? null });
+        } else {
+          reset();
+        }
+      }}
+    >
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded"
-        >
-          <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
-          Is this reward estimate wrong?
-        </button>
+        {variant === "floating" ? (
+          <button
+            type="button"
+            aria-label="Send feedback about SpendSmart"
+            className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          >
+            <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
+            Feedback
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded"
+          >
+            <MessageSquareWarning aria-hidden className="w-3.5 h-3.5" />
+            Is this reward estimate wrong?
+          </button>
+        )}
+
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
