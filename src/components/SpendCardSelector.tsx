@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2, AlertTriangle, ChevronDown } from 'lucide-react';
+import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
