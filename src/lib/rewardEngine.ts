@@ -185,7 +185,10 @@ function calculateReward(
   }
 
   // ── Apply merchant rule directly when verified ──
-  if (merchantResolution.kind === 'apply') {
+  // Skip when a preference override has produced an explicit rate (e.g. Amazon
+  // Prime on ICICI Amazon Pay) so the user-specific rate wins over the generic
+  // merchant-level rule.
+  if (merchantResolution.kind === 'apply' && prefOverride?.rate === undefined) {
     const rule = merchantResolution.rule;
     let baseReward = 0;
     let baseExplanation = '';
