@@ -1896,8 +1896,8 @@ export const allCards: CreditCard[] = [
     issuer: 'Federal (Scapia)',
     type: 'travel',
     annualFee: 0,
-    categoryRates: { upi: 1, travel: 4 },
-    defaultRate: 2,
+    categoryRates: { upi: 20, travel: 5 }, // 5 SC/₹100 on UPI (1%), 20 SC/₹100 travel via Scapia app (4%)
+    defaultRate: 10, // 10 SC/₹100 base (2%) — 5 SC = ₹1 (1 SC = ₹0.20)
     pointConversion: 0.20,
     travelConversion: 0.20,
     excludedCategories: ['rent', 'fuel'],
