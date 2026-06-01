@@ -309,6 +309,22 @@ describe('rewardEngine — per-card preferences', () => {
     expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Amazon Prime member rate applied/);
   });
 
+  it('lifts ICICI Amazon Pay travel rate to 5% with Prime, 3% without', () => {
+    const card = baseCard({
+      id: 'icici-amazon-pay', type: 'cashback', defaultRate: 1,
+      categoryRates: { online: 3, travel: 3 },
+    });
+    const prime = evaluate(70000, 'travel', new Set(['icici-amazon-pay']), [card], undefined, {
+      'icici-amazon-pay': { amazon_prime_member: true },
+    });
+    expect(prime.allOwned[0].rewardValue).toBe(3500);
+    expect(prime.allOwned[0].breakdown.baseExplanation).toMatch(/Amazon Prime member rate applied/);
+
+    const nonPrime = evaluate(70000, 'travel', new Set(['icici-amazon-pay']), [card]);
+    expect(nonPrime.allOwned[0].rewardValue).toBe(2100);
+    expect(nonPrime.allOwned[0].breakdown.preferenceHint).toMatch(/Prime member/);
+  });
+
   it('lifts HDFC Tata Neu Infinity UPI rate to 1.5% when tata_neu_upi_id = true', () => {
     const card = baseCard({
       id: 'hdfc-tata-neu-infinity', type: 'cashback', defaultRate: 1.5,

@@ -435,10 +435,10 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 3 }, // Amazon non-Prime baseline; Prime members earn 5% — set this preference on your card to see the higher rate
+    categoryRates: { online: 3, travel: 3 }, // Amazon non-Prime baseline on Amazon.in shopping AND travel bookings via Amazon Pay; Prime members earn 5% — set this preference on your card to see the higher rate
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: 'Headline rates apply ONLY when paying on the Amazon.in app/website (5% for Prime, 3% non-Prime on Amazon.in shopping). Amazon Prime members earn 5% on Amazon.in — set this preference on your card to see the higher rate. Utility/recharge bills paid THROUGH Amazon Pay earn 2% as Amazon Pay balance; the same bill paid directly to the biller / BBPS / any non-Amazon rail earns 0% (per Amazon Pay ICICI T&C, effective Oct 11, 2025 — utility transactions outside the Amazon platform are not eligible for Reward Points). Other Amazon Pay merchant partners (Swiggy, BookMyShow, IRCTC) earn 2%. Spends at any merchant outside Amazon/Amazon Pay earn 1%. Amazon Pay balance loads, gift cards/vouchers, rent, fuel, education and international txns do not earn cashback. ICICI-wide (Jan 15, 2026): 2% fee on online gaming (Dream11/RummyCulture/Junglee/MPL), 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-05-26',
   },
