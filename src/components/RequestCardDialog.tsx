@@ -96,9 +96,11 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
       toast.error('Could not submit request. Please try again.');
       return;
     }
+    track('card_request_submitted', { source });
     setDone(true);
     toast.success('Thanks! We\'ll review your card request.');
   };
+
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
