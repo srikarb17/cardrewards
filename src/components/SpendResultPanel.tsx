@@ -9,7 +9,9 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import CountUp from 'react-countup';
 import { describeVerification } from '@/lib/verification';
 import ReportRewardDialog from '@/components/ReportRewardDialog';
+import ResultPreferenceDialog from '@/components/ResultPreferenceDialog';
 import { track } from '@/lib/analytics';
+
 
 interface Props {
   result: EngineOutput;
@@ -372,6 +374,35 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
               </div>
             </div>
           )}
+
+          {/* Preference prompt — actionable inline shortcut to elevate the rate */}
+          {(bestOwned.breakdown.preferenceHint || bestOwned.breakdown.preferenceApplied) && (
+            <div className={bestOwned.breakdown.cardNote ? '' : 'border-t border-border pt-4'}>
+              {bestOwned.breakdown.preferenceApplied ? (
+                <div className="flex items-start gap-2.5 p-3 bg-emerald/5 border border-emerald/20 rounded-xl">
+                  <Sparkles className="w-4 h-4 text-emerald mt-0.5 flex-shrink-0" />
+                  <p className="text-xs text-foreground/90 leading-relaxed flex-1">
+                    {bestOwned.breakdown.preferenceApplied}
+                  </p>
+                </div>
+              ) : (
+                <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
+                  <Sparkles className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
+                  <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                    <p className="text-xs text-foreground/90 leading-relaxed">
+                      {bestOwned.breakdown.preferenceHint}
+                    </p>
+                    <ResultPreferenceDialog
+                      cardId={bestOwned.card.id}
+                      cardName={bestOwned.card.name}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+
 
           {/* How this estimate was calculated */}
           <div className="border-t border-border pt-4">
