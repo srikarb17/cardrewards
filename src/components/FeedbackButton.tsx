@@ -61,7 +61,7 @@ const schema = z.object({
     .or(z.literal("")),
 });
 
-export default function FeedbackButton({ cardId, cardName, category }: Props) {
+export default function FeedbackButton({ cardId, cardName, category, surface, variant = "inline" }: Props) {
   const [open, setOpen] = useState(false);
   const [issueType, setIssueType] = useState("");
   const [message, setMessage] = useState("");
@@ -75,6 +75,7 @@ export default function FeedbackButton({ cardId, cardName, category }: Props) {
     setSourceUrl("");
     setEmail("");
   };
+
 
   async function handleSubmit() {
     if (submitting) return; // double-click guard
