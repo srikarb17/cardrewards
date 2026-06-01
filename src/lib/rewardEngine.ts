@@ -104,14 +104,15 @@ function resolvePreferenceOverride(
 ): PreferenceRateOverride | null {
   const prefs = preferences?.[cardId] ?? {};
   if (cardId === 'icici-amazon-pay') {
-    // ICICI Amazon Pay earns 5% (Prime) / 3% (non-Prime) on ALL Amazon.in
-    // purchases — flights, recharges, shopping, anything billed via Amazon.in.
-    // So fire whenever the user picked Amazon as the merchant, OR when no
-    // merchant is set but the category is 'online' (legacy default behaviour).
-    const isAmazonContext = merchantId === 'amazon' || (!merchantId && category === 'online');
+    // ICICI Amazon Pay earns 5% (Prime) / 3% (non-Prime) on Amazon.in shopping
+    // AND travel bookings (flights/hotels) made via Amazon Pay. Fire whenever
+    // the user picked Amazon as the merchant, or when no merchant is set and
+    // the category is 'online' or 'travel' (legacy default behaviour).
+    const isAmazonContext =
+      merchantId === 'amazon' || (!merchantId && (category === 'online' || category === 'travel'));
     if (isAmazonContext) {
       if (prefs.amazon_prime_member === true) {
-        return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in.' };
+        return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' };
       }
       return { rate: 3, hint: "Get 5% if you're a Prime member — set preferences on your card." };
     }
