@@ -142,7 +142,7 @@ function calculateReward(
   if (!isValidAmount(amount)) {
     return buildInvalidAmountResult(card, amount);
   }
-  const prefOverride = resolvePreferenceOverride(card.id, category, preferences);
+  const prefOverride = resolvePreferenceOverride(card.id, category, preferences, merchantId);
   const catLabel = categoryLabels[category];
   const cardNote = !card.discontinued && !card.needsLiveMITCFetch ? card.warningNote : undefined;
 
