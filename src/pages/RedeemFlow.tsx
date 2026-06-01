@@ -315,6 +315,7 @@ const RedeemFlow = () => {
         {/* Mobile bottom safe-area spacer (parity with SpendFlow) */}
         <div className="h-6 lg:hidden" aria-hidden />
       </div>
+      <FeedbackButton variant="floating" surface="redeem_flow" cardId={selectedCardId || undefined} />
     </div>
   );
 };
