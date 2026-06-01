@@ -20,13 +20,32 @@ function getSessionId(): string {
 }
 
 export type AnalyticsEvent =
+  | "spend_flow_started"
   | "spend_result_viewed"
+  | "card_selected"
+  | "redeem_flow_started"
   | "redeem_result_viewed"
   | "sample_cards_used"
   | "seo_page_cta_clicked"
+  | "feedback_opened"
   | "feedback_submitted"
   | "reward_report_submitted"
+  | "card_request_submitted"
   | "preference_changed";
+
+// Bucket a rupee amount into coarse ranges so we never log raw transaction values.
+export function amountBucket(amount: number): string {
+  if (!Number.isFinite(amount) || amount <= 0) return "0";
+  if (amount < 500) return "<500";
+  if (amount < 2000) return "500-2k";
+  if (amount < 5000) return "2k-5k";
+  if (amount < 10000) return "5k-10k";
+  if (amount < 25000) return "10k-25k";
+  if (amount < 50000) return "25k-50k";
+  if (amount < 100000) return "50k-1L";
+  return "1L+";
+}
+
 
 
 // Keys that must NEVER be sent as analytics properties (PII / financial / free-text).
