@@ -103,8 +103,28 @@ const Home = () => {
         </div>
       </div>
 
+      {/* Explainer video */}
+      <section className="w-full max-w-5xl mx-auto px-5 sm:px-8 pb-4 md:pb-8">
+        <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-sm">
+          <video
+            src="/video/spendsmart-explainer.mp4"
+            className="w-full h-auto block"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="SpendSmart explainer — Spend Optimizer and Redeem Optimizer in 18 seconds"
+          />
+        </div>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          18s · See how SpendSmart picks the best card and the best redemption.
+        </p>
+      </section>
+
       {/* How it works */}
       <section className="w-full max-w-5xl mx-auto px-5 sm:px-8 py-12 md:py-16">
+
         <div className="text-center mb-10 md:mb-12">
           <p className="section-label mb-3">How SpendSmart works</p>
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-foreground tracking-tight">
