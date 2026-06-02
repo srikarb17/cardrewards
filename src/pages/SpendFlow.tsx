@@ -249,7 +249,7 @@ const SpendFlow = () => {
                             setResult(null);
                           }}
                           placeholder="0"
-                          className="w-full bg-background border-2 border-foreground/25 rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground/60 shadow-sm hover:border-foreground/40 focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-foreground transition-all duration-200"
+                          className="w-full bg-secondary/40 border border-border rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
                         />
                       </div>
                       {/* Presets */}
