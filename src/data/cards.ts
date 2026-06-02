@@ -2670,4 +2670,100 @@ export const allCards: CreditCard[] = [
     sourceUrl: 'https://www.idfcfirstbank.com/credit-card/wow',
     lastVerified: '2026-05-03',
   },
+
+  // PhonePe SBI Card SELECT BLACK — co-brand with PhonePe (launched Jul 2025).
+  // 10% RP on PhonePe in-app spends (Recharges, Bills, Insurance, Flights, Hotels) —
+  // surfaced via merchant context, not modeled as a category to avoid over-rewarding.
+  // 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Myntra, Nykaa, MMT, Blinkit, etc).
+  // 1% RP on all other spends including UPI Scan & Pay (any UPI app) and Tap & Pay.
+  // Annual fee ₹1,499 (waived on ₹3L annual spend). Min ₹100/txn for RP. 1 RP = ₹1.
+  // Milestone: ₹5,000 travel voucher on ₹5L annual spend. 4 domestic lounge visits/yr.
+  // Source: phonepe.com/credit-cards/phonepe-sbi-card-select-black-credit-card (verified 2026-06-02).
+  {
+    id: 'sbi-phonepe-select-black',
+    name: 'PhonePe SBI Card SELECT BLACK',
+    issuer: 'SBI',
+    type: 'rewards',
+    annualFee: 1499,
+    categoryRates: {
+      online: 20,       // 5% on 1000+ online brands → 1 RP per ₹20
+      utilities: 10,    // 10% via PhonePe bill payments
+      insurance: 10,    // 10% via PhonePe insurance
+      travel: 10,       // 10% via PhonePe flights/hotels
+      telecom: 10,      // 10% via PhonePe recharges
+      upi: 100,         // 1% Scan & Pay on any UPI app
+    },
+    defaultRate: 100,   // 1% on other spends
+    pointConversion: 1, // 1 RP = ₹1 statement credit / voucher
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    milestone: {
+      spendRequired: 500000,
+      benefit: 5000,
+      period: 'yearly',
+      note: '₹5,000 travel voucher on ₹5L annual retail spend',
+    },
+    warningNote: '10% RP on PhonePe in-app spends (Recharges, Bill Payments, Insurance, Flights, Hotels) — earned only when paid via PhonePe. 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Uber, Myntra, Nykaa, BookMyShow, MakeMyTrip, Blinkit, Zepto, Rapido and more). 1% RP on all other spends including Scan & Pay UPI (any UPI app) and Tap & Pay. Minimum ₹100 per transaction for RP. 1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Annual fee ₹1,499 waived on ₹3L annual retail spend. Verify exact category exclusions and any per-category monthly caps against the SBI Card Reward Program T&C PDF.',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
+    lastVerified: '2026-06-02',
+    needsLiveMITCFetch: true,
+  },
+
+  // IndusInd Bank Avios Visa Infinite — metal travel card co-brand with Qatar Airways
+  // Privilege Club + British Airways Executive Club. Cardholder picks one program (Avios)
+  // and one "preferred destination" region for 2x earn on physical POS.
+  // Earn (per ₹200): 6 Avios POS @ preferred destination, 5 Avios on Qatar/BA web/app,
+  // 3 Avios online @ preferred destination, 3 Avios domestic India spends,
+  // 1 Avios on utilities/government/insurance, 0 Avios on fuel.
+  // Joining fee ₹10,000+GST (20,000 bonus Avios). Renewal ₹5,000+GST (5,000 bonus Avios).
+  // Milestones: 18,000 Avios @ ₹8L; another 18,000 Avios @ ₹16L annual spend.
+  // Forex markup: 1.5% (preferred region) / 3.5% (standard). No spend-based fee waiver.
+  // Source: indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html
+  {
+    id: 'indusind-avios',
+    name: 'IndusInd Avios Visa Infinite',
+    issuer: 'IndusInd',
+    type: 'travel',
+    annualFee: 5000,
+    categoryRates: {
+      travel: 40,            // 5 Avios per ₹200 on Qatar/BA bookings
+      international: 33.33,  // 6 Avios per ₹200 at preferred destination POS
+      utilities: 200,        // 1 Avios per ₹200
+      insurance: 200,
+      government: 200,
+    },
+    defaultRate: 66.67,      // 3 Avios per ₹200 on domestic spends
+    travelConversion: 1.2,   // Avios street value ~₹1.0–1.5 (sweet spots higher)
+    excludedCategories: ['fuel', 'rent', 'wallet', 'emi'],
+    milestones: [
+      { spendRequired: 800000, benefit: 18000, period: 'yearly', note: '18,000 bonus Avios on ₹8L annual spend' },
+      { spendRequired: 1600000, benefit: 18000, period: 'yearly', note: 'Additional 18,000 bonus Avios on ₹16L annual spend' },
+    ],
+    warningNote: 'Premium metal travel card. Earn rate depends on your chosen "preferred destination" region (one of 5 regions, changeable once a year): 6 Avios per ₹200 on physical POS at preferred destination, 3 Avios per ₹200 online at preferred destination. Qatar Airways or British Airways web/app earns 5 Avios per ₹200 globally. Domestic India spends earn 3 Avios per ₹200. Utilities, government and insurance earn just 1 Avios per ₹200. Fuel earns NOTHING. Joining bonus 20,000 Avios; renewal bonus 5,000 Avios. No spend-based fee waiver. Forex 1.5% at preferred destination, 3.5% elsewhere. Avios are best redeemed on Oneworld partners (Qatar Qsuite, JAL, Cathay) for international travel.',
+    sourceUrl: 'https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html',
+    lastVerified: '2026-06-02',
+  },
+
+  // BOBCARD UNI GoldX — lifetime free RuPay/Visa card by BOBCARD Limited
+  // (co-brand with Uniorbit Platform Services). Rewards as 24K digital gold.
+  // 1% gold on every eligible spend (exclusions apply). Up to 5% gold when redeeming
+  // for vouchers at the Uni Store (Amazon, Zomato, Myntra, MMT, Blinkit, etc).
+  // Zero forex markup. Lifetime free. Also available as GoldX UPI (RuPay).
+  // Note: Originally branded by Uni; current issuer is BOBCARD (Bank of Baroda).
+  // Source: bobcard.co.in/credit-card-types/bobcard-uni-goldx + uni.cards/credit-card-key-facts/bobbank
+  {
+    id: 'bobcard-uni-goldx',
+    name: 'BOBCARD UNI GoldX',
+    issuer: 'BOBCARD',
+    type: 'cashback',
+    annualFee: 0,
+    categoryRates: {
+      international: 1, // zero forex markup but reward rate same 1%
+      upi: 1,           // GoldX UPI RuPay variant earns 1% on UPI
+    },
+    defaultRate: 1,
+    excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government'],
+    warningNote: 'Lifetime free card by BOBCARD (Bank of Baroda) — co-branded with Uni. Rewards are credited as 24K digital gold, not cashback. Assured 1% gold on every eligible spend; effective rate goes up to 5% only when you redeem accumulated gold for vouchers at the Uni Store (Amazon, Zomato, Myntra, MakeMyTrip, Blinkit and more). Zero forex markup. Rent, fuel, wallet loads and government transactions typically excluded. Gold price fluctuations affect real-world value. Available in Visa and RuPay (GoldX UPI) variants.',
+    sourceUrl: 'https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx',
+    lastVerified: '2026-06-02',
+  },
 ];
