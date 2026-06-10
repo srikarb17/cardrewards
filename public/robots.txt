@@ -2,5 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /auth
+# Filtered/query-string variants of /cards are duplicates of /cards (canonical points there).
+# Block them so Search Console stops reporting them as "Crawled - currently not indexed".
+Disallow: /*?category=
+Disallow: /*?sort=
+Disallow: /*?filter=
 
 Sitemap: https://www.bsrikar.com/sitemap.xml
