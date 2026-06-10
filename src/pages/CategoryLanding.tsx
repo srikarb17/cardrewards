@@ -14,6 +14,9 @@ export interface LandingConfig {
   intro: string;
   bullets: string[];
   faqs: { q: string; a: string }[];
+  topPicks?: { card: string; rate: string; fee: string; bestFor: string }[];
+  sections?: { heading: string; body: string }[];
+  related?: string[];
 }
 
 export default function CategoryLanding({ config }: { config: LandingConfig }) {
