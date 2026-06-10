@@ -14,6 +14,9 @@ export interface LandingConfig {
   intro: string;
   bullets: string[];
   faqs: { q: string; a: string }[];
+  topPicks?: { card: string; rate: string; fee: string; bestFor: string }[];
+  sections?: { heading: string; body: string }[];
+  related?: string[];
 }
 
 export default function CategoryLanding({ config }: { config: LandingConfig }) {
@@ -80,6 +83,44 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
             </ul>
           </section>
 
+          {config.topPicks && config.topPicks.length > 0 && (
+            <section className="mb-12">
+              <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">Top picks right now</h2>
+              <div className="overflow-x-auto rounded-xl border border-border">
+                <table className="w-full text-sm">
+                  <thead className="bg-muted/40 text-left">
+                    <tr>
+                      <th className="px-4 py-3 font-medium text-foreground">Card</th>
+                      <th className="px-4 py-3 font-medium text-foreground">Reward rate</th>
+                      <th className="px-4 py-3 font-medium text-foreground">Annual fee</th>
+                      <th className="px-4 py-3 font-medium text-foreground">Best for</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {config.topPicks.map((p, i) => (
+                      <tr key={i} className="border-t border-border align-top">
+                        <td className="px-4 py-3 font-medium text-foreground whitespace-nowrap">{p.card}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{p.rate}</td>
+                        <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{p.fee}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{p.bestFor}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-muted-foreground/70 mt-3">
+                Rates are estimates from publicly available terms. Confirm with the issuer before applying.
+              </p>
+            </section>
+          )}
+
+          {config.sections?.map((s, i) => (
+            <section key={i} className="mb-10">
+              <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-4">{s.heading}</h2>
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">{s.body}</p>
+            </section>
+          ))}
+
           <section className="mb-12">
             <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">Frequently asked</h2>
             <div className="space-y-5">
@@ -91,6 +132,24 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
               ))}
             </div>
           </section>
+
+          {config.related && config.related.length > 0 && (
+            <section className="mb-12">
+              <h2 className="font-display text-2xl sm:text-3xl text-foreground mb-5">Related guides</h2>
+              <div className="grid sm:grid-cols-3 gap-3">
+                {config.related.map((slug) => (
+                  <Link
+                    key={slug}
+                    to={`/best-credit-card-for-${slug}`}
+                    className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-foreground hover:border-foreground/30 transition"
+                  >
+                    Best card for {slug.replace(/-/g, " ")}
+                    <ArrowRight className="inline h-3.5 w-3.5 ml-1.5 -mt-0.5" />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="mb-10 rounded-xl border border-border bg-card p-5">
             <h2 className="font-display text-xl text-foreground mb-2">Explore the full card directory</h2>
