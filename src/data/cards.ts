@@ -1144,6 +1144,25 @@ export const allCards: CreditCard[] = [
     warningNote: 'Available only to existing IDFC FIRST credit cardholders. UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP. For UPI txns under ₹2000, effective rate is ~0.17% (engine assumes the 3X tier). Welcome benefit ₹200 cashback.',
     lastVerified: '2026-05-26',
   },
+  // IDFC FIRST Ashva (metal) — tiered: 5 RP/₹150 base (₹30/pt), 10 RP/₹150 above ₹20k/cycle.
+  // 3 RP/₹150 on Rent, Government, Wallet, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities.
+  // Redemption: 1 RP = ₹0.25 (₹0.4 via Travel & Shop app for hotel/flight only). Fuel/EMI excluded.
+  // Joining/Annual fee ₹2,999 + GST.
+  {
+    id: 'idfc-ashva',
+    name: 'IDFC FIRST Ashva',
+    issuer: 'IDFC FIRST',
+    type: 'rewards',
+    annualFee: 2999,
+    categoryRates: { rent: 50, utilities: 150, insurance: 150 },
+    defaultRate: 30,
+    pointConversion: 0.25,
+    travelConversion: 0.4,
+    excludedCategories: ['fuel', 'emi'],
+    warningNote: 'Tiered earn: 5 RP/₹150 base, 10 RP/₹150 on incremental spends above ₹20,000/cycle (engine models base tier — actual yield higher for large spenders). Travel & Shop app: 1 RP = ₹0.4 on hotels/flights; ₹0.25 elsewhere. UPI: 3 RP/₹150 for txns ≥ ₹2,000, else 1 RP/₹150.',
+    lastVerified: '2026-07-11',
+    sourceUrl: 'https://www.idfcfirstbank.com/content/dam/idfcfirstbank/pdf/Ashva-CC-Rewards-Structure-TnC-28-05-25-copy.pdf',
+  },
   {
     id: 'au-lit',
     name: 'AU LIT',
