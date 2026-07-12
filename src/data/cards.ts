@@ -672,17 +672,20 @@ export const allCards: CreditCard[] = [
     warningNote: 'Major restructuring June 20, 2025. 5% Flipkart (was unlimited; now ₹4,000/QUARTER cap). 5% Cleartrip (₹4,000/quarter cap). 7.5% Myntra (was 1%; now ₹4,000/quarter cap). 4% UNLIMITED on PVR/Swiggy/Cult.fit/Uber. 1.5% other eligible. LOUNGE ACCESS REMOVED. 1% rent surcharge (no cap). Quarterly caps mean ~₹80K/quarter spend per merchant maxes 5% cashback.',
     lastVerified: '2026-05-26',
   },
+  // Axis MY Zone: REWARDS card (not cashback). 4 EDGE pts/₹200 = 1 pt/₹50 base (~0.4%);
+  // 1 EDGE pt = ₹0.20. Swiggy/District/Ajio/SonyLiv perks are coupon discounts, not points.
   {
     id: 'axis-myzone',
     name: 'Axis MY Zone',
     issuer: 'Axis',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { dining: 4, entertainment: 4 },
-    defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: {},
+    defaultRate: 50, // 4 EDGE pts per ₹200 = 1 pt per ₹50
+    pointConversion: 0.20,
+    excludedCategories: ['entertainment', 'fuel', 'insurance', 'rent', 'utilities', 'education', 'government', 'upi'],
+    warningNote: 'Rewards card, not cashback: earns 4 EDGE Reward Points per ₹200 (~0.4%, 1 pt = ₹0.20). No accelerated category earning. The Swiggy (₹120 off ×2/mo), District BOGO movie, Ajio and SonyLiv perks are coupon discounts, not reward points. No points on movies, fuel, insurance, rent, utilities, jewellery, education, government or wallet. Milestone: 1,000 RP on ₹1.5L annual spend.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'axis-neo',
@@ -690,11 +693,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 250,
-    categoryRates: { online: 100, dining: 100 },
-    defaultRate: 200,
+    categoryRates: {},
+    defaultRate: 200, // 1 EDGE pt per ₹200 = ~0.10%
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['fuel', 'utilities', 'insurance', 'upi', 'rent', 'government', 'education'],
+    warningNote: 'Rewards card: earns just 1 EDGE Reward Point per ₹200 (~0.10%, 1 pt = ₹0.20) — one of the lowest earn rates in the market. The Zomato/Blinkit/BookMyShow/Myntra/Paytm perks are coupon discounts, not points. No points on fuel, utilities, insurance, EMI, wallet, rent, government, education.',
+    lastVerified: '2026-07-12',
   },
   // Axis Vistara — ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
