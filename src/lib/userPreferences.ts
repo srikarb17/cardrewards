@@ -9,7 +9,16 @@ import { supabase } from '@/integrations/supabase/client';
 export type PreferenceKey =
   | 'amazon_prime_member'
   | 'tata_neu_upi_id'
-  | 'kiwi_neon_member';
+  | 'kiwi_neon_member'
+  // HDFC Pixel Play — user picks any 2 of 5 packs (5% each) and 1 of 3 e-comm
+  // (3%). Modeled as booleans so a user can reflect their exact card setup.
+  | 'pixel_play_pack_dining_entertainment'
+  | 'pixel_play_pack_fashion'
+  | 'pixel_play_pack_electronics'
+  | 'pixel_play_pack_travel'
+  | 'pixel_play_pack_grocery'
+  | 'pixel_play_ecom_amazon'
+  | 'pixel_play_ecom_flipkart';
 
 export interface CardPreferenceDef {
   cardId: string;
@@ -37,6 +46,49 @@ export const CARD_PREFERENCES: CardPreferenceDef[] = [
     key: 'kiwi_neon_member',
     label: 'I have Kiwi Neon membership (₹999/yr)',
     helper: 'Lifts your UPI scan rate from 1.5% to 5% (subject to cap).',
+  },
+  // ── Pixel Play packs (pick any 2 of 5 — user-configurable every 3 months) ──
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_pack_dining_entertainment',
+    label: 'Pack: Dining & Entertainment (5%)',
+    helper: '5% on dining and entertainment merchants like BookMyShow and Zomato. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_pack_fashion',
+    label: 'Pack: Fashion (5%)',
+    helper: '5% on fashion merchants like Myntra and Nykaa. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_pack_electronics',
+    label: 'Pack: Electronics (5%)',
+    helper: '5% on electronics merchants like Reliance Digital and Croma. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_pack_travel',
+    label: 'Pack: Travel (5%)',
+    helper: '5% on travel spends. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_pack_grocery',
+    label: 'Pack: Grocery (5%)',
+    helper: '5% on grocery merchants. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_ecom_amazon',
+    label: 'E-comm choice: Amazon (3%)',
+    helper: '3% on Amazon.in spends. 500 CashPoints/month cap.',
+  },
+  {
+    cardId: 'hdfc-pixel-play',
+    key: 'pixel_play_ecom_flipkart',
+    label: 'E-comm choice: Flipkart (3%)',
+    helper: '3% on Flipkart spends. 500 CashPoints/month cap.',
   },
 ];
 
