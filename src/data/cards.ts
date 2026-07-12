@@ -793,11 +793,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 7 },
-    defaultRate: 1,
+    categoryRates: { online: 5, travel: 0.75, utilities: 0.5 },
+    defaultRate: 0.75,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['fuel', 'rent', 'upi', 'insurance', 'education', 'government'],
+    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% up to ₹5,000, 5% on ₹5,000–₹40,000, 7% above ₹40,000 — shown here as a representative 5% (the middle tier). Total online cashback capped ₹4,000/month. 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%) — keep invoices.',
+    lastVerified: '2026-07-12',
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
