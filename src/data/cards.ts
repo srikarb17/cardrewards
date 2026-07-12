@@ -803,6 +803,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
+    cashbackSubCaps: [
+      { bucket: 'online', cap: 2000, period: 'monthly' },
+      { bucket: 'offline', cap: 2000, period: 'monthly' },
+    ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
     warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
