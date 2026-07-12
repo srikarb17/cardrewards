@@ -337,6 +337,7 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-05-25',
+    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
   // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
   {
