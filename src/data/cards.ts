@@ -2142,17 +2142,23 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
+  // Axis Aura: 2 EDGE pts/₹200 base (~0.20%); 5X (10 pts/₹200, ~1%) on insurance only,
+  // capped ₹10,000/transaction. 1 pt = ₹0.20. Insurance is the accelerated category here.
   {
     id: 'axis-aura',
     name: 'Axis Aura',
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 749,
-    categoryRates: {},
-    defaultRate: 50,
+    categoryRates: { insurance: 20 }, // 10 EDGE pts per ₹200 = 1 pt per ₹20 on insurance (5X)
+    defaultRate: 100, // 2 EDGE pts per ₹200 = 1 pt per ₹100 base (~0.20%)
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'rupees', note: 'Insurance 5X capped at ₹10,000 per transaction' },
+    ],
+    excludedCategories: ['rent', 'upi', 'fuel'],
+    warningNote: 'Rewards card: 2 EDGE points per ₹200 (~0.20%) base; 5X (10 pts per ₹200, ~1%) on insurance spends only, capped ₹10,000 per transaction. 1 pt = ₹0.20. Health perks (Practo consults, Fitternity sessions, health-checkup discounts, Decathlon voucher) are card benefits, not reward points.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'axis-rewards',
