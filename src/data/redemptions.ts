@@ -1372,8 +1372,8 @@ export const cardRedemptions: CardRedemption[] = [
   // ICICI Premium
   { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde: iShop is verified ₹0.25/pt; partner transfers are estimates.' },
   { cardId: 'icici-emeralde-private', options: iciciPremiumOptions },
-  { cardId: 'icici-sapphiro', options: iciciPremiumOptions },
-  { cardId: 'icici-times-black', options: iciciPremiumOptions },
+  { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Sapphiro — iShop / statement credit only at ₹0.25/pt.' },
+  { cardId: 'icici-times-black', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Times Black — iShop / statement credit only at ₹0.25/pt.' },
 
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
