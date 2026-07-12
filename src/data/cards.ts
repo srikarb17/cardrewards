@@ -2585,7 +2585,7 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 1499,
-    categoryRates: { travel: 10 },
+    categoryRates: {},
     defaultRate: 125,
     pointConversion: 1.0,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
@@ -2594,7 +2594,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 100000, benefit: 5000, period: 'yearly', note: 'travel spend' },
     ],
     warningNote: 'The 10% effective return (1 RP = ₹1) applies ONLY to AC1/AC2/AC3/CC/EC TRAIN ticket bookings on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the base 1 RP per ₹125 (~0.8%). Same applies to tickets via travel agents or other apps. RPs are redeemable solely against IRCTC train ticket bookings.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-12',
   },
 
   // HDFC BizGrow: 2.5% on business categories
