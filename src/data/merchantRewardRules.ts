@@ -212,7 +212,9 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: '3% 6E Rewards on IndiGo flight bookings via goindigo.in or the 6E app. OTA bookings earn the base rate.',
     active: true,
   },
-  // SBI Ola Money — 7% cashback on Ola app rides.
+  // SBI Ola Money — DISCONTINUED (SBI withdrew this card post Dec 23, 2025;
+  // existing holders migrated to SimplyCLICK / SimplySAVE). Rule kept for
+  // history but disabled so the engine never returns 7% for new lookups.
   {
     ruleId: 'sbi-ola__ola',
     cardId: 'sbi-ola',
@@ -225,10 +227,10 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/travel/ola-money-sbi-card.page',
-    lastVerified: '2026-05-22',
+    lastVerified: '2026-07-12',
     confidence: 'cross_checked',
-    warningNote: '7% cashback on rides booked via the Ola app. Overall cashback capped at ₹1,000/month.',
-    active: true,
+    warningNote: 'DISCONTINUED — SBI Ola Money card was withdrawn post Dec 23, 2025 and holders migrated to SimplyCLICK / SimplySAVE. Retained inactive for historical reference only.',
+    active: false,
   },
   // SBI Yatra — accelerated 6 RP/₹100 on Yatra.
   {
