@@ -42,7 +42,7 @@ const categoryAliases: Record<string, Category> = {
   'grocery online': 'online',
   'grocery_online': 'online',
   'subscriptions': 'online',
-  'others': 'online', // fallback to general-purpose
+  'others': 'other', // neutral fallback — do NOT map to 'online'
 };
 
 export function normalizeCategory(input: string): Category {
@@ -50,7 +50,7 @@ export function normalizeCategory(input: string): Category {
   if (categoryAliases[lower]) return categoryAliases[lower];
   // Direct match
   if ((Object.keys(categoryLabels) as Category[]).includes(lower as Category)) return lower as Category;
-  return 'online'; // safe fallback
+  return 'other'; // neutral fallback (was 'online' — inflated rates on unknown categories)
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
