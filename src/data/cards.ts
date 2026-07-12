@@ -781,6 +781,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 txn). 5% on selected partner merchants (Smart TV / appliances on partner sites). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns Samsung Rewards Points redeemable only on Samsung.com.',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
   {
