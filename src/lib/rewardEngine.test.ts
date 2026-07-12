@@ -1,6 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { evaluate, normalizeCategory } from './rewardEngine';
-import type { CreditCard } from '@/data/cards';
+import { allCards, type CreditCard } from '@/data/cards';
+
+const findCard = (id: string): CreditCard => {
+  const c = allCards.find((x) => x.id === id);
+  if (!c) throw new Error(`test setup: card ${id} not found`);
+  return c;
+};
 
 // ─── Fixture builders ────────────────────────────────────
 const baseCard = (overrides: Partial<CreditCard>): CreditCard => ({
