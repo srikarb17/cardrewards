@@ -360,19 +360,19 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
     rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
-  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
+  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants — modeled via merchantRewardRules (Amazon, Flipkart, Swiggy, BigBasket, Reliance Smart).
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 7.5 }, // 10X on partner online (best-case)
-    defaultRate: 75,
+    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    defaultRate: 75, // 2 CP/₹150 base (~0.67%)
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: '10X CashPoints (effective ~3.3%) applies ONLY at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket — capped 2,500 CP/month. Other online merchants earn the 2X base rate (~0.67%). Grocery txns separately capped at 1,000 CP/month.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore — capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
+    lastVerified: '2026-07-12',
   },
 
   {
