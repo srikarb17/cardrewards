@@ -26,6 +26,7 @@ export interface CreditCard {
   categoryRates: Record<string, number>;
   defaultRate: number;
   cashbackCap?: number;
+  cashbackSubCaps?: { bucket: 'online' | 'offline' | 'accelerated' | 'base'; cap: number; period: 'monthly' }[];
   pointConversion?: number;
   travelConversion?: number;
   spendRatio?: number;
@@ -44,7 +45,7 @@ export const categories = [
   'online', 'groceries', 'dining', 'travel', 'utilities',
   'insurance', 'rent', 'upi', 'fuel', 'entertainment',
   'fashion', 'electronics', 'pharmacy', 'education', 'government',
-  'telecom', 'departmental_stores', 'international'
+  'telecom', 'departmental_stores', 'international', 'other'
 ] as const;
 
 export type Category = typeof categories[number];
@@ -68,6 +69,7 @@ export const categoryLabels: Record<Category, string> = {
   telecom: 'Telecom',
   departmental_stores: 'Dept. Stores',
   international: 'International',
+  other: 'Other / Offline',
 };
 
 // ============================================================
@@ -258,6 +260,10 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1000,
+    cashbackSubCaps: [
+      { bucket: 'accelerated', cap: 1000, period: 'monthly' },
+      { bucket: 'base', cap: 1000, period: 'monthly' },
+    ],
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
     warningNote: '5% CashBack applies ONLY at 10 specific online partners: Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber, Zomato (verified via HDFC Millennia FAQ PDF, Apr 2025). Other online merchants (e.g. Nykaa, Ajio, MakeMyTrip) earn only 1% — not 5%. Overall cashback capped at ₹1,000 CashPoints/cycle (5% bucket ₹1,000, 1% bucket ₹1,000). Wallet loads, gift cards/vouchers, EMI, rent, fuel and govt txns excluded.',
@@ -797,6 +803,10 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
+    cashbackSubCaps: [
+      { bucket: 'online', cap: 2000, period: 'monthly' },
+      { bucket: 'offline', cap: 2000, period: 'monthly' },
+    ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
     warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
@@ -1840,7 +1850,7 @@ export const allCards: CreditCard[] = [
     // Scan & Pay (UPI) 1.5%, Online 0.5%. Monthly cap = 1% of total credit limit.
     // Kiwis credited in multiples of ₹100 spend. Min txn ₹50 for non-Kiwi-issued RuPay cards.
     excludedCategories: ['rent', 'insurance', 'fuel', 'utilities', 'government', 'education', 'wallet'],
-    warningNote: 'Standard rate 1.5% NeuCoins on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Kiwi Neon members (₹999/yr) earn up to 5% on UPI — set this preference on your card to see the higher rate. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services. Kiwi partners with multiple issuers: Yes Bank Klick, AU Bank Kosmo, and PNB Kiwi — verify which issuer your card is under as individual T&Cs may vary slightly.',
+    warningNote: 'Standard rate 1.5% Kiwis on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Kiwi Neon members (₹999/yr) earn up to 5% on UPI — set this preference on your card to see the higher rate. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services. Kiwi partners with multiple issuers: Yes Bank Klick, AU Bank Kosmo, and PNB Kiwi — verify which issuer your card is under as individual T&Cs may vary slightly.',
     sourceUrl: 'https://gokiwi.in/rewards-policy-v2/',
     lastVerified: '2026-05-25',
   },
@@ -2752,6 +2762,7 @@ export const allCards: CreditCard[] = [
       government: 200,
     },
     defaultRate: 66.67,      // 3 Avios per ₹200 on domestic spends
+    pointConversion: 0.5,    // conservative non-travel Avios floor; travel sweet spots higher
     travelConversion: 1.2,   // Avios street value ~₹1.0–1.5 (sweet spots higher)
     excludedCategories: ['fuel', 'rent', 'wallet', 'emi'],
     milestones: [

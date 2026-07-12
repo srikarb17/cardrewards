@@ -21,8 +21,8 @@ describe('rewardEngine — normalizeCategory', () => {
     expect(normalizeCategory('Subscriptions')).toBe('online');
   });
 
-  it('falls back to "online" for unknown inputs', () => {
-    expect(normalizeCategory('martian-purchases')).toBe('online');
+  it('falls back to "other" for unknown inputs', () => {
+    expect(normalizeCategory('martian-purchases')).toBe('other');
   });
 
   it('passes through direct category matches', () => {
@@ -406,5 +406,77 @@ describe('rewardEngine — defensive input guards', () => {
     const card = baseCard({ id: 'c4', type: 'cashback', defaultRate: 5 });
     const r = evaluate(Infinity, 'online', new Set(['c4']), [card]);
     expect(r.allOwned).toEqual([]);
+  });
+});
+
+describe('rewardEngine — cashback sub-caps', () => {
+  it('clips ₹50,000 online on SBI Cashback to ₹2,000 (online sub-cap)', () => {
+    const sbi = baseCard({
+      id: 'sbi-cashback',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 5 },
+      cashbackCap: 4000,
+      cashbackSubCaps: [
+        { bucket: 'online', cap: 2000, period: 'monthly' },
+        { bucket: 'offline', cap: 2000, period: 'monthly' },
+      ],
+    });
+    const r = evaluate(50000, 'online', new Set(['sbi-cashback']), [sbi]);
+    // 50000 × 5% = 2500 → online sub-cap 2000 (not 2500, not the 4000 overall cap)
+    expect(r.allOwned[0].rewardValue).toBe(2000);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/online sub-cap/);
+  });
+
+  it('applies the offline sub-cap for non-online categories (accelerated/base buckets on Millennia)', () => {
+    const mil = baseCard({
+      id: 'hdfc-millennia',
+      type: 'cashback',
+      defaultRate: 1,
+      cashbackCap: 1000,
+      cashbackSubCaps: [
+        { bucket: 'accelerated', cap: 1000, period: 'monthly' },
+        { bucket: 'base', cap: 1000, period: 'monthly' },
+      ],
+    });
+    // ₹200,000 × 1% = ₹2,000 → base sub-cap ₹1,000
+    const r = evaluate(200000, 'dining', new Set(['hdfc-millennia']), [mil]);
+    expect(r.allOwned[0].rewardValue).toBe(1000);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/offline sub-cap/);
+  });
+});
+
+describe('rewardEngine — neutral "other" fallback', () => {
+  it('unknown category on SBI Cashback yields 1% (defaultRate), not 5% (online rate)', () => {
+    const sbi = baseCard({
+      id: 'sbi-cashback',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 5 },
+    });
+    // Simulate an unknown category: normalizeCategory returns 'other',
+    // which has no categoryRates entry → falls through to defaultRate.
+    const other = normalizeCategory('mystery-category');
+    expect(other).toBe('other');
+    const r = evaluate(10000, other, new Set(['sbi-cashback']), [sbi]);
+    expect(r.allOwned[0].rewardValue).toBe(100); // ₹10,000 × 1%
+  });
+});
+
+describe('rewardEngine — Tata Neu UPI cap enforcement', () => {
+  it('₹1,00,000 UPI with tata_neu_upi_id = true is capped at ₹500 (not ₹1,500)', () => {
+    const card = baseCard({
+      id: 'hdfc-tata-neu-infinity',
+      type: 'cashback',
+      defaultRate: 1.5,
+      categoryRates: { upi: 0 },
+      categoryCaps: [{ category: 'upi', cap: 500, period: 'monthly', unit: 'rupees' }],
+    });
+    const r = evaluate(100000, 'upi', new Set(['hdfc-tata-neu-infinity']), [card], undefined, {
+      'hdfc-tata-neu-infinity': { tata_neu_upi_id: true },
+    });
+    // 100000 × 1.5% = 1500 → capped to 500
+    expect(r.allOwned[0].rewardValue).toBe(500);
+    expect(r.allOwned[0].breakdown.capApplied).toMatch(/cap/i);
   });
 });

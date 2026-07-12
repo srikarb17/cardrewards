@@ -42,7 +42,7 @@ const categoryAliases: Record<string, Category> = {
   'grocery online': 'online',
   'grocery_online': 'online',
   'subscriptions': 'online',
-  'others': 'online', // fallback to general-purpose
+  'others': 'other', // neutral fallback — do NOT map to 'online'
 };
 
 export function normalizeCategory(input: string): Category {
@@ -50,7 +50,7 @@ export function normalizeCategory(input: string): Category {
   if (categoryAliases[lower]) return categoryAliases[lower];
   // Direct match
   if ((Object.keys(categoryLabels) as Category[]).includes(lower as Category)) return lower as Category;
-  return 'online'; // safe fallback
+  return 'other'; // neutral fallback (was 'online' — inflated rates on unknown categories)
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
@@ -111,10 +111,21 @@ function resolvePreferenceOverride(
     const isAmazonContext =
       merchantId === 'amazon' || (!merchantId && (category === 'online' || category === 'travel'));
     if (isAmazonContext) {
+      // Only add the "assumes Amazon" caveat on the legacy no-merchant path.
+      // When the user explicitly picked Amazon, the caveat is redundant.
+      const merchantCaveat = !merchantId
+        ? ' Assumes this is an Amazon.in / Amazon Pay transaction — other merchants earn 1%.'
+        : '';
       if (prefs.amazon_prime_member === true) {
-        return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' };
+        return {
+          rate: 5,
+          appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' + merchantCaveat,
+        };
       }
-      return { rate: 3, hint: "Get 5% if you're a Prime member — set preferences on your card." };
+      return {
+        rate: 3,
+        hint: "Get 5% if you're a Prime member — set preferences on your card." + merchantCaveat,
+      };
     }
   }
   if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
@@ -125,7 +136,10 @@ function resolvePreferenceOverride(
   }
   if (cardId === 'kiwi-rupay' && category === 'upi') {
     if (prefs.kiwi_neon_member === true) {
-      return { rate: 5, appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans (subject to cap).' };
+      return {
+        rate: 5,
+        appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans. Monthly cashback cap = 1% of your total credit limit (not modeled here).',
+      };
     }
     return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
   }
@@ -257,14 +271,33 @@ function calculateReward(
     const rawCashback = amount * (rate / 100);
     baseReward = rawCashback;
 
-    // STEP 4: Apply cap
-    if (card.cashbackCap && rawCashback > card.cashbackCap) {
+    // STEP 4a: Apply cashback SUB-CAP (online/accelerated vs offline/base bucket) BEFORE overall cap.
+    // Categories that resolve to 'online' fall into the online/accelerated bucket; everything
+    // else falls into the offline/base bucket.
+    let subCapNote: string | undefined;
+    if (card.cashbackSubCaps && card.cashbackSubCaps.length > 0) {
+      const isOnlineBucket = category === 'online';
+      const wantedBuckets = isOnlineBucket
+        ? new Set(['online', 'accelerated'])
+        : new Set(['offline', 'base']);
+      const bucketLabel = isOnlineBucket ? 'online' : 'offline';
+      const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
+      if (sub && baseReward > sub.cap) {
+        baseReward = sub.cap;
+        subCapNote = `₹${sub.cap.toLocaleString('en-IN')}/month ${bucketLabel} sub-cap — assumes unused this cycle`;
+      }
+    }
+
+    // STEP 4b: Apply overall cap
+    if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap (assumes cap unused this cycle)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
-      if (!card.cashbackCap) {
+      if (subCapNote) {
+        baseExplanation += ` · ${subCapNote}`;
+      } else if (!card.cashbackCap) {
         baseExplanation += ' (uncapped)';
       } else if (rawCashback > card.cashbackCap * 0.5) {
         baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap)`;
@@ -274,6 +307,9 @@ function calculateReward(
   } else if (card.type === 'travel') {
     // ── C. Travel Cards ──
     // Travel cards use spend_ratio (defaultRate/categoryRates = ₹ per point)
+    if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+    }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
@@ -291,6 +327,9 @@ function calculateReward(
 
   } else {
     // ── B. Reward Point Cards ──
+    if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+    }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
