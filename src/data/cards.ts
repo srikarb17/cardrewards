@@ -39,6 +39,7 @@ export interface CreditCard {
   warningNote?: string;              // optional text the UI surfaces alongside the card
   lastVerified?: string;             // ISO date string e.g. '2026-04-01'
   sourceUrl?: string;                // official issuer page / MITC PDF that backs the data
+  rewardCurrencyNote?: string;       // shown in RedeemFlow for cashback-typed cards whose "cashback" is actually locked to a program currency (NeuCoins, Fuel Points, First Citizen, Samsung Rewards, Ola Money, digital gold)
 }
 
 export const categories = [
@@ -336,6 +337,7 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-05-25',
+    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
   // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
   {
@@ -356,6 +358,7 @@ export const allCards: CreditCard[] = [
     ],
     warningNote: 'Accelerated NeuCoins (1.5%) apply ONLY when purchased on the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or at non-Tata merchants earn only the base 1%. UPI: NeuCoins only when paying via the Tata Neu UPI ID (RuPay); other UPI apps earn 0.25%.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
   // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
   {
@@ -384,6 +387,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     warningNote: '5% earned as Fuel Points ONLY at IndianOil (IOCL) retail outlets — fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1 Fuel Point = ₹0.96 and is redeemable solely for free fuel at IOCL outlets (not statement credit). Monthly cap 250 Fuel Points (~₹240). 1% on groceries/bill-pay (max 100 FP/mo each). Other categories earn nothing in points.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets — not statement credit.',
   },
   // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
   {
@@ -413,6 +417,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     warningNote: '3% rewards (as First Citizen Reward Points) apply ONLY at Shoppers Stop stores or shoppersstop.com when card is paid + First Citizen ID quoted. Purchases of Shoppers Stop merchandise at other retailers (Amazon, Myntra, etc.) earn only the 1% base. Points are redeemable solely against future Shoppers Stop billing — no statement credit.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns First Citizen points redeemable only against Shoppers Stop billing.',
   },
   // HDFC Marriott Bonvoy: 8 RP/₹150 at Marriott properties, 4 RP/₹150 travel/dining/entertainment,
   // 2 RP/₹150 on all other spends (verified against Marriott.com India card page + Vyaya review).
@@ -776,6 +781,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 txn). 5% on selected partner merchants (Smart TV / appliances on partner sites). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns Samsung Rewards Points redeemable only on Samsung.com.',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
   {
@@ -2350,6 +2356,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: '7% cashback applies ONLY to Ola cab rides booked via the Ola app and paid with this card. 5% on online shopping at select partners (Amazon/Flipkart). Uber/Rapido/auto rickshaw rides earn only the 1% base. Cashback credited as Ola Money wallet balance (now Ola Postpaid).',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Cashback credited as Ola Money wallet balance, not statement credit.',
   },
 
   // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
@@ -2796,5 +2803,6 @@ export const allCards: CreditCard[] = [
     warningNote: 'Lifetime free card by BOBCARD (Bank of Baroda) — co-branded with Uni. Rewards are credited as 24K digital gold, not cashback. Assured 1% gold on every eligible spend; effective rate goes up to 5% only when you redeem accumulated gold for vouchers at the Uni Store (Amazon, Zomato, Myntra, MakeMyTrip, Blinkit and more). Zero forex markup. Rent, fuel, wallet loads and government transactions typically excluded. Gold price fluctuations affect real-world value. Available in Visa and RuPay (GoldX UPI) variants.',
     sourceUrl: 'https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx',
     lastVerified: '2026-06-02',
+    rewardCurrencyNote: 'Rewards credited as 24K digital gold, redeemable via Uni Store vouchers.',
   },
 ];

@@ -42,8 +42,15 @@ const RedeemFlow = () => {
     return [...redemption.options].sort((a, b) => b.valuePerPoint - a.valuePerPoint);
   }, [redemption]);
 
-  const bestValue = sortedOptions.length > 0 ? sortedOptions[0].valuePerPoint * pointsNum : 0;
-  const worstValue = sortedOptions.length > 0 ? sortedOptions[sortedOptions.length - 1].valuePerPoint * pointsNum : 0;
+  // Exclude 'unavailable' options (e.g. Amex Travel With Points paused, valuePerPoint 0)
+  // from the best/worst-value computation so a paused route doesn't collapse worstValue to ₹0.
+  // They still appear in the sorted list with their existing warning.
+  const valuedOptions = useMemo(
+    () => sortedOptions.filter(o => o.valueType !== 'unavailable'),
+    [sortedOptions]
+  );
+  const bestValue = valuedOptions.length > 0 ? valuedOptions[0].valuePerPoint * pointsNum : 0;
+  const worstValue = valuedOptions.length > 0 ? valuedOptions[valuedOptions.length - 1].valuePerPoint * pointsNum : 0;
 
   const hasResults = redemption && pointsNum > 0;
 
@@ -214,20 +221,38 @@ const RedeemFlow = () => {
 
               {/* Case A: Cashback card — no redemption decision to make */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
-                <div className="premium-card p-5 space-y-3 border-emerald/20 bg-emerald/5">
+                <div className={`premium-card p-5 space-y-3 ${selectedCard.rewardCurrencyNote ? 'border-reward/30 bg-reward/5' : 'border-emerald/20 bg-emerald/5'}`}>
                   <div className="flex items-start gap-2.5">
-                    <span className="text-base leading-none mt-0.5">💳</span>
+                    <span className="text-base leading-none mt-0.5">{selectedCard.rewardCurrencyNote ? '⚠️' : '💳'}</span>
                     <div className="space-y-1.5">
-                      <p className="text-sm font-medium text-foreground">
-                        {selectedCard.name} gives direct cashback
-                      </p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
-                      </p>
-                      {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          You earn {selectedCard.defaultRate}% back on most spends, credited to your card statement.
-                        </p>
+                      {selectedCard.rewardCurrencyNote ? (
+                        <>
+                          <p className="text-sm font-medium text-foreground">
+                            {selectedCard.name} rewards are not statement cashback
+                          </p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {selectedCard.rewardCurrencyNote}
+                          </p>
+                          {selectedCard.warningNote && (
+                            <p className="text-[11px] text-muted-foreground/80 leading-relaxed pt-1">
+                              {selectedCard.warningNote}
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-sm font-medium text-foreground">
+                            {selectedCard.name} gives direct cashback
+                          </p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
+                          </p>
+                          {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              You earn {selectedCard.defaultRate}% back on most spends, credited to your card statement.
+                            </p>
+                          )}
+                        </>
                       )}
                       <Link
                         to={`/spend`}
