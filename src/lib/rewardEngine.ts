@@ -1,6 +1,7 @@
 import { CreditCard, Category, categoryLabels } from '@/data/cards';
 import { resolveMerchantRule } from './merchantRuleResolver';
-import { getMerchant } from '@/data/merchants';
+import { getMerchant, merchants } from '@/data/merchants';
+import { getActiveRules } from '@/data/merchantRewardRules';
 
 // ─── TYPES ───────────────────────────────────────────────
 export interface RewardBreakdown {
@@ -143,7 +144,58 @@ function resolvePreferenceOverride(
     }
     return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
   }
+  if (cardId === 'hdfc-pixel-play') {
+    // Pixel Play packs — 5% on any 2 of 5 the user picked, 3% on 1 of 3 e-comm.
+    // Each 5%/3% bucket is capped at 500 CashPoints/month (1 CP = ₹1).
+    const packMap: Array<{ pref: string; label: string; matches: (c: Category, m?: string) => boolean }> = [
+      {
+        pref: 'pixel_play_pack_dining_entertainment',
+        label: 'Dining & Entertainment',
+        matches: (c) => c === 'dining' || c === 'entertainment',
+      },
+      { pref: 'pixel_play_pack_fashion', label: 'Fashion', matches: (c) => c === 'fashion' },
+      { pref: 'pixel_play_pack_electronics', label: 'Electronics', matches: (c) => c === 'electronics' },
+      { pref: 'pixel_play_pack_travel', label: 'Travel', matches: (c) => c === 'travel' },
+      { pref: 'pixel_play_pack_grocery', label: 'Grocery', matches: (c) => c === 'groceries' },
+    ];
+    for (const p of packMap) {
+      if (prefs[p.pref] === true && p.matches(category, merchantId)) {
+        return {
+          rate: 5,
+          appliedNote: `5% ${p.label} pack applied — capped 500 CashPoints/month.`,
+        };
+      }
+    }
+    // E-comm 3% (Amazon / Flipkart).
+    if (category === 'online' && merchantId === 'amazon' && prefs.pixel_play_ecom_amazon === true) {
+      return { rate: 3, appliedNote: '3% Amazon e-comm choice applied — capped 500 CashPoints/month.' };
+    }
+    if (category === 'online' && merchantId === 'flipkart' && prefs.pixel_play_ecom_flipkart === true) {
+      return { rate: 3, appliedNote: '3% Flipkart e-comm choice applied — capped 500 CashPoints/month.' };
+    }
+    // No matching pack/ecom preference — hint only when category is a possible pack.
+    const anyPref = Object.values(prefs).some((v) => v === true);
+    if (!anyPref) {
+      return { hint: 'Rate depends on your chosen Pixel packs — set preferences on your card to see up to 5%.' };
+    }
+  }
   return null;
+}
+
+// Build a discovery hint when the user has no merchant selected but the card
+// has verified merchant-specific rules that would elevate the rate.
+function buildMerchantHint(cardId: string, category: Category, merchantId?: string): string | undefined {
+  if (merchantId) return undefined;
+  const rules = getActiveRules().filter(
+    (r) => r.cardId === cardId && r.category === category && r.merchantId,
+  );
+  if (rules.length === 0) return undefined;
+  const names = rules
+    .map((r) => merchants.find((m) => m.merchantId === r.merchantId)?.displayName ?? r.merchantId!)
+    .filter((n, i, arr) => arr.indexOf(n) === i);
+  const top = names.slice(0, 3).join(', ');
+  const suffix = names.length > 3 ? ' & more' : '';
+  return `Earns an accelerated rate at ${top}${suffix} — pick a merchant to see the higher rate.`;
 }
 
 function calculateReward(
@@ -222,6 +274,14 @@ function calculateReward(
       capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
+    } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
+      const capRupees = rule.cap.amount * rule.pointValue;
+      if (baseReward > capRupees) {
+        const periodWord = rule.cap.period.replace('_', ' ');
+        capApplied = `Capped at ${rule.cap.amount.toLocaleString('en-IN')} pts/${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant (assumes the ${periodWord} cap has not already been used)`;
+        baseReward = capRupees;
+        baseExplanation += ` · ${capApplied}`;
+      }
     }
 
     let warning: string | undefined;
@@ -429,7 +489,7 @@ function calculateReward(
       merchantApplied: merchantId ? merchantDisplay : undefined,
       merchantNote,
       cardNote,
-      preferenceHint: prefOverride?.hint,
+      preferenceHint: prefOverride?.hint ?? buildMerchantHint(card.id, category, merchantId),
       preferenceApplied: prefOverride?.appliedNote,
     },
   };

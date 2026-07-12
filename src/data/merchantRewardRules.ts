@@ -212,7 +212,9 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: '3% 6E Rewards on IndiGo flight bookings via goindigo.in or the 6E app. OTA bookings earn the base rate.',
     active: true,
   },
-  // SBI Ola Money — 7% cashback on Ola app rides.
+  // SBI Ola Money — DISCONTINUED (SBI withdrew this card post Dec 23, 2025;
+  // existing holders migrated to SimplyCLICK / SimplySAVE). Rule kept for
+  // history but disabled so the engine never returns 7% for new lookups.
   {
     ruleId: 'sbi-ola__ola',
     cardId: 'sbi-ola',
@@ -225,10 +227,10 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/travel/ola-money-sbi-card.page',
-    lastVerified: '2026-05-22',
+    lastVerified: '2026-07-12',
     confidence: 'cross_checked',
-    warningNote: '7% cashback on rides booked via the Ola app. Overall cashback capped at ₹1,000/month.',
-    active: true,
+    warningNote: 'DISCONTINUED — SBI Ola Money card was withdrawn post Dec 23, 2025 and holders migrated to SimplyCLICK / SimplySAVE. Retained inactive for historical reference only.',
+    active: false,
   },
   // SBI Yatra — accelerated 6 RP/₹100 on Yatra.
   {
@@ -465,6 +467,156 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     lastVerified: '2026-05-26',
     confidence: 'official',
     warningNote: '5 RP per ₹100 (≈5%) on IRCTC ticketing website / Rail Connect app only. 1 RP = ₹1 when redeemed for IRCTC railway bookings (0.30 elsewhere). Capped 1,000 RP/mo accelerated.',
+    active: true,
+  },
+
+  // ─── HDFC MoneyBack+ — 10X CashPoints (20 CP/₹150 = ~3.33%) at 5 partners ───
+  // Shared cap 2,500 CP/mo across the 10X bucket. 1 CP = ₹0.25.
+  ...(
+    [
+      { m: 'amazon', category: 'online' as const },
+      { m: 'flipkart', category: 'online' as const },
+      { m: 'swiggy', category: 'dining' as const },
+      { m: 'bigbasket', category: 'groceries' as const },
+      { m: 'reliance-smart', category: 'groceries' as const },
+    ].map(({ m, category }) => ({
+      ruleId: `hdfc-moneyback-plus__${m}`,
+      cardId: 'hdfc-moneyback-plus',
+      merchantId: m,
+      category,
+      rewardType: 'reward_points' as const,
+      pointsPerSpend: { points: 20, spendAmount: 150 },
+      pointValue: 0.25,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 2500, period: 'monthly' as const, type: 'reward_points' as const },
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/moneyback-plus',
+      lastVerified: '2026-07-12',
+      confidence: 'official' as const,
+      warningNote: '10X CashPoints (~3.33%) on this partner via HDFC MoneyBack+. Shared 2,500 CP/month cap across the 10X bucket. Other online merchants earn only the 2X base rate (~0.67%).',
+      active: true,
+    }))
+  ),
+
+  // ─── HDFC Freedom — 10X CashPoints (10 CP/₹150 = ~1%) at 5 partners ───
+  // Base 1 CP/₹150 (~0.1%). 1 CP = ₹0.15.
+  ...(
+    [
+      { m: 'bigbasket', category: 'groceries' as const },
+      { m: 'bookmyshow', category: 'online' as const },
+      { m: 'swiggy', category: 'dining' as const },
+      { m: 'uber', category: 'travel' as const },
+      { m: 'oyo', category: 'travel' as const },
+    ].map(({ m, category }) => ({
+      ruleId: `hdfc-freedom__${m}`,
+      cardId: 'hdfc-freedom',
+      merchantId: m,
+      category,
+      rewardType: 'reward_points' as const,
+      pointsPerSpend: { points: 10, spendAmount: 150 },
+      pointValue: 0.15,
+      mccBasis: 'merchant_specific' as const,
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom-credit-card',
+      lastVerified: '2026-07-12',
+      confidence: 'official' as const,
+      warningNote: '10X CashPoints (~1%) on this partner via HDFC Freedom. Other merchants earn only the 1 CP/₹150 base rate (~0.1%). 1 CP ≈ ₹0.15 for statement credit.',
+      active: true,
+    }))
+  ),
+
+  // ─── Jupiter Edge+ — 10% (as Jewels) at 10 listed shopping brands ───
+  // Category-level cap: ₹2,000/month. Per-merchant sub-cap: ₹600/month.
+  // Per-txn cap: ₹200. From Jun 1 2026 statement credit devalues to ₹0.14/Jewel.
+  ...(
+    [
+      { m: 'amazon', category: 'online' as const },
+      { m: 'flipkart', category: 'online' as const },
+      { m: 'myntra', category: 'online' as const },
+      { m: 'tatacliq', category: 'online' as const },
+      { m: 'ajio', category: 'online' as const },
+      { m: 'nykaa', category: 'online' as const },
+      { m: 'croma', category: 'electronics' as const },
+      { m: 'reliance-digital', category: 'electronics' as const },
+    ].map(({ m, category }) => ({
+      ruleId: `jupiter-edge-plus__${m}`,
+      cardId: 'jupiter-edge-plus',
+      merchantId: m,
+      category,
+      rewardType: 'cashback' as const,
+      cashbackPercent: 10,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 600, period: 'monthly' as const, type: 'rupee_value' as const },
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://jupiter.money/edge-plus/',
+      lastVerified: '2026-07-12',
+      confidence: 'official' as const,
+      warningNote: '10% (as Jupiter Jewels) on this partner. Per-merchant cap ₹600/month; shopping-bucket category cap ₹2,000/month; per-txn cap ₹200. From Jun 1 2026, statement-credit redemption devalued to ₹0.14/Jewel (vouchers/gold/Jupiter Flights still ₹0.20/Jewel).',
+      active: true,
+    }))
+  ),
+  // Jupiter Edge+ travel — 5% at 4 listed OTAs, ₹1,000/mo cap.
+  ...(
+    ['makemytrip-hotels', 'makemytrip-flights', 'easemytrip', 'cleartrip'].map((m) => ({
+      ruleId: `jupiter-edge-plus__${m}`,
+      cardId: 'jupiter-edge-plus',
+      merchantId: m,
+      category: 'travel' as const,
+      rewardType: 'cashback' as const,
+      cashbackPercent: 5,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 1000, period: 'monthly' as const, type: 'rupee_value' as const },
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://jupiter.money/edge-plus/',
+      lastVerified: '2026-07-12',
+      confidence: 'official' as const,
+      warningNote: '5% (as Jupiter Jewels) on this OTA via Jupiter Edge+. Travel bucket capped ₹1,000/month. Jupiter Flights (in-app) earns 7% instead — not modeled per-merchant.',
+      active: true,
+    }))
+  ),
+
+  // ─── Axis Samsung Infinite — 10% on Samsung Shop only, ₹5,000 min txn ───
+  {
+    ruleId: 'axis-samsung__samsung-shop',
+    cardId: 'axis-samsung',
+    merchantId: 'samsung-shop',
+    category: 'electronics',
+    rewardType: 'cashback',
+    cashbackPercent: 10,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 2500, period: 'monthly', type: 'rupee_value' },
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/samsung-axis-bank-credit-card',
+    lastVerified: '2026-07-12',
+    confidence: 'official',
+    warningNote: '10% cashback (as Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores. Requires minimum ₹5,000 per transaction. Capped ₹2,500/month. Points redeemable solely on Samsung.com. Samsung products bought via Amazon/Flipkart/Croma do NOT qualify.',
+    active: true,
+  },
+
+  // ─── ICICI Amazon Pay — mirror the Amazon rule for the 'travel' category ───
+  // (Amazon Pay flight/hotel bookings) so the removal of categoryRates.travel
+  // still surfaces 3% non-Prime for travel booked via Amazon Pay. Prime uplift
+  // is handled by resolvePreferenceOverride.
+  {
+    ruleId: 'icici-amazonpay__amazon-travel',
+    cardId: 'icici-amazon-pay',
+    merchantId: 'amazon',
+    category: 'travel',
+    rewardType: 'cashback',
+    cashbackPercent: 3,
+    mccBasis: 'merchant_specific',
+    excludedPaymentChannels: ['wallet'],
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
+    lastVerified: '2026-07-12',
+    confidence: 'official',
+    warningNote: 'Amazon Prime members earn 5% instead of 3% on Amazon Pay flight/hotel bookings.',
     active: true,
   },
 ];

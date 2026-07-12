@@ -360,19 +360,19 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
     rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
-  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
+  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants — modeled via merchantRewardRules (Amazon, Flipkart, Swiggy, BigBasket, Reliance Smart).
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 7.5 }, // 10X on partner online (best-case)
-    defaultRate: 75,
+    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    defaultRate: 75, // 2 CP/₹150 base (~0.67%)
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: '10X CashPoints (effective ~3.3%) applies ONLY at Amazon, Flipkart, Swiggy, Reliance Smart SuperStore and BigBasket — capped 2,500 CP/month. Other online merchants earn the 2X base rate (~0.67%). Grocery txns separately capped at 1,000 CP/month.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore — capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
+    lastVerified: '2026-07-12',
   },
 
   {
@@ -389,19 +389,19 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
     rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets — not statement credit.',
   },
-  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners — modeled via merchantRewardRules (BigBasket, BookMyShow, Swiggy, Uber, OYO).
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 15 }, // 10X at partner online (best-case modeling)
-    defaultRate: 150,
+    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    defaultRate: 150, // 1 CP/₹150 base (~0.1%)
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: '10X CashPoints (effective ~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the 1 CP per ₹150 base rate (~0.1%). 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    lastVerified: '2026-07-12',
   },
 
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
@@ -446,12 +446,12 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 3, travel: 3 }, // Amazon non-Prime baseline on Amazon.in shopping AND travel bookings via Amazon Pay; Prime members earn 5% — set this preference on your card to see the higher rate
+    categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules — Prime preference (5%) still handled by resolvePreferenceOverride
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'],
+    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay — pick Amazon as the merchant to see the higher rate. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'icici-emeralde',
@@ -775,12 +775,11 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { electronics: 5, online: 5 },
+    categoryRates: {}, // Samsung-shop 10% moved to merchantRewardRules
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 txn). 5% on selected partner merchants (Smart TV / appliances on partner sites). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com.',
-    lastVerified: '2026-05-26',
+    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 per transaction). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com. Older "5% on partner sites" claims are unverified — treat those spends as base 1% unless the partner is explicitly Samsung Shop.',
+    lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Earns Samsung Rewards Points redeemable only on Samsung.com.',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
@@ -1990,18 +1989,20 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── JUPITER EDGE+ ──────────────────────
-  // 10% on top brands (Amazon/Myntra/Zudio), 5% travel via Jupiter, 1% UPI.
+  // 10% (as Jewels) at 10 listed shopping brands, 5% at 4 listed OTAs — modeled
+  // via merchantRewardRules. 7% on Jupiter Flights (in-app) — note only. 1% UPI/base.
   {
     id: 'jupiter-edge-plus',
     name: 'Jupiter Edge+',
     issuer: 'Jupiter (CSB)',
     type: 'cashback',
     annualFee: 999,
-    categoryRates: { online: 10, travel: 5, upi: 1 },
+    categoryRates: { upi: 1 },
     defaultRate: 1,
-    cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '10% (as Jewels) ONLY at 10 listed shopping brands (Amazon, Flipkart, Myntra, Tata CLiQ, Ajio, Nykaa, Croma, Reliance Digital, Trent/Tata Retail, Reliance Retail) — shopping bucket capped ₹2,000/month with ₹600/merchant and ₹200/transaction sub-caps. 5% ONLY at MakeMyTrip / EaseMyTrip / Yatra / Cleartrip (₹1,000/month cap). 7% on Jupiter Flights via the Jupiter app (in-app channel — not modeled per merchant). 1% on UPI and all other spends. From June 1, 2026 statement-credit redemption devalued to ₹0.14/Jewel — vouchers, digital gold and Jupiter Flights redemptions stay at ₹0.20/Jewel.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Cashback is credited as Jupiter Jewels (5 Jewels = ₹1 for vouchers/gold/Jupiter Flights; only ₹0.14/Jewel as statement credit since June 1, 2026).',
   },
 
   // ────────────────────── TATA NEU INFINITY (corrected) ──────────────────────
@@ -2311,53 +2312,59 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // HDFC Pixel Play: 5% on 2 user-chosen packs (Dining/Travel/Grocery/Electronics/Fashion),
-  // 3% on 1 user-chosen ecom (Amazon OR Flipkart OR PayZapp). Modeled best-case.
+  // HDFC Pixel Play: 5% on any 2 of 5 packs (Dining & Entertainment / Fashion /
+  // Electronics / Travel / Grocery), 3% on 1 chosen e-comm (Amazon / Flipkart /
+  // PayZapp). Modeled via boolean preferences — no pack picks = base 1%.
   {
     id: 'hdfc-pixel-play',
     name: 'HDFC Pixel Play',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 5, online: 3, groceries: 5, electronics: 5, fashion: 5, travel: 5 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining / Travel / Grocery / Electronics / Fashion), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. Other spends earn 1%. RuPay variant adds 1% on UPI. These defaults assume favourable picks — your actual rate depends on the packs you chose at issuance.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining & Entertainment / Fashion / Electronics / Travel / Grocery), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. All other spends earn 1% (unlimited; insurance capped 2,000 CP/day). Packs are changeable every 3 months. Set preferences on your card to see the elevated rate.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet (min 1,000 CP), not automatic statement credit.',
   },
 
-  // HDFC Pixel Go: same customisable shell as Pixel Play, narrower benefits. Defaults are best-case.
+  // HDFC Pixel Go: flat 1% (no packs). 5% only on HDFC SmartBuy channel (capped
+  // 500 CP/mo) and 1% on UPI with the RuPay variant — neither is a merchant we
+  // model, so left as note only.
   {
     id: 'hdfc-pixel-go',
     name: 'HDFC Pixel Go',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { travel: 5, dining: 2 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Pixel Go is customisable like Pixel Play but with narrower packs and lower caps. The modeled 5% travel / 2% dining is a best-case assumption — actual rate depends on the categories you selected at issuance. Verify against your card setup before relying on these estimates.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Flat 1% cashback (as PIXEL CashPoints) on eligible spends — no category packs on Pixel Go. 5% only on HDFC SmartBuy purchases (capped 500 CP/month). 1% on UPI with the RuPay variant (capped 500 CP/month). CashPoints (1 CP = ₹1) redeem via PayZapp wallet for brand vouchers, minimum 500 CP; valid 2 years.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet for brand vouchers (min 500 CP), not automatic statement credit.',
   },
 
 
-  // SBI Ola Money: 7% on Ola, 5% online, 1% others
+  // SBI Ola Money — DISCONTINUED (Dec 23, 2025). Existing holders migrated to
+  // SimplyCLICK / SimplySAVE. Kept for owned-card history but excluded from
+  // market recommendations.
   {
     id: 'sbi-ola',
     name: 'SBI Ola Money',
     issuer: 'SBI',
     type: 'cashback',
     annualFee: 499,
-    categoryRates: { travel: 7, online: 5 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '7% cashback applies ONLY to Ola cab rides booked via the Ola app and paid with this card. 5% on online shopping at select partners (Amazon/Flipkart). Uber/Rapido/auto rickshaw rides earn only the 1% base. Cashback credited as Ola Money wallet balance (now Ola Postpaid).',
-    lastVerified: '2026-05-26',
+    discontinued: true,
+    warningNote: 'DISCONTINUED — SBI withdrew the Ola Money SBI Card; existing holders are being migrated to SimplyCLICK / SimplySAVE (post Dec 23, 2025). Cashback was credited as Ola Money wallet balance.',
+    lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Cashback credited as Ola Money wallet balance, not statement credit.',
   },
+
 
   // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
   // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
