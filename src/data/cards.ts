@@ -672,17 +672,20 @@ export const allCards: CreditCard[] = [
     warningNote: 'Major restructuring June 20, 2025. 5% Flipkart (was unlimited; now ₹4,000/QUARTER cap). 5% Cleartrip (₹4,000/quarter cap). 7.5% Myntra (was 1%; now ₹4,000/quarter cap). 4% UNLIMITED on PVR/Swiggy/Cult.fit/Uber. 1.5% other eligible. LOUNGE ACCESS REMOVED. 1% rent surcharge (no cap). Quarterly caps mean ~₹80K/quarter spend per merchant maxes 5% cashback.',
     lastVerified: '2026-05-26',
   },
+  // Axis MY Zone: REWARDS card (not cashback). 4 EDGE pts/₹200 = 1 pt/₹50 base (~0.4%);
+  // 1 EDGE pt = ₹0.20. Swiggy/District/Ajio/SonyLiv perks are coupon discounts, not points.
   {
     id: 'axis-myzone',
     name: 'Axis MY Zone',
     issuer: 'Axis',
-    type: 'cashback',
+    type: 'rewards',
     annualFee: 500,
-    categoryRates: { dining: 4, entertainment: 4 },
-    defaultRate: 1,
-    cashbackCap: 1000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: {},
+    defaultRate: 50, // 4 EDGE pts per ₹200 = 1 pt per ₹50
+    pointConversion: 0.20,
+    excludedCategories: ['entertainment', 'fuel', 'insurance', 'rent', 'utilities', 'education', 'government', 'upi'],
+    warningNote: 'Rewards card, not cashback: earns 4 EDGE Reward Points per ₹200 (~0.4%, 1 pt = ₹0.20). No accelerated category earning. The Swiggy (₹120 off ×2/mo), District BOGO movie, Ajio and SonyLiv perks are coupon discounts, not reward points. No points on movies, fuel, insurance, rent, utilities, jewellery, education, government or wallet. Milestone: 1,000 RP on ₹1.5L annual spend.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'axis-neo',
@@ -690,11 +693,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 250,
-    categoryRates: { online: 100, dining: 100 },
-    defaultRate: 200,
+    categoryRates: {},
+    defaultRate: 200, // 1 EDGE pt per ₹200 = ~0.10%
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['fuel', 'utilities', 'insurance', 'upi', 'rent', 'government', 'education'],
+    warningNote: 'Rewards card: earns just 1 EDGE Reward Point per ₹200 (~0.10%, 1 pt = ₹0.20) — one of the lowest earn rates in the market. The Zomato/Blinkit/BookMyShow/Myntra/Paytm perks are coupon discounts, not points. No points on fuel, utilities, insurance, EMI, wallet, rent, government, education.',
+    lastVerified: '2026-07-12',
   },
   // Axis Vistara — ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
@@ -789,11 +793,12 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 7 },
-    defaultRate: 1,
+    categoryRates: { online: 5, travel: 0.75, utilities: 0.5 },
+    defaultRate: 0.75,
     cashbackCap: 4000,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    excludedCategories: ['fuel', 'rent', 'upi', 'insurance', 'education', 'government'],
+    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% up to ₹5,000, 5% on ₹5,000–₹40,000, 7% above ₹40,000 — shown here as a representative 5% (the middle tier). Total online cashback capped ₹4,000/month. 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%) — keep invoices.',
+    lastVerified: '2026-07-12',
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
@@ -899,17 +904,25 @@ export const allCards: CreditCard[] = [
     warningNote: 'The ₹8,250 worth of Yatra vouchers (welcome benefit) and 6X Reward Points (~6% effective) apply ONLY when booking flights/hotels on yatra.com or the Yatra app using this card. Travel booked via MakeMyTrip, Goibibo, Cleartrip, airline/hotel direct sites or agents earns only the 1 RP per ₹200 base (~0.5%). 1 RP = ₹0.25 generally; Yatra voucher redemptions on Yatra are higher value.',
     lastVerified: '2026-05-26',
   },
+  // SBI Card Pulse: 10 RP/₹100 (2.5%) on pharmacy/dining/movies/sports; 2 RP/₹100 (0.5%) base.
+  // 1 RP = ₹0.25. Accelerated cap 5,000 RP per statement cycle (modeled as monthly). Fuel excluded.
   {
     id: 'sbi-pulse',
     name: 'SBI Card Pulse',
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 1499,
-    categoryRates: { pharmacy: 50, groceries: 50 },
-    defaultRate: 100,
+    categoryRates: { pharmacy: 10, dining: 10, entertainment: 10 }, // 10 RP per ₹100 = 1 pt per ₹10
+    defaultRate: 50, // 2 RP per ₹100 = 1 pt per ₹50 (~0.5%)
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'pharmacy', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories (pharmacy/dining/movies/sports)' },
+      { category: 'dining', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories' },
+      { category: 'entertainment', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories (movies & sports)' },
+    ],
+    excludedCategories: ['fuel', 'rent', 'upi'],
+    warningNote: 'Earns SBI Reward Points: 10 RP per ₹100 (~2.5%) on pharmacy/chemist, dining, movies and sports; 2 RP per ₹100 (~0.5%) on everything else. 1 RP = ₹0.25 (statement credit / vouchers). Accelerated-category points capped at 5,000 RP per statement cycle (shared across pharmacy/dining/movies/sports; modeled here as a monthly cap). "Sports" spends are mapped to the Entertainment category since there is no dedicated Sports category. No points on fuel, rent, wallet, cash advances or EMI. ₹1,499 annual fee, waived at ₹2L annual spend; Noise smartwatch + FITPASS Pro + Netmeds First welcome benefits.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'sbi-aurum',
@@ -2129,17 +2142,23 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
+  // Axis Aura: 2 EDGE pts/₹200 base (~0.20%); 5X (10 pts/₹200, ~1%) on insurance only,
+  // capped ₹10,000/transaction. 1 pt = ₹0.20. Insurance is the accelerated category here.
   {
     id: 'axis-aura',
     name: 'Axis Aura',
     issuer: 'Axis',
     type: 'rewards',
     annualFee: 749,
-    categoryRates: {},
-    defaultRate: 50,
+    categoryRates: { insurance: 20 }, // 10 EDGE pts per ₹200 = 1 pt per ₹20 on insurance (5X)
+    defaultRate: 100, // 2 EDGE pts per ₹200 = 1 pt per ₹100 base (~0.20%)
     pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'insurance', cap: 10000, period: 'monthly', unit: 'rupees', note: 'Insurance 5X capped at ₹10,000 per transaction' },
+    ],
+    excludedCategories: ['rent', 'upi', 'fuel'],
+    warningNote: 'Rewards card: 2 EDGE points per ₹200 (~0.20%) base; 5X (10 pts per ₹200, ~1%) on insurance spends only, capped ₹10,000 per transaction. 1 pt = ₹0.20. Health perks (Practo consults, Fitternity sessions, health-checkup discounts, Decathlon voucher) are card benefits, not reward points.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'axis-rewards',
