@@ -2803,5 +2803,6 @@ export const allCards: CreditCard[] = [
     warningNote: 'Lifetime free card by BOBCARD (Bank of Baroda) — co-branded with Uni. Rewards are credited as 24K digital gold, not cashback. Assured 1% gold on every eligible spend; effective rate goes up to 5% only when you redeem accumulated gold for vouchers at the Uni Store (Amazon, Zomato, Myntra, MakeMyTrip, Blinkit and more). Zero forex markup. Rent, fuel, wallet loads and government transactions typically excluded. Gold price fluctuations affect real-world value. Available in Visa and RuPay (GoldX UPI) variants.',
     sourceUrl: 'https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx',
     lastVerified: '2026-06-02',
+    rewardCurrencyNote: 'Rewards credited as 24K digital gold, redeemable via Uni Store vouchers.',
   },
 ];
