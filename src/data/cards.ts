@@ -904,17 +904,25 @@ export const allCards: CreditCard[] = [
     warningNote: 'The ₹8,250 worth of Yatra vouchers (welcome benefit) and 6X Reward Points (~6% effective) apply ONLY when booking flights/hotels on yatra.com or the Yatra app using this card. Travel booked via MakeMyTrip, Goibibo, Cleartrip, airline/hotel direct sites or agents earns only the 1 RP per ₹200 base (~0.5%). 1 RP = ₹0.25 generally; Yatra voucher redemptions on Yatra are higher value.',
     lastVerified: '2026-05-26',
   },
+  // SBI Card Pulse: 10 RP/₹100 (2.5%) on pharmacy/dining/movies/sports; 2 RP/₹100 (0.5%) base.
+  // 1 RP = ₹0.25. Accelerated cap 5,000 RP per statement cycle (modeled as monthly). Fuel excluded.
   {
     id: 'sbi-pulse',
     name: 'SBI Card Pulse',
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 1499,
-    categoryRates: { pharmacy: 50, groceries: 50 },
-    defaultRate: 100,
+    categoryRates: { pharmacy: 10, dining: 10, entertainment: 10 }, // 10 RP per ₹100 = 1 pt per ₹10
+    defaultRate: 50, // 2 RP per ₹100 = 1 pt per ₹50 (~0.5%)
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryCaps: [
+      { category: 'pharmacy', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories (pharmacy/dining/movies/sports)' },
+      { category: 'dining', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories' },
+      { category: 'entertainment', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/statement cycle cap across all accelerated categories (movies & sports)' },
+    ],
+    excludedCategories: ['fuel', 'rent', 'upi'],
+    warningNote: 'Earns SBI Reward Points: 10 RP per ₹100 (~2.5%) on pharmacy/chemist, dining, movies and sports; 2 RP per ₹100 (~0.5%) on everything else. 1 RP = ₹0.25 (statement credit / vouchers). Accelerated-category points capped at 5,000 RP per statement cycle (shared across pharmacy/dining/movies/sports; modeled here as a monthly cap). "Sports" spends are mapped to the Entertainment category since there is no dedicated Sports category. No points on fuel, rent, wallet, cash advances or EMI. ₹1,499 annual fee, waived at ₹2L annual spend; Noise smartwatch + FITPASS Pro + Netmeds First welcome benefits.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'sbi-aurum',
