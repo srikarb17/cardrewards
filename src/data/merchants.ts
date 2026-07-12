@@ -215,6 +215,43 @@ export const merchants: Merchant[] = [
     warningNote: 'Direct purchases on tatacliq.com. Paying via Tata Neu app uses a separate merchant entry.',
     active: true,
   },
+  {
+    merchantId: 'reliance-smart',
+    displayName: 'Reliance Smart / SmartBazaar',
+    defaultCategory: 'groceries',
+    aliases: ['reliance smart superstore', 'smart bazaar', 'smartbazaar', 'reliance retail', 'smart superstore'],
+    warningNote: 'Accelerated rewards depend on payment path (POS vs online) and issuer merchant tagging.',
+    active: true,
+  },
+  {
+    merchantId: 'oyo',
+    displayName: 'OYO',
+    defaultCategory: 'travel',
+    aliases: ['oyo rooms', 'oyo.com', 'oyorooms'],
+    active: true,
+  },
+  {
+    merchantId: 'samsung-shop',
+    displayName: 'Samsung Shop (Samsung.com / app / Exclusive Stores)',
+    defaultCategory: 'electronics',
+    aliases: ['samsung.com', 'samsung shop', 'samsung exclusive store', 'samsung india'],
+    warningNote: 'Samsung purchases via Amazon / Flipkart / Croma do NOT qualify for the Samsung-shop accelerated rate.',
+    active: true,
+  },
+  {
+    merchantId: 'croma',
+    displayName: 'Croma (croma.com / stores)',
+    defaultCategory: 'electronics',
+    aliases: ['croma.com', 'croma retail'],
+    active: true,
+  },
+  {
+    merchantId: 'reliance-digital',
+    displayName: 'Reliance Digital',
+    defaultCategory: 'electronics',
+    aliases: ['reliancedigital.in', 'reliance digital retail'],
+    active: true,
+  },
 ];
 
 export function getMerchant(id: string): Merchant | undefined {
