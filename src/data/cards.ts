@@ -387,6 +387,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi'],
     warningNote: '5% earned as Fuel Points ONLY at IndianOil (IOCL) retail outlets — fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1 Fuel Point = ₹0.96 and is redeemable solely for free fuel at IOCL outlets (not statement credit). Monthly cap 250 Fuel Points (~₹240). 1% on groceries/bill-pay (max 100 FP/mo each). Other categories earn nothing in points.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets — not statement credit.',
   },
   // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
   {
