@@ -21,8 +21,8 @@ describe('rewardEngine — normalizeCategory', () => {
     expect(normalizeCategory('Subscriptions')).toBe('online');
   });
 
-  it('falls back to "online" for unknown inputs', () => {
-    expect(normalizeCategory('martian-purchases')).toBe('online');
+  it('falls back to "other" for unknown inputs', () => {
+    expect(normalizeCategory('martian-purchases')).toBe('other');
   });
 
   it('passes through direct category matches', () => {
