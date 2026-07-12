@@ -274,6 +274,14 @@ function calculateReward(
       capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
+    } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
+      const capRupees = rule.cap.amount * rule.pointValue;
+      if (baseReward > capRupees) {
+        const periodWord = rule.cap.period.replace('_', ' ');
+        capApplied = `Capped at ${rule.cap.amount.toLocaleString('en-IN')} pts/${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant (assumes the ${periodWord} cap has not already been used)`;
+        baseReward = capRupees;
+        baseExplanation += ` · ${capApplied}`;
+      }
     }
 
     let warning: string | undefined;
