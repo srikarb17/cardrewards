@@ -2356,6 +2356,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: '7% cashback applies ONLY to Ola cab rides booked via the Ola app and paid with this card. 5% on online shopping at select partners (Amazon/Flipkart). Uber/Rapido/auto rickshaw rides earn only the 1% base. Cashback credited as Ola Money wallet balance (now Ola Postpaid).',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Cashback credited as Ola Money wallet balance, not statement credit.',
   },
 
   // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
