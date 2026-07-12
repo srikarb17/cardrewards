@@ -39,6 +39,7 @@ export interface CreditCard {
   warningNote?: string;              // optional text the UI surfaces alongside the card
   lastVerified?: string;             // ISO date string e.g. '2026-04-01'
   sourceUrl?: string;                // official issuer page / MITC PDF that backs the data
+  rewardCurrencyNote?: string;       // shown in RedeemFlow for cashback-typed cards whose "cashback" is actually locked to a program currency (NeuCoins, Fuel Points, First Citizen, Samsung Rewards, Ola Money, digital gold)
 }
 
 export const categories = [
