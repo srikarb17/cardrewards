@@ -42,8 +42,15 @@ const RedeemFlow = () => {
     return [...redemption.options].sort((a, b) => b.valuePerPoint - a.valuePerPoint);
   }, [redemption]);
 
-  const bestValue = sortedOptions.length > 0 ? sortedOptions[0].valuePerPoint * pointsNum : 0;
-  const worstValue = sortedOptions.length > 0 ? sortedOptions[sortedOptions.length - 1].valuePerPoint * pointsNum : 0;
+  // Exclude 'unavailable' options (e.g. Amex Travel With Points paused, valuePerPoint 0)
+  // from the best/worst-value computation so a paused route doesn't collapse worstValue to ₹0.
+  // They still appear in the sorted list with their existing warning.
+  const valuedOptions = useMemo(
+    () => sortedOptions.filter(o => o.valueType !== 'unavailable'),
+    [sortedOptions]
+  );
+  const bestValue = valuedOptions.length > 0 ? valuedOptions[0].valuePerPoint * pointsNum : 0;
+  const worstValue = valuedOptions.length > 0 ? valuedOptions[valuedOptions.length - 1].valuePerPoint * pointsNum : 0;
 
   const hasResults = redemption && pointsNum > 0;
 
