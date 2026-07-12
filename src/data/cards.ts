@@ -2312,53 +2312,59 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // HDFC Pixel Play: 5% on 2 user-chosen packs (Dining/Travel/Grocery/Electronics/Fashion),
-  // 3% on 1 user-chosen ecom (Amazon OR Flipkart OR PayZapp). Modeled best-case.
+  // HDFC Pixel Play: 5% on any 2 of 5 packs (Dining & Entertainment / Fashion /
+  // Electronics / Travel / Grocery), 3% on 1 chosen e-comm (Amazon / Flipkart /
+  // PayZapp). Modeled via boolean preferences — no pack picks = base 1%.
   {
     id: 'hdfc-pixel-play',
     name: 'HDFC Pixel Play',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { dining: 5, online: 3, groceries: 5, electronics: 5, fashion: 5, travel: 5 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining / Travel / Grocery / Electronics / Fashion), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. Other spends earn 1%. RuPay variant adds 1% on UPI. These defaults assume favourable picks — your actual rate depends on the packs you chose at issuance.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining & Entertainment / Fashion / Electronics / Travel / Grocery), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. All other spends earn 1% (unlimited; insurance capped 2,000 CP/day). Packs are changeable every 3 months. Set preferences on your card to see the elevated rate.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet (min 1,000 CP), not automatic statement credit.',
   },
 
-  // HDFC Pixel Go: same customisable shell as Pixel Play, narrower benefits. Defaults are best-case.
+  // HDFC Pixel Go: flat 1% (no packs). 5% only on HDFC SmartBuy channel (capped
+  // 500 CP/mo) and 1% on UPI with the RuPay variant — neither is a merchant we
+  // model, so left as note only.
   {
     id: 'hdfc-pixel-go',
     name: 'HDFC Pixel Go',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { travel: 5, dining: 2 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Pixel Go is customisable like Pixel Play but with narrower packs and lower caps. The modeled 5% travel / 2% dining is a best-case assumption — actual rate depends on the categories you selected at issuance. Verify against your card setup before relying on these estimates.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Flat 1% cashback (as PIXEL CashPoints) on eligible spends — no category packs on Pixel Go. 5% only on HDFC SmartBuy purchases (capped 500 CP/month). 1% on UPI with the RuPay variant (capped 500 CP/month). CashPoints (1 CP = ₹1) redeem via PayZapp wallet for brand vouchers, minimum 500 CP; valid 2 years.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet for brand vouchers (min 500 CP), not automatic statement credit.',
   },
 
 
-  // SBI Ola Money: 7% on Ola, 5% online, 1% others
+  // SBI Ola Money — DISCONTINUED (Dec 23, 2025). Existing holders migrated to
+  // SimplyCLICK / SimplySAVE. Kept for owned-card history but excluded from
+  // market recommendations.
   {
     id: 'sbi-ola',
     name: 'SBI Ola Money',
     issuer: 'SBI',
     type: 'cashback',
     annualFee: 499,
-    categoryRates: { travel: 7, online: 5 },
+    categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '7% cashback applies ONLY to Ola cab rides booked via the Ola app and paid with this card. 5% on online shopping at select partners (Amazon/Flipkart). Uber/Rapido/auto rickshaw rides earn only the 1% base. Cashback credited as Ola Money wallet balance (now Ola Postpaid).',
-    lastVerified: '2026-05-26',
+    discontinued: true,
+    warningNote: 'DISCONTINUED — SBI withdrew the Ola Money SBI Card; existing holders are being migrated to SimplyCLICK / SimplySAVE (post Dec 23, 2025). Cashback was credited as Ola Money wallet balance.',
+    lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Cashback credited as Ola Money wallet balance, not statement credit.',
   },
+
 
   // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
   // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
