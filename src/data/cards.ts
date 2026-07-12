@@ -389,19 +389,19 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
     rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets — not statement credit.',
   },
-  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners.
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners — modeled via merchantRewardRules (BigBasket, BookMyShow, Swiggy, Uber, OYO).
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: { online: 15 }, // 10X at partner online (best-case modeling)
-    defaultRate: 150,
+    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    defaultRate: 150, // 1 CP/₹150 base (~0.1%)
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: '10X CashPoints (effective ~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the 1 CP per ₹150 base rate (~0.1%). 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
-    lastVerified: '2026-05-26',
+    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    lastVerified: '2026-07-12',
   },
 
   // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
