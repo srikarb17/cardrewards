@@ -2762,6 +2762,7 @@ export const allCards: CreditCard[] = [
       government: 200,
     },
     defaultRate: 66.67,      // 3 Avios per ₹200 on domestic spends
+    pointConversion: 0.5,    // conservative non-travel Avios floor; travel sweet spots higher
     travelConversion: 1.2,   // Avios street value ~₹1.0–1.5 (sweet spots higher)
     excludedCategories: ['fuel', 'rent', 'wallet', 'emi'],
     milestones: [
