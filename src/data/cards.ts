@@ -26,6 +26,7 @@ export interface CreditCard {
   categoryRates: Record<string, number>;
   defaultRate: number;
   cashbackCap?: number;
+  cashbackSubCaps?: { bucket: 'online' | 'offline' | 'accelerated' | 'base'; cap: number; period: 'monthly' }[];
   pointConversion?: number;
   travelConversion?: number;
   spendRatio?: number;
