@@ -446,12 +446,12 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { online: 3, travel: 3 }, // Amazon non-Prime baseline on Amazon.in shopping AND travel bookings via Amazon Pay; Prime members earn 5% — set this preference on your card to see the higher rate
+    categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules — Prime preference (5%) still handled by resolvePreferenceOverride
     defaultRate: 1,
-    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'], // v3 audit + gift card / voucher purchases excluded per ICICI Amazon Pay T&C
-    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'],
+    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay — pick Amazon as the merchant to see the higher rate. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'icici-emeralde',
