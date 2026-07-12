@@ -775,12 +775,11 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: { electronics: 5, online: 5 },
+    categoryRates: {}, // Samsung-shop 10% moved to merchantRewardRules
     defaultRate: 1,
-    cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 txn). 5% on selected partner merchants (Smart TV / appliances on partner sites). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com.',
-    lastVerified: '2026-05-26',
+    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 per transaction). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com. Older "5% on partner sites" claims are unverified — treat those spends as base 1% unless the partner is explicitly Samsung Shop.',
+    lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Earns Samsung Rewards Points redeemable only on Samsung.com.',
   },
   // Axis Bank Cashback: up to 7% online spend tier-based, 1% offline.
