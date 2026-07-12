@@ -417,6 +417,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'fuel'],
     warningNote: '3% rewards (as First Citizen Reward Points) apply ONLY at Shoppers Stop stores or shoppersstop.com when card is paid + First Citizen ID quoted. Purchases of Shoppers Stop merchandise at other retailers (Amazon, Myntra, etc.) earn only the 1% base. Points are redeemable solely against future Shoppers Stop billing — no statement credit.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns First Citizen points redeemable only against Shoppers Stop billing.',
   },
   // HDFC Marriott Bonvoy: 8 RP/₹150 at Marriott properties, 4 RP/₹150 travel/dining/entertainment,
   // 2 RP/₹150 on all other spends (verified against Marriott.com India card page + Vyaya review).
