@@ -358,6 +358,7 @@ export const allCards: CreditCard[] = [
     ],
     warningNote: 'Accelerated NeuCoins (1.5%) apply ONLY when purchased on the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or at non-Tata merchants earn only the base 1%. UPI: NeuCoins only when paying via the Tata Neu UPI ID (RuPay); other UPI apps earn 0.25%.',
     lastVerified: '2026-05-26',
+    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
   // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants.
   {
