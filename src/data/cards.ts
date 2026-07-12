@@ -1989,18 +1989,20 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── JUPITER EDGE+ ──────────────────────
-  // 10% on top brands (Amazon/Myntra/Zudio), 5% travel via Jupiter, 1% UPI.
+  // 10% (as Jewels) at 10 listed shopping brands, 5% at 4 listed OTAs — modeled
+  // via merchantRewardRules. 7% on Jupiter Flights (in-app) — note only. 1% UPI/base.
   {
     id: 'jupiter-edge-plus',
     name: 'Jupiter Edge+',
     issuer: 'Jupiter (CSB)',
     type: 'cashback',
     annualFee: 999,
-    categoryRates: { online: 10, travel: 5, upi: 1 },
+    categoryRates: { upi: 1 },
     defaultRate: 1,
-    cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: '10% (as Jewels) ONLY at 10 listed shopping brands (Amazon, Flipkart, Myntra, Tata CLiQ, Ajio, Nykaa, Croma, Reliance Digital, Trent/Tata Retail, Reliance Retail) — shopping bucket capped ₹2,000/month with ₹600/merchant and ₹200/transaction sub-caps. 5% ONLY at MakeMyTrip / EaseMyTrip / Yatra / Cleartrip (₹1,000/month cap). 7% on Jupiter Flights via the Jupiter app (in-app channel — not modeled per merchant). 1% on UPI and all other spends. From June 1, 2026 statement-credit redemption devalued to ₹0.14/Jewel — vouchers, digital gold and Jupiter Flights redemptions stay at ₹0.20/Jewel.',
+    lastVerified: '2026-07-12',
+    rewardCurrencyNote: 'Cashback is credited as Jupiter Jewels (5 Jewels = ₹1 for vouchers/gold/Jupiter Flights; only ₹0.14/Jewel as statement credit since June 1, 2026).',
   },
 
   // ────────────────────── TATA NEU INFINITY (corrected) ──────────────────────
