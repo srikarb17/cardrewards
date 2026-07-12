@@ -1473,9 +1473,9 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'union-regalia', options: genericRewardOptions },
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
-  { cardId: 'hsbc-travelone', options: genericRewardOptions, notes: 'TravelOne accelerated earn redeems best via airline/hotel transfers; rupee value depends on partner availability — verify before large spends.' },
+  { cardId: 'hsbc-travelone', options: hsbcTravelOneOptions, notes: 'TravelOne is transfer-led — airline/hotel partner transfers give the best value. No verified public rupee-per-point value.', warning: 'No verified public rupee-per-point value for TravelOne transfers — confirm current HSBC transfer ratios.' },
   { cardId: 'hsbc-premier', options: genericRewardOptions },
-  { cardId: 'bob-irctc', options: genericRewardOptions },
+  { cardId: 'bob-irctc', options: bobIrctcOptions, notes: 'BOB IRCTC RPs (1 RP = ₹0.25) redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings.' },
 
   // HDFC Freedom — CashPoints redeem at ₹0.15 each for Freedom statement-credit.
   {
