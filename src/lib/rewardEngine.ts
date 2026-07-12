@@ -1,6 +1,7 @@
 import { CreditCard, Category, categoryLabels } from '@/data/cards';
 import { resolveMerchantRule } from './merchantRuleResolver';
-import { getMerchant } from '@/data/merchants';
+import { getMerchant, merchants } from '@/data/merchants';
+import { getActiveRules } from '@/data/merchantRewardRules';
 
 // ─── TYPES ───────────────────────────────────────────────
 export interface RewardBreakdown {
