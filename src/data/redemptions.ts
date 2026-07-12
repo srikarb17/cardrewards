@@ -1508,6 +1508,17 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-horizon', options: axisEdgeMilesOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Partner transfers are estimates — verify ratios.' },
   { cardId: 'sbi-bpcl-octane', options: sbiStandardOptions, notes: 'BPCL fuel earn caps at 2,500 RP per statement cycle. Verify current RP value and surcharge waiver.' },
   { cardId: 'idfc-wow', options: idfcBasicOptions, notes: 'Secured card; verify redemption fee and per-point value with IDFC FIRST.' },
+
+  // Newly mapped rewards/travel cards (previously fell through to "coming soon")
+  { cardId: 'axis-olympus', options: axisEdgeMilesOptions, notes: 'Olympus earns EDGE Miles. April 2, 2026 devaluation: transfer ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). Realised value has dropped ~50% — verify current ratios in Axis Mobile before large transfers.', warning: 'Axis Olympus transfer partners devalued 1:4 → 1:2 on April 2, 2026 for legacy Group A airlines/hotels.' },
+  { cardId: 'indusind-avios', options: aviosOptions, notes: 'Card earns Avios directly. Redeem on Qatar Privilege Club / British Airways Executive Club or Oneworld partners. Sweet spots: Qatar Qsuite, JAL, Cathay premium cabins.', warning: 'Avios value varies significantly by route and cabin — estimate only.' },
+  { cardId: 'sbi-apollo', options: apolloHealthOptions, notes: 'RPs redeem ONLY as Apollo Health Credits (₹1 each) within the Apollo ecosystem.', warning: 'NOT redeemable as statement credit, vouchers or cash.' },
+  { cardId: 'scapia-federal-rupay', options: scapiaOptions, notes: 'RuPay variant — coins still redeem only via the Scapia app for travel.', warning: 'No official statement-credit redemption path found.' },
+  { cardId: 'sbi-phonepe-select-black', options: phonepeSbiSelectBlackOptions, notes: '1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Minimum 500 RP per redemption.' },
+  { cardId: 'hdfc-irctc', options: hdfcIrctcOptions, notes: 'Best value is IRCTC train redemption at ₹1/pt. Non-IRCTC use falls back to SmartBuy at ₹0.30/pt.' },
+  { cardId: 'icici-diamant', options: iciciMidOptions, notes: '1 RP = ₹0.25 on iShop / statement credit. ₹99 + GST redemption fee per request. Diamant is a status/perks card (MacBook, golf, Taj Epicure) — Emeralde Private Metal is mathematically better on point value.', warning: '₹99 + GST redemption fee per request applies on Diamant.' },
+  { cardId: 'icici-adani-signature', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
+  { cardId: 'icici-adani-platinum', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
