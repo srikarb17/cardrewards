@@ -271,14 +271,33 @@ function calculateReward(
     const rawCashback = amount * (rate / 100);
     baseReward = rawCashback;
 
-    // STEP 4: Apply cap
-    if (card.cashbackCap && rawCashback > card.cashbackCap) {
+    // STEP 4a: Apply cashback SUB-CAP (online/accelerated vs offline/base bucket) BEFORE overall cap.
+    // Categories that resolve to 'online' fall into the online/accelerated bucket; everything
+    // else falls into the offline/base bucket.
+    let subCapNote: string | undefined;
+    if (card.cashbackSubCaps && card.cashbackSubCaps.length > 0) {
+      const isOnlineBucket = category === 'online';
+      const wantedBuckets = isOnlineBucket
+        ? new Set(['online', 'accelerated'])
+        : new Set(['offline', 'base']);
+      const bucketLabel = isOnlineBucket ? 'online' : 'offline';
+      const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
+      if (sub && baseReward > sub.cap) {
+        baseReward = sub.cap;
+        subCapNote = `₹${sub.cap.toLocaleString('en-IN')}/month ${bucketLabel} sub-cap — assumes unused this cycle`;
+      }
+    }
+
+    // STEP 4b: Apply overall cap
+    if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap (assumes cap unused this cycle)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
-      if (!card.cashbackCap) {
+      if (subCapNote) {
+        baseExplanation += ` · ${subCapNote}`;
+      } else if (!card.cashbackCap) {
         baseExplanation += ' (uncapped)';
       } else if (rawCashback > card.cashbackCap * 0.5) {
         baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap)`;
@@ -288,6 +307,9 @@ function calculateReward(
   } else if (card.type === 'travel') {
     // ── C. Travel Cards ──
     // Travel cards use spend_ratio (defaultRate/categoryRates = ₹ per point)
+    if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+    }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
@@ -305,6 +327,9 @@ function calculateReward(
 
   } else {
     // ── B. Reward Point Cards ──
+    if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+    }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
     const cashbackVal = points * (card.pointConversion ?? 0.25);
