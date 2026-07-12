@@ -260,6 +260,10 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     cashbackCap: 1000,
+    cashbackSubCaps: [
+      { bucket: 'accelerated', cap: 1000, period: 'monthly' },
+      { bucket: 'base', cap: 1000, period: 'monthly' },
+    ],
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
     warningNote: '5% CashBack applies ONLY at 10 specific online partners: Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber, Zomato (verified via HDFC Millennia FAQ PDF, Apr 2025). Other online merchants (e.g. Nykaa, Ajio, MakeMyTrip) earn only 1% — not 5%. Overall cashback capped at ₹1,000 CashPoints/cycle (5% bucket ₹1,000, 1% bucket ₹1,000). Wallet loads, gift cards/vouchers, EMI, rent, fuel and govt txns excluded.',
