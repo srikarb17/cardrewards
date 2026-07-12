@@ -1410,8 +1410,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'sbi-bpcl', options: sbiStandardOptions },
   { cardId: 'sbi-yatra', options: sbiStandardOptions, notes: 'Yatra card points best used for travel bookings.' },
   { cardId: 'sbi-pulse', options: sbiStandardOptions },
-  { cardId: 'sbi-irctc', options: sbiStandardOptions, notes: 'IRCTC points best used for train bookings.' },
-  { cardId: 'sbi-irctc-premier', options: sbiStandardOptions },
+  { cardId: 'sbi-irctc', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings — not statement credit, vouchers or SBI Rewardz catalogue.' },
+  { cardId: 'sbi-irctc-premier', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings — not statement credit, vouchers or SBI Rewardz catalogue.' },
 
   // SBI MILES
   { cardId: 'sbi-miles-elite', options: sbiMilesOptions, notes: 'SBI MILES uses Travel Credits, not regular SBI Reward Points.', warning: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.' },
