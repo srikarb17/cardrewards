@@ -111,10 +111,21 @@ function resolvePreferenceOverride(
     const isAmazonContext =
       merchantId === 'amazon' || (!merchantId && (category === 'online' || category === 'travel'));
     if (isAmazonContext) {
+      // Only add the "assumes Amazon" caveat on the legacy no-merchant path.
+      // When the user explicitly picked Amazon, the caveat is redundant.
+      const merchantCaveat = !merchantId
+        ? ' Assumes this is an Amazon.in / Amazon Pay transaction — other merchants earn 1%.'
+        : '';
       if (prefs.amazon_prime_member === true) {
-        return { rate: 5, appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' };
+        return {
+          rate: 5,
+          appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' + merchantCaveat,
+        };
       }
-      return { rate: 3, hint: "Get 5% if you're a Prime member — set preferences on your card." };
+      return {
+        rate: 3,
+        hint: "Get 5% if you're a Prime member — set preferences on your card." + merchantCaveat,
+      };
     }
   }
   if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
@@ -125,7 +136,10 @@ function resolvePreferenceOverride(
   }
   if (cardId === 'kiwi-rupay' && category === 'upi') {
     if (prefs.kiwi_neon_member === true) {
-      return { rate: 5, appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans (subject to cap).' };
+      return {
+        rate: 5,
+        appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans. Monthly cashback cap = 1% of your total credit limit (not modeled here).',
+      };
     }
     return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
   }
