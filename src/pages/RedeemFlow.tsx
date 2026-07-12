@@ -221,20 +221,38 @@ const RedeemFlow = () => {
 
               {/* Case A: Cashback card — no redemption decision to make */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
-                <div className="premium-card p-5 space-y-3 border-emerald/20 bg-emerald/5">
+                <div className={`premium-card p-5 space-y-3 ${selectedCard.rewardCurrencyNote ? 'border-reward/30 bg-reward/5' : 'border-emerald/20 bg-emerald/5'}`}>
                   <div className="flex items-start gap-2.5">
-                    <span className="text-base leading-none mt-0.5">💳</span>
+                    <span className="text-base leading-none mt-0.5">{selectedCard.rewardCurrencyNote ? '⚠️' : '💳'}</span>
                     <div className="space-y-1.5">
-                      <p className="text-sm font-medium text-foreground">
-                        {selectedCard.name} gives direct cashback
-                      </p>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
-                      </p>
-                      {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          You earn {selectedCard.defaultRate}% back on most spends, credited to your card statement.
-                        </p>
+                      {selectedCard.rewardCurrencyNote ? (
+                        <>
+                          <p className="text-sm font-medium text-foreground">
+                            {selectedCard.name} rewards are not statement cashback
+                          </p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {selectedCard.rewardCurrencyNote}
+                          </p>
+                          {selectedCard.warningNote && (
+                            <p className="text-[11px] text-muted-foreground/80 leading-relaxed pt-1">
+                              {selectedCard.warningNote}
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <p className="text-sm font-medium text-foreground">
+                            {selectedCard.name} gives direct cashback
+                          </p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
+                          </p>
+                          {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              You earn {selectedCard.defaultRate}% back on most spends, credited to your card statement.
+                            </p>
+                          )}
+                        </>
                       )}
                       <Link
                         to={`/spend`}
