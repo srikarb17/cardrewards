@@ -481,7 +481,7 @@ function calculateReward(
       merchantApplied: merchantId ? merchantDisplay : undefined,
       merchantNote,
       cardNote,
-      preferenceHint: prefOverride?.hint,
+      preferenceHint: prefOverride?.hint ?? buildMerchantHint(card.id, category, merchantId),
       preferenceApplied: prefOverride?.appliedNote,
     },
   };
