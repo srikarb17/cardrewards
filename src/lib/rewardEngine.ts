@@ -423,7 +423,7 @@ function calculateReward(
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
       const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
-      capApplied = `${capLabel}/${periodLabel} cap on ${catLabel} — assumes unused this cycle`;
+      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} — this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap (assumes unused so far this ${periodLabel})`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
