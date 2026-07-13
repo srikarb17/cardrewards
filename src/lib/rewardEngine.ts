@@ -352,7 +352,7 @@ function calculateReward(
     if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap (assumes cap unused this cycle)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} monthly total cap (running limit across all txns this month, not per-transaction; assumes unused so far)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (subCapNote) {
