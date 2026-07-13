@@ -344,7 +344,7 @@ function calculateReward(
       const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
       if (sub && baseReward > sub.cap) {
         baseReward = sub.cap;
-        subCapNote = `₹${sub.cap.toLocaleString('en-IN')}/month ${bucketLabel} sub-cap — assumes unused this cycle`;
+        subCapNote = `₹${sub.cap.toLocaleString('en-IN')} monthly total on the ${bucketLabel} sub-cap — running limit across all txns this month, not per-transaction (assumes unused so far)`;
       }
     }
 
