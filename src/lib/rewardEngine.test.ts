@@ -608,5 +608,24 @@ describe('merchant-gated rate migration — real dataset', () => {
     expect(r.allOwned[0].breakdown.preferenceHint).toBeDefined();
     expect(r.allOwned[0].breakdown.preferenceHint).toMatch(/Swiggy/);
   });
+
+  it('regression — Axis Magnus ₹100,000 travel value reflects post-devaluation RP worth', () => {
+    // Bug: travelConversion was 1.00 (₹1/RP), inflating ₹1L travel to ₹15,015.
+    // Fix: pointConversion 0.20, travelConversion 0.30 → 60 RP/₹200 × ₹0.30 ≈ ₹9,009.
+    const card = findCard('axis-magnus');
+    expect(card.categoryRates?.travel).toBe(3.33);
+    expect(card.pointConversion).toBe(0.20);
+    expect(card.travelConversion).toBe(0.30);
+
+    const r = evaluate(100000, 'travel', new Set([card.id]), [card]);
+    const row = r.allOwned.find((x) => x.card.id === 'axis-magnus');
+    expect(row).toBeDefined();
+    expect(row!.excluded).toBe(false);
+    // 100000 / 3.33 ≈ 30030 RP; × 0.30 ≈ 9009. Well below the old buggy 15015.
+    expect(row!.rewardValue).toBeGreaterThan(8900);
+    expect(row!.rewardValue).toBeLessThan(9100);
+    expect(row!.rewardValue).toBeLessThan(15000);
+  });
 });
 });
+
