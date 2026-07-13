@@ -2781,10 +2781,15 @@ export const allCards: CreditCard[] = [
       period: 'yearly',
       note: '₹5,000 travel voucher on ₹5L annual retail spend',
     },
-    warningNote: '10% RP on PhonePe in-app spends (Recharges, Bill Payments, Insurance, Flights, Hotels) — earned only when paid via PhonePe. 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Uber, Myntra, Nykaa, BookMyShow, MakeMyTrip, Blinkit, Zepto, Rapido and more). 1% RP on all other spends including Scan & Pay UPI (any UPI app) and Tap & Pay. Minimum ₹100 per transaction for RP. 1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Annual fee ₹1,499 waived on ₹3L annual retail spend. Verify exact category exclusions and any per-category monthly caps against the SBI Card Reward Program T&C PDF.',
+    categoryCaps: [
+      { category: 'insurance', cap: 500, period: 'monthly', unit: 'points', note: '10% PhonePe insurance capped 500 RP/mo (from July 1 2026)' },
+      { category: 'utilities', cap: 1500, period: 'monthly', unit: 'points', note: '10% other PhonePe spends capped 1,500 RP/mo (from July 1 2026)' },
+      { category: 'online', cap: 1000, period: 'monthly', unit: 'points', note: '5% online brands capped 1,000 RP/mo (from July 1 2026)' },
+      { category: 'upi', cap: 2000, period: 'monthly', unit: 'points', note: '1% Scan & Pay / other spends capped 2,000 RP/mo' },
+    ],
+    warningNote: 'DEVALUED July 1 2026. 10% RP on eligible PhonePe spends (utilities, recharges, bill payments, travel, insurance via PhonePe): insurance now capped 500 RP/mo, other PhonePe spends capped 1,500 RP/mo (was a combined 2,000). 5% RP on 1000+ online brands (no merchant restriction — broader than HDFC Ultimo) now capped 1,000 RP/mo (was 2,000). 1% on Scan & Pay UPI (any app) and other spends capped 2,000 RP/mo. 1 RP = ₹1 (statement credit or vouchers). From July 1 2026, ZERO RP on: education, tolls/bridges, jewellery, gift cards, and on utilities/insurance/UPI done OUTSIDE PhonePe. Also excludes fuel, wallet, rent, government, EMI. Min ₹100/txn. Notably EXEMPT from the SBI-wide 60,000 RP/mo statement-credit redemption cap (Apr 1 2026). Annual fee ₹1,499 waived on ₹3L annual spend. Milestone ₹5,000 Yatra voucher on ₹5L. 4 domestic lounge/yr (1/quarter).',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
-    lastVerified: '2026-06-02',
-    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-12',
   },
 
   // IndusInd Bank Avios Visa Infinite — metal travel card co-brand with Qatar Airways
