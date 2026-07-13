@@ -629,7 +629,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.20,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel'],
-    needsLiveMITCFetch: true,
+    needsLiveMITCFetch: false,
     warningNote: 'Base 12 EDGE RP per ₹200; 20 EDGE RP per ₹200 above ₹6L annual spend. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED from transfer partners; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B).',
     lastVerified: '2026-05-26',
   },
