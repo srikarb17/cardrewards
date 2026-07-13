@@ -2286,10 +2286,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government', 'education', 'insurance', 'jewellery'],
-    needsLiveMITCFetch: true,
-    warningNote: '10% RP on PhonePe in-app spends (Recharge, Bill Payments, Flight, Hotel via PhonePe) — surfaced via PhonePe-merchant context, not modeled as a category. 5% RP on Flipkart, Amazon, Swiggy, Zomato, Uber, Myntra, AJIO (via merchant rules). 1% on UPI Scan & Pay and other spends. Total monthly accrual capped 2,000 RP / ₹2,000. 1 RP = ₹1 statement credit (min 500 RP), ₹7,500/mo redemption cap. Linkable to any UPI app. RuPay only. needsLiveMITCFetch — verify exact per-category sub-caps against current HDFC T&C PDF.',
+    categoryCaps: [
+      { category: 'utilities', cap: 1000, period: 'monthly', unit: 'points', note: '10% PhonePe categories bucket (utilities/movies/hotels/travel/recharges/bills/Pincode) capped 1,000 RP/mo' },
+      { category: 'online', cap: 500, period: 'monthly', unit: 'points', note: '5% online brands (Amazon/Flipkart/Myntra/Ajio/Uber/Swiggy/Zomato) capped 500 RP/mo' },
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'points', note: '1% Scan & Pay UPI capped 500 RP/mo' },
+    ],
+    warningNote: '10% RP on PhonePe in-app spends (utilities, movies, hotels, travel, recharges, bill payments, Pincode) capped 1,000 RP/mo — surfaced via PhonePe merchant context. 5% RP on Amazon, Flipkart, Myntra, Ajio, Uber, Swiggy, Zomato capped 500 RP/mo. 1% on UPI Scan & Pay (any UPI app) capped 500 RP/mo. Total max 2,000 RP/mo. 1 RP = ₹1 statement credit (min 500 RP; max ₹7,500/mo redemption); ₹0.30 on SmartBuy. Min ₹100/txn. RuPay only. No RP on fuel, insurance, investment, jewellery, cash advances, rent, EMI, wallet, government, education, gift cards, CC bill. Renewal fee waived on ₹2L annual spend.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-12',
   },
 
   // IRCTC HDFC Bank — 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
