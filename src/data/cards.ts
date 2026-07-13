@@ -598,7 +598,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
-    needsLiveMITCFetch: true,
+    needsLiveMITCFetch: false,
     warningNote: 'DISCONTINUED FOR NEW APPLICANTS (early 2026, no public announcement). Existing cardholders keep all benefits, EDGE Miles balances, and lounge access. Atlas-tier replacement for new customers is Axis Olympus (₹20,000 fee). April 2, 2026: Accor ALL, Marriott Bonvoy and Qatar Privilege Club REMOVED from EDGE Miles transfer partners; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) remain at 1:2. Annual caps: Group A 30k EM/yr; Group B 1.2L EM/yr. Realistic point value dropped from ~₹2 to ~₹1-1.3.',
     lastVerified: '2026-05-26',
   },
