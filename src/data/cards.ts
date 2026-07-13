@@ -2413,9 +2413,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // 2 SC/₹100 base
     pointConversion: 1.0,
     excludedCategories: ['rent', 'fuel'],
-    needsLiveMITCFetch: true,
-    warningNote: 'SuperCoin value not issuer-fixed — verify',
-    lastVerified: '2026-04-30',
+    warningNote: '12 SuperCoins per ₹100 on Flipkart for Flipkart Plus members (~12% at 1 SC = ₹1), 6 SC per ₹100 for non-Plus, capped 300 SC/transaction (Plus) or 150 SC/transaction (non-Plus). 2 SuperCoins per ₹100 (~2%) on all other spends, uncapped. Model shows the Plus-member Flipkart rate. SuperCoins redeemable ONLY on Flipkart / Myntra / Cleartrip (1 SC = ₹1 baseline; value can be higher on select deals). No SC on fuel, EMI, wallet, rent, jewellery, gift cards, cash advances, Flipkart Health. Annual fee ₹500 waived on ₹2L annual spend.',
+    rewardCurrencyNote: 'Earns Flipkart SuperCoins — redeemable only on Flipkart / Myntra / Cleartrip, not as statement credit.',
+    lastVerified: '2026-07-12',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
