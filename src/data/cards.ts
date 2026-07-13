@@ -2709,9 +2709,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.30,
     excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
-    needsLiveMITCFetch: true,
     warningNote: 'Premium travel card — Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-13',
   },
 
   // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
