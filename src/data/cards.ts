@@ -616,7 +616,7 @@ export const allCards: CreditCard[] = [
     milestone: { spendRequired: 1500000, benefit: 12500, period: 'yearly' },
     needsLiveMITCFetch: false,
     warningNote: 'Held back from market recommendations. Multiple devaluations 2023-2026. Base 12 EDGE RP per ₹200 for monthly spend ≤₹1.5L; 35 RP per ₹200 above ₹1.5L (Mastercard variant only post-Sep 2023). Travel EDGE portal: 60 RP per ₹200 capped ₹2L spend. Transfer ratio 5:2 to legacy Group A partners (Burgundy variant 5:4 unchanged). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. ₹25L spend required for annual fee waiver.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-13',
   },
   {
     id: 'axis-reserve',
