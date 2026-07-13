@@ -278,7 +278,7 @@ function calculateReward(
       const capRupees = rule.cap.amount * rule.pointValue;
       if (baseReward > capRupees) {
         const periodWord = rule.cap.period.replace('_', ' ');
-        capApplied = `Capped at ${rule.cap.amount.toLocaleString('en-IN')} pts/${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant (assumes the ${periodWord} cap has not already been used)`;
+        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant — running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
         baseReward = capRupees;
         baseExplanation += ` · ${capApplied}`;
       }
