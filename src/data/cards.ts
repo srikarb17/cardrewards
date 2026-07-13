@@ -1353,8 +1353,8 @@ export const allCards: CreditCard[] = [
 
   // ────────────────────── INDUSIND ──────────────────────
   // IndusInd Legend (Official: indusind.com)
-  // 2 RP per ₹100 on weekends, 1 RP per ₹100 on weekdays. 1 RP ≈ ₹0.70.
-  // Effective ~0.7% base, ~1.4% weekends. 1.8% forex markup.
+  // 1 RP per ₹100 on weekdays (~0.5%), 2 RP per ₹100 on weekends (~1%).
+  // Engine models weekday base. 1 RP = ₹0.50 cash. 1.8% forex markup.
   {
     id: 'indusind-legend',
     name: 'IndusInd Legend',
@@ -1363,24 +1363,25 @@ export const allCards: CreditCard[] = [
     annualFee: 3000,
     categoryRates: {},
     defaultRate: 100,
-    pointConversion: 0.70,
-    travelConversion: 0.70,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    pointConversion: 0.50,
+    travelConversion: 0.50,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government'],
+    warningNote: 'Lifetime-free entry card. 1 RP per ₹100 on weekdays (~0.5%), 2 RP per ₹100 on weekends (~1%) — engine shows the weekday base. Medical/automobile/telecom earn 1 RP/₹100 all week; utilities/insurance/government/education/rent earn 0.7 RP/₹100. 1 RP = ₹0.50 cash (max 5,000 RP/cycle redemption; ₹149 redemption fee). Also transfers to KrisFlyer / Air India Maharaja Club at 400 RP = 100 miles. Low 1.8% forex markup. LOUNGE ACCESS DISCONTINUED effective March 7 2025. Milestone: 3,000 bonus RP on ₹5L annual spend. No points on fuel.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'indusind-pinnacle',
     name: 'IndusInd Pinnacle',
     issuer: 'IndusInd',
     type: 'rewards',
-    annualFee: 12499,
-    categoryRates: {},
+    annualFee: 14999,
+    categoryRates: { online: 40, travel: 66.67 },
     defaultRate: 100,
-    pointConversion: 0.50,
-    travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'fuel'],
-    milestone: { spendRequired: 1600000, benefit: 10000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    pointConversion: 0.75,
+    travelConversion: 0.75,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    warningNote: 'Online-shopping focused. 2.5 RP per ₹100 on e-commerce/online spends (~1.9% at ₹0.75/pt, no brand restrictions); 1.5 RP per ₹100 on online travel & airline bookings; 1 RP per ₹100 on PoS/offline spends. 1 RP = ₹0.75 for cash credit (capped 7,500 RP/month); also converts to KrisFlyer at 200 RP = 100 miles. Joining fee ₹14,999, no renewal. 3.5% forex. Fuel earns nothing. Note: the "online" accelerated rate applies to genuine e-commerce MCCs — verify large offline spends default to 1 RP/₹100.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'indusind-nexxt',
@@ -1404,7 +1405,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    discontinued: true,
+    warningNote: 'DISCONTINUED — IndusInd has withdrawn the Platinum Aura Credit Card (listed among discontinued cards in the current IndusInd MITC). Existing holders retain the card; not available to new applicants.',
+    lastVerified: '2026-07-12',
   },
   {
     id: 'indusind-tiger',
@@ -2501,7 +2504,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // IndusInd Duo: Twin cards (Visa+Amex), 2% base, 4% international.
+  // IndusInd Duo: Twin cards (Visa+Amex), 1 RP/₹100 base, 2 RP/₹100 international.
   {
     id: 'indusind-duo',
     name: 'IndusInd Duo',
@@ -2510,9 +2513,10 @@ export const allCards: CreditCard[] = [
     annualFee: 1499,
     categoryRates: { international: 50 },
     defaultRate: 100,
-    pointConversion: 0.40,
+    pointConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'IndusInd Duo Card: 1 RP = ₹0.75 for cash credit — one of the higher IndusInd redemption values. Base 1 RP/₹100; 2 RP/₹100 on international. Twin-card product (Visa + Amex historically). Excluded from Priority Pass per current MITC.',
+    lastVerified: '2026-07-12',
   },
 
   // ICICI HPCL Coral: fuel-focused
