@@ -268,6 +268,24 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: '10% Value Back as Reward Points (1 RP = ₹1) on AC1/AC2/AC3/EC rail bookings via IRCTC website or Rail Connect app. Non-AC classes earn the base rate.',
     active: true,
   },
+  // SBI IRCTC Platinum — 10% Value Back as RP on AC1/AC2/AC3/CC/EC train tickets via IRCTC.
+  {
+    ruleId: 'sbi-irctc__irctc',
+    cardId: 'sbi-irctc',
+    merchantId: 'irctc',
+    category: 'travel',
+    rewardType: 'reward_points',
+    pointsPerSpend: { points: 10, spendAmount: 100 },
+    pointValue: 1.0,
+    mccBasis: 'merchant_specific',
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/travel/irctc-sbi-platinum-card.page',
+    lastVerified: '2026-07-12',
+    confidence: 'official',
+    warningNote: '10% Value Back as Reward Points (1 RP = ₹1) on AC1/AC2/AC3/CC/EC train ticket bookings via the IRCTC website or Rail Connect app. Non-AC classes and non-IRCTC spends earn only the base 1 RP per ₹125 (~0.8%). Points redeemable solely against IRCTC train tickets. Note: the 10% rate applies in off-peak season; SBI reduces it to ~5% during peak periods.',
+    active: true,
+  },
   // HDFC Marriott Bonvoy — 8 MB points per ₹150 on Marriott direct stays.
   {
     ruleId: 'hdfc-marriott__marriott',
