@@ -264,7 +264,7 @@ describe('rewardEngine — merchant-based rewards', () => {
     // ₹50,000 × 10% = ₹5,000 → capped at ₹1,500
     const r = evaluate(50000, 'dining', new Set(['hdfc-swiggy']), [card], 'swiggy');
     expect(r.allOwned[0].rewardValue).toBe(1500);
-    expect(r.allOwned[0].breakdown.capApplied).toMatch(/Capped at ₹1,500/);
+    expect(r.allOwned[0].breakdown.capApplied).toMatch(/₹1,500 total per month/);
   });
 
   it('best card uses merchant rule when available', () => {

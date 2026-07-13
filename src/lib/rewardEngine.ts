@@ -269,16 +269,22 @@ function calculateReward(
     }
 
     let capApplied: string | undefined;
+    const periodNoun = (p: string) =>
+      p === 'monthly' ? 'month' :
+      p === 'quarterly' ? 'quarter' :
+      p === 'yearly' ? 'year' :
+      p === 'per_transaction' ? 'transaction' :
+      p.replace('_', ' ');
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
-      const periodWord = rule.cap.period.replace('_', ' ');
-      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
+      const periodWord = periodNoun(rule.cap.period);
+      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant — running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
       const capRupees = rule.cap.amount * rule.pointValue;
       if (baseReward > capRupees) {
-        const periodWord = rule.cap.period.replace('_', ' ');
-        capApplied = `Capped at ${rule.cap.amount.toLocaleString('en-IN')} pts/${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant (assumes the ${periodWord} cap has not already been used)`;
+        const periodWord = periodNoun(rule.cap.period);
+        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant — running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
         baseReward = capRupees;
         baseExplanation += ` · ${capApplied}`;
       }
@@ -344,7 +350,7 @@ function calculateReward(
       const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
       if (sub && baseReward > sub.cap) {
         baseReward = sub.cap;
-        subCapNote = `₹${sub.cap.toLocaleString('en-IN')}/month ${bucketLabel} sub-cap — assumes unused this cycle`;
+        subCapNote = `₹${sub.cap.toLocaleString('en-IN')} monthly total on the ${bucketLabel} sub-cap — running limit across all txns this month, not per-transaction (assumes unused so far)`;
       }
     }
 
@@ -352,7 +358,7 @@ function calculateReward(
     if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap (assumes cap unused this cycle)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} monthly total cap (running limit across all txns this month, not per-transaction; assumes unused so far)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (subCapNote) {
@@ -423,7 +429,7 @@ function calculateReward(
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
       const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
-      capApplied = `${capLabel}/${periodLabel} cap on ${catLabel} — assumes unused this cycle`;
+      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} — this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap (assumes unused so far this ${periodLabel})`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
