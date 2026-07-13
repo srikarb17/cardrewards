@@ -465,9 +465,13 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    needsLiveMITCFetch: true,
-    warningNote: 'Verify whether the regular Emeralde (non-Metal) is still being issued — some sources suggest new issuances have shifted to Emeralde Private Metal (separate entry). Existing holders likely retain card. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
-    lastVerified: '2026-05-26',
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points', note: 'Insurance capped 5,000 RP/cycle' },
+      { category: 'groceries', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
+      { category: 'education', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
+    ],
+    warningNote: 'Regular (non-Metal) Emeralde — a distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal — verify availability with ICICI RM.',
+    lastVerified: '2026-07-12',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
