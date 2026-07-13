@@ -271,7 +271,7 @@ function calculateReward(
     let capApplied: string | undefined;
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
       const periodWord = rule.cap.period.replace('_', ' ');
-      capApplied = `Capped at ₹${rule.cap.amount.toLocaleString('en-IN')}/${periodWord} for this merchant (assumes the ${periodWord} cap has not already been used)`;
+      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant — this is a running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
