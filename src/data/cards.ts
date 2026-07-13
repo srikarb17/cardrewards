@@ -465,9 +465,13 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel'],
     milestone: { spendRequired: 1500000, benefit: 12000, period: 'yearly' },
-    needsLiveMITCFetch: true,
-    warningNote: 'Verify whether the regular Emeralde (non-Metal) is still being issued — some sources suggest new issuances have shifted to Emeralde Private Metal (separate entry). Existing holders likely retain card. ICICI-wide (Jan 15, 2026): 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo; insurance reward earning capped at ₹40,000/month.',
-    lastVerified: '2026-05-26',
+    categoryCaps: [
+      { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points', note: 'Insurance capped 5,000 RP/cycle' },
+      { category: 'groceries', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
+      { category: 'education', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
+    ],
+    warningNote: 'Regular (non-Metal) Emeralde — a distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal — verify availability with ICICI RM.',
+    lastVerified: '2026-07-12',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
   // No broad airline/hotel partner transfer — flat point value applies.
@@ -711,10 +715,9 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    needsLiveMITCFetch: true,
     discontinued: true,
     warningNote: 'Vistara airline merged into Air India November 12, 2024. Effective April 18, 2025: cardholders due for renewal lose welcome ticket voucher, class upgrade vouchers, tier memberships (Silver/Gold/Platinum), and milestone-spend vouchers. Continue earning Maharaja Points (replacing CV Points) on eligible spends — annual fee waiver continues. Card may be further restructured as integration completes.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-13',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
@@ -2283,10 +2286,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government', 'education', 'insurance', 'jewellery'],
-    needsLiveMITCFetch: true,
-    warningNote: '10% RP on PhonePe in-app spends (Recharge, Bill Payments, Flight, Hotel via PhonePe) — surfaced via PhonePe-merchant context, not modeled as a category. 5% RP on Flipkart, Amazon, Swiggy, Zomato, Uber, Myntra, AJIO (via merchant rules). 1% on UPI Scan & Pay and other spends. Total monthly accrual capped 2,000 RP / ₹2,000. 1 RP = ₹1 statement credit (min 500 RP), ₹7,500/mo redemption cap. Linkable to any UPI app. RuPay only. needsLiveMITCFetch — verify exact per-category sub-caps against current HDFC T&C PDF.',
+    categoryCaps: [
+      { category: 'utilities', cap: 1000, period: 'monthly', unit: 'points', note: '10% PhonePe categories bucket (utilities/movies/hotels/travel/recharges/bills/Pincode) capped 1,000 RP/mo' },
+      { category: 'online', cap: 500, period: 'monthly', unit: 'points', note: '5% online brands (Amazon/Flipkart/Myntra/Ajio/Uber/Swiggy/Zomato) capped 500 RP/mo' },
+      { category: 'upi', cap: 500, period: 'monthly', unit: 'points', note: '1% Scan & Pay UPI capped 500 RP/mo' },
+    ],
+    warningNote: '10% RP on PhonePe in-app spends (utilities, movies, hotels, travel, recharges, bill payments, Pincode) capped 1,000 RP/mo — surfaced via PhonePe merchant context. 5% RP on Amazon, Flipkart, Myntra, Ajio, Uber, Swiggy, Zomato capped 500 RP/mo. 1% on UPI Scan & Pay (any UPI app) capped 500 RP/mo. Total max 2,000 RP/mo. 1 RP = ₹1 statement credit (min 500 RP; max ₹7,500/mo redemption); ₹0.30 on SmartBuy. Min ₹100/txn. RuPay only. No RP on fuel, insurance, investment, jewellery, cash advances, rent, EMI, wallet, government, education, gift cards, CC bill. Renewal fee waived on ₹2L annual spend.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-12',
   },
 
   // IRCTC HDFC Bank — 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
@@ -2406,9 +2413,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 50, // 2 SC/₹100 base
     pointConversion: 1.0,
     excludedCategories: ['rent', 'fuel'],
-    needsLiveMITCFetch: true,
-    warningNote: 'SuperCoin value not issuer-fixed — verify',
-    lastVerified: '2026-04-30',
+    warningNote: '12 SuperCoins per ₹100 on Flipkart for Flipkart Plus members (~12% at 1 SC = ₹1), 6 SC per ₹100 for non-Plus, capped 300 SC/transaction (Plus) or 150 SC/transaction (non-Plus). 2 SuperCoins per ₹100 (~2%) on all other spends, uncapped. Model shows the Plus-member Flipkart rate. SuperCoins redeemable ONLY on Flipkart / Myntra / Cleartrip (1 SC = ₹1 baseline; value can be higher on select deals). No SC on fuel, EMI, wallet, rent, jewellery, gift cards, cash advances, Flipkart Health. Annual fee ₹500 waived on ₹2L annual spend.',
+    rewardCurrencyNote: 'Earns Flipkart SuperCoins — redeemable only on Flipkart / Myntra / Cleartrip, not as statement credit.',
+    lastVerified: '2026-07-12',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
@@ -2702,9 +2709,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.30,
     excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
-    needsLiveMITCFetch: true,
     warningNote: 'Premium travel card — Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-13',
   },
 
   // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
@@ -2775,10 +2781,15 @@ export const allCards: CreditCard[] = [
       period: 'yearly',
       note: '₹5,000 travel voucher on ₹5L annual retail spend',
     },
-    warningNote: '10% RP on PhonePe in-app spends (Recharges, Bill Payments, Insurance, Flights, Hotels) — earned only when paid via PhonePe. 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Uber, Myntra, Nykaa, BookMyShow, MakeMyTrip, Blinkit, Zepto, Rapido and more). 1% RP on all other spends including Scan & Pay UPI (any UPI app) and Tap & Pay. Minimum ₹100 per transaction for RP. 1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Annual fee ₹1,499 waived on ₹3L annual retail spend. Verify exact category exclusions and any per-category monthly caps against the SBI Card Reward Program T&C PDF.',
+    categoryCaps: [
+      { category: 'insurance', cap: 500, period: 'monthly', unit: 'points', note: '10% PhonePe insurance capped 500 RP/mo (from July 1 2026)' },
+      { category: 'utilities', cap: 1500, period: 'monthly', unit: 'points', note: '10% other PhonePe spends capped 1,500 RP/mo (from July 1 2026)' },
+      { category: 'online', cap: 1000, period: 'monthly', unit: 'points', note: '5% online brands capped 1,000 RP/mo (from July 1 2026)' },
+      { category: 'upi', cap: 2000, period: 'monthly', unit: 'points', note: '1% Scan & Pay / other spends capped 2,000 RP/mo' },
+    ],
+    warningNote: 'DEVALUED July 1 2026. 10% RP on eligible PhonePe spends (utilities, recharges, bill payments, travel, insurance via PhonePe): insurance now capped 500 RP/mo, other PhonePe spends capped 1,500 RP/mo (was a combined 2,000). 5% RP on 1000+ online brands (no merchant restriction — broader than HDFC Ultimo) now capped 1,000 RP/mo (was 2,000). 1% on Scan & Pay UPI (any app) and other spends capped 2,000 RP/mo. 1 RP = ₹1 (statement credit or vouchers). From July 1 2026, ZERO RP on: education, tolls/bridges, jewellery, gift cards, and on utilities/insurance/UPI done OUTSIDE PhonePe. Also excludes fuel, wallet, rent, government, EMI. Min ₹100/txn. Notably EXEMPT from the SBI-wide 60,000 RP/mo statement-credit redemption cap (Apr 1 2026). Annual fee ₹1,499 waived on ₹3L annual spend. Milestone ₹5,000 Yatra voucher on ₹5L. 4 domestic lounge/yr (1/quarter).',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
-    lastVerified: '2026-06-02',
-    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-12',
   },
 
   // IndusInd Bank Avios Visa Infinite — metal travel card co-brand with Qatar Airways
