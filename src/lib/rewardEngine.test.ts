@@ -611,7 +611,8 @@ describe('merchant-gated rate migration — real dataset', () => {
 
   it('regression — Axis Magnus ₹100,000 travel value reflects post-devaluation RP worth', () => {
     // Bug: travelConversion was 1.00 (₹1/RP), inflating ₹1L travel to ₹15,015.
-    // Fix: pointConversion 0.20, travelConversion 0.30 → 60 RP/₹200 × ₹0.30 ≈ ₹9,009.
+    // Fix: pointConversion 0.20, travelConversion 0.30. Engine keeps headline at
+    // cashback-floor value and surfaces travel redemption as separate upside.
     const card = findCard('axis-magnus');
     expect(card.categoryRates?.travel).toBe(3.33);
     expect(card.pointConversion).toBe(0.20);
@@ -621,11 +622,20 @@ describe('merchant-gated rate migration — real dataset', () => {
     const row = r.allOwned.find((x) => x.card.id === 'axis-magnus');
     expect(row).toBeDefined();
     expect(row!.excluded).toBe(false);
-    // 100000 / 3.33 ≈ 30030 RP; × 0.30 ≈ 9009. Well below the old buggy 15015.
-    expect(row!.rewardValue).toBeGreaterThan(8900);
-    expect(row!.rewardValue).toBeLessThan(9100);
-    expect(row!.rewardValue).toBeLessThan(15000);
+
+    // Headline (cashback floor): 100000 / 3.33 ≈ 30030 RP × ₹0.20 ≈ ₹6006.
+    // Must be nowhere near the old buggy ₹15,015.
+    expect(row!.rewardValue).toBeGreaterThan(5900);
+    expect(row!.rewardValue).toBeLessThan(6100);
+    expect(row!.rewardValue).toBeLessThan(10000);
+
+    // Travel upside surfaced: 30030 × ₹0.30 ≈ ₹9009, flagged as better than cashback.
+    expect(row!.breakdown.travelValue).toBeDefined();
+    expect(row!.breakdown.travelValue!).toBeGreaterThan(8900);
+    expect(row!.breakdown.travelValue!).toBeLessThan(9100);
+    expect(row!.breakdown.redeemViaTravelBetter).toBe(true);
   });
 });
 });
+
 
