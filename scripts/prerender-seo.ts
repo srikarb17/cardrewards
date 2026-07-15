@@ -92,35 +92,12 @@ const routes: RouteMeta[] = [
       "How SpendSmart calculates credit card rewards, where our data comes from, what we don't do, and the limits of our estimates.",
   },
   {
-    path: "/best-credit-card-for-online-shopping",
-    title: "Best Credit Card for Online Shopping in India (2026)",
+    path: "/compare",
+    title: "Compare credit cards side by side — SpendSmart",
     description:
-      "Compare top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which of your cards wins.",
+      "Pick any two Indian credit cards and see rewards, caps, fees and which one wins for every spend category. Free, unbiased, verified data.",
   },
-  {
-    path: "/best-credit-card-for-groceries",
-    title: "Best Credit Card for Groceries in India (2026)",
-    description:
-      "Find the best credit card for grocery spends — supermarkets, BigBasket, Blinkit and Zepto. Compare reward rates, monthly caps and your own cards in seconds.",
-  },
-  {
-    path: "/best-credit-card-for-fuel",
-    title: "Best Credit Card for Fuel in India (2026)",
-    description:
-      "Compare the best credit cards for petrol and diesel in India. Includes fuel surcharge waiver details, monthly caps and a calculator for your own cards.",
-  },
-  {
-    path: "/best-credit-card-for-travel",
-    title: "Best Credit Card for Travel & Flights in India (2026)",
-    description:
-      "Compare the best Indian travel credit cards for flights, hotels and transfer partners. See value-per-point and which of your cards wins.",
-  },
-  {
-    path: "/best-credit-card-for-dining",
-    title: "Best Credit Card for Dining in India (2026)",
-    description:
-      "Compare the best credit cards for restaurants, Swiggy, Zomato and dining out in India. See real reward rates and which of your cards wins.",
-  },
+  // Category landing pages are appended dynamically from src/data/landingPages.ts below.
 ];
 
 function escapeAttr(s: string) {
