@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, useTransition } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info } from "lucide-react";
+import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
 import { useOwnedCards } from "@/hooks/useOwnedCards";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { categoryLabels, type Category, type CreditCard } from "@/data/cards";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import {
   type ComboSize,
   type FeeFilter,
   type ComboScore,
+  type OptimizerOutput,
 } from "@/lib/portfolioOptimizer";
 
 const PRESETS: { id: string; label: string; spends: SpendMap }[] = [
@@ -102,39 +104,65 @@ export default function Optimizer() {
     canonicalPath: "/optimizer",
   });
 
-  // Debounced sync to URL.
+  // Debounce spends: typing stays instant, computation lags by ~400ms.
+  const [flushTick, setFlushTick] = useState(0);
+  const debouncedSpends = useDebouncedValue(spends, 400, flushTick);
+  // Defer to keep rendering non-blocking under React 18's concurrent scheduler.
+  const deferredSpends = useDeferredValue(debouncedSpends);
+  const ownedIdsArr = useMemo(() => Array.from(ownedIds), [ownedIds]);
+  const [, startTransition] = useTransition();
+
+  // Debounced sync to URL — keyed off debounced spends so history is calm.
   useEffect(() => {
     const t = setTimeout(() => {
-      const p = encodeQuery(spends, Array.from(ownedIds), comboSize, feeFilter === "free");
+      const p = encodeQuery(debouncedSpends, ownedIdsArr, comboSize, feeFilter === "free");
       setSearchParams(p, { replace: true });
     }, 300);
     return () => clearTimeout(t);
-  }, [spends, ownedIds, comboSize, feeFilter, setSearchParams]);
+  }, [debouncedSpends, ownedIdsArr, comboSize, feeFilter, setSearchParams]);
 
   const totalMonthlySpend = useMemo(
     () => CATEGORY_ORDER.reduce((s, c) => s + (spends[c] ?? 0), 0),
     [spends],
   );
+  const deferredTotal = useMemo(
+    () => CATEGORY_ORDER.reduce((s, c) => s + (deferredSpends[c] ?? 0), 0),
+    [deferredSpends],
+  );
 
-  const result = useMemo(() => {
-    if (totalMonthlySpend === 0) return null;
-    return optimizePortfolio({
-      spends,
-      ownedCardIds: Array.from(ownedIds),
-      comboSize,
-      feeFilter,
-      cards,
+  const [result, setResult] = useState<OptimizerOutput | null>(null);
+
+  useEffect(() => {
+    if (deferredTotal === 0) {
+      setResult(null);
+      return;
+    }
+    // Heavy work — schedule as a transition so it doesn't block the input.
+    startTransition(() => {
+      const out = optimizePortfolio({
+        spends: deferredSpends,
+        ownedCardIds: ownedIdsArr,
+        comboSize,
+        feeFilter,
+        cards,
+      });
+      setResult(out);
     });
-  }, [spends, ownedIds, comboSize, feeFilter, cards, totalMonthlySpend]);
+  }, [deferredSpends, ownedIdsArr, comboSize, feeFilter, cards, deferredTotal]);
+
+  // Stale = user has typed newer values that haven't fed the optimizer yet.
+  const isStale = deferredSpends !== spends || debouncedSpends !== spends;
+  // Recompute pending flag (rough): while inputs differ from deferred, we're pending.
+  const showUpdating = isStale && totalMonthlySpend > 0;
 
   const cardById = useMemo(() => new Map(cards.map((c) => [c.id, c] as const)), [cards]);
 
-  function applyPreset(id: string) {
+  const applyPreset = useCallback((id: string) => {
     const p = PRESETS.find((x) => x.id === id);
     if (p) setSpends({ ...p.spends });
-  }
+  }, []);
 
-  function updateSpend(cat: Category, raw: string) {
+  const updateSpend = useCallback((cat: Category, raw: string) => {
     const clean = raw.replace(/[^\d]/g, "");
     const n = clean === "" ? 0 : Number(clean);
     setSpends((prev) => {
@@ -143,16 +171,18 @@ export default function Optimizer() {
       else next[cat] = n;
       return next;
     });
-  }
+  }, []);
 
-  function toggleOwned(id: string) {
+  const flushNow = useCallback(() => setFlushTick((n) => n + 1), []);
+
+  const toggleOwned = useCallback((id: string) => {
     setOwnedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
-  }
+  }, [setOwnedIds]);
 
   async function handleShare() {
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -234,6 +264,7 @@ export default function Optimizer() {
                         pattern="[0-9]*"
                         value={spends[cat] ? String(spends[cat]) : ""}
                         onChange={(e) => updateSpend(cat, e.target.value)}
+                        onBlur={flushNow}
                         placeholder="0"
                         className="pl-6 font-mono tabular-nums"
                       />
@@ -280,7 +311,16 @@ export default function Optimizer() {
           </div>
 
           {/* RESULTS PANEL */}
-          <div className="space-y-6">
+          <div
+            className={`space-y-6 relative transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
+            aria-busy={showUpdating || undefined}
+          >
+            {showUpdating && result && (
+              <div className="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground bg-card/90 backdrop-blur px-2.5 py-1 rounded-full border border-border shadow-sm">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Updating…
+              </div>
+            )}
             {!result ? (
               <div className="premium-card-elevated p-8 text-center">
                 <Wand2 className="w-8 h-8 mx-auto text-muted-foreground mb-4" />
@@ -400,7 +440,7 @@ function StatCard({ label, value, accent }: { label: string; value: string; acce
   );
 }
 
-function ComboSection({
+const ComboSection = memo(function ComboSection({
   title,
   icon,
   combo,
@@ -475,9 +515,9 @@ function ComboSection({
       )}
     </section>
   );
-}
+});
 
-function OwnedCardsPicker({
+const OwnedCardsPicker = memo(function OwnedCardsPicker({
   cards,
   ownedIds,
   onToggle,
@@ -545,4 +585,4 @@ function OwnedCardsPicker({
       )}
     </div>
   );
-}
+});
