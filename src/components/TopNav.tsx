@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon, ArrowLeftRight } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, ArrowLeftRight, Sparkles } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
