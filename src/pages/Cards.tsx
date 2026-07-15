@@ -104,8 +104,6 @@ export default function Cards() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [filters, setFilters] = useState<CardFilters>(initialFilters);
-  const [active, setActive] = useState<CreditCard | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Reflect filters to URL (shareable, SEO-friendly)
   useEffect(() => {
@@ -129,17 +127,6 @@ export default function Cards() {
     setFilters(DEFAULT_FILTERS);
   }
 
-  function selectForSpend(cardId: string) {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const list: string[] = raw ? JSON.parse(raw) : [];
-      if (!list.includes(cardId)) list.push(cardId);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch {
-      /* ignore */
-    }
-    navigate("/spend");
-  }
 
   const activeFilterCount =
     (filters.issuer !== "all" ? 1 : 0) +
