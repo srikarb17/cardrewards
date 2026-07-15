@@ -264,6 +264,15 @@ export default function CardDetail() {
           </Button>
         </div>
 
+        <p className="mb-10 -mt-6 text-xs">
+          <Link
+            to={`/optimizer?own=${encodeURIComponent(card.id)}`}
+            className="text-muted-foreground hover:text-foreground underline underline-offset-2"
+          >
+            See if this card fits your spends →
+          </Link>
+        </p>
+
         {/* Rewards at a glance */}
         <section className="mb-10" aria-labelledby="rates-heading">
           <p className="section-label mb-2">Rewards at a glance</p>
