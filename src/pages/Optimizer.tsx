@@ -16,13 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatAnnualFee } from "@/lib/cardDiscovery";
 import {
-  optimizePortfolio,
   OPTIMIZER_CATEGORIES,
   type SpendMap,
   type ComboSize,
   type FeeFilter,
   type ComboScore,
-  type OptimizerOutput,
 } from "@/lib/portfolioOptimizer";
 
 const PRESETS: { id: string; label: string; spends: SpendMap }[] = [
