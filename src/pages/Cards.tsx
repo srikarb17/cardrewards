@@ -83,7 +83,7 @@ export default function Cards() {
     ],
   });
 
-  const navigate = useNavigate();
+  
   const initialFilters: CardFilters = useMemo(() => {
     const cat = searchParams.get("category");
     const issuer = searchParams.get("issuer");
