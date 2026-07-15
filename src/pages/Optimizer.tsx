@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, useTransition } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info } from "lucide-react";
+import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
 import { useOwnedCards } from "@/hooks/useOwnedCards";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { categoryLabels, type Category, type CreditCard } from "@/data/cards";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ import {
   type ComboSize,
   type FeeFilter,
   type ComboScore,
+  type OptimizerOutput,
 } from "@/lib/portfolioOptimizer";
 
 const PRESETS: { id: string; label: string; spends: SpendMap }[] = [
