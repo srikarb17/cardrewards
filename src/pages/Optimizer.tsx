@@ -175,14 +175,14 @@ export default function Optimizer() {
 
   const flushNow = useCallback(() => setFlushTick((n) => n + 1), []);
 
-  function toggleOwned(id: string) {
+  const toggleOwned = useCallback((id: string) => {
     setOwnedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
     });
-  }
+  }, [setOwnedIds]);
 
   async function handleShare() {
     const url = typeof window !== "undefined" ? window.location.href : "";
