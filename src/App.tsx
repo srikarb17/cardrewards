@@ -23,6 +23,8 @@ const Admin = lazy(() => import("./pages/Admin"));
 const Cards = lazy(() => import("./pages/Cards"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
 const CardDetail = lazy(() => import("./pages/CardDetail"));
+const ComparePicker = lazy(() => import("./pages/ComparePicker"));
+const CardCompare = lazy(() => import("./pages/CardCompare"));
 
 const queryClient = new QueryClient();
 
