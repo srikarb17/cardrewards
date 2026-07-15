@@ -101,6 +101,35 @@ const Home = () => {
             delay={0.25}
           />
         </div>
+
+        {/* Optimizer entry — flagship feature */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="w-full max-w-4xl mx-auto mt-4 md:mt-6"
+        >
+          <Link
+            to="/optimizer"
+            className="block premium-card-interactive p-5 sm:p-6 group"
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-emerald/10 text-emerald flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="section-label mb-1">New · Flagship</p>
+                <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight mb-1.5">
+                  Portfolio Optimizer
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Enter your monthly spends and see the best 1-3 card combo for you — net of fees, caps and exclusions. Find out exactly how much you're leaving on the table.
+                </p>
+              </div>
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform shrink-0 mt-1" />
+            </div>
+          </Link>
+        </motion.div>
       </div>
 
       {/* Explainer video */}
