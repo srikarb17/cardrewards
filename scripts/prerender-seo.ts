@@ -6,6 +6,21 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { allCards, type CreditCard } from "../src/data/cards";
+import { popularComparisons } from "../src/data/comparisons";
+
+// Extract landing-page metadata directly from src/data/landingPages.ts source.
+// The module itself imports the LandingConfig type from src/pages/CategoryLanding,
+// which pulls in React and can't be imported from a Node script.
+function loadLandingMeta(): { slug: string; title: string; description: string }[] {
+  const src = readFileSync(resolve("src/data/landingPages.ts"), "utf8");
+  const out: { slug: string; title: string; description: string }[] = [];
+  const re = /slug:\s*"([^"]+)"[\s\S]*?metaTitle:\s*"([^"]+)"[\s\S]*?metaDescription:\s*\n?\s*"([^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) {
+    out.push({ slug: m[1], title: m[2], description: m[3] });
+  }
+  return out;
+}
 
 const SITE = "https://www.bsrikar.com";
 const DIST = resolve("dist");
