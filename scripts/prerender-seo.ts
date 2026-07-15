@@ -6,6 +6,21 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { allCards, type CreditCard } from "../src/data/cards";
+import { popularComparisons } from "../src/data/comparisons";
+
+// Extract landing-page metadata directly from src/data/landingPages.ts source.
+// The module itself imports the LandingConfig type from src/pages/CategoryLanding,
+// which pulls in React and can't be imported from a Node script.
+function loadLandingMeta(): { slug: string; title: string; description: string }[] {
+  const src = readFileSync(resolve("src/data/landingPages.ts"), "utf8");
+  const out: { slug: string; title: string; description: string }[] = [];
+  const re = /slug:\s*"([^"]+)"[\s\S]*?metaTitle:\s*"([^"]+)"[\s\S]*?metaDescription:\s*\n?\s*"([^"]+)"/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src)) !== null) {
+    out.push({ slug: m[1], title: m[2], description: m[3] });
+  }
+  return out;
+}
 
 const SITE = "https://www.bsrikar.com";
 const DIST = resolve("dist");
@@ -77,35 +92,12 @@ const routes: RouteMeta[] = [
       "How SpendSmart calculates credit card rewards, where our data comes from, what we don't do, and the limits of our estimates.",
   },
   {
-    path: "/best-credit-card-for-online-shopping",
-    title: "Best Credit Card for Online Shopping in India (2026)",
+    path: "/compare",
+    title: "Compare credit cards side by side — SpendSmart",
     description:
-      "Compare top Indian credit cards for online shopping on Amazon, Flipkart and Myntra. See real reward rates, caps and which of your cards wins.",
+      "Pick any two Indian credit cards and see rewards, caps, fees and which one wins for every spend category. Free, unbiased, verified data.",
   },
-  {
-    path: "/best-credit-card-for-groceries",
-    title: "Best Credit Card for Groceries in India (2026)",
-    description:
-      "Find the best credit card for grocery spends — supermarkets, BigBasket, Blinkit and Zepto. Compare reward rates, monthly caps and your own cards in seconds.",
-  },
-  {
-    path: "/best-credit-card-for-fuel",
-    title: "Best Credit Card for Fuel in India (2026)",
-    description:
-      "Compare the best credit cards for petrol and diesel in India. Includes fuel surcharge waiver details, monthly caps and a calculator for your own cards.",
-  },
-  {
-    path: "/best-credit-card-for-travel",
-    title: "Best Credit Card for Travel & Flights in India (2026)",
-    description:
-      "Compare the best Indian travel credit cards for flights, hotels and transfer partners. See value-per-point and which of your cards wins.",
-  },
-  {
-    path: "/best-credit-card-for-dining",
-    title: "Best Credit Card for Dining in India (2026)",
-    description:
-      "Compare the best credit cards for restaurants, Swiggy, Zomato and dining out in India. See real reward rates and which of your cards wins.",
-  },
+  // Category landing pages are appended dynamically from src/data/landingPages.ts below.
 ];
 
 function escapeAttr(s: string) {
@@ -166,9 +158,17 @@ function main() {
   }
   const shell = readFileSync(SHELL, "utf8");
 
-  // Static routes (see routes[] above)
+  // Dynamic landing pages sourced from src/data/landingPages.ts (no hard-coded list).
+  const landingMeta = loadLandingMeta();
+  const landingRoutes: RouteMeta[] = landingMeta.map((l) => ({
+    path: `/best-credit-card-for-${l.slug}`,
+    title: l.title,
+    description: l.description,
+  }));
+
+  // Static routes (see routes[] above) + landing routes.
   let count = 0;
-  for (const route of routes) {
+  for (const route of [...routes, ...landingRoutes]) {
     if (route.path === "/") continue;
     const html = rewriteHead(shell, route);
     const out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
@@ -192,26 +192,64 @@ function main() {
     cardCount++;
   }
 
-  // Sitemap — static routes + non-discontinued card detail pages.
+  // Curated compare pages — one HTML file per popular pair.
+  const cardById = new Map(allCards.map((c) => [c.id, c] as const));
+  const compareRoutes: RouteMeta[] = [];
+  for (const [x, y] of popularComparisons) {
+    const [a, b] = [x, y].sort();
+    const ca = cardById.get(a);
+    const cb = cardById.get(b);
+    if (!ca || !cb) {
+      console.warn(`[prerender-seo] skipping compare pair with unknown id: ${a} vs ${b}`);
+      continue;
+    }
+    const title = `${ca.name} vs ${cb.name} (2026): Rewards, Fees & Which Wins — SpendSmart`;
+    const raw = `${ca.name} vs ${cb.name}: side-by-side rewards, caps, fees and category winners for Indian shoppers. Verified against issuer terms.`;
+    const description = raw.length > 158 ? raw.slice(0, 155) + "…" : raw;
+    compareRoutes.push({
+      path: `/compare/${a}-vs-${b}`,
+      title,
+      description,
+    });
+  }
+  let compareCount = 0;
+  for (const route of compareRoutes) {
+    const html = rewriteHead(shell, route);
+    const out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, html, "utf8");
+    compareCount++;
+  }
+
+  // Sitemap — static routes + landing pages (dynamic) + non-discontinued cards + curated compare pairs.
   const staticSitemapUrls: { loc: string; priority: string }[] = [
     { loc: `${SITE}/`, priority: "1.0" },
     { loc: `${SITE}/spend`, priority: "0.9" },
     { loc: `${SITE}/redeem`, priority: "0.9" },
     { loc: `${SITE}/cards`, priority: "0.9" },
-    { loc: `${SITE}/best-credit-card-for-online-shopping`, priority: "0.8" },
-    { loc: `${SITE}/best-credit-card-for-groceries`, priority: "0.8" },
-    { loc: `${SITE}/best-credit-card-for-fuel`, priority: "0.8" },
-    { loc: `${SITE}/best-credit-card-for-travel`, priority: "0.8" },
-    { loc: `${SITE}/best-credit-card-for-dining`, priority: "0.8" },
+    { loc: `${SITE}/compare`, priority: "0.8" },
     { loc: `${SITE}/methodology`, priority: "0.6" },
     { loc: `${SITE}/privacy`, priority: "0.5" },
     { loc: `${SITE}/terms`, priority: "0.5" },
   ];
+  const landingSitemapEntries = landingMeta.map((l) => ({
+    loc: `${SITE}/best-credit-card-for-${l.slug}`,
+    priority: "0.8",
+  }));
   const today = new Date().toISOString().slice(0, 10);
   const cardSitemapEntries = allCards
     .filter((c) => !c.discontinued)
     .map((c) => ({ loc: `${SITE}/cards/${c.id}`, priority: "0.7" }));
-  const allEntries = [...staticSitemapUrls, ...cardSitemapEntries];
+  const compareSitemapEntries = compareRoutes.map((r) => ({
+    loc: `${SITE}${r.path}`,
+    priority: "0.7",
+  }));
+  const allEntries = [
+    ...staticSitemapUrls,
+    ...landingSitemapEntries,
+    ...cardSitemapEntries,
+    ...compareSitemapEntries,
+  ];
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -225,7 +263,7 @@ function main() {
   writeFileSync(resolve(DIST, "sitemap.xml"), sitemap, "utf8");
 
   console.log(
-    `[prerender-seo] wrote ${count} static + ${cardCount} card HTML files; sitemap.xml has ${allEntries.length} URLs (${cardSitemapEntries.length} card pages).`,
+    `[prerender-seo] wrote ${count} static + ${cardCount} card + ${compareCount} compare HTML files; sitemap.xml has ${allEntries.length} URLs (${landingSitemapEntries.length} landing, ${cardSitemapEntries.length} cards, ${compareSitemapEntries.length} compare).`,
   );
 }
 

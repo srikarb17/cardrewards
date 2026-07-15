@@ -250,6 +250,11 @@ export default function CardDetail() {
             </Link>
           </Button>
           <Button asChild variant="outline" className="flex-1">
+            <Link to={`/compare?a=${encodeURIComponent(card.id)}`}>
+              Compare this card
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="flex-1">
             <Link to={`/cards?issuer=${encodeURIComponent(card.issuer)}`}>
               Browse all {card.issuer} cards
             </Link>

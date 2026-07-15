@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, ArrowLeftRight } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
@@ -7,6 +7,7 @@ const TopNav = () => {
   const location = useLocation();
   const isRedeem = location.pathname === '/redeem';
   const isCards = location.pathname === '/cards';
+  const isCompare = location.pathname.startsWith('/compare');
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
@@ -37,6 +38,17 @@ const TopNav = () => {
             <CardsIcon className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Browse Cards</span>
             <span className="sm:hidden">Cards</span>
+          </Link>
+          <Link
+            to="/compare"
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
+              isCompare
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+            }`}
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
+            <span>Compare</span>
           </Link>
           <Link
             to="/redeem"
