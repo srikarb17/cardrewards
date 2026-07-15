@@ -105,13 +105,10 @@ export default function Optimizer() {
     canonicalPath: "/optimizer",
   });
 
-  // Debounce spends: typing stays instant, computation lags by ~400ms.
+  // Debounce spends: typing stays instant, computation lags by 250ms.
   const [flushTick, setFlushTick] = useState(0);
-  const debouncedSpends = useDebouncedValue(spends, 400, flushTick);
-  // Defer to keep rendering non-blocking under React 18's concurrent scheduler.
-  const deferredSpends = useDeferredValue(debouncedSpends);
+  const debouncedSpends = useDebouncedValue(spends, 250, flushTick);
   const ownedIdsArr = useMemo(() => Array.from(ownedIds), [ownedIds]);
-  const [, startTransition] = useTransition();
 
   // Debounced sync to URL — keyed off debounced spends so history is calm.
   useEffect(() => {
@@ -126,37 +123,34 @@ export default function Optimizer() {
     () => CATEGORY_ORDER.reduce((s, c) => s + (spends[c] ?? 0), 0),
     [spends],
   );
-  const deferredTotal = useMemo(
-    () => CATEGORY_ORDER.reduce((s, c) => s + (deferredSpends[c] ?? 0), 0),
-    [deferredSpends],
+  const debouncedTotal = useMemo(
+    () => CATEGORY_ORDER.reduce((s, c) => s + (debouncedSpends[c] ?? 0), 0),
+    [debouncedSpends],
   );
 
-  const [result, setResult] = useState<OptimizerOutput | null>(null);
+  // Off-main-thread compute via Web Worker (sync fallback for SSR/prerender).
+  const { result, isComputing, runOptimize } = useOptimizerWorker();
 
   useEffect(() => {
-    if (deferredTotal === 0) {
-      setResult(null);
+    if (debouncedTotal === 0 || cardsLoading) {
+      runOptimize(null);
       return;
     }
-    // Heavy work — schedule as a transition so it doesn't block the input.
-    startTransition(() => {
-      const out = optimizePortfolio({
-        spends: deferredSpends,
-        ownedCardIds: ownedIdsArr,
-        comboSize,
-        feeFilter,
-        cards,
-      });
-      setResult(out);
+    runOptimize({
+      spends: debouncedSpends,
+      ownedCardIds: ownedIdsArr,
+      comboSize,
+      feeFilter,
+      cards,
     });
-  }, [deferredSpends, ownedIdsArr, comboSize, feeFilter, cards, deferredTotal]);
+  }, [debouncedSpends, ownedIdsArr, comboSize, feeFilter, cards, cardsLoading, debouncedTotal, runOptimize]);
 
-  // Stale = user has typed newer values that haven't fed the optimizer yet.
-  const isStale = deferredSpends !== spends || debouncedSpends !== spends;
-  // Recompute pending flag (rough): while inputs differ from deferred, we're pending.
-  const showUpdating = isStale && totalMonthlySpend > 0;
+  // Pending = user typed newer values not yet fed to compute, or worker still running.
+  const debouncePending = debouncedSpends !== spends;
+  const showUpdating = (debouncePending || isComputing) && totalMonthlySpend > 0;
 
   const cardById = useMemo(() => new Map(cards.map((c) => [c.id, c] as const)), [cards]);
+
 
   const applyPreset = useCallback((id: string) => {
     const p = PRESETS.find((x) => x.id === id);
