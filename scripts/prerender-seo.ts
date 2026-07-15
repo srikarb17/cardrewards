@@ -97,6 +97,12 @@ const routes: RouteMeta[] = [
     description:
       "Pick any two Indian credit cards and see rewards, caps, fees and which one wins for every spend category. Free, unbiased, verified data.",
   },
+  {
+    path: "/optimizer",
+    title: "Best Credit Card Combo for Your Spends — Free Optimizer (2026) | SpendSmart",
+    description:
+      "Enter your monthly spends and SpendSmart finds the best 1-3 card combo for your profile — net of fees, caps and exclusions. Free, unbiased.",
+  },
   // Category landing pages are appended dynamically from src/data/landingPages.ts below.
 ];
 
