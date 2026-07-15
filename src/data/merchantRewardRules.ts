@@ -637,6 +637,46 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: 'Amazon Prime members earn 5% instead of 3% on Amazon Pay flight/hotel bookings.',
     active: true,
   },
+
+  // ─── Axis Airtel — post Apr 12 2026 devaluation: 10% value-back on Zomato ───
+  // and Blinkit, credited to the PARTNER'S WALLET (not statement), capped
+  // ₹200/partner/month, ecom payments only, min order ₹499.
+  {
+    ruleId: 'axis-airtel__zomato',
+    cardId: 'axis-airtel',
+    merchantId: 'zomato',
+    category: 'dining',
+    rewardType: 'cashback',
+    cashbackPercent: 10,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 200, period: 'monthly', type: 'rupee_value' },
+    paymentChannels: ['online', 'in_app'],
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
+    lastVerified: '2026-07-15',
+    confidence: 'official',
+    warningNote: '10% value-back credited to your ZOMATO WALLET (not the card statement), capped ₹200/month, minimum order ₹499, ecom payment mode only. Not valid on wallet loads or gift cards.',
+    active: true,
+  },
+  {
+    ruleId: 'axis-airtel__blinkit',
+    cardId: 'axis-airtel',
+    merchantId: 'blinkit',
+    category: 'groceries',
+    rewardType: 'cashback',
+    cashbackPercent: 10,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 200, period: 'monthly', type: 'rupee_value' },
+    paymentChannels: ['online', 'in_app'],
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
+    lastVerified: '2026-07-15',
+    confidence: 'official',
+    warningNote: '10% value-back credited to your BLINKIT WALLET (not the card statement), capped ₹200/month, minimum order ₹499, ecom payment mode only. Not valid on wallet loads or gift cards.',
+    active: true,
+  },
 ];
 
 export function getActiveRules(): MerchantRewardRule[] {
