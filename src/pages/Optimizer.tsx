@@ -7,6 +7,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
 import { useOwnedCards } from "@/hooks/useOwnedCards";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useOptimizerWorker } from "@/hooks/useOptimizerWorker";
 import { categoryLabels, type Category, type CreditCard } from "@/data/cards";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
