@@ -761,19 +761,24 @@ export const allCards: CreditCard[] = [
     warningNote: 'Accelerated 2 EDGE RP per ₹100 (~2%) on insurance premiums applies ONLY when paying LIC of India premiums via licindia.in, LIC Customer Portal, LIC Digital app or LIC branch — not other insurers. Base 1 RP per ₹100 (~1%) on other eligible spends. 1 EDGE RP ≈ ₹0.40 (gift voucher catalogue).',
     lastVerified: '2026-05-26',
   },
-  // Axis Airtel: 25% on Airtel bills, 10% on Swiggy/Zomato/BigBasket/utilities, 1% others.
+  // Axis Airtel: DEVALUED Apr 12 2026. 25% Airtel bills / 10% other utilities via Airtel Thanks app,
+  // both with dynamic caps tied to base 1% earn. Old 10% on Swiggy/Zomato/BigBasket withdrawn.
   {
     id: 'axis-airtel',
     name: 'Airtel Axis Bank',
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 500,
-    categoryRates: { telecom: 25, utilities: 10, dining: 10, groceries: 10 },
+    categoryRates: { telecom: 25, utilities: 10 },
     defaultRate: 1,
-    cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '25% cashback applies ONLY to Airtel Mobile / DTH / Broadband / Black bill payments made via the Airtel Thanks app (capped ₹250/mo). 10% on Swiggy, Zomato and BigBasket only when paid through the merchant app/site (capped ₹500/mo combined). 10% on utility bill payments via Airtel Thanks app (capped ₹500/mo). 1% on every other spend. Telecom/utility bills paid via PhonePe, GPay, Cred or biller direct earn only the base 1%.',
-    lastVerified: '2026-05-26',
+    categoryCaps: [
+      { category: 'telecom', cap: 250, period: 'monthly', unit: 'rupees', note: 'Dynamic cap since Apr 12 2026: max 2× your base 1% cashback that month (₹250 shown assumes ₹12,500/mo base spend). Airtel services via Airtel Thanks app only.' },
+      { category: 'utilities', cap: 250, period: 'monthly', unit: 'rupees', note: 'Dynamic cap since Apr 12 2026: max 1× your base 1% cashback that month (₹250 shown assumes ₹25,000/mo base spend). Utility bills via Airtel Thanks app only.' },
+    ],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government'],
+    warningNote: 'HEAVILY DEVALUED Apr 12 2026. 25% on Airtel bills (Airtel Thanks app) and 10% on other utility bills (Airtel Thanks app) remain, but caps are now DYNAMIC — 25% category capped at 2× and 10% category at 1× the base 1% cashback you earned that same month. If you don\'t use this card for everyday base spends, your Airtel/utility cashback is effectively ZERO. The old 10% statement cashback on Swiggy/Zomato/BigBasket is REMOVED — replaced by 10% value-back on Zomato, Blinkit and District Movies credited to the partner\'s wallet (NOT your statement), capped ₹200/partner/month, min order ₹499 (Zomato/Blinkit), ecom payments only. 4 domestic lounge visits/year DISCONTINUED. ₹500 annual fee waived on ₹2L annual spend. 1% fuel surcharge waiver (₹400–₹4,000, max ₹500/statement); no cashback on fuel, rent, wallet loads, government or insurance.',
+    sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
+    lastVerified: '2026-07-15',
   },
   {
     id: 'axis-samsung',
