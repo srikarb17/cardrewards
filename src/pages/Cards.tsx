@@ -241,10 +241,9 @@ export default function Cards() {
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" role="list">
             {filtered.map((c) => (
               <li key={c.id}>
-                <button
-                  type="button"
-                  onClick={() => { setActive(c); setDrawerOpen(true); }}
-                  className="group w-full text-left premium-card-interactive p-4 sm:p-5 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-xl"
+                <Link
+                  to={`/cards/${c.id}`}
+                  className="group block premium-card-interactive p-4 sm:p-5 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-xl"
                   aria-label={`View details for ${c.name}`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -277,7 +276,7 @@ export default function Cards() {
                       {topCategoriesFor(c, 3).map((t) => t.label).join(" · ") || "General spends"}
                     </p>
                   </div>
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
