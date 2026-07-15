@@ -585,4 +585,4 @@ const OwnedCardsPicker = memo(function OwnedCardsPicker({
       )}
     </div>
   );
-}
+});
