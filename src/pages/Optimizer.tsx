@@ -264,6 +264,7 @@ export default function Optimizer() {
                         pattern="[0-9]*"
                         value={spends[cat] ? String(spends[cat]) : ""}
                         onChange={(e) => updateSpend(cat, e.target.value)}
+                        onBlur={flushNow}
                         placeholder="0"
                         className="pl-6 font-mono tabular-nums"
                       />
