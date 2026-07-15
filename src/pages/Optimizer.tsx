@@ -440,7 +440,7 @@ function StatCard({ label, value, accent }: { label: string; value: string; acce
   );
 }
 
-function ComboSection({
+const ComboSection = memo(function ComboSection({
   title,
   icon,
   combo,
