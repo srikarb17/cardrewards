@@ -22,6 +22,7 @@ const Auth = lazy(() => import("./pages/Auth"));
 const Admin = lazy(() => import("./pages/Admin"));
 const Cards = lazy(() => import("./pages/Cards"));
 const CategoryLanding = lazy(() => import("./pages/CategoryLanding"));
+const CardDetail = lazy(() => import("./pages/CardDetail"));
 
 const queryClient = new QueryClient();
 
@@ -56,6 +57,7 @@ const AnimatedRoutes = () => {
           <Route path="/spend" element={<PageTransition><SpendFlow /></PageTransition>} />
           <Route path="/redeem" element={<PageTransition><RedeemFlow /></PageTransition>} />
           <Route path="/cards" element={<PageTransition><Cards /></PageTransition>} />
+          <Route path="/cards/:cardId" element={<PageTransition><CardDetail /></PageTransition>} />
           <Route path="/auth" element={<PageTransition><Auth /></PageTransition>} />
           <Route path="/admin" element={<PageTransition><Admin /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
