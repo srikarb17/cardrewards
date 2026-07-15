@@ -311,7 +311,16 @@ export default function Optimizer() {
           </div>
 
           {/* RESULTS PANEL */}
-          <div className="space-y-6">
+          <div
+            className={`space-y-6 relative transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
+            aria-busy={showUpdating || undefined}
+          >
+            {showUpdating && result && (
+              <div className="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground bg-card/90 backdrop-blur px-2.5 py-1 rounded-full border border-border shadow-sm">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                Updating…
+              </div>
+            )}
             {!result ? (
               <div className="premium-card-elevated p-8 text-center">
                 <Wand2 className="w-8 h-8 mx-auto text-muted-foreground mb-4" />
