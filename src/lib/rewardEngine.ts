@@ -198,7 +198,7 @@ function buildMerchantHint(cardId: string, category: Category, merchantId?: stri
   return `Earns an accelerated rate at ${top}${suffix} — pick a merchant to see the higher rate.`;
 }
 
-function calculateReward(
+export function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
