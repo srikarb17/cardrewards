@@ -517,7 +517,7 @@ const ComboSection = memo(function ComboSection({
   );
 });
 
-function OwnedCardsPicker({
+const OwnedCardsPicker = memo(function OwnedCardsPicker({
   cards,
   ownedIds,
   onToggle,
