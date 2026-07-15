@@ -234,6 +234,7 @@ function main() {
     { loc: `${SITE}/redeem`, priority: "0.9" },
     { loc: `${SITE}/cards`, priority: "0.9" },
     { loc: `${SITE}/compare`, priority: "0.8" },
+    { loc: `${SITE}/optimizer`, priority: "0.9" },
     { loc: `${SITE}/methodology`, priority: "0.6" },
     { loc: `${SITE}/privacy`, priority: "0.5" },
     { loc: `${SITE}/terms`, priority: "0.5" },
