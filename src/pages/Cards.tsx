@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { Search, X, ChevronRight, ShieldCheck, ArrowRight, AlertTriangle } from "lucide-react";
 import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
@@ -16,11 +16,8 @@ import {
   DEFAULT_FILTERS,
   type CardFilters,
 } from "@/lib/cardDiscovery";
-import CardDetailDrawer from "@/components/CardDetailDrawer";
 import FeedbackButton from "@/components/FeedbackButton";
-import type { CreditCard } from "@/data/cards";
 
-const STORAGE_KEY = "spendsmart.ownedCards.v1";
 
 const FEATURED_CATEGORIES: { id: Category; label: string; blurb: string }[] = [
   { id: "online", label: "Online shopping", blurb: "Top picks for Amazon, Flipkart, and ecommerce" },
@@ -270,12 +267,6 @@ export default function Cards() {
         )}
       </section>
 
-      <CardDetailDrawer
-        card={active}
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        onSelectForSpend={selectForSpend}
-      />
 
       {/* Explore by category */}
       <section className="px-5 sm:px-8 max-w-6xl mx-auto py-10 border-t border-border" aria-labelledby="explore-heading">
