@@ -1,8 +1,9 @@
 // Curated pairs used to power the /compare picker chips, the "more comparisons"
 // footer on each pair page, and the prerendered/sitemapped compare URLs.
 // Each pair is stored in alphabetical order so the canonical URL matches directly.
-
-import { allCards } from "@/data/cards";
+//
+// Kept alias-free (no `@/` imports) so scripts/prerender-seo.ts can import it
+// relatively at build time without pulling in card data.
 
 type Pair = readonly [string, string];
 
@@ -54,13 +55,3 @@ export const popularComparisons: Pair[] = [
   s("hdfc-indianoil", "axis-indian-oil"),
   s("hdfc-phonepe-ultimo", "sbi-phonepe-select-black"),
 ];
-
-// Dev-time validation — surface bad ids without crashing the build.
-if (typeof console !== "undefined" && import.meta.env?.DEV) {
-  const known = new Set(allCards.map((c) => c.id));
-  for (const [a, b] of popularComparisons) {
-    if (!known.has(a)) console.warn(`[popularComparisons] unknown card id: ${a}`);
-    if (!known.has(b)) console.warn(`[popularComparisons] unknown card id: ${b}`);
-    if (a === b) console.warn(`[popularComparisons] identical pair: ${a}`);
-  }
-}
