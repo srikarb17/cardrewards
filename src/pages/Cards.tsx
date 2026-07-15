@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "react-router-dom";
 import { Search, X, ChevronRight, ShieldCheck, ArrowRight, AlertTriangle } from "lucide-react";
 import { allCards, categories, categoryLabels, type Category } from "@/data/cards";
 import { Input } from "@/components/ui/input";
@@ -16,11 +16,8 @@ import {
   DEFAULT_FILTERS,
   type CardFilters,
 } from "@/lib/cardDiscovery";
-import CardDetailDrawer from "@/components/CardDetailDrawer";
 import FeedbackButton from "@/components/FeedbackButton";
-import type { CreditCard } from "@/data/cards";
 
-const STORAGE_KEY = "spendsmart.ownedCards.v1";
 
 const FEATURED_CATEGORIES: { id: Category; label: string; blurb: string }[] = [
   { id: "online", label: "Online shopping", blurb: "Top picks for Amazon, Flipkart, and ecommerce" },
@@ -86,7 +83,7 @@ export default function Cards() {
     ],
   });
 
-  const navigate = useNavigate();
+  
   const initialFilters: CardFilters = useMemo(() => {
     const cat = searchParams.get("category");
     const issuer = searchParams.get("issuer");
@@ -104,8 +101,6 @@ export default function Cards() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [filters, setFilters] = useState<CardFilters>(initialFilters);
-  const [active, setActive] = useState<CreditCard | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Reflect filters to URL (shareable, SEO-friendly)
   useEffect(() => {
@@ -129,17 +124,6 @@ export default function Cards() {
     setFilters(DEFAULT_FILTERS);
   }
 
-  function selectForSpend(cardId: string) {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      const list: string[] = raw ? JSON.parse(raw) : [];
-      if (!list.includes(cardId)) list.push(cardId);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    } catch {
-      /* ignore */
-    }
-    navigate("/spend");
-  }
 
   const activeFilterCount =
     (filters.issuer !== "all" ? 1 : 0) +
@@ -241,10 +225,9 @@ export default function Cards() {
           <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" role="list">
             {filtered.map((c) => (
               <li key={c.id}>
-                <button
-                  type="button"
-                  onClick={() => { setActive(c); setDrawerOpen(true); }}
-                  className="group w-full text-left premium-card-interactive p-4 sm:p-5 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-xl"
+                <Link
+                  to={`/cards/${c.id}`}
+                  className="group block premium-card-interactive p-4 sm:p-5 h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-xl"
                   aria-label={`View details for ${c.name}`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
@@ -277,19 +260,13 @@ export default function Cards() {
                       {topCategoriesFor(c, 3).map((t) => t.label).join(" · ") || "General spends"}
                     </p>
                   </div>
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
         )}
       </section>
 
-      <CardDetailDrawer
-        card={active}
-        open={drawerOpen}
-        onOpenChange={setDrawerOpen}
-        onSelectForSpend={selectForSpend}
-      />
 
       {/* Explore by category */}
       <section className="px-5 sm:px-8 max-w-6xl mx-auto py-10 border-t border-border" aria-labelledby="explore-heading">

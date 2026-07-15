@@ -1,13 +1,35 @@
 // Postbuild: emit dist/<route>/index.html with per-route <title>, <meta description>,
 // <link rel="canonical">, and og:* overrides so crawlers see the right head on first byte.
+// Also emits dist/sitemap.xml including every non-discontinued card page.
 // Fixes GSC "Alternate page with proper canonical tag" without runtime SSR.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
+import { allCards, type CreditCard } from "../src/data/cards";
 
 const SITE = "https://www.bsrikar.com";
 const DIST = resolve("dist");
 const SHELL = resolve(DIST, "index.html");
+
+// Duplicated locally to avoid pulling in @/ path-aliased helpers from a
+// build-time script. Keep in sync with src/lib/cardSeo.ts if that logic changes.
+function cardTitle(card: CreditCard): string {
+  return `${card.name} Credit Card: Rewards, Fees & Fine Print (2026) — SpendSmart`;
+}
+function cardDescription(card: CreditCard): string {
+  const feeStr =
+    card.annualFee > 0
+      ? `₹${card.annualFee.toLocaleString("en-IN")} annual fee`
+      : "lifetime free";
+  const typeLabel =
+    card.type === "cashback"
+      ? "cashback"
+      : card.type === "travel"
+      ? "travel rewards"
+      : "rewards points";
+  const raw = `${card.issuer} ${card.name} — ${typeLabel} card, ${feeStr}. Compare rewards, caps, exclusions & redemption paths.`;
+  return raw.length > 158 ? raw.slice(0, 155) + "…" : raw;
+}
 
 interface RouteMeta {
   path: string;
@@ -144,24 +166,67 @@ function main() {
   }
   const shell = readFileSync(SHELL, "utf8");
 
+  // Static routes (see routes[] above)
   let count = 0;
   for (const route of routes) {
-    // Skip writing the root shell with a static canonical.
-    // Lovable hosting serves dist/index.html for ALL unknown URLs (404s, junk
-    // paths, scraper params). If that shell hard-codes canonical="/", Google
-    // reports every junk URL as an "Alternate page with proper canonical tag"
-    // pointing at the homepage. Leave the root shell with no static canonical
-    // and let useSeo set the right one client-side per route (incl. noindex
-    // on unknown routes via NotFound).
     if (route.path === "/") continue;
-
     const html = rewriteHead(shell, route);
     const out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html, "utf8");
     count++;
   }
-  console.log(`[prerender-seo] wrote ${count} per-route HTML files with static canonicals; root shell left canonical-free for catch-all safety.`);
+
+  // Per-card routes — one HTML file per card in the seed dataset.
+  const cardRoutes: RouteMeta[] = allCards.map((c) => ({
+    path: `/cards/${c.id}`,
+    title: cardTitle(c),
+    description: cardDescription(c),
+  }));
+  let cardCount = 0;
+  for (const route of cardRoutes) {
+    const html = rewriteHead(shell, route);
+    const out = resolve(DIST, route.path.replace(/^\//, ""), "index.html");
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, html, "utf8");
+    cardCount++;
+  }
+
+  // Sitemap — static routes + non-discontinued card detail pages.
+  const staticSitemapUrls: { loc: string; priority: string }[] = [
+    { loc: `${SITE}/`, priority: "1.0" },
+    { loc: `${SITE}/spend`, priority: "0.9" },
+    { loc: `${SITE}/redeem`, priority: "0.9" },
+    { loc: `${SITE}/cards`, priority: "0.9" },
+    { loc: `${SITE}/best-credit-card-for-online-shopping`, priority: "0.8" },
+    { loc: `${SITE}/best-credit-card-for-groceries`, priority: "0.8" },
+    { loc: `${SITE}/best-credit-card-for-fuel`, priority: "0.8" },
+    { loc: `${SITE}/best-credit-card-for-travel`, priority: "0.8" },
+    { loc: `${SITE}/best-credit-card-for-dining`, priority: "0.8" },
+    { loc: `${SITE}/methodology`, priority: "0.6" },
+    { loc: `${SITE}/privacy`, priority: "0.5" },
+    { loc: `${SITE}/terms`, priority: "0.5" },
+  ];
+  const today = new Date().toISOString().slice(0, 10);
+  const cardSitemapEntries = allCards
+    .filter((c) => !c.discontinued)
+    .map((c) => ({ loc: `${SITE}/cards/${c.id}`, priority: "0.7" }));
+  const allEntries = [...staticSitemapUrls, ...cardSitemapEntries];
+  const sitemap =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    allEntries
+      .map(
+        (e) =>
+          `  <url><loc>${e.loc}</loc><lastmod>${today}</lastmod><priority>${e.priority}</priority></url>`,
+      )
+      .join("\n") +
+    `\n</urlset>\n`;
+  writeFileSync(resolve(DIST, "sitemap.xml"), sitemap, "utf8");
+
+  console.log(
+    `[prerender-seo] wrote ${count} static + ${cardCount} card HTML files; sitemap.xml has ${allEntries.length} URLs (${cardSitemapEntries.length} card pages).`,
+  );
 }
 
 main();

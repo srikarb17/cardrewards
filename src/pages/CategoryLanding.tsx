@@ -2,8 +2,22 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
-import { Category } from "@/data/cards";
+import { Category, allCards } from "@/data/cards";
 import { track } from "@/lib/analytics";
+
+function findCardIdByName(name: string): string | null {
+  const norm = name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const match = allCards.find(
+    (c) => c.name.toLowerCase().replace(/[^a-z0-9]+/g, "") === norm,
+  );
+  if (match) return match.id;
+  // Fallback: fuzzy contains match on issuer+name.
+  const loose = allCards.find((c) => {
+    const hay = `${c.issuer} ${c.name}`.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    return hay.includes(norm) || norm.includes(hay);
+  });
+  return loose?.id ?? null;
+}
 
 export interface LandingConfig {
   slug: string;
@@ -97,14 +111,28 @@ export default function CategoryLanding({ config }: { config: LandingConfig }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {config.topPicks.map((p, i) => (
-                      <tr key={i} className="border-t border-border align-top">
-                        <td className="px-4 py-3 font-medium text-foreground whitespace-nowrap">{p.card}</td>
-                        <td className="px-4 py-3 text-muted-foreground">{p.rate}</td>
-                        <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{p.fee}</td>
-                        <td className="px-4 py-3 text-muted-foreground">{p.bestFor}</td>
-                      </tr>
-                    ))}
+                    {config.topPicks.map((p, i) => {
+                      const cardId = findCardIdByName(p.card);
+                      return (
+                        <tr key={i} className="border-t border-border align-top">
+                          <td className="px-4 py-3 font-medium text-foreground whitespace-nowrap">
+                            {cardId ? (
+                              <Link
+                                to={`/cards/${cardId}`}
+                                className="underline underline-offset-2 hover:text-foreground/70"
+                              >
+                                {p.card}
+                              </Link>
+                            ) : (
+                              p.card
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-muted-foreground">{p.rate}</td>
+                          <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{p.fee}</td>
+                          <td className="px-4 py-3 text-muted-foreground">{p.bestFor}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

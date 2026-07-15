@@ -71,7 +71,16 @@ const SpendFlow = () => {
     if (cat && (categories as readonly string[]).includes(cat)) {
       setCategory(cat);
     }
-  }, [searchParams]);
+    const cardParam = searchParams.get('card');
+    if (cardParam && cards.some((c) => c.id === cardParam)) {
+      setOwnedIds((prev) => {
+        if (prev.has(cardParam)) return prev;
+        const next = new Set(prev);
+        next.add(cardParam);
+        return next;
+      });
+    }
+  }, [searchParams, cards, setOwnedIds]);
 
   const handleClearAll = () => {
     clearAll();
