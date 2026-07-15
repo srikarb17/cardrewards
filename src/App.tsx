@@ -63,6 +63,7 @@ const AnimatedRoutes = () => {
           <Route path="/cards/:cardId" element={<PageTransition><CardDetail /></PageTransition>} />
           <Route path="/compare" element={<PageTransition><ComparePicker /></PageTransition>} />
           <Route path="/compare/:pair" element={<PageTransition><CardCompare /></PageTransition>} />
+          <Route path="/optimizer" element={<PageTransition><Optimizer /></PageTransition>} />
           <Route path="/auth" element={<PageTransition><Auth /></PageTransition>} />
           <Route path="/admin" element={<PageTransition><Admin /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
