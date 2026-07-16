@@ -101,7 +101,7 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
             <span className="font-semibold">{bestOption.method}</span>
             {worstValue > 0 && worstValue < bestValue && (
               <span className="text-muted-foreground">
-                {' '}— saves ₹{Math.round(bestValue - worstValue).toLocaleString('en-IN')} vs worst option
+                {', saves ₹'}{Math.round(bestValue - worstValue).toLocaleString('en-IN')} vs worst option
               </span>
             )}
           </p>
