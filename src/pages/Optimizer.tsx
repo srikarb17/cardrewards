@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatAnnualFee } from "@/lib/cardDiscovery";
+import { mergeOwnedIds } from "@/lib/mergeOwnedIds";
 import {
   OPTIMIZER_CATEGORIES,
   type SpendMap,
