@@ -600,6 +600,25 @@ const ComboSection = memo(function ComboSection({
           </table>
         </div>
       )}
+      {comparePairs.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          {comparePairs.map(({ a, b, slug }) => {
+            const nameA = cardById.get(a)?.name ?? a;
+            const nameB = cardById.get(b)?.name ?? b;
+            const isPair = comparePairs.length === 1 && combo.cardIds.length === 2;
+            return (
+              <Link
+                key={slug}
+                to={`/compare/${slug}`}
+                className="text-[11px] text-muted-foreground hover:text-foreground transition inline-flex items-center gap-1"
+              >
+                {isPair ? "Compare these two" : `Compare ${nameA} vs ${nameB}`}
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 });
