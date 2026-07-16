@@ -217,6 +217,29 @@ export default function Optimizer() {
   const currentNet = result?.currentPortfolio?.annualNet ?? 0;
   const bestNet = result?.bestCombo.annualNet ?? 0;
 
+  // Sticky mobile summary: visible only while the verdict banner is scrolled
+  // out of view. Uses IntersectionObserver rather than a scroll listener.
+  const verdictRef = useRef<HTMLElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const [verdictVisible, setVerdictVisible] = useState(true);
+  useEffect(() => {
+    const el = verdictRef.current;
+    if (!el || !result) {
+      setVerdictVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setVerdictVisible(entry.isIntersecting),
+      { rootMargin: "-56px 0px 0px 0px", threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [result]);
+  const showStickyBar = !!result && !verdictVisible && totalMonthlySpend > 0;
+  const scrollToResults = useCallback(() => {
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-14">
