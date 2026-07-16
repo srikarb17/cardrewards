@@ -94,12 +94,14 @@ export function scoreCombo(cards: CreditCard[], spends: SpendMap): ComboScore {
     let bestReward = 0;
     for (const c of cards) {
       const r = monthlyRewardFor(c, cat, spend);
-      if (r > bestReward || (r === bestReward && bestCard && c.id < bestCard.id)) {
-        // deterministic tiebreak by id
-        if (r > bestReward) {
-          bestReward = r;
-          bestCard = c;
-        }
+      const isBetter = r > bestReward;
+      // Deterministic tiebreak: on identical reward, prefer lexicographically smaller card id.
+      // Only applies once a positive-earning candidate is set (r === 0 stays null).
+      const isTieBreak =
+        r === bestReward && r > 0 && bestCard !== null && c.id < bestCard.id;
+      if (isBetter || isTieBreak) {
+        bestReward = r;
+        bestCard = c;
       }
     }
     routing.push({

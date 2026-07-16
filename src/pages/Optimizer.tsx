@@ -1,7 +1,7 @@
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2 } from "lucide-react";
+import { Sparkles, Share2, ArrowRight, TrendingUp, Trophy, Info, Loader2, ChevronUp } from "lucide-react";
 import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatAnnualFee } from "@/lib/cardDiscovery";
 import { mergeOwnedIds } from "@/lib/mergeOwnedIds";
+import { findComparePairSlug } from "@/lib/findComparePairSlug";
 import {
   OPTIMIZER_CATEGORIES,
   type SpendMap,
@@ -47,6 +48,25 @@ const CATEGORY_ORDER: Category[] = OPTIMIZER_CATEGORIES;
 function fmtInr(n: number): string {
   return `₹${Math.round(n).toLocaleString("en-IN")}`;
 }
+
+// Static, non-computed sample rendered before any spend is entered. Values are
+// illustrative (a plausible young-professional profile) — NOT the output of the
+// optimizer. Never fed to the worker. Watermarked as "Example" in the UI.
+const EXAMPLE_COMBO: ComboScore = {
+  cardIds: ["hdfc-millennia", "axis-ace"],
+  routing: [
+    { category: "online", monthlySpend: 15000, cardId: "hdfc-millennia", monthlyReward: 750 },
+    { category: "dining", monthlySpend: 6000, cardId: "hdfc-millennia", monthlyReward: 300 },
+    { category: "groceries", monthlySpend: 6000, cardId: "axis-ace", monthlyReward: 120 },
+    { category: "utilities", monthlySpend: 2000, cardId: "axis-ace", monthlyReward: 100 },
+    { category: "fuel", monthlySpend: 3000, cardId: "axis-ace", monthlyReward: 60 },
+    { category: "other", monthlySpend: 5000, cardId: "axis-ace", monthlyReward: 75 },
+  ],
+  monthlyGross: 1405,
+  annualGross: 16860,
+  annualFees: 1000,
+  annualNet: 15860,
+};
 
 // Encode current state into query params.
 function encodeQuery(spends: SpendMap, owned: string[], size: ComboSize, ltf: boolean): URLSearchParams {
@@ -197,6 +217,29 @@ export default function Optimizer() {
   const currentNet = result?.currentPortfolio?.annualNet ?? 0;
   const bestNet = result?.bestCombo.annualNet ?? 0;
 
+  // Sticky mobile summary: visible only while the verdict banner is scrolled
+  // out of view. Uses IntersectionObserver rather than a scroll listener.
+  const verdictRef = useRef<HTMLElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const [verdictVisible, setVerdictVisible] = useState(true);
+  useEffect(() => {
+    const el = verdictRef.current;
+    if (!el || !result) {
+      setVerdictVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setVerdictVisible(entry.isIntersecting),
+      { rootMargin: "-56px 0px 0px 0px", threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [result]);
+  const showStickyBar = !!result && !verdictVisible && totalMonthlySpend > 0;
+  const scrollToResults = useCallback(() => {
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   return (
     <div className="min-h-screen bg-background pt-14">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 md:py-14">
@@ -306,6 +349,7 @@ export default function Optimizer() {
 
           {/* RESULTS PANEL */}
           <div
+            ref={resultsRef}
             className={`space-y-6 relative transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
             aria-busy={showUpdating || undefined}
           >
@@ -316,17 +360,32 @@ export default function Optimizer() {
               </div>
             )}
             {!result ? (
-              <div className="premium-card-elevated p-8 text-center">
-                <Wand2 className="w-8 h-8 mx-auto text-muted-foreground mb-4" />
-                <h2 className="font-display text-xl text-foreground mb-2">Enter your monthly spends</h2>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                  Fill in the categories on the left (or use a preset) and we'll find your best card combo instantly.
-                </p>
+              <div className="relative opacity-60 pointer-events-none select-none" aria-hidden>
+                <div className="absolute top-3 right-3 z-10 pointer-events-auto">
+                  <Badge variant="outline" className="bg-background/90 backdrop-blur text-[10px] uppercase tracking-wider">
+                    Example
+                  </Badge>
+                </div>
+                <section className="premium-card-elevated p-6 mb-6">
+                  <p className="section-label mb-2 inline-flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Verdict</p>
+                  <h2 className="font-display text-2xl sm:text-3xl text-foreground tracking-tight">
+                    You're leaving <span className="text-emerald">{fmtInr(8400)}</span>/year on the table
+                  </h2>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Enter your monthly spends to see your real numbers.
+                  </p>
+                </section>
+                <ComboSection
+                  title="Your best combo"
+                  icon={<Trophy className="w-3.5 h-3.5" />}
+                  combo={EXAMPLE_COMBO}
+                  cardById={cardById}
+                />
               </div>
             ) : (
               <>
                 {/* Delta headline */}
-                <section className="premium-card-elevated p-6">
+                <section ref={verdictRef} className="premium-card-elevated p-6">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                       <p className="section-label mb-2 inline-flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Verdict</p>
@@ -421,6 +480,29 @@ export default function Optimizer() {
           </div>
         </div>
       </div>
+
+      {/* Sticky mobile summary — visible only when verdict banner scrolled off. */}
+      {showStickyBar && (
+        <div
+          className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 backdrop-blur transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 py-2 max-h-14">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground leading-tight">Best net / yr</p>
+              <p className="font-mono tabular-nums text-sm text-foreground leading-tight truncate">
+                {fmtInr(bestNet)}
+                {result?.currentPortfolio && result.delta > 0 && (
+                  <span className="ml-2 text-emerald text-xs">+{fmtInr(result.delta)} vs yours</span>
+                )}
+              </p>
+            </div>
+            <Button size="sm" variant="outline" onClick={scrollToResults} className="shrink-0">
+              <ChevronUp className="w-3.5 h-3.5 mr-1" /> Results
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -446,6 +528,17 @@ const ComboSection = memo(function ComboSection({
   cardById: Map<string, CreditCard>;
 }) {
   const routedCategories = combo.routing.filter((r) => r.cardId);
+  // Adjacent-pair compare links: only rendered when the pair is in the curated /compare list.
+  const comparePairs = useMemo(() => {
+    const out: { a: string; b: string; slug: string }[] = [];
+    for (let i = 0; i < combo.cardIds.length - 1; i++) {
+      for (let j = i + 1; j < combo.cardIds.length; j++) {
+        const slug = findComparePairSlug(combo.cardIds[i], combo.cardIds[j]);
+        if (slug) out.push({ a: combo.cardIds[i], b: combo.cardIds[j], slug });
+      }
+    }
+    return out;
+  }, [combo.cardIds]);
   return (
     <section className="premium-card p-5">
       <p className="section-label mb-3 inline-flex items-center gap-2">{icon} {title}</p>
@@ -505,6 +598,25 @@ const ComboSection = memo(function ComboSection({
               </tr>
             </tbody>
           </table>
+        </div>
+      )}
+      {comparePairs.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          {comparePairs.map(({ a, b, slug }) => {
+            const nameA = cardById.get(a)?.name ?? a;
+            const nameB = cardById.get(b)?.name ?? b;
+            const isPair = comparePairs.length === 1 && combo.cardIds.length === 2;
+            return (
+              <Link
+                key={slug}
+                to={`/compare/${slug}`}
+                className="text-[11px] text-muted-foreground hover:text-foreground transition inline-flex items-center gap-1"
+              >
+                {isPair ? "Compare these two" : `Compare ${nameA} vs ${nameB}`}
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            );
+          })}
         </div>
       )}
     </section>
