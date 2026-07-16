@@ -1995,19 +1995,20 @@ export const allCards: CreditCard[] = [
     warningNote: 'Scapia Coins (1 SC = ₹0.20). 2% on regular spends, 4% on travel booked through Scapia app, 1% on UPI (RuPay variant only). Zero forex markup. Coins redeemable only via Scapia app for travel.',
     lastVerified: '2026-05-26',
   },
-  // 10% on dining/grocery (cap ₹1000/month), 1.5% base unlimited.
+  // HSBC Live+ (restructured effective Jul 26 2026): 10% on dining/groceries/utilities/shopping
+  // (cap ₹1,200/mo, shared); Amazon/Flipkart/Myntra excluded from 10% (stay at 1.5%); international loses cashback.
   {
     id: 'hsbc-live-plus',
     name: 'HSBC Live+',
     issuer: 'HSBC',
     type: 'cashback',
     annualFee: 999,
-    categoryRates: { dining: 10, groceries: 10 },
+    categoryRates: { dining: 10, groceries: 10, utilities: 10 },
     defaultRate: 1.5,
-    cashbackCap: 1000,
-    // ChatGPT: utilities should earn 0, not 1.5%.
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
-    lastVerified: '2026-04-30',
+    cashbackCap: 1200,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'international'],
+    warningNote: 'Effective Jul 26 2026 restructure: 10% cashback on dining, food-delivery, groceries, utilities and general shopping — Amazon, Flipkart and Myntra transactions are explicitly EXCLUDED from 10% and continue earning only 1.5% (conservatively modeled: "online" left at the 1.5% base since it is Amazon/Flipkart/Myntra-dominated in India; the 10% "shopping" applies to offline/other retail). Shared 10% monthly cap raised ₹1,000 → ₹1,200. 1.5% on other eligible spends. International spends NO longer earn cashback (offset by forex markup dropping 3.5% → 1.99%). Zero earn on hospital and local-transportation MCCs (not modeled in taxonomy). Domestic lounge cut from 4 → 2 visits/yr (1 per 6 months); 1 international lounge visit/yr added from Sep 1 2026. Card upgraded to Visa Infinite. New ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter). Fee ₹999.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
