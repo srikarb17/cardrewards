@@ -528,6 +528,17 @@ const ComboSection = memo(function ComboSection({
   cardById: Map<string, CreditCard>;
 }) {
   const routedCategories = combo.routing.filter((r) => r.cardId);
+  // Adjacent-pair compare links: only rendered when the pair is in the curated /compare list.
+  const comparePairs = useMemo(() => {
+    const out: { a: string; b: string; slug: string }[] = [];
+    for (let i = 0; i < combo.cardIds.length - 1; i++) {
+      for (let j = i + 1; j < combo.cardIds.length; j++) {
+        const slug = findComparePairSlug(combo.cardIds[i], combo.cardIds[j]);
+        if (slug) out.push({ a: combo.cardIds[i], b: combo.cardIds[j], slug });
+      }
+    }
+    return out;
+  }, [combo.cardIds]);
   return (
     <section className="premium-card p-5">
       <p className="section-label mb-3 inline-flex items-center gap-2">{icon} {title}</p>
