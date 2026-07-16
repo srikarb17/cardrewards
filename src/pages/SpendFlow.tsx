@@ -305,7 +305,7 @@ const SpendFlow = () => {
                     {category && (
                       <div className="mb-6">
                         <label htmlFor="spend-merchant" className="section-label mb-3 block">
-                          Merchant / App <span className="text-muted-foreground font-normal normal-case tracking-normal">— optional</span>
+                          Merchant / App <span className="text-muted-foreground font-normal normal-case tracking-normal">(optional)</span>
                         </label>
                         <select
                           id="spend-merchant"
