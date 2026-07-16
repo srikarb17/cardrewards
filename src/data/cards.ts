@@ -1782,31 +1782,37 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'DISCONTINUED — replaced by HSBC Live+ (2023); closed to new applicants. Legacy data retained for existing cardholders; rates from aggregator sources.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
   {
     id: 'hsbc-visa-platinum',
     name: 'HSBC Visa Platinum',
     issuer: 'HSBC',
     type: 'rewards',
-    annualFee: 1500,
-    categoryRates: { dining: 100, online: 100, travel: 100 },
-    defaultRate: 150,
-    pointConversion: 0.20,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    annualFee: 0,
+    categoryRates: {},
+    defaultRate: 75,
+    pointConversion: 0.25,
+    travelConversion: 0.50,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'wallet', 'education'],
+    warningNote: 'Lifetime Free Visa Signature card. 2 RP per ₹150 base (~0.33% at ₹0.25/RP voucher; up to ~₹0.50/RP via 2:1 airline/hotel transfers to the same ~20 partners as HSBC TravelOne). 5X accelerated earn on spends beyond ₹4L/yr (capped 15,000 accelerated RP). Up to 6X via "Travel with Points" on HSBC portal bookings — portal-gated redemption-side, not modeled here. ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter) + 1% fuel surcharge waiver (max ₹250/mo). BOGO BookMyShow on Saturdays (max ₹250). 12-month Times Prime via Visa Signature benefits. NO lounge access. 3.5% forex. Zero earn on fuel, utilities, tax/government, real estate, money transfer, jewelry, insurance, wallets, education.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'hsbc-smart-value',
     name: 'HSBC Smart Value',
     issuer: 'HSBC',
-    type: 'cashback',
-    annualFee: 0,
-    categoryRates: { fuel: 5, groceries: 2 },
-    defaultRate: 1,
-    cashbackCap: 750,
-    excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    type: 'rewards',
+    annualFee: 499,
+    categoryRates: { dining: 33.33, telecom: 33.33, online: 33.33 },
+    defaultRate: 100,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
+    warningNote: '3X reward points (3 RP per ₹100, ~0.75% at ₹0.25/RP) on dining, telecom and online spends; 1 RP per ₹100 (~0.25%) elsewhere. LIKELY CLOSED TO NEW APPLICANTS — not in HSBC\'s current marketed lineup (Live+, Visa Platinum, TravelOne, Premier, Taj); data from aggregator sources, verify with issuer. Held for existing cardholders.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── UNI (YES BANK) ──────────────────────
@@ -1989,19 +1995,20 @@ export const allCards: CreditCard[] = [
     warningNote: 'Scapia Coins (1 SC = ₹0.20). 2% on regular spends, 4% on travel booked through Scapia app, 1% on UPI (RuPay variant only). Zero forex markup. Coins redeemable only via Scapia app for travel.',
     lastVerified: '2026-05-26',
   },
-  // 10% on dining/grocery (cap ₹1000/month), 1.5% base unlimited.
+  // HSBC Live+ (restructured effective Jul 26 2026): 10% on dining/groceries/utilities/shopping
+  // (cap ₹1,200/mo, shared); Amazon/Flipkart/Myntra excluded from 10% (stay at 1.5%); international loses cashback.
   {
     id: 'hsbc-live-plus',
     name: 'HSBC Live+',
     issuer: 'HSBC',
     type: 'cashback',
     annualFee: 999,
-    categoryRates: { dining: 10, groceries: 10 },
+    categoryRates: { dining: 10, groceries: 10, utilities: 10 },
     defaultRate: 1.5,
-    cashbackCap: 1000,
-    // ChatGPT: utilities should earn 0, not 1.5%.
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
-    lastVerified: '2026-04-30',
+    cashbackCap: 1200,
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'international'],
+    warningNote: 'Effective Jul 26 2026 restructure: 10% cashback on dining, food-delivery, groceries, utilities and general shopping — Amazon, Flipkart and Myntra transactions are explicitly EXCLUDED from 10% and continue earning only 1.5% (conservatively modeled: "online" left at the 1.5% base since it is Amazon/Flipkart/Myntra-dominated in India; the 10% "shopping" applies to offline/other retail). Shared 10% monthly cap raised ₹1,000 → ₹1,200. 1.5% on other eligible spends. International spends NO longer earn cashback (offset by forex markup dropping 3.5% → 1.99%). Zero earn on hospital and local-transportation MCCs (not modeled in taxonomy). Domestic lounge cut from 4 → 2 visits/yr (1 per 6 months); 1 international lounge visit/yr added from Sep 1 2026. Card upgraded to Visa Infinite. New ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter). Fee ₹999.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
@@ -2151,7 +2158,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government', 'wallet'],
     categoryCaps: [
       { category: 'travel', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
       { category: 'international', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
@@ -2159,11 +2166,11 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
     ],
-    warningNote: 'TravelOne has travel-focused accelerated earn and transfer-led redemption value. Joining/annual fee ₹4,999 with annual-fee waiver around ₹8 lakh spend. Fee waiver, eligible travel merchants and transfer ratios should be verified against current HSBC terms.',
-    lastVerified: '2026-05-03',
+    warningNote: '4 RP per ₹100 (~4% at 1:1 airline/hotel transfers) on flights, travel aggregators and foreign-currency spends, accelerated capped 50,000 RP/mo; 2 RP per ₹100 base uncapped. Fee ₹4,999 waived at ₹8L annual spend (confirmed). 10,000 bonus RP milestone at ₹12L/yr. Transfers to ~20 airline/hotel partners mostly 1:1 (Turkish/United/Hainan devalued to 2:1 in Mar 2025; Aeroplan and InterMiles removed). Accor 1:1 pushes realized value up to ~₹2/pt for hotel optimizers. 6 domestic + 4 international lounge visits/yr (no spend condition). 4 chauffeur airport transfers/yr (2026 benefit, valid till Dec 31 2026). 3.5% forex. NOTE: the 100% forex-cashback promo ENDED Jun 30 2026 — do not rely on it. Zero earn on fuel, utilities, rent, insurance, education, government/tax, jewelry and wallet loads.',
+    lastVerified: '2026-07-16',
   },
-  // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
-  // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
+  // HSBC Premier — 3 RP/₹100 base ⇒ defaultRate 33.33; Travel-with-Points multipliers (6X flights /
+  // 12X hotels / 2X car) are redemption-side, not earn-side.
   {
     id: 'hsbc-premier',
     name: 'HSBC Premier',
@@ -2175,7 +2182,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Requires HSBC Premier banking relationship (high TRV threshold). 3 RP per ₹100 base uncapped. 0.99% forex markup. Travel-with-Points multipliers (up to 6X flights / 12X hotels / 2X car) are redemption/portal-side, not earn-side, and are not modeled here.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
