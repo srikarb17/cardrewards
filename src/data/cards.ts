@@ -136,7 +136,7 @@ export const allCards: CreditCard[] = [
     warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
     lastVerified: '2026-05-21',
   },
-  // HDFC Diners Black / Black Metal — insurance cap 5k RP/mo per HDFC MITC.
+  // HDFC Diners Black / Black Metal. Insurance cap 5k RP/mo per HDFC MITC.
   {
     id: 'hdfc-diners-black',
     name: 'HDFC Diners Club Black',
@@ -248,7 +248,7 @@ export const allCards: CreditCard[] = [
     warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged.',
     lastVerified: '2026-05-26',
   },
-  // HDFC Millennia — Source: hdfcbank.com Millennia FAQ (official)
+  // HDFC Millennia. Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
   // 1% on other spends. Excluded: Fuel, EMI, Wallet, Rent, Govt.
   // Cap: ₹1000 cashback per calendar month. Milestone: ₹1000 voucher on ₹1L/quarter.
@@ -267,15 +267,15 @@ export const allCards: CreditCard[] = [
     ],
     excludedCategories: ['rent', 'fuel', 'government', 'wallet'],
     milestone: { spendRequired: 100000, benefit: 1000, period: 'quarterly' },
-    warningNote: '5% CashBack applies ONLY at 10 specific online partners: Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber, Zomato (verified via HDFC Millennia FAQ PDF, Apr 2025). Other online merchants (e.g. Nykaa, Ajio, MakeMyTrip) earn only 1% — not 5%. Overall cashback capped at ₹1,000 CashPoints/cycle (5% bucket ₹1,000, 1% bucket ₹1,000). Wallet loads, gift cards/vouchers, EMI, rent, fuel and govt txns excluded.',
+    warningNote: '5% CashBack applies ONLY at 10 specific online partners: Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber, Zomato (verified via HDFC Millennia FAQ PDF, Apr 2025). Other online merchants (e.g. Nykaa, Ajio, MakeMyTrip) earn only 1%, not 5%. Overall cashback capped at ₹1,000 CashPoints/cycle (5% bucket ₹1,000, 1% bucket ₹1,000). Wallet loads, gift cards/vouchers, EMI, rent, fuel and govt txns excluded.',
     sourceUrl: 'https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FPersonal%2FPay%2FCards%2FMillennia+Cards%2FCashBack+Credit+Card%2FMillennia-Credit-Card-FAQs.pdf',
     lastVerified: '2026-05-26',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
   // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
-  // HDFC Swiggy — ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
-  // HDFC Swiggy — per official HDFC product page (verified 2026-05-25):
+  // HDFC Swiggy. ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
+  // HDFC Swiggy. Per official HDFC product page (verified 2026-05-25):
   // 10% on Swiggy app (Food/Instamart/Dineout/Genie) capped ₹1,500/cycle;
   // 5% on 10 specific online MCCs capped ₹1,500/cycle; 1% other capped ₹500/cycle.
   // Minimum ₹100/txn for any cashback. Note: HDFC is migrating holders to Swiggy Ornge / BLCK.
@@ -299,7 +299,7 @@ export const allCards: CreditCard[] = [
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
     lastVerified: '2026-05-25',
   },
-  // Swiggy BLCK HDFC — successor to Swiggy HDFC.
+  // Swiggy BLCK HDFC. Successor to Swiggy HDFC.
   // 10% on Swiggy app ≥₹249 (cap ₹1,500/cycle); 5% on select online merchants + categories ≥₹100 (cap ₹1,500/cycle);
   // 1% on other spends ≥₹100 (cap ₹1,000/cycle). Total ceiling ₹4,000/cycle.
   // Source: hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card (verified 2026-05-26).
@@ -317,7 +317,7 @@ export const allCards: CreditCard[] = [
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card',
     lastVerified: '2026-05-26',
   },
-  // HDFC Tata Neu Infinity — UPI NeuCoins capped 500/mo per ChatGPT.
+  // HDFC Tata Neu Infinity. UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-infinity',
     name: 'HDFC Tata Neu Infinity',
@@ -328,7 +328,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     // v3 audit: 5% rate applies only when purchased via the Tata Neu app/website on Tata brand partners.
-    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. UPI earns 1.5% NeuCoins only when paying via the Tata Neu UPI ID (RuPay only) — set this preference on your card to see the higher rate; all other UPI apps earn 0% on this card w.e.f. 1 Aug 2024. Verify current offers at tataneu.com/creditcard.',
+    warningNote: '5% NeuCoins only when purchased through the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or non-Tata merchants earn the base 1.5%. UPI earns 1.5% NeuCoins only when paying via the Tata Neu UPI ID (RuPay only). Set this preference on your card to see the higher rate; all other UPI apps earn 0% on this card w.e.f. 1 Aug 2024. Verify current offers at tataneu.com/creditcard.',
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'NeuCoins UPI cap' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
@@ -337,9 +337,9 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'rupees', note: 'NeuCoins cap' },
     ],
     lastVerified: '2026-05-25',
-    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
+    rewardCurrencyNote: 'Earns NeuCoins. Redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
-  // HDFC Tata Neu Plus — UPI NeuCoins capped 500/mo per ChatGPT.
+  // HDFC Tata Neu Plus. UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-plus',
     name: 'HDFC Tata Neu Plus',
@@ -358,20 +358,20 @@ export const allCards: CreditCard[] = [
     ],
     warningNote: 'Accelerated NeuCoins (1.5%) apply ONLY when purchased on the Tata Neu app/website on Tata brands (Croma, BigBasket, Westside, Tata CLiQ, AirAsia, 1mg, etc.). Purchases made directly on partner sites or at non-Tata merchants earn only the base 1%. UPI: NeuCoins only when paying via the Tata Neu UPI ID (RuPay); other UPI apps earn 0.25%.',
     lastVerified: '2026-05-26',
-    rewardCurrencyNote: 'Earns NeuCoins — redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
+    rewardCurrencyNote: 'Earns NeuCoins. Redeemable only on the Tata Neu app/website and Tata brand partners, not as statement cashback.',
   },
-  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants — modeled via merchantRewardRules (Amazon, Flipkart, Swiggy, BigBasket, Reliance Smart).
+  // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants. Modeled via merchantRewardRules (Amazon, Flipkart, Swiggy, BigBasket, Reliance Smart).
   {
     id: 'hdfc-moneyback-plus',
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    categoryRates: {}, // 10X moved to merchantRewardRules. Pick a partner merchant to see it
     defaultRate: 75, // 2 CP/₹150 base (~0.67%)
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore — capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
+    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore, capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
     lastVerified: '2026-07-12',
   },
 
@@ -385,26 +385,26 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    warningNote: '5% earned as Fuel Points ONLY at IndianOil (IOCL) retail outlets — fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1 Fuel Point = ₹0.96 and is redeemable solely for free fuel at IOCL outlets (not statement credit). Monthly cap 250 Fuel Points (~₹240). 1% on groceries/bill-pay (max 100 FP/mo each). Other categories earn nothing in points.',
+    warningNote: '5% earned as Fuel Points ONLY at IndianOil (IOCL) retail outlets. Fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1 Fuel Point = ₹0.96 and is redeemable solely for free fuel at IOCL outlets (not statement credit). Monthly cap 250 Fuel Points (~₹240). 1% on groceries/bill-pay (max 100 FP/mo each). Other categories earn nothing in points.',
     lastVerified: '2026-05-26',
-    rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets — not statement credit.',
+    rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets, not statement credit.',
   },
-  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners — modeled via merchantRewardRules (BigBasket, BookMyShow, Swiggy, Uber, OYO).
+  // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners. Modeled via merchantRewardRules (BigBasket, BookMyShow, Swiggy, Uber, OYO).
   {
     id: 'hdfc-freedom',
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
     annualFee: 500,
-    categoryRates: {}, // 10X moved to merchantRewardRules — pick a partner merchant to see it
+    categoryRates: {}, // 10X moved to merchantRewardRules. Pick a partner merchant to see it
     defaultRate: 150, // 1 CP/₹150 base (~0.1%)
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants — including other online sites — earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants, including other online sites. Earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
     lastVerified: '2026-07-12',
   },
 
-  // HDFC Shoppers Stop — Verified 2026-04-30 via live HDFC page fetch.
+  // HDFC Shoppers Stop. Verified 2026-04-30 via live HDFC page fetch.
   // 3% RP on Shoppers Stop purchases, 1% RP on non-Shoppers Stop spends. 1% fuel surcharge waiver only.
   {
     id: 'hdfc-shoppers-stop',
@@ -415,7 +415,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { fashion: 3, online: 3 }, // 3% at Shoppers Stop
     defaultRate: 1, // 1% on non-Shoppers Stop spends
     excludedCategories: ['rent', 'fuel'],
-    warningNote: '3% rewards (as First Citizen Reward Points) apply ONLY at Shoppers Stop stores or shoppersstop.com when card is paid + First Citizen ID quoted. Purchases of Shoppers Stop merchandise at other retailers (Amazon, Myntra, etc.) earn only the 1% base. Points are redeemable solely against future Shoppers Stop billing — no statement credit.',
+    warningNote: '3% rewards (as First Citizen Reward Points) apply ONLY at Shoppers Stop stores or shoppersstop.com when card is paid + First Citizen ID quoted. Purchases of Shoppers Stop merchandise at other retailers (Amazon, Myntra, etc.) earn only the 1% base. Points are redeemable solely against future Shoppers Stop billing. No statement credit.',
     lastVerified: '2026-05-26',
     rewardCurrencyNote: 'Earns First Citizen points redeemable only against Shoppers Stop billing.',
   },
@@ -432,13 +432,13 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels — marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels. Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
     lastVerified: '2026-05-26',
   },
 
 
   // ────────────────────── ICICI BANK ──────────────────────
-  // ICICI Amazon Pay — ChatGPT: merchant-specific, not generic categories.
+  // ICICI Amazon Pay. ChatGPT: merchant-specific, not generic categories.
   // 5% Amazon Prime, 3% Amazon non-Prime, 2% Amazon Pay partners, 1% other. 2% excludes rent/tax/edu (2025).
   {
     id: 'icici-amazon-pay',
@@ -446,10 +446,10 @@ export const allCards: CreditCard[] = [
     issuer: 'ICICI',
     type: 'cashback',
     annualFee: 0,
-    categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules — Prime preference (5%) still handled by resolvePreferenceOverride
+    categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules. Prime preference (5%) still handled by resolvePreferenceOverride
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'],
-    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay — pick Amazon as the merchant to see the higher rate. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
+    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay. Pick Amazon as the merchant to see the higher rate. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-07-12',
   },
@@ -470,11 +470,11 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
       { category: 'education', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
     ],
-    warningNote: 'Regular (non-Metal) Emeralde — a distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal — verify availability with ICICI RM.',
+    warningNote: 'Regular (non-Metal) Emeralde. A distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal. Verify availability with ICICI RM.',
     lastVerified: '2026-07-12',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
-  // No broad airline/hotel partner transfer — flat point value applies.
+  // No broad airline/hotel partner transfer. Flat point value applies.
   {
     id: 'icici-sapphiro',
     name: 'ICICI Sapphiro',
@@ -565,7 +565,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '2 PAYBACK pts per ₹100 on dining, departmental stores, entertainment & grocery (≈2% as 1 pt = ₹0.25); 1 pt per ₹100 on all other spends (~0.5%). Cobrand benefits (Old Trafford merchandise vouchers, signed memorabilia raffles) require redemption through the Manchester United official store — not generic rewards.',
+    warningNote: '2 PAYBACK pts per ₹100 on dining, departmental stores, entertainment & grocery (≈2% as 1 pt = ₹0.25); 1 pt per ₹100 on all other spends (~0.5%). Cobrand benefits (Old Trafford merchandise vouchers, signed memorabilia raffles) require redemption through the Manchester United official store, not generic rewards.',
     lastVerified: '2026-05-26',
   },
 
@@ -582,7 +582,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'upi', 'fuel'],
-    warningNote: '2 RP per ₹100 domestic, 2.5 RP per ₹100 international (1 RP = ₹1 for vouchers, ₹0.40 statement credit). Headline cobrand value comes from the bundled Times Black ID membership (TOI+, ET Prime, Gaana Plus, Disney+ Hotstar, Cult.fit, EazyDiner Prime, ALT Balaji, Docubay, etc.) — those benefits trigger ONLY when redeemed via the Times Black app, not via the card. Bookings on partner OTAs / direct sites earn just the base RP.',
+    warningNote: '2 RP per ₹100 domestic, 2.5 RP per ₹100 international (1 RP = ₹1 for vouchers, ₹0.40 statement credit). Headline cobrand value comes from the bundled Times Black ID membership (TOI+, ET Prime, Gaana Plus, Disney+ Hotstar, Cult.fit, EazyDiner Prime, ALT Balaji, Docubay, etc.). Those benefits trigger ONLY when redeemed via the Times Black app, not via the card. Bookings on partner OTAs / direct sites earn just the base RP.',
     lastVerified: '2026-05-26',
   },
 
@@ -618,7 +618,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.30,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     needsLiveMITCFetch: false,
-    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L — engine models base tier only. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via 5:2 transfer to legacy Group A miles partners (Burgundy variant up to 5:4 improves this). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
+    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L. Engine models base tier only. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via 5:2 transfer to legacy Group A miles partners (Burgundy variant up to 5:4 improves this). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
     lastVerified: '2026-07-13',
   },
   {
@@ -633,13 +633,13 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'utilities', 'telecom', 'wallet'],
     needsLiveMITCFetch: false,
-    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data — verify with issuer).',
+    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data. Verify with issuer).',
     lastVerified: '2026-07-13',
   },
   // Axis Ace (Official: axisbank.com)
   // 5% on utility bills & recharges via Google Pay only (cap ₹500/statement)
   // 4% on Swiggy, Zomato, Ola via partner apps (cap ₹500/statement)
-  // 1.5% on ALL other spends — uncapped
+  // 1.5% on ALL other spends. Uncapped
   // Excluded from cashback: fuel, rent, EMI, wallet loads, govt, insurance
   {
     id: 'axis-ace',
@@ -656,7 +656,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-03',
   },
   // Axis Flipkart (Official: axisbank.com)
-  // Axis Flipkart — ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
+  // Axis Flipkart. ChatGPT: merchant-specific quarterly caps (Myntra/Flipkart/Cleartrip ₹4k/qtr each).
   // Current categoryRates approximate the merchant tiers; flagged for live MITC reconfirmation.
   {
     id: 'axis-flipkart',
@@ -700,10 +700,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 200, // 1 EDGE pt per ₹200 = ~0.10%
     pointConversion: 0.20,
     excludedCategories: ['fuel', 'utilities', 'insurance', 'upi', 'rent', 'government', 'education'],
-    warningNote: 'Rewards card: earns just 1 EDGE Reward Point per ₹200 (~0.10%, 1 pt = ₹0.20) — one of the lowest earn rates in the market. The Zomato/Blinkit/BookMyShow/Myntra/Paytm perks are coupon discounts, not points. No points on fuel, utilities, insurance, EMI, wallet, rent, government, education.',
+    warningNote: 'Rewards card: earns just 1 EDGE Reward Point per ₹200 (~0.10%, 1 pt = ₹0.20). One of the lowest earn rates in the market. The Zomato/Blinkit/BookMyShow/Myntra/Paytm perks are coupon discounts, not points. No points on fuel, utilities, insurance, EMI, wallet, rent, government, education.',
     lastVerified: '2026-07-12',
   },
-  // Axis Vistara — ChatGPT: Vistara/CV-points model is stale post Air India migration.
+  // Axis Vistara. ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
     id: 'axis-vistara',
     name: 'Axis Vistara',
@@ -716,7 +716,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     discontinued: true,
-    warningNote: 'Vistara airline merged into Air India November 12, 2024. Effective April 18, 2025: cardholders due for renewal lose welcome ticket voucher, class upgrade vouchers, tier memberships (Silver/Gold/Platinum), and milestone-spend vouchers. Continue earning Maharaja Points (replacing CV Points) on eligible spends — annual fee waiver continues. Card may be further restructured as integration completes.',
+    warningNote: 'Vistara airline merged into Air India November 12, 2024. Effective April 18, 2025: cardholders due for renewal lose welcome ticket voucher, class upgrade vouchers, tier memberships (Silver/Gold/Platinum), and milestone-spend vouchers. Continue earning Maharaja Points (replacing CV Points) on eligible spends. Annual fee waiver continues. Card may be further restructured as integration completes.',
     lastVerified: '2026-07-13',
   },
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
@@ -758,7 +758,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 1.00,
     excludedCategories: ['rent', 'fuel', 'upi'],
-    warningNote: 'Accelerated 2 EDGE RP per ₹100 (~2%) on insurance premiums applies ONLY when paying LIC of India premiums via licindia.in, LIC Customer Portal, LIC Digital app or LIC branch — not other insurers. Base 1 RP per ₹100 (~1%) on other eligible spends. 1 EDGE RP ≈ ₹0.40 (gift voucher catalogue).',
+    warningNote: 'Accelerated 2 EDGE RP per ₹100 (~2%) on insurance premiums applies ONLY when paying LIC of India premiums via licindia.in, LIC Customer Portal, LIC Digital app or LIC branch, not other insurers. Base 1 RP per ₹100 (~1%) on other eligible spends. 1 EDGE RP ≈ ₹0.40 (gift voucher catalogue).',
     lastVerified: '2026-05-26',
   },
   // Axis Airtel: DEVALUED Apr 12 2026. 25% Airtel bills / 10% other utilities via Airtel Thanks app,
@@ -776,7 +776,7 @@ export const allCards: CreditCard[] = [
       { category: 'utilities', cap: 250, period: 'monthly', unit: 'rupees', note: 'Dynamic cap since Apr 12 2026: max 1× your base 1% cashback that month (₹250 shown assumes ₹25,000/mo base spend). Utility bills via Airtel Thanks app only.' },
     ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government'],
-    warningNote: 'HEAVILY DEVALUED Apr 12 2026. 25% on Airtel bills (Airtel Thanks app) and 10% on other utility bills (Airtel Thanks app) remain, but caps are now DYNAMIC — 25% category capped at 2× and 10% category at 1× the base 1% cashback you earned that same month. If you don\'t use this card for everyday base spends, your Airtel/utility cashback is effectively ZERO. The old 10% statement cashback on Swiggy/Zomato/BigBasket is REMOVED — replaced by 10% value-back on Zomato, Blinkit and District Movies credited to the partner\'s wallet (NOT your statement), capped ₹200/partner/month, min order ₹499 (Zomato/Blinkit), ecom payments only. 4 domestic lounge visits/year DISCONTINUED. ₹500 annual fee waived on ₹2L annual spend. 1% fuel surcharge waiver (₹400–₹4,000, max ₹500/statement); no cashback on fuel, rent, wallet loads, government or insurance.',
+    warningNote: 'HEAVILY DEVALUED Apr 12 2026. 25% on Airtel bills (Airtel Thanks app) and 10% on other utility bills (Airtel Thanks app) remain, but caps are now DYNAMIC. 25% category capped at 2× and 10% category at 1× the base 1% cashback you earned that same month. If you don\'t use this card for everyday base spends, your Airtel/utility cashback is effectively ZERO. The old 10% statement cashback on Swiggy/Zomato/BigBasket is REMOVED. Replaced by 10% value-back on Zomato, Blinkit and District Movies credited to the partner\'s wallet (NOT your statement), capped ₹200/partner/month, min order ₹499 (Zomato/Blinkit), ecom payments only. 4 domestic lounge visits/year DISCONTINUED. ₹500 annual fee waived on ₹2L annual spend. 1% fuel surcharge waiver (₹400–₹4,000, max ₹500/statement); no cashback on fuel, rent, wallet loads, government or insurance.',
     sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
     lastVerified: '2026-07-15',
   },
@@ -789,7 +789,7 @@ export const allCards: CreditCard[] = [
     categoryRates: {}, // Samsung-shop 10% moved to merchantRewardRules
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 per transaction). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com. Older "5% on partner sites" claims are unverified — treat those spends as base 1% unless the partner is explicitly Samsung Shop.',
+    warningNote: '10% cashback (in Samsung Rewards Points, 1 SRP = ₹1) ONLY on Samsung.com / Samsung Shop app / Samsung Exclusive Stores (capped ₹2,500/mo, min ₹5,000 per transaction). Samsung products bought via Amazon/Flipkart/Croma earn only the 1% base. Points redeemable solely on Samsung.com. Older "5% on partner sites" claims are unverified. Treat those spends as base 1% unless the partner is explicitly Samsung Shop.',
     lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Earns Samsung Rewards Points redeemable only on Samsung.com.',
   },
@@ -804,12 +804,12 @@ export const allCards: CreditCard[] = [
     defaultRate: 0.75,
     cashbackCap: 4000,
     excludedCategories: ['fuel', 'rent', 'upi', 'insurance', 'education', 'government'],
-    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% up to ₹5,000, 5% on ₹5,000–₹40,000, 7% above ₹40,000 — shown here as a representative 5% (the middle tier). Total online cashback capped ₹4,000/month. 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%) — keep invoices.',
+    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% up to ₹5,000, 5% on ₹5,000–₹40,000, 7% above ₹40,000. Shown here as a representative 5% (the middle tier). Total online cashback capped ₹4,000/month. 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%). Keep invoices.',
     lastVerified: '2026-07-12',
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
-  // SBI Cashback (Official: sbicard.com) — effective April 2026: cap ₹4000/statement
+  // SBI Cashback (Official: sbicard.com). Effective April 2026: cap ₹4000/statement
   // 5% on online spends, 1% offline. Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
   {
     id: 'sbi-cashback',
@@ -830,7 +830,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-03',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
-  // No broad airline transfer — flat point value applies.
+  // No broad airline transfer. Flat point value applies.
   {
     id: 'sbi-elite',
     name: 'SBI Card Elite',
@@ -856,7 +856,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'], // v3 audit: e-wallet loading (MCC 6540/6541) excluded
-    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational — engine cannot enforce non-enum sub-category caps).',
+    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational. Engine cannot enforce non-enum sub-category caps).',
     lastVerified: '2026-04-30',
   },
   {
@@ -894,7 +894,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    warningNote: 'Accelerated 13 RP per ₹100 on fuel (≈3.25% as 1 RP = ₹0.25) applies ONLY at BPCL retail fuel outlets where the merchant MID is BPCL — plus 4.25% fuel-surcharge waiver. Fuel at HPCL/IOCL/Shell etc. earns 0 (excluded). 5 RP per ₹100 (~1.25%) on groceries, dining, departmental stores & movies. 1 RP per ₹100 base. RPs redeemable for BPCL fuel vouchers or SBI Rewards catalogue.',
+    warningNote: 'Accelerated 13 RP per ₹100 on fuel (≈3.25% as 1 RP = ₹0.25) applies ONLY at BPCL retail fuel outlets where the merchant MID is BPCL, plus 4.25% fuel-surcharge waiver. Fuel at HPCL/IOCL/Shell etc. earns 0 (excluded). 5 RP per ₹100 (~1.25%) on groceries, dining, departmental stores & movies. 1 RP per ₹100 base. RPs redeemable for BPCL fuel vouchers or SBI Rewards catalogue.',
     lastVerified: '2026-05-26',
   },
   {
@@ -959,7 +959,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // Apollo SBI Card SELECT — verified against sbicard.com (May 2026)
+  // Apollo SBI Card SELECT. Verified against sbicard.com (May 2026)
   // 10 RP/₹100 on Apollo 24|7 & Apollo Pharmacy; 2 RP/₹100 on Dining/Movies/Entertainment/Travel; 1 RP/₹200 on others
   // 1 RP = 1 Apollo Health Credit = ₹1, REDEEMABLE ONLY FOR APOLLO HEALTH CREDITS
   {
@@ -973,7 +973,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00, // 1 RP = ₹1 Health Credit (Apollo-only redemption)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
     milestone: { spendRequired: 300000, benefit: 1499, period: 'yearly', note: 'Renewal fee reversal on ₹3L annual spend; complimentary Noise Smartwatch worth ₹7,999 on ₹6L annual spend' },
-    warningNote: 'Best for Apollo ecosystem users. 10 RP per ₹100 on Apollo 24|7 & Apollo Pharmacy (effective ~10% as Health Credits). 2 RP per ₹100 on Dining, Movies, Entertainment & Travel. 1 RP per ₹200 on all other spends (~0.5%). CRITICAL: 1 Reward Point = 1 Apollo Health Credit = ₹1 — REDEEMABLE ONLY for Apollo Health Credits (medicines, diagnostics, consultations at Apollo 24|7 / Apollo Pharmacy / Apollo Hospitals). NOT redeemable as statement credit, vouchers or cash. Welcome: ₹1,500 Apollo 24|7 e-voucher + in-built Apollo Circle Benefits (up to 25% value back on medicines). Health Benefits: 1-year FITPASS PRO + Comprehensive Health Check-up on ₹50K within 90 days. Milestones: renewal fee reversal on ₹3L spend; Noise Smartwatch (₹7,999) on ₹6L. Lounge: 4 domestic/year (1/quarter) + 2-year Priority Pass membership.',
+    warningNote: 'Best for Apollo ecosystem users. 10 RP per ₹100 on Apollo 24|7 & Apollo Pharmacy (effective ~10% as Health Credits). 2 RP per ₹100 on Dining, Movies, Entertainment & Travel. 1 RP per ₹200 on all other spends (~0.5%). CRITICAL: 1 Reward Point = 1 Apollo Health Credit = ₹1. REDEEMABLE ONLY for Apollo Health Credits (medicines, diagnostics, consultations at Apollo 24|7 / Apollo Pharmacy / Apollo Hospitals). NOT redeemable as statement credit, vouchers or cash. Welcome: ₹1,500 Apollo 24|7 e-voucher + in-built Apollo Circle Benefits (up to 25% value back on medicines). Health Benefits: 1-year FITPASS PRO + Comprehensive Health Check-up on ₹50K within 90 days. Milestones: renewal fee reversal on ₹3L spend; Noise Smartwatch (₹7,999) on ₹6L. Lounge: 4 domestic/year (1/quarter) + 2-year Priority Pass membership.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html',
     lastVerified: '2026-05-26',
   },
@@ -999,7 +999,7 @@ export const allCards: CreditCard[] = [
       { spendRequired: 400000, benefit: 10000, period: 'yearly' },
       { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
     ],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via airline/hotel transfer partners only',
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via airline/hotel transfer partners only',
     lastVerified: '2026-05-21',
   },
   {
@@ -1044,7 +1044,7 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 0,
-    // ChatGPT: 10X/5X applies only to listed merchants with monthly caps — do NOT model
+    // ChatGPT: 10X/5X applies only to listed merchants with monthly caps. Do NOT model
     // generic fuel/grocery/online accelerators. Keep base only.
     categoryRates: {},
     defaultRate: 50,
@@ -1062,11 +1062,11 @@ export const allCards: CreditCard[] = [
     defaultRate: 40, // ChatGPT: 1 MR/₹40 base for other spends
     pointConversion: 1.00,
     travelConversion: 2.00,
-    excludedCategories: ['rent', 'insurance', 'utilities', 'emi'], // fuel earns 5 MR/₹100 capped — NOT excluded
+    excludedCategories: ['rent', 'insurance', 'utilities', 'emi'], // fuel earns 5 MR/₹100 capped, NOT excluded
     categoryCaps: [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via transfer partners only',
     lastVerified: '2026-05-21',
   },
   {
@@ -1080,13 +1080,13 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026 — travel value via transfer partners only',
+    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via transfer partners only',
     lastVerified: '2026-04-30',
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
   // Post-Jan 2026 devaluation: base revised to ₹200 per RP unit
-  // IDFC First Select — ChatGPT: remove UPI/insurance from blanket excludes.
+  // IDFC First Select. ChatGPT: remove UPI/insurance from blanket excludes.
   // 3X (3 RP/₹200 ≈ ₹66.67/pt) base; 1X on insurance/utilities/FASTag/railway (₹200/pt); fuel/EMI/cash 0.
   {
     id: 'idfc-select',
@@ -1098,10 +1098,10 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X. Actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
-  // IDFC First Classic — ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
+  // IDFC First Classic. ChatGPT: base is 3X (3 RP/₹200 ≈ ₹66.67/pt), pointConversion 0.25.
   // 1X on insurance/utilities/FASTag/railway; rent/govt/edu/wallet earn 3X; fuel/EMI/cash 0.
   {
     id: 'idfc-classic',
@@ -1115,7 +1115,7 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['fuel', 'emi'],
     lastVerified: '2026-04-30',
   },
-  // IDFC First Wealth — ChatGPT: add fuel/emi to exclusions.
+  // IDFC First Wealth. ChatGPT: add fuel/emi to exclusions.
   {
     id: 'idfc-wealth',
     name: 'IDFC First Wealth',
@@ -1127,10 +1127,10 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.33,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X. Actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
-  // IDFC First Millennia — ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
+  // IDFC First Millennia. ChatGPT: base 3X = 3 RP/₹200 (₹66.67/pt), not ₹150.
   // 10X incremental spends >₹20k/cycle = ₹20/pt. Rent earns 3X (was wrongly excluded).
   {
     id: 'idfc-millennia',
@@ -1142,14 +1142,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 67,
     pointConversion: 0.25,
     excludedCategories: ['fuel', 'emi'],
-    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X — actual yield higher for big spenders.',
+    warningNote: 'Tiered earn: 3X ≤ ₹20k/cycle, 10X above. Engine models base 3X. Actual yield higher for big spenders.',
     lastVerified: '2026-04-30',
   },
 
   // IDFC First Power+ (HPCL co-branded): 30 RP per ₹150 (5%) on HPCL fuel, capped ₹12,000 spend/cycle.
   // 30 RP per ₹150 (5%) on grocery & utility, capped at just ₹2,000 spend/cycle (₹100 reward).
   // Base: 3 RP per ₹150 = 0.5%. UPI: 0.5% (excludes fuel/grocery/utility/insurance).
-  // 1 RP = ₹0.25. Extra 1.5% on fuel only via HP Pay App (not modeled — separate Happy Coins wallet).
+  // 1 RP = ₹0.25. Extra 1.5% on fuel only via HP Pay App (not modeled. Separate Happy Coins wallet).
   // Annual fee ₹499.
   {
     id: 'idfc-power-plus',
@@ -1164,7 +1164,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
 
-  // IDFC FIRST Digital RuPay — available only to existing IDFC FIRST credit cardholders.
+  // IDFC FIRST Digital RuPay. Available only to existing IDFC FIRST credit cardholders.
   // UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP.
   {
     id: 'idfc-digital-rupay',
@@ -1179,7 +1179,7 @@ export const allCards: CreditCard[] = [
     warningNote: 'Available only to existing IDFC FIRST credit cardholders. UPI rewards: 3X RP per ₹150 for transactions ≥ ₹2000, else 1X. Point value ₹0.25/RP. For UPI txns under ₹2000, effective rate is ~0.17% (engine assumes the 3X tier). Welcome benefit ₹200 cashback.',
     lastVerified: '2026-05-26',
   },
-  // IDFC FIRST Ashva (metal) — tiered: 5 RP/₹150 base (₹30/pt), 10 RP/₹150 above ₹20k/cycle & birthday.
+  // IDFC FIRST Ashva (metal). Tiered: 5 RP/₹150 base (₹30/pt), 10 RP/₹150 above ₹20k/cycle & birthday.
   // 3 RP/₹150 on Rent, Government, Wallet load, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities.
   // Fuel earns base rewards (1% surcharge waiver up to ₹300/cycle on ₹200–₹5000 txns).
   // Redemption: 1 RP = ₹0.25 (₹0.4 via Travel & Shop app for hotel/flight only). EMI excluded.
@@ -1195,7 +1195,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.4,
     excludedCategories: ['emi'],
-    warningNote: 'Tiered earn: 5 RP/₹150 base, 10 RP/₹150 on incremental spends above ₹20,000/cycle & birthday spends (engine models the base tier — heavy spenders yield more). Slab categories at 3 RP/₹150: Rent, Government, Wallet load, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities. International spends earn 5X and count toward the 10X milestone. UPI (via linked Digital RuPay): 3 RP/₹150 for txns ≥ ₹2,000. Accelerated 30X on hotel and 15X on flight bookings via IDFC FIRST Bank Mobile App. Redemption: 1 RP = ₹0.25 (₹0.4 on hotels/flights booked via Travel & Shop app). Fuel earns base rewards + 1% surcharge waiver up to ₹300/cycle (1% fuel fee applies if cycle fuel spends exceed ₹30,000). Excluded from reward accrual: cash withdrawal, fees, charges, GST, EMI, Loan-on-Card, Balance Transfer, reversals. Note: fuel, instalments, fees, GST and cash advances do NOT count toward the ₹20k/cycle milestone or the ₹8L annual fee waiver (MITC net-spends rule).',
+    warningNote: 'Tiered earn: 5 RP/₹150 base, 10 RP/₹150 on incremental spends above ₹20,000/cycle & birthday spends (engine models the base tier. Heavy spenders yield more). Slab categories at 3 RP/₹150: Rent, Government, Wallet load, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities. International spends earn 5X and count toward the 10X milestone. UPI (via linked Digital RuPay): 3 RP/₹150 for txns ≥ ₹2,000. Accelerated 30X on hotel and 15X on flight bookings via IDFC FIRST Bank Mobile App. Redemption: 1 RP = ₹0.25 (₹0.4 on hotels/flights booked via Travel & Shop app). Fuel earns base rewards + 1% surcharge waiver up to ₹300/cycle (1% fuel fee applies if cycle fuel spends exceed ₹30,000). Excluded from reward accrual: cash withdrawal, fees, charges, GST, EMI, Loan-on-Card, Balance Transfer, reversals. Note: fuel, instalments, fees, GST and cash advances do NOT count toward the ₹20k/cycle milestone or the ₹8L annual fee waiver (MITC net-spends rule).',
     lastVerified: '2026-07-11',
     sourceUrl: 'https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Ashva/docs/pdoc.pdf',
   },
@@ -1302,7 +1302,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 75,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
-    warningNote: 'Travel-focused rewards card. 4 RP per ₹150 (~0.66%) on hotels, airlines, restaurants, travel agencies, tour operators and international spends; 2 RP per ₹150 (~0.33%) on other spends. 1 RP = ₹0.20 cash / ₹0.25 via Pay-with-Points at POS or Kotak rewards catalogue. 3.5% forex markup (not ideal for international despite the accelerated rate). No points on wallet load, fuel, rent or gaming. Discontinued for new applicants — existing cardholders only.',
+    warningNote: 'Travel-focused rewards card. 4 RP per ₹150 (~0.66%) on hotels, airlines, restaurants, travel agencies, tour operators and international spends; 2 RP per ₹150 (~0.33%) on other spends. 1 RP = ₹0.20 cash / ₹0.25 via Pay-with-Points at POS or Kotak rewards catalogue. 3.5% forex markup (not ideal for international despite the accelerated rate). No points on wallet load, fuel, rent or gaming. Discontinued for new applicants. Existing cardholders only.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1316,7 +1316,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.60,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: '5 RP per ₹100 (~1.25%) on select categories that depend on your chosen plan — Shopper\'s plan (apparel, grocery, consumer durables, departmental stores, restaurants) or Traveller\'s plan (airlines, hotels, restaurants, travel agencies, international). 2 RP per ₹100 (~0.5%) on all other spends. 1 RP = ₹0.25. Exclusive to Kotak Privy League relationship customers; discontinued for new sourcing (existing cardholders only). Paid variant (₹2,500) adds Priority Pass + international lounge access; also available as a free variant with 3.5% forex.',
+    warningNote: '5 RP per ₹100 (~1.25%) on select categories that depend on your chosen plan. Shopper\'s plan (apparel, grocery, consumer durables, departmental stores, restaurants) or Traveller\'s plan (airlines, hotels, restaurants, travel agencies, international). 2 RP per ₹100 (~0.5%) on all other spends. 1 RP = ₹0.25. Exclusive to Kotak Privy League relationship customers; discontinued for new sourcing (existing cardholders only). Paid variant (₹2,500) adds Priority Pass + international lounge access; also available as a free variant with 3.5% forex.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1373,7 +1373,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government'],
-    warningNote: 'Lifetime-free entry card. 1 RP per ₹100 on weekdays (~0.5%), 2 RP per ₹100 on weekends (~1%) — engine shows the weekday base. Medical/automobile/telecom earn 1 RP/₹100 all week; utilities/insurance/government/education/rent earn 0.7 RP/₹100. 1 RP = ₹0.50 cash (max 5,000 RP/cycle redemption; ₹149 redemption fee). Also transfers to KrisFlyer / Air India Maharaja Club at 400 RP = 100 miles. Low 1.8% forex markup. LOUNGE ACCESS DISCONTINUED effective March 7 2025. Milestone: 3,000 bonus RP on ₹5L annual spend. No points on fuel.',
+    warningNote: 'Lifetime-free entry card. 1 RP per ₹100 on weekdays (~0.5%), 2 RP per ₹100 on weekends (~1%). Engine shows the weekday base. Medical/automobile/telecom earn 1 RP/₹100 all week; utilities/insurance/government/education/rent earn 0.7 RP/₹100. 1 RP = ₹0.50 cash (max 5,000 RP/cycle redemption; ₹149 redemption fee). Also transfers to KrisFlyer / Air India Maharaja Club at 400 RP = 100 miles. Low 1.8% forex markup. LOUNGE ACCESS DISCONTINUED effective March 7 2025. Milestone: 3,000 bonus RP on ₹5L annual spend. No points on fuel.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1387,7 +1387,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.75,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Online-shopping focused. 2.5 RP per ₹100 on e-commerce/online spends (~1.9% at ₹0.75/pt, no brand restrictions); 1.5 RP per ₹100 on online travel & airline bookings; 1 RP per ₹100 on PoS/offline spends. 1 RP = ₹0.75 for cash credit (capped 7,500 RP/month); also converts to KrisFlyer at 200 RP = 100 miles. Joining fee ₹14,999, no renewal. 3.5% forex. Fuel earns nothing. Note: the "online" accelerated rate applies to genuine e-commerce MCCs — verify large offline spends default to 1 RP/₹100.',
+    warningNote: 'Online-shopping focused. 2.5 RP per ₹100 on e-commerce/online spends (~1.9% at ₹0.75/pt, no brand restrictions); 1.5 RP per ₹100 on online travel & airline bookings; 1 RP per ₹100 on PoS/offline spends. 1 RP = ₹0.75 for cash credit (capped 7,500 RP/month); also converts to KrisFlyer at 200 RP = 100 miles. Joining fee ₹14,999, no renewal. 3.5% forex. Fuel earns nothing. Note: the "online" accelerated rate applies to genuine e-commerce MCCs. Verify large offline spends default to 1 RP/₹100.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1400,7 +1400,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150,
     pointConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'India\'s first interactive credit card with LED buttons — toggle Credit / EMI / Rewards at the POS terminal. Flat earn: 1 Reward Point per ₹150 (~0.27% at ₹0.40/pt). EMI conversion available at 6/12/18/24 months (12% interest). Points redeemable as cash credit or via Points+Pay. Priority Pass available on request. No accelerated categories — this card\'s draw is the interactive form factor and EMI flexibility, not reward rate.',
+    warningNote: 'India\'s first interactive credit card with LED buttons. Toggle Credit / EMI / Rewards at the POS terminal. Flat earn: 1 Reward Point per ₹150 (~0.27% at ₹0.40/pt). EMI conversion available at 6/12/18/24 months (12% interest). Points redeemable as cash credit or via Points+Pay. Priority Pass available on request. No accelerated categories. This card\'s draw is the interactive form factor and EMI flexibility, not reward rate.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1414,7 +1414,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     discontinued: true,
-    warningNote: 'DISCONTINUED — IndusInd has withdrawn the Platinum Aura Credit Card (listed among discontinued cards in the current IndusInd MITC). Existing holders retain the card; not available to new applicants.',
+    warningNote: 'DISCONTINUED. IndusInd has withdrawn the Platinum Aura Credit Card (listed among discontinued cards in the current IndusInd MITC). Existing holders retain the card; not available to new applicants.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1428,7 +1428,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education'],
-    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L — engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
+    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L. Engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
     lastVerified: '2026-07-12',
   },
   {
@@ -1456,7 +1456,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government', 'wallet'], // v3 audit: per RBL Shoprite T&C
-    warningNote: '20 RP per ₹100 (~5%) ONLY at grocery & departmental store MCCs (in-store or online supermarkets — BigBasket / Blinkit / Zepto / DMart Ready / supermarket POS). Grocery purchases on Amazon, Flipkart or Quick-commerce that classify under "online retail" MCC earn only the base 2 RP per ₹100. 1 RP = ₹0.25.',
+    warningNote: '20 RP per ₹100 (~5%) ONLY at grocery & departmental store MCCs (in-store or online supermarkets. BigBasket / Blinkit / Zepto / DMart Ready / supermarket POS). Grocery purchases on Amazon, Flipkart or Quick-commerce that classify under "online retail" MCC earn only the base 2 RP per ₹100. 1 RP = ₹0.25.',
     lastVerified: '2026-05-26',
   },
   {
@@ -1511,12 +1511,12 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-30',
   },
   {
-    // RBL Insignia Preferred Banking — Source: official T&C PDF
+    // RBL Insignia Preferred Banking. Source: official T&C PDF
     // (drws17a9qx558.cloudfront.net/document/credit-cards/terms-conditions-insignia-credit-card.pdf, §3.3)
     // 5 RP per ₹100 domestic retail (₹20/pt); 10 RP per ₹100 international (₹10/pt).
     // 1 RP = ₹0.25 (rblrewards.com catalog). Annual fee ₹7,000 (waived on ₹10L spend).
     // Milestone: ₹8,000 voucher on ₹8L annual spend.
-    // NOTE: Unusually generous — T&C define "Retail Transaction" broadly and list NO category
+    // NOTE: Unusually generous. T&C define "Retail Transaction" broadly and list NO category
     // exclusions for rewards. Rent, utilities, insurance, education, fuel ALL earn full points.
     // This is a key reason high spenders hold this card.
     id: 'rbl-insignia',
@@ -1547,7 +1547,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'online', cap: 100000, period: 'monthly', unit: 'points', note: 'Online accelerated capped 100,000 RP per statement cycle' },
     ],
-    warningNote: '36 RP per ₹200 (~4.5% at ₹0.25/RP) on online spends, capped 100,000 RP per statement cycle; 18 RP per ₹200 (~2.25%) offline base; 10 RP per ₹200 (~1.25%) on utilities/recharge/bill payments. 1 RP = ₹0.25. Joining fee ₹9,999 (one-time; not modeled in annualFee), recurring annual fee ₹4,999 waived at ₹10L/yr. 1% forex. Post-May-2025 devaluation excludes fuel, rent, government, marketing/advertising, wallet loads and EMI transactions from earning. Redemption via YES Rewardz portal; flights/hotels valued at ₹0.25/pt but capped at 70% of invoice or 3L points/month; points expire 36 months from accrual. Lounges: unlimited international + 6 domestic/quarter — sources conflict on whether the ₹1L preceding-quarter spend criteria is enforced (verify with issuer). BOGO BookMyShow 3x/mo (ticket ≤ ₹800). 1% surcharge on rental/wallet transactions. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26 — verify before high-commitment decisions.',
+    warningNote: '36 RP per ₹200 (~4.5% at ₹0.25/RP) on online spends, capped 100,000 RP per statement cycle; 18 RP per ₹200 (~2.25%) offline base; 10 RP per ₹200 (~1.25%) on utilities/recharge/bill payments. 1 RP = ₹0.25. Joining fee ₹9,999 (one-time; not modeled in annualFee), recurring annual fee ₹4,999 waived at ₹10L/yr. 1% forex. Post-May-2025 devaluation excludes fuel, rent, government, marketing/advertising, wallet loads and EMI transactions from earning. Redemption via YES Rewardz portal; flights/hotels valued at ₹0.25/pt but capped at 70% of invoice or 3L points/month; points expire 36 months from accrual. Lounges: unlimited international + 6 domestic/quarter. Sources conflict on whether the ₹1L preceding-quarter spend criteria is enforced (verify with issuer). BOGO BookMyShow 3x/mo (ticket ≤ ₹800). 1% surcharge on rental/wallet transactions. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26. Verify before high-commitment decisions.',
     lastVerified: '2026-07-16',
   },
   {
@@ -1560,7 +1560,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.35,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Not in YES Bank\'s current marketed lineup — likely discontinued/renamed in the 2024 revamp. Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
+    warningNote: 'Not in YES Bank\'s current marketed lineup. Likely discontinued/renamed in the 2024 revamp. Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1574,7 +1574,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Renamed YES ELITE+ in the early-2024 lineup revamp. Reward structure shown is legacy Yes First Preferred data and NOT verified against current ELITE+ terms — treat with caution. YES Bank has run repeated devaluations through 2025-26.',
+    warningNote: 'Renamed YES ELITE+ in the early-2024 lineup revamp. Reward structure shown is legacy Yes First Preferred data and NOT verified against current ELITE+ terms. Treat with caution. YES Bank has run repeated devaluations through 2025-26.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1593,7 +1593,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'online', cap: 36000, period: 'monthly', unit: 'points', note: 'Overall statement-cycle cap of 36,000 RP; applied to online as the dominant earner (engine supports per-category not overall caps)' },
     ],
-    warningNote: 'Renamed from Yes First Exclusive to YES Reserv in the early-2024 revamp. 24 RP per ₹200 (~3% at ₹0.25/RP) on online spends; 12 RP per ₹200 (~1.5%) offline base; 6 RP per ₹200 (~0.75%) on select categories (utilities, insurance, education, cable/streaming). Overall cap 36,000 RP per statement cycle — modeled here on the online bucket since our engine supports per-category caps, not an overall cap. Fee ₹2,499 (joining waived at ₹40k in 30 days; annual waived at ₹3L). ~1.75% forex. Exclusions: government, marketing/advertising, rent, wallet, fuel, EMI. Lounges: 3 domestic/quarter + 6 international/yr, domestic subject to ₹1L preceding-quarter spend criteria (since Apr 2025). Optional paid rewards-subscription plans (2X/3X/5X earn) available but not modeled. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26 — verify before high-commitment decisions.',
+    warningNote: 'Renamed from Yes First Exclusive to YES Reserv in the early-2024 revamp. 24 RP per ₹200 (~3% at ₹0.25/RP) on online spends; 12 RP per ₹200 (~1.5%) offline base; 6 RP per ₹200 (~0.75%) on select categories (utilities, insurance, education, cable/streaming). Overall cap 36,000 RP per statement cycle. Modeled here on the online bucket since our engine supports per-category caps, not an overall cap. Fee ₹2,499 (joining waived at ₹40k in 30 days; annual waived at ₹3L). ~1.75% forex. Exclusions: government, marketing/advertising, rent, wallet, fuel, EMI. Lounges: 3 domestic/quarter + 6 international/yr, domestic subject to ₹1L preceding-quarter spend criteria (since Apr 2025). Optional paid rewards-subscription plans (2X/3X/5X earn) available but not modeled. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26. Verify before high-commitment decisions.',
     lastVerified: '2026-07-16',
   },
   {
@@ -1606,7 +1606,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    warningNote: 'Prosperity family predates YES\'s 2024 revamp — not in the current marketed lineup (Marquée, Reserv, Elite+, POP Club, Klick, PaisaSave). Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
+    warningNote: 'Prosperity family predates YES\'s 2024 revamp, not in the current marketed lineup (Marquée, Reserv, Elite+, POP Club, Klick, PaisaSave). Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1627,7 +1627,7 @@ export const allCards: CreditCard[] = [
       { category: 'dining', cap: 2000, period: 'monthly', unit: 'points', note: 'Shared 2,000 RP/cycle accelerated cap' },
       { category: 'international', cap: 2000, period: 'monthly', unit: 'points', note: 'Shared 2,000 RP/cycle accelerated cap' },
     ],
-    warningNote: '5X reward points (10 RP per ₹100, ~2.5%) on travel, dining and international spends; 2 RP per ₹100 (~0.5%) on other eligible spends. 1 RP = ₹0.25 (cash credit / vouchers). Accelerated 5X capped at 2,000 RP per statement cycle (shared across travel/dining/international). High 3.5% forex markup offsets the international accelerated rate. No points on fuel, utilities, telecom, rent, insurance. 1 complimentary domestic lounge visit/quarter (requires ₹20,000 previous-quarter spend from Jan 1 2025) — unaffected by the Jul 15 2026 lounge-threshold change. Accidental death cover removed for cards issued after Jul 15 2026, and discontinued for existing eligible cards from Aug 25 2026. Currently offered Lifetime Free for eligible new applicants (limited-period offer); standard joining/annual fee ₹1,000. Jul 15 2026 revision changed no reward earn rates.',
+    warningNote: '5X reward points (10 RP per ₹100, ~2.5%) on travel, dining and international spends; 2 RP per ₹100 (~0.5%) on other eligible spends. 1 RP = ₹0.25 (cash credit / vouchers). Accelerated 5X capped at 2,000 RP per statement cycle (shared across travel/dining/international). High 3.5% forex markup offsets the international accelerated rate. No points on fuel, utilities, telecom, rent, insurance. 1 complimentary domestic lounge visit/quarter (requires ₹20,000 previous-quarter spend from Jan 1 2025). Unaffected by the Jul 15 2026 lounge-threshold change. Accidental death cover removed for cards issued after Jul 15 2026, and discontinued for existing eligible cards from Aug 25 2026. Currently offered Lifetime Free for eligible new applicants (limited-period offer); standard joining/annual fee ₹1,000. Jul 15 2026 revision changed no reward earn rates.',
     lastVerified: '2026-07-16',
   },
   // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
@@ -1660,7 +1660,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'wallet', 'government', 'education'],
-    warningNote: '5% cashback on online spends (subject to minimum monthly spend / transaction conditions), 1% on offline; capped ₹1,500/month. BOBCARD expanded its MCC exclusion list effective April 1 2026 — utilities, insurance, rent, wallet, government, education and several everyday categories no longer earn rewards. Verify current excluded MCCs before high-value spends. Jul 15 2026 BOBCARD revision changed no reward earn rates for this card.',
+    warningNote: '5% cashback on online spends (subject to minimum monthly spend / transaction conditions), 1% on offline; capped ₹1,500/month. BOBCARD expanded its MCC exclusion list effective April 1 2026. Utilities, insurance, rent, wallet, government, education and several everyday categories no longer earn rewards. Verify current excluded MCCs before high-value spends. Jul 15 2026 BOBCARD revision changed no reward earn rates for this card.',
     lastVerified: '2026-07-16',
   },
   {
@@ -1707,8 +1707,8 @@ export const allCards: CreditCard[] = [
     categoryRates: { utilities: 2, groceries: 2, insurance: 2, education: 2, government: 2 },
     defaultRate: 3.33,
     excludedCategories: ['rent', 'fuel', 'wallet'],
-    warningNote: '5 Reward Points per ₹150 (~3.33%, 1 RP = ₹1) on general retail with NO monthly earn cap. Since Apr 2 2023 (revision still in force), utilities, supermarkets/groceries, insurance, education/schools, property management and government payments earn a reduced 3 RP per ₹150 (~2%). No points on fuel (1% surcharge waiver capped ₹1,000/mo); 1% processing fee applies on rent payments. Points redeemable ONLY via SC 360° portal for vouchers/merchandise — no statement cashback, no airline/mile transfers; points expire 3 years from accrual. 2% forex; 5% duty-free cashback capped ₹1,000/cycle. 12 lounge visits/yr (international visit needs ₹20,000 previous-month spend); 12 golf games/yr. MIGRATION: SC\'s standalone card portfolio is being transferred to Federal Bank (deed executed May 4 2026); expect re-carding/renaming within CY2026 — verify terms before relying on long-term value.',
-    rewardCurrencyNote: 'Earns SC 360° Reward Points — redeemable only for vouchers/merchandise on the SC rewards portal, not statement cashback.',
+    warningNote: '5 Reward Points per ₹150 (~3.33%, 1 RP = ₹1) on general retail with NO monthly earn cap. Since Apr 2 2023 (revision still in force), utilities, supermarkets/groceries, insurance, education/schools, property management and government payments earn a reduced 3 RP per ₹150 (~2%). No points on fuel (1% surcharge waiver capped ₹1,000/mo); 1% processing fee applies on rent payments. Points redeemable ONLY via SC 360° portal for vouchers/merchandise. No statement cashback, no airline/mile transfers; points expire 3 years from accrual. 2% forex; 5% duty-free cashback capped ₹1,000/cycle. 12 lounge visits/yr (international visit needs ₹20,000 previous-month spend); 12 golf games/yr. MIGRATION: SC\'s standalone card portfolio is being transferred to Federal Bank (deed executed May 4 2026); expect re-carding/renaming within CY2026. Verify terms before relying on long-term value.',
+    rewardCurrencyNote: 'Earns SC 360° Reward Points. Redeemable only for vouchers/merchandise on the SC rewards portal, not statement cashback.',
     lastVerified: '2026-07-16',
   },
   // SC Smart: 2% online (₹1,000/mo cap), 1% offline (₹500/mo cap). No fuel.
@@ -1722,7 +1722,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'fuel'],
-    warningNote: '2% cashback on ALL online spends (any category, including utilities, telecom, insurance and government paid online) capped ₹1,000/month; 1% on offline spends capped ₹500/month (separate caps, max ₹1,500/mo total). No cashback on fuel and no fuel surcharge waiver. No lounge access. Fee ₹499 waived on ₹1.2L annual spend. Redemption via SC 360° portal (min ₹1,000 first redemption). New applications reportedly paused pending the Federal Bank migration — existing cards continue to work unchanged. MIGRATION: SC\'s standalone card portfolio is being transferred to Federal Bank (deed executed May 4 2026); expect re-carding/renaming within CY2026 — verify terms before relying on long-term value.',
+    warningNote: '2% cashback on ALL online spends (any category, including utilities, telecom, insurance and government paid online) capped ₹1,000/month; 1% on offline spends capped ₹500/month (separate caps, max ₹1,500/mo total). No cashback on fuel and no fuel surcharge waiver. No lounge access. Fee ₹499 waived on ₹1.2L annual spend. Redemption via SC 360° portal (min ₹1,000 first redemption). New applications reportedly paused pending the Federal Bank migration. Existing cards continue to work unchanged. MIGRATION: SC\'s standalone card portfolio is being transferred to Federal Bank (deed executed May 4 2026); expect re-carding/renaming within CY2026. Verify terms before relying on long-term value.',
     lastVerified: '2026-07-16',
   },
   {
@@ -1735,7 +1735,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 0,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'telecom', 'online'],
-    warningNote: 'DigiSmart earns NO reward points and NO general category cashback. Its value is entirely from merchant-specific promo-code discounts: 20% off Myntra (max ₹700, 1/mo), 10% off Zomato (max ₹150, 5/mo), 10% off Blinkit/Grofers (max ₹1,000/mo, 5 txns), 15% cashback on Ola rides (max ₹600/mo), BOGO INOX movie tickets on weekends (max ₹200, 2/mo), 20% off Yatra domestic flights (max ₹750). ₹49/month fee (₹588/yr), waived on ₹5,000 monthly spend. 3.5% forex. Only worthwhile if you actively use these specific merchant discounts. MIGRATION: being transferred to Federal Bank (deed executed May 4 2026) — expect re-carding within CY2026.',
+    warningNote: 'DigiSmart earns NO reward points and NO general category cashback. Its value is entirely from merchant-specific promo-code discounts: 20% off Myntra (max ₹700, 1/mo), 10% off Zomato (max ₹150, 5/mo), 10% off Blinkit/Grofers (max ₹1,000/mo, 5 txns), 15% cashback on Ola rides (max ₹600/mo), BOGO INOX movie tickets on weekends (max ₹200, 2/mo), 20% off Yatra domestic flights (max ₹750). ₹49/month fee (₹588/yr), waived on ₹5,000 monthly spend. 3.5% forex. Only worthwhile if you actively use these specific merchant discounts. MIGRATION: being transferred to Federal Bank (deed executed May 4 2026). Expect re-carding within CY2026.',
     lastVerified: '2026-07-16',
   },
 
@@ -1795,7 +1795,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'DISCONTINUED — replaced by HSBC Live+ (2023); closed to new applicants. Legacy data retained for existing cardholders; rates from aggregator sources.',
+    warningNote: 'DISCONTINUED. Replaced by HSBC Live+ (2023); closed to new applicants. Legacy data retained for existing cardholders; rates from aggregator sources.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1810,7 +1810,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.50,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'wallet', 'education'],
-    warningNote: 'Lifetime Free Visa Signature card. 2 RP per ₹150 base (~0.33% at ₹0.25/RP voucher; up to ~₹0.50/RP via 2:1 airline/hotel transfers to the same ~20 partners as HSBC TravelOne). 5X accelerated earn on spends beyond ₹4L/yr (capped 15,000 accelerated RP). Up to 6X via "Travel with Points" on HSBC portal bookings — portal-gated redemption-side, not modeled here. ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter) + 1% fuel surcharge waiver (max ₹250/mo). BOGO BookMyShow on Saturdays (max ₹250). 12-month Times Prime via Visa Signature benefits. NO lounge access. 3.5% forex. Zero earn on fuel, utilities, tax/government, real estate, money transfer, jewelry, insurance, wallets, education.',
+    warningNote: 'Lifetime Free Visa Signature card. 2 RP per ₹150 base (~0.33% at ₹0.25/RP voucher; up to ~₹0.50/RP via 2:1 airline/hotel transfers to the same ~20 partners as HSBC TravelOne). 5X accelerated earn on spends beyond ₹4L/yr (capped 15,000 accelerated RP). Up to 6X via "Travel with Points" on HSBC portal bookings. Portal-gated redemption-side, not modeled here. ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter) + 1% fuel surcharge waiver (max ₹250/mo). BOGO BookMyShow on Saturdays (max ₹250). 12-month Times Prime via Visa Signature benefits. NO lounge access. 3.5% forex. Zero earn on fuel, utilities, tax/government, real estate, money transfer, jewelry, insurance, wallets, education.',
     lastVerified: '2026-07-16',
   },
   {
@@ -1823,7 +1823,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities'],
-    warningNote: '3X reward points (3 RP per ₹100, ~0.75% at ₹0.25/RP) on dining, telecom and online spends; 1 RP per ₹100 (~0.25%) elsewhere. LIKELY CLOSED TO NEW APPLICANTS — not in HSBC\'s current marketed lineup (Live+, Visa Platinum, TravelOne, Premier, Taj); data from aggregator sources, verify with issuer. Held for existing cardholders.',
+    warningNote: '3X reward points (3 RP per ₹100, ~0.75% at ₹0.25/RP) on dining, telecom and online spends; 1 RP per ₹100 (~0.25%) elsewhere. LIKELY CLOSED TO NEW APPLICANTS, not in HSBC\'s current marketed lineup (Live+, Visa Platinum, TravelOne, Premier, Taj); data from aggregator sources, verify with issuer. Held for existing cardholders.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1838,7 +1838,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 7, upi: 1 },
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    warningNote: 'SUPERSEDED — Uni GoldX is now issued by BOBCARD (see BOBCARD UNI GoldX entry, verified Jun 2026). This Yes Bank-issued entry is legacy; existing Yes-issued cards may still operate but new issuance is under BOBCARD.',
+    warningNote: 'SUPERSEDED. Uni GoldX is now issued by BOBCARD (see BOBCARD UNI GoldX entry, verified Jun 2026). This Yes Bank-issued entry is legacy; existing Yes-issued cards may still operate but new issuance is under BOBCARD.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -1926,7 +1926,7 @@ export const allCards: CreditCard[] = [
     // Scan & Pay (UPI) 1.5%, Online 0.5%. Monthly cap = 1% of total credit limit.
     // Kiwis credited in multiples of ₹100 spend. Min txn ₹50 for non-Kiwi-issued RuPay cards.
     excludedCategories: ['rent', 'insurance', 'fuel', 'utilities', 'government', 'education', 'wallet'],
-    warningNote: 'Standard rate 1.5% Kiwis on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Kiwi Neon members (₹999/yr) earn up to 5% on UPI — set this preference on your card to see the higher rate. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services. Kiwi partners with multiple issuers: Yes Bank Klick, AU Bank Kosmo, and PNB Kiwi — verify which issuer your card is under as individual T&Cs may vary slightly.',
+    warningNote: 'Standard rate 1.5% Kiwis on UPI scan & pay; 0.5% on online. Monthly cashback cap = 1% of total credit limit (not a fixed ₹500). Kiwis awarded on transaction multiples of ₹100 (w.e.f. 1 Jun 2025). Kiwi Neon members (₹999/yr) earn up to 5% on UPI. Set this preference on your card to see the higher rate. Excluded MCCs are extensive: utilities, government, insurance, fuel, education/professional, jewellery, wallet/financial services. Kiwi partners with multiple issuers: Yes Bank Klick, AU Bank Kosmo, and PNB Kiwi. Verify which issuer your card is under as individual T&Cs may vary slightly.',
     sourceUrl: 'https://gokiwi.in/rewards-policy-v2/',
     lastVerified: '2026-05-25',
   },
@@ -1979,7 +1979,7 @@ export const allCards: CreditCard[] = [
   // LTF, 0% forex. Earns Scapia Coins: 10 coins/₹100 base (2%), 20 coins/₹100 travel via Scapia App (4%).
   // 5 Coins = ₹1. 100% redemption on flights/hotels via Scapia App.
   // Excluded: utilities, insurance, fuel (as of Feb 2026). Rent/wallet: 1% + GST fee.
-  // Scapia Federal — ChatGPT: from 27 Feb 2026, insurance/utility/telecom/cable + many others earn 0.
+  // Scapia Federal. ChatGPT: from 27 Feb 2026, insurance/utility/telecom/cable + many others earn 0.
   {
     id: 'scapia-federal',
     name: 'Scapia Federal Bank',
@@ -1987,14 +1987,14 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 0,
     categoryRates: { travel: 5 }, // 20 coins/₹100 via Scapia App = 4% effective
-    defaultRate: 10, // 10 Scapia coins/₹100 (Visa) — 5 coins = ₹1
+    defaultRate: 10, // 10 Scapia coins/₹100 (Visa). 5 coins = ₹1
     pointConversion: 0.20,
     travelConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'utilities', 'fuel', 'telecom', 'wallet', 'education', 'government', 'emi', 'cash', 'moneyTransfer', 'forex', 'creditCardRepayment', 'cryptoDigitalAssets'], // v3 audit: full Federal/Scapia exclusion list
     lastVerified: '2026-04-30',
   },
 
-  // Scapia Federal RuPay — RuPay variant of Scapia Federal card.
+  // Scapia Federal RuPay. RuPay variant of Scapia Federal card.
   // Scapia Coins (1 SC = ₹0.20). 2% on regular spends, 4% on travel via Scapia app, 1% on UPI.
   {
     id: 'scapia-federal-rupay',
@@ -2003,7 +2003,7 @@ export const allCards: CreditCard[] = [
     type: 'travel',
     annualFee: 0,
     categoryRates: { upi: 20, travel: 5 }, // 5 SC/₹100 on UPI (1%), 20 SC/₹100 travel via Scapia app (4%)
-    defaultRate: 10, // 10 SC/₹100 base (2%) — 5 SC = ₹1 (1 SC = ₹0.20)
+    defaultRate: 10, // 10 SC/₹100 base (2%). 5 SC = ₹1 (1 SC = ₹0.20)
     pointConversion: 0.20,
     travelConversion: 0.20,
     excludedCategories: ['rent', 'fuel'],
@@ -2022,12 +2022,12 @@ export const allCards: CreditCard[] = [
     defaultRate: 1.5,
     cashbackCap: 1200,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'international'],
-    warningNote: 'Effective Jul 26 2026 restructure: 10% cashback on dining, food-delivery, groceries, utilities and general shopping — Amazon, Flipkart and Myntra transactions are explicitly EXCLUDED from 10% and continue earning only 1.5% (conservatively modeled: "online" left at the 1.5% base since it is Amazon/Flipkart/Myntra-dominated in India; the 10% "shopping" applies to offline/other retail). Shared 10% monthly cap raised ₹1,000 → ₹1,200. 1.5% on other eligible spends. International spends NO longer earn cashback (offset by forex markup dropping 3.5% → 1.99%). Zero earn on hospital and local-transportation MCCs (not modeled in taxonomy). Domestic lounge cut from 4 → 2 visits/yr (1 per 6 months); 1 international lounge visit/yr added from Sep 1 2026. Card upgraded to Visa Infinite. New ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter). Fee ₹999.',
+    warningNote: 'Effective Jul 26 2026 restructure: 10% cashback on dining, food-delivery, groceries, utilities and general shopping. Amazon, Flipkart and Myntra transactions are explicitly EXCLUDED from 10% and continue earning only 1.5% (conservatively modeled: "online" left at the 1.5% base since it is Amazon/Flipkart/Myntra-dominated in India; the 10% "shopping" applies to offline/other retail). Shared 10% monthly cap raised ₹1,000 → ₹1,200. 1.5% on other eligible spends. International spends NO longer earn cashback (offset by forex markup dropping 3.5% → 1.99%). Zero earn on hospital and local-transportation MCCs (not modeled in taxonomy). Domestic lounge cut from 4 → 2 visits/yr (1 per 6 months); 1 international lounge visit/yr added from Sep 1 2026. Card upgraded to Visa Infinite. New ₹250/quarter cashback on eligible contactless fuel spends (₹10k+/quarter). Fee ₹999.',
     lastVerified: '2026-07-16',
   },
 
   // ────────────────────── EQUITAS ──────────────────────
-  // Equitas Selfe — Source: cardexpert.in/equitas-selfe-credit-card-review & equitasbank.com
+  // Equitas Selfe. Source: cardexpert.in/equitas-selfe-credit-card-review & equitasbank.com
   // Base: 2 RP/₹100 (₹50/pt). 5X chosen categories: 10 RP/₹100 (₹10/pt).
   // Blue tier (default): 1 RP = ₹0.35 vouchers / ₹0.15 cashback. Diamond tier (heavy spenders): 1 RP = ₹1 vouchers.
   // Reward rate at Blue tier: 0.7% base, 3.5% on chosen categories. Renewal ₹1000 (waived on ₹2.4L).
@@ -2061,8 +2061,8 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── JUPITER EDGE+ ──────────────────────
-  // 10% (as Jewels) at 10 listed shopping brands, 5% at 4 listed OTAs — modeled
-  // via merchantRewardRules. 7% on Jupiter Flights (in-app) — note only. 1% UPI/base.
+  // 10% (as Jewels) at 10 listed shopping brands, 5% at 4 listed OTAs. Modeled
+  // via merchantRewardRules. 7% on Jupiter Flights (in-app). Note only. 1% UPI/base.
   {
     id: 'jupiter-edge-plus',
     name: 'Jupiter Edge+',
@@ -2072,7 +2072,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { upi: 1 },
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    warningNote: '10% (as Jewels) ONLY at 10 listed shopping brands (Amazon, Flipkart, Myntra, Tata CLiQ, Ajio, Nykaa, Croma, Reliance Digital, Trent/Tata Retail, Reliance Retail) — shopping bucket capped ₹2,000/month with ₹600/merchant and ₹200/transaction sub-caps. 5% ONLY at MakeMyTrip / EaseMyTrip / Yatra / Cleartrip (₹1,000/month cap). 7% on Jupiter Flights via the Jupiter app (in-app channel — not modeled per merchant). 1% on UPI and all other spends. From June 1, 2026 statement-credit redemption devalued to ₹0.14/Jewel — vouchers, digital gold and Jupiter Flights redemptions stay at ₹0.20/Jewel.',
+    warningNote: '10% (as Jewels) ONLY at 10 listed shopping brands (Amazon, Flipkart, Myntra, Tata CLiQ, Ajio, Nykaa, Croma, Reliance Digital, Trent/Tata Retail, Reliance Retail). Shopping bucket capped ₹2,000/month with ₹600/merchant and ₹200/transaction sub-caps. 5% ONLY at MakeMyTrip / EaseMyTrip / Yatra / Cleartrip (₹1,000/month cap). 7% on Jupiter Flights via the Jupiter app (in-app channel, not modeled per merchant). 1% on UPI and all other spends. From June 1, 2026 statement-credit redemption devalued to ₹0.14/Jewel. Vouchers, digital gold and Jupiter Flights redemptions stay at ₹0.20/Jewel.',
     lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Cashback is credited as Jupiter Jewels (5 Jewels = ₹1 for vouchers/gold/Jupiter Flights; only ₹0.14/Jewel as statement credit since June 1, 2026).',
   },
@@ -2129,7 +2129,7 @@ export const allCards: CreditCard[] = [
 
 
   // ────────────────────── IDFC FIRST (additional) ──────────────────────
-  // IDFC First Mayura — verified against official IDFC FIRST Mayura product brochure (PDCOC).
+  // IDFC First Mayura. Verified against official IDFC FIRST Mayura product brochure (PDCOC).
   // Earn: 5X per ₹150 base on spends up to ₹20K/cycle and on international (5 pts/₹150 → ₹30/pt).
   // 10X on incremental spends above ₹20K/cycle and birthday spends. 1X on Insurance, Utilities,
   // Railways, FASTag (1 pt/₹150 → ₹150/pt). 3X on Rent, Education, Wallet Load, Government
@@ -2162,7 +2162,7 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── HSBC (additional) ──────────────────────
-  // HSBC TravelOne — ChatGPT: accelerated 4 RP/₹100 capped at 50,000 RP/mo + annual 10k RP @ ₹12L.
+  // HSBC TravelOne. ChatGPT: accelerated 4 RP/₹100 capped at 50,000 RP/mo + annual 10k RP @ ₹12L.
   {
     id: 'hsbc-travelone',
     name: 'HSBC TravelOne',
@@ -2181,10 +2181,10 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
     ],
-    warningNote: '4 RP per ₹100 (~4% at 1:1 airline/hotel transfers) on flights, travel aggregators and foreign-currency spends, accelerated capped 50,000 RP/mo; 2 RP per ₹100 base uncapped. Fee ₹4,999 waived at ₹8L annual spend (confirmed). 10,000 bonus RP milestone at ₹12L/yr. Transfers to ~20 airline/hotel partners mostly 1:1 (Turkish/United/Hainan devalued to 2:1 in Mar 2025; Aeroplan and InterMiles removed). Accor 1:1 pushes realized value up to ~₹2/pt for hotel optimizers. 6 domestic + 4 international lounge visits/yr (no spend condition). 4 chauffeur airport transfers/yr (2026 benefit, valid till Dec 31 2026). 3.5% forex. NOTE: the 100% forex-cashback promo ENDED Jun 30 2026 — do not rely on it. Zero earn on fuel, utilities, rent, insurance, education, government/tax, jewelry and wallet loads.',
+    warningNote: '4 RP per ₹100 (~4% at 1:1 airline/hotel transfers) on flights, travel aggregators and foreign-currency spends, accelerated capped 50,000 RP/mo; 2 RP per ₹100 base uncapped. Fee ₹4,999 waived at ₹8L annual spend (confirmed). 10,000 bonus RP milestone at ₹12L/yr. Transfers to ~20 airline/hotel partners mostly 1:1 (Turkish/United/Hainan devalued to 2:1 in Mar 2025; Aeroplan and InterMiles removed). Accor 1:1 pushes realized value up to ~₹2/pt for hotel optimizers. 6 domestic + 4 international lounge visits/yr (no spend condition). 4 chauffeur airport transfers/yr (2026 benefit, valid till Dec 31 2026). 3.5% forex. NOTE: the 100% forex-cashback promo ENDED Jun 30 2026. Do not rely on it. Zero earn on fuel, utilities, rent, insurance, education, government/tax, jewelry and wallet loads.',
     lastVerified: '2026-07-16',
   },
-  // HSBC Premier — 3 RP/₹100 base ⇒ defaultRate 33.33; Travel-with-Points multipliers (6X flights /
+  // HSBC Premier. 3 RP/₹100 base ⇒ defaultRate 33.33; Travel-with-Points multipliers (6X flights /
   // 12X hotels / 2X car) are redemption-side, not earn-side.
   {
     id: 'hsbc-premier',
@@ -2235,7 +2235,7 @@ export const allCards: CreditCard[] = [
 
   // ────────────────────── KOTAK (additional) ──────────────────────
   // Kotak Insignia: 4 RP/₹100 base, 6x dining/travel/intl; 1 RP = ₹0.50 (Kotak rewards catalog).
-  // No documented broad airline partner transfer — flat point value applies.
+  // No documented broad airline partner transfer. Flat point value applies.
   {
     id: 'kotak-insignia',
     name: 'Kotak Insignia',
@@ -2297,7 +2297,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-04-01',
   },
 
-  // PhonePe HDFC Bank Uno — RuPay UPI co-brand launched Jun 2025.
+  // PhonePe HDFC Bank Uno. RuPay UPI co-brand launched Jun 2025.
   // 2% RP on PhonePe spends (recharges/bills/travel/Pincode), 1% on select online brands,
   // 1% on UPI Scan & Pay. Each bucket capped 500 RP/mo. 1 RP = ₹1 statement credit.
   // Modeled as cashback type since 1 RP = ₹1 redemption is functionally cashback.
@@ -2315,12 +2315,12 @@ export const allCards: CreditCard[] = [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'rupees', note: 'UPI Scan & Pay 1%' },
       { category: 'online', cap: 500, period: 'monthly', unit: 'rupees', note: 'Select online brands 1%' },
     ],
-    warningNote: '2% Reward Points on PhonePe in-app spends (Recharges, Bill Payments, Travel via PhonePe, Pincode), capped 500 RP/mo — NOT modeled here as a category, see PhonePe app spends. 1% on Scan & Pay UPI (capped 500 RP/mo). 1% on select online brands via PhonePe (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber, BookMyShow, Nykaa, MakeMyTrip, Blinkit, Zepto, Rapido + 1,000 brands), capped 500 RP/mo. Other spends earn 0%. Statement credit redemption capped ₹7,500/mo. RuPay only.',
+    warningNote: '2% Reward Points on PhonePe in-app spends (Recharges, Bill Payments, Travel via PhonePe, Pincode), capped 500 RP/mo, NOT modeled here as a category, see PhonePe app spends. 1% on Scan & Pay UPI (capped 500 RP/mo). 1% on select online brands via PhonePe (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber, BookMyShow, Nykaa, MakeMyTrip, Blinkit, Zepto, Rapido + 1,000 brands), capped 500 RP/mo. Other spends earn 0%. Statement credit redemption capped ₹7,500/mo. RuPay only.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card',
     lastVerified: '2026-05-26',
   },
 
-  // PhonePe HDFC Bank Ultimo — premium variant. 10% RP on PhonePe spends
+  // PhonePe HDFC Bank Ultimo. Premium variant. 10% RP on PhonePe spends
   // (Recharge, Bill, Flight, Hotel via PhonePe). 5% RP on Flipkart, Amazon, Swiggy,
   // Zomato, Uber, Myntra, AJIO. 1% on other UPI. Total monthly RP cap 2,000.
   // 1 RP = ₹1 statement credit. Modeled as cashback. Merchant rules add 5% for listed brands.
@@ -2340,12 +2340,12 @@ export const allCards: CreditCard[] = [
       { category: 'online', cap: 500, period: 'monthly', unit: 'points', note: '5% online brands (Amazon/Flipkart/Myntra/Ajio/Uber/Swiggy/Zomato) capped 500 RP/mo' },
       { category: 'upi', cap: 500, period: 'monthly', unit: 'points', note: '1% Scan & Pay UPI capped 500 RP/mo' },
     ],
-    warningNote: '10% RP on PhonePe in-app spends (utilities, movies, hotels, travel, recharges, bill payments, Pincode) capped 1,000 RP/mo — surfaced via PhonePe merchant context. 5% RP on Amazon, Flipkart, Myntra, Ajio, Uber, Swiggy, Zomato capped 500 RP/mo. 1% on UPI Scan & Pay (any UPI app) capped 500 RP/mo. Total max 2,000 RP/mo. 1 RP = ₹1 statement credit (min 500 RP; max ₹7,500/mo redemption); ₹0.30 on SmartBuy. Min ₹100/txn. RuPay only. No RP on fuel, insurance, investment, jewellery, cash advances, rent, EMI, wallet, government, education, gift cards, CC bill. Renewal fee waived on ₹2L annual spend.',
+    warningNote: '10% RP on PhonePe in-app spends (utilities, movies, hotels, travel, recharges, bill payments, Pincode) capped 1,000 RP/mo. Surfaced via PhonePe merchant context. 5% RP on Amazon, Flipkart, Myntra, Ajio, Uber, Swiggy, Zomato capped 500 RP/mo. 1% on UPI Scan & Pay (any UPI app) capped 500 RP/mo. Total max 2,000 RP/mo. 1 RP = ₹1 statement credit (min 500 RP; max ₹7,500/mo redemption); ₹0.30 on SmartBuy. Min ₹100/txn. RuPay only. No RP on fuel, insurance, investment, jewellery, cash advances, rent, EMI, wallet, government, education, gift cards, CC bill. Renewal fee waived on ₹2L annual spend.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
     lastVerified: '2026-07-12',
   },
 
-  // IRCTC HDFC Bank — 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
+  // IRCTC HDFC Bank. 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
   // 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy on IRCTC bookings, capped ₹1,000/mo.
   // 8 IRCTC Executive Lounge visits/yr. Network: RuPay (UPI-linkable).
   // categoryRates left empty so non-IRCTC travel (flights/hotels) doesn't wrongly inherit 5%.
@@ -2365,7 +2365,7 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 30000, benefit: 500, period: 'quarterly', note: '₹500 gift voucher on ₹30K quarterly spend' },
     ],
-    warningNote: '5 RP per ₹100 (≈5% as 1 RP = ₹1 for IRCTC train redemption) ONLY on TRAIN ticket bookings via the IRCTC ticketing website / Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify — they earn only the 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy when booking IRCTC train tickets through SmartBuy, capped ₹1,000/mo. 1 RP = ₹0.30 for flights/hotels/cashback redemption. 1% IRCTC convenience fee waiver (up to ₹1,000/cycle). 8 IRCTC Executive Lounge visits/yr (max 2/quarter). Renewal fee waived on ₹1.5L annual spend.',
+    warningNote: '5 RP per ₹100 (≈5% as 1 RP = ₹1 for IRCTC train redemption) ONLY on TRAIN ticket bookings via the IRCTC ticketing website / Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify. They earn only the 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy when booking IRCTC train tickets through SmartBuy, capped ₹1,000/mo. 1 RP = ₹0.30 for flights/hotels/cashback redemption. 1% IRCTC convenience fee waiver (up to ₹1,000/cycle). 8 IRCTC Executive Lounge visits/yr (max 2/quarter). Renewal fee waived on ₹1.5L annual spend.',
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/irctc-credit-card',
     lastVerified: '2026-05-26',
   },
@@ -2382,7 +2382,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
-  // Axis MyZone KP (Korean Pop edition) — same benefits as MyZone
+  // Axis MyZone KP (Korean Pop edition). Same benefits as MyZone
   {
     id: 'axis-myzone-kp',
     name: 'Axis MY Zone KP',
@@ -2398,7 +2398,7 @@ export const allCards: CreditCard[] = [
 
   // HDFC Pixel Play: 5% on any 2 of 5 packs (Dining & Entertainment / Fashion /
   // Electronics / Travel / Grocery), 3% on 1 chosen e-comm (Amazon / Flipkart /
-  // PayZapp). Modeled via boolean preferences — no pack picks = base 1%.
+  // PayZapp). Modeled via boolean preferences. No pack picks = base 1%.
   {
     id: 'hdfc-pixel-play',
     name: 'HDFC Pixel Play',
@@ -2410,11 +2410,11 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'emi'],
     warningNote: 'Pixel Play is fully customisable: 5% cashback applies ONLY to YOUR chosen 2 of 5 packs (Dining & Entertainment / Fashion / Electronics / Travel / Grocery), each capped at 500 CashPoints/month. 3% applies ONLY to YOUR chosen e-commerce platform (Amazon OR Flipkart OR PayZapp), capped 500 CP/month. All other spends earn 1% (unlimited; insurance capped 2,000 CP/day). Packs are changeable every 3 months. Set preferences on your card to see the elevated rate.',
     lastVerified: '2026-07-12',
-    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet (min 1,000 CP), not automatic statement credit.',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints. Redeemed via the PayZapp wallet (min 1,000 CP), not automatic statement credit.',
   },
 
   // HDFC Pixel Go: flat 1% (no packs). 5% only on HDFC SmartBuy channel (capped
-  // 500 CP/mo) and 1% on UPI with the RuPay variant — neither is a merchant we
+  // 500 CP/mo) and 1% on UPI with the RuPay variant. Neither is a merchant we
   // model, so left as note only.
   {
     id: 'hdfc-pixel-go',
@@ -2425,13 +2425,13 @@ export const allCards: CreditCard[] = [
     categoryRates: {},
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Flat 1% cashback (as PIXEL CashPoints) on eligible spends — no category packs on Pixel Go. 5% only on HDFC SmartBuy purchases (capped 500 CP/month). 1% on UPI with the RuPay variant (capped 500 CP/month). CashPoints (1 CP = ₹1) redeem via PayZapp wallet for brand vouchers, minimum 500 CP; valid 2 years.',
+    warningNote: 'Flat 1% cashback (as PIXEL CashPoints) on eligible spends. No category packs on Pixel Go. 5% only on HDFC SmartBuy purchases (capped 500 CP/month). 1% on UPI with the RuPay variant (capped 500 CP/month). CashPoints (1 CP = ₹1) redeem via PayZapp wallet for brand vouchers, minimum 500 CP; valid 2 years.',
     lastVerified: '2026-07-12',
-    rewardCurrencyNote: 'Earns PIXEL CashPoints — redeemed via the PayZapp wallet for brand vouchers (min 500 CP), not automatic statement credit.',
+    rewardCurrencyNote: 'Earns PIXEL CashPoints. Redeemed via the PayZapp wallet for brand vouchers (min 500 CP), not automatic statement credit.',
   },
 
 
-  // SBI Ola Money — DISCONTINUED (Dec 23, 2025). Existing holders migrated to
+  // SBI Ola Money. DISCONTINUED (Dec 23, 2025). Existing holders migrated to
   // SimplyCLICK / SimplySAVE. Kept for owned-card history but excluded from
   // market recommendations.
   {
@@ -2444,13 +2444,13 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     discontinued: true,
-    warningNote: 'DISCONTINUED — SBI withdrew the Ola Money SBI Card; existing holders are being migrated to SimplyCLICK / SimplySAVE (post Dec 23, 2025). Cashback was credited as Ola Money wallet balance.',
+    warningNote: 'DISCONTINUED. SBI withdrew the Ola Money SBI Card; existing holders are being migrated to SimplyCLICK / SimplySAVE (post Dec 23, 2025). Cashback was credited as Ola Money wallet balance.',
     lastVerified: '2026-07-12',
     rewardCurrencyNote: 'Cashback credited as Ola Money wallet balance, not statement credit.',
   },
 
 
-  // Flipkart Axis Super Elite — ChatGPT: actually a SuperCoins card, not flat cashback.
+  // Flipkart Axis Super Elite. ChatGPT: actually a SuperCoins card, not flat cashback.
   // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
   {
     id: 'axis-flipkart-super-elite',
@@ -2463,7 +2463,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.0,
     excludedCategories: ['rent', 'fuel'],
     warningNote: '12 SuperCoins per ₹100 on Flipkart for Flipkart Plus members (~12% at 1 SC = ₹1), 6 SC per ₹100 for non-Plus, capped 300 SC/transaction (Plus) or 150 SC/transaction (non-Plus). 2 SuperCoins per ₹100 (~2%) on all other spends, uncapped. Model shows the Plus-member Flipkart rate. SuperCoins redeemable ONLY on Flipkart / Myntra / Cleartrip (1 SC = ₹1 baseline; value can be higher on select deals). No SC on fuel, EMI, wallet, rent, jewellery, gift cards, cash advances, Flipkart Health. Annual fee ₹500 waived on ₹2L annual spend.',
-    rewardCurrencyNote: 'Earns Flipkart SuperCoins — redeemable only on Flipkart / Myntra / Cleartrip, not as statement credit.',
+    rewardCurrencyNote: 'Earns Flipkart SuperCoins. Redeemable only on Flipkart / Myntra / Cleartrip, not as statement credit.',
     lastVerified: '2026-07-12',
   },
 
@@ -2480,7 +2480,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'fuel', 'wallet', 'government'],
     milestone: { spendRequired: 800000, benefit: 6000, period: 'yearly', note: '+ ₹6,000 EaseMyTrip vouchers; fee waiver on ₹10L annual spend' },
-    warningNote: 'INVITE-ONLY (min ~₹36L post-tax annual income). 6 RP per ₹200 (~3%) on retail INCLUDING groceries/education/insurance/utilities (rare for premium cards). 12X on hotels and 6X on flights via iShop — accelerated bonus capped at 18,000 RP/month. 1 RP = ₹1 for flights/hotels/vouchers; ₹0.60 catalogue; ₹0.40 statement credit. Welcome: 12,500 RP + Taj Epicure Plus + EazyDiner Prime. Unlimited domestic + international lounge (Priority Pass). Air India Maharaja Club is the only airline transfer partner (1:1). 1.99% forex. ICICI-wide (Jan 15, 2026): insurance reward earning capped ₹40,000/mo; 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
+    warningNote: 'INVITE-ONLY (min ~₹36L post-tax annual income). 6 RP per ₹200 (~3%) on retail INCLUDING groceries/education/insurance/utilities (rare for premium cards). 12X on hotels and 6X on flights via iShop. Accelerated bonus capped at 18,000 RP/month. 1 RP = ₹1 for flights/hotels/vouchers; ₹0.60 catalogue; ₹0.40 statement credit. Welcome: 12,500 RP + Taj Epicure Plus + EazyDiner Prime. Unlimited domestic + international lounge (Priority Pass). Air India Maharaja Club is the only airline transfer partner (1:1). 1.99% forex. ICICI-wide (Jan 15, 2026): insurance reward earning capped ₹40,000/mo; 2% fee on gaming, 1% fee on wallet loads ≥ ₹5,000, 1% fee on transportation > ₹50,000/mo.',
     lastVerified: '2026-05-26',
   },
 
@@ -2510,14 +2510,14 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 600,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    warningNote: '20% value back as IOCL Reward Points (~4% effective) applies ONLY at IndianOil (IOCL) retail outlets — plus 1% fuel-surcharge waiver. Fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1% EDGE points on online/offline spends, 1% on groceries/departmental stores. Reward points redeemable for free fuel only at IOCL outlets via XTRAREWARDS portal.',
+    warningNote: '20% value back as IOCL Reward Points (~4% effective) applies ONLY at IndianOil (IOCL) retail outlets, plus 1% fuel-surcharge waiver. Fuel at HPCL/BPCL/Shell/Reliance etc. earns 0 (excluded from rewards). 1% EDGE points on online/offline spends, 1% on groceries/departmental stores. Reward points redeemable for free fuel only at IOCL outlets via XTRAREWARDS portal.',
     lastVerified: '2026-05-26',
   },
 
   // HDFC BizPower: 5 RP per ₹200 on regular spends (~0.50%), 20 RP per ₹150 (5X) on
   // selected business categories like office supplies, business utilities, professional
   // services (~3.33%, monthly cap applies). Verified 2026-04-30 via official HDFC MITC PDF.
-  // HDFC BizPower — ChatGPT: from 1 Nov 2025 statement-cashback redemption is ₹0.20/pt (was ₹0.25).
+  // HDFC BizPower. ChatGPT: from 1 Nov 2025 statement-cashback redemption is ₹0.20/pt (was ₹0.25).
   {
     id: 'hdfc-bizpower',
     name: 'HDFC BizPower',
@@ -2528,11 +2528,11 @@ export const allCards: CreditCard[] = [
     defaultRate: 40, // 5 RP/₹200 (revised May 15 2026)
     pointConversion: 0.20,
     excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
-    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Income Tax and GST transactions earn reward points only on the first 2 IT and first 2 GST transactions per cycle each — additional tax transactions earn 0 RP. 5X accelerated rewards require ₹25,000+ monthly spend (excluding tax). Quarterly milestone increased to ₹5,000 voucher on ₹2.5L spend effective July 1, 2026. Lounge: 2 domestic visits per quarter.',
+    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Income Tax and GST transactions earn reward points only on the first 2 IT and first 2 GST transactions per cycle each. Additional tax transactions earn 0 RP. 5X accelerated rewards require ₹25,000+ monthly spend (excluding tax). Quarterly milestone increased to ₹5,000 voucher on ₹2.5L spend effective July 1, 2026. Lounge: 2 domestic visits per quarter.',
     lastVerified: '2026-05-26',
   },
 
-  // RBL Zomato Edition — DISCONTINUED. Migrated to RBL Shoprite from 15 May 2023.
+  // RBL Zomato Edition. DISCONTINUED. Migrated to RBL Shoprite from 15 May 2023.
   {
     id: 'rbl-zomato',
     name: 'RBL Zomato Edition',
@@ -2544,7 +2544,7 @@ export const allCards: CreditCard[] = [
     cashbackCap: 1000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     discontinued: true,
-    warningNote: 'Discontinued — migrated to RBL Shoprite (May 2023)',
+    warningNote: 'Discontinued. Migrated to RBL Shoprite (May 2023)',
     lastVerified: '2026-04-30',
   },
 
@@ -2574,7 +2574,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'IndusInd Duo Card: 1 RP = ₹0.75 for cash credit — one of the higher IndusInd redemption values. Base 1 RP/₹100; 2 RP/₹100 on international. Twin-card product (Visa + Amex historically). Excluded from Priority Pass per current MITC.',
+    warningNote: 'IndusInd Duo Card: 1 RP = ₹0.75 for cash credit. One of the higher IndusInd redemption values. Base 1 RP/₹100; 2 RP/₹100 on international. Twin-card product (Visa + Amex historically). Excluded from Priority Pass per current MITC.',
     lastVerified: '2026-07-12',
   },
 
@@ -2589,11 +2589,11 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    warningNote: '5% Payback points (~2.5%) + 1.5% via HP Pay app (~4% effective) ONLY at HPCL fuel outlets — plus 1% fuel-surcharge waiver. Fuel at IOCL/BPCL/Shell etc. earns 0. 2 PAYBACK pts per ₹100 (~1%) on groceries, departmental stores, dining and online shopping. 1 PAYBACK pt = ₹0.25 redeemable for HPCL fuel, statement credit or PAYBACK catalogue.',
+    warningNote: '5% Payback points (~2.5%) + 1.5% via HP Pay app (~4% effective) ONLY at HPCL fuel outlets, plus 1% fuel-surcharge waiver. Fuel at IOCL/BPCL/Shell etc. earns 0. 2 PAYBACK pts per ₹100 (~1%) on groceries, departmental stores, dining and online shopping. 1 PAYBACK pt = ₹0.25 redeemable for HPCL fuel, statement credit or PAYBACK catalogue.',
     lastVerified: '2026-05-26',
   },
 
-  // ICICI Diamant — invite-only super-premium (₹1,25,000 joining fee)
+  // ICICI Diamant. Invite-only super-premium (₹1,25,000 joining fee)
   // 6 RP per ₹100 international, 3 RP per ₹100 domestic; 1 RP = ₹0.25
   {
     id: 'icici-diamant',
@@ -2605,12 +2605,12 @@ export const allCards: CreditCard[] = [
     defaultRate: 33.33, // 3 RP per ₹100 domestic
     pointConversion: 0.25,
     excludedCategories: ['rent', 'fuel'],
-    warningNote: 'INVITE-ONLY super-premium. Joining fee ₹1,25,000 + GST (year 2 onwards ₹1,000). 6 RP per ₹100 international, 3 RP per ₹100 domestic. 1 RP = ₹0.25 (much lower than Emeralde Private Metal at ₹1). Welcome: Apple MacBook Air. Unlimited domestic + international lounge access. Unlimited complimentary golf. Taj Epicure Plus + Inner Circle Gold. ₹3 crore air-accident cover. ₹99 redemption fee per request. Fee waiver on ₹25L annual spend. Mathematically, Emeralde Private Metal (₹12,499 fee, 1 RP = ₹1) usually beats Diamant on rewards efficiency — Diamant is about status + perks (MacBook, golf), not point value.',
+    warningNote: 'INVITE-ONLY super-premium. Joining fee ₹1,25,000 + GST (year 2 onwards ₹1,000). 6 RP per ₹100 international, 3 RP per ₹100 domestic. 1 RP = ₹0.25 (much lower than Emeralde Private Metal at ₹1). Welcome: Apple MacBook Air. Unlimited domestic + international lounge access. Unlimited complimentary golf. Taj Epicure Plus + Inner Circle Gold. ₹3 crore air-accident cover. ₹99 redemption fee per request. Fee waiver on ₹25L annual spend. Mathematically, Emeralde Private Metal (₹12,499 fee, 1 RP = ₹1) usually beats Diamant on rewards efficiency. Diamant is about status + perks (MacBook, golf), not point value.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card',
     lastVerified: '2026-05-26',
   },
 
-  // Adani One ICICI Signature — co-brand, up to 7% on Adani ecosystem
+  // Adani One ICICI Signature. Co-brand, up to 7% on Adani ecosystem
   {
     id: 'icici-adani-signature',
     name: 'Adani One ICICI Signature',
@@ -2627,7 +2627,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
-  // Adani One ICICI Platinum — entry-tier co-brand
+  // Adani One ICICI Platinum. Entry-tier co-brand
   {
     id: 'icici-adani-platinum',
     name: 'Adani One ICICI Platinum',
@@ -2644,7 +2644,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
-  // SBI IRCTC Premier — ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
+  // SBI IRCTC Premier. ChatGPT: defaultRate 50→125 (1 RP/₹125 retail), pointConversion 0.50→1.0 (IRCTC RP = ₹1).
   {
     id: 'sbi-irctc-premier',
     name: 'SBI IRCTC Premier',
@@ -2688,7 +2688,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Could not verify this card exists — no YES Ace found in current or legacy YES Bank lineups (possibly confused with Axis Ace or YES PaisaSave). Held pending verification; do not rely on this entry.',
+    warningNote: 'Could not verify this card exists. No YES Ace found in current or legacy YES Bank lineups (possibly confused with Axis Ace or YES PaisaSave). Held pending verification; do not rely on this entry.',
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
@@ -2708,7 +2708,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-07-16',
   },
 
-  // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
+  // BPCL SBI Card Octane. 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
   // Verified against official SBI Card product page + BPCL Octane T&C PDF.
   {
     id: 'sbi-bpcl-octane',
@@ -2728,7 +2728,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-03',
   },
 
-  // Axis Horizon — 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on Axis Travel EDGE portal & direct airline sites.
+  // Axis Horizon. 2 EDGE Miles per ₹100 base, 5 EDGE Miles per ₹100 on Axis Travel EDGE portal & direct airline sites.
   // Verified against official Axis Horizon product page.
   {
     id: 'axis-horizon',
@@ -2746,7 +2746,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
-  // Axis Olympus — Atlas-tier replacement for new applicants (Atlas discontinued early 2026)
+  // Axis Olympus. Atlas-tier replacement for new applicants (Atlas discontinued early 2026)
   // 5 EDGE Miles/₹100 on Travel EDGE/direct airline, 2 EM/₹100 base.
   // Transfer to legacy Group A partners reduced from 1:4 to 1:2 on April 2, 2026 (50% cut).
   {
@@ -2760,11 +2760,11 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.30,
     excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
-    warningNote: 'Premium travel card — Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
+    warningNote: 'Premium travel card. Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
     lastVerified: '2026-07-13',
   },
 
-  // Axis super.money RuPay — 3% cashback on UPI scans via super.money app,
+  // Axis super.money RuPay. 3% cashback on UPI scans via super.money app,
   // capped at total cashback earned from other UPI + non-UPI spends in the same cycle (min ₹100).
   // Practical effective rate is 1-2% for most users.
   {
@@ -2780,7 +2780,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
 
-  // IDFC FIRST WOW — secured card. 4X = 4 RP per ₹200 (₹50/pt). 1 RP = ₹0.25.
+  // IDFC FIRST WOW. Secured card. 4X = 4 RP per ₹200 (₹50/pt). 1 RP = ₹0.25.
   // Insurance / utilities / FASTag / railway earn 1X (1 RP per ₹200 = ₹200/pt).
   // Verified against official IDFC FIRST WOW product page.
   {
@@ -2801,7 +2801,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-03',
   },
 
-  // PhonePe SBI Card SELECT BLACK — co-brand with PhonePe (launched Jul 2025).
+  // PhonePe SBI Card SELECT BLACK. Co-brand with PhonePe (launched Jul 2025).
   // 10% RP on PhonePe in-app spends (Recharges, Bills, Insurance, Flights, Hotels) —
   // surfaced via merchant context, not modeled as a category to avoid over-rewarding.
   // 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Myntra, Nykaa, MMT, Blinkit, etc).
@@ -2838,12 +2838,12 @@ export const allCards: CreditCard[] = [
       { category: 'online', cap: 1000, period: 'monthly', unit: 'points', note: '5% online brands capped 1,000 RP/mo (from July 1 2026)' },
       { category: 'upi', cap: 2000, period: 'monthly', unit: 'points', note: '1% Scan & Pay / other spends capped 2,000 RP/mo' },
     ],
-    warningNote: 'DEVALUED July 1 2026. 10% RP on eligible PhonePe spends (utilities, recharges, bill payments, travel, insurance via PhonePe): insurance now capped 500 RP/mo, other PhonePe spends capped 1,500 RP/mo (was a combined 2,000). 5% RP on 1000+ online brands (no merchant restriction — broader than HDFC Ultimo) now capped 1,000 RP/mo (was 2,000). 1% on Scan & Pay UPI (any app) and other spends capped 2,000 RP/mo. 1 RP = ₹1 (statement credit or vouchers). From July 1 2026, ZERO RP on: education, tolls/bridges, jewellery, gift cards, and on utilities/insurance/UPI done OUTSIDE PhonePe. Also excludes fuel, wallet, rent, government, EMI. Min ₹100/txn. Notably EXEMPT from the SBI-wide 60,000 RP/mo statement-credit redemption cap (Apr 1 2026). Annual fee ₹1,499 waived on ₹3L annual spend. Milestone ₹5,000 Yatra voucher on ₹5L. 4 domestic lounge/yr (1/quarter).',
+    warningNote: 'DEVALUED July 1 2026. 10% RP on eligible PhonePe spends (utilities, recharges, bill payments, travel, insurance via PhonePe): insurance now capped 500 RP/mo, other PhonePe spends capped 1,500 RP/mo (was a combined 2,000). 5% RP on 1000+ online brands (no merchant restriction. Broader than HDFC Ultimo) now capped 1,000 RP/mo (was 2,000). 1% on Scan & Pay UPI (any app) and other spends capped 2,000 RP/mo. 1 RP = ₹1 (statement credit or vouchers). From July 1 2026, ZERO RP on: education, tolls/bridges, jewellery, gift cards, and on utilities/insurance/UPI done OUTSIDE PhonePe. Also excludes fuel, wallet, rent, government, EMI. Min ₹100/txn. Notably EXEMPT from the SBI-wide 60,000 RP/mo statement-credit redemption cap (Apr 1 2026). Annual fee ₹1,499 waived on ₹3L annual spend. Milestone ₹5,000 Yatra voucher on ₹5L. 4 domestic lounge/yr (1/quarter).',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
     lastVerified: '2026-07-12',
   },
 
-  // IndusInd Bank Avios Visa Infinite — metal travel card co-brand with Qatar Airways
+  // IndusInd Bank Avios Visa Infinite. Metal travel card co-brand with Qatar Airways
   // Privilege Club + British Airways Executive Club. Cardholder picks one program (Avios)
   // and one "preferred destination" region for 2x earn on physical POS.
   // Earn (per ₹200): 6 Avios POS @ preferred destination, 5 Avios on Qatar/BA web/app,
@@ -2879,7 +2879,7 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-06-02',
   },
 
-  // BOBCARD UNI GoldX — lifetime free RuPay/Visa card by BOBCARD Limited
+  // BOBCARD UNI GoldX. Lifetime free RuPay/Visa card by BOBCARD Limited
   // (co-brand with Uniorbit Platform Services). Rewards as 24K digital gold.
   // 1% gold on every eligible spend (exclusions apply). Up to 5% gold when redeeming
   // for vouchers at the Uni Store (Amazon, Zomato, Myntra, MMT, Blinkit, etc).
@@ -2898,7 +2898,7 @@ export const allCards: CreditCard[] = [
     },
     defaultRate: 1,
     excludedCategories: ['rent', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: 'Lifetime free card by BOBCARD (Bank of Baroda) — co-branded with Uni. Rewards are credited as 24K digital gold, not cashback. Assured 1% gold on every eligible spend; effective rate goes up to 5% only when you redeem accumulated gold for vouchers at the Uni Store (Amazon, Zomato, Myntra, MakeMyTrip, Blinkit and more). Zero forex markup. Rent, fuel, wallet loads and government transactions typically excluded. Gold price fluctuations affect real-world value. Available in Visa and RuPay (GoldX UPI) variants.',
+    warningNote: 'Lifetime free card by BOBCARD (Bank of Baroda). Co-branded with Uni. Rewards are credited as 24K digital gold, not cashback. Assured 1% gold on every eligible spend; effective rate goes up to 5% only when you redeem accumulated gold for vouchers at the Uni Store (Amazon, Zomato, Myntra, MakeMyTrip, Blinkit and more). Zero forex markup. Rent, fuel, wallet loads and government transactions typically excluded. Gold price fluctuations affect real-world value. Available in Visa and RuPay (GoldX UPI) variants.',
     sourceUrl: 'https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx',
     lastVerified: '2026-06-02',
     rewardCurrencyNote: 'Rewards credited as 24K digital gold, redeemable via Uni Store vouchers.',
