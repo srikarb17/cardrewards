@@ -480,6 +480,29 @@ export default function Optimizer() {
           </div>
         </div>
       </div>
+
+      {/* Sticky mobile summary — visible only when verdict banner scrolled off. */}
+      {showStickyBar && (
+        <div
+          className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 backdrop-blur transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="flex items-center justify-between gap-3 px-4 py-2 max-h-14">
+            <div className="min-w-0">
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground leading-tight">Best net / yr</p>
+              <p className="font-mono tabular-nums text-sm text-foreground leading-tight truncate">
+                {fmtInr(bestNet)}
+                {result?.currentPortfolio && result.delta > 0 && (
+                  <span className="ml-2 text-emerald text-xs">+{fmtInr(result.delta)} vs yours</span>
+                )}
+              </p>
+            </div>
+            <Button size="sm" variant="outline" onClick={scrollToResults} className="shrink-0">
+              <ChevronUp className="w-3.5 h-3.5 mr-1" /> Results
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
