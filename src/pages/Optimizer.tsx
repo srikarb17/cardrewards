@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2, ChevronUp } from "lucide-react";
+import { Sparkles, Share2, ArrowRight, TrendingUp, Trophy, Info, Loader2, ChevronUp } from "lucide-react";
 import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
