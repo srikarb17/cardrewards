@@ -1838,7 +1838,9 @@ export const allCards: CreditCard[] = [
     categoryRates: { travel: 7, upi: 1 },
     defaultRate: 1,
     excludedCategories: ['rent', 'insurance', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'SUPERSEDED — Uni GoldX is now issued by BOBCARD (see BOBCARD UNI GoldX entry, verified Jun 2026). This Yes Bank-issued entry is legacy; existing Yes-issued cards may still operate but new issuance is under BOBCARD.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── UNION BANK ──────────────────────
