@@ -2681,7 +2681,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: 'Up to 40 RP per ₹100 (~10% as 1 RP = ₹0.25 for IRCTC) applies ONLY on AC1/AC2/AC3/CC/EC TRAIN tickets booked on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the 1 RP per ₹100 base. Same applies to tickets via travel agents, IXIGO, ConfirmTkt or other apps. Also includes IRCTC convenience fee waiver. RPs redeemable solely against IRCTC train ticket bookings.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-16',
   },
 
   // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
