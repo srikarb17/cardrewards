@@ -1,7 +1,7 @@
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2 } from "lucide-react";
+import { Sparkles, Share2, ArrowRight, Wand2, TrendingUp, Trophy, Info, Loader2, ChevronUp } from "lucide-react";
 import { toast } from "sonner";
 import { useSeo } from "@/hooks/useSeo";
 import { useMergedCards } from "@/hooks/useCardOverrides";
@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatAnnualFee } from "@/lib/cardDiscovery";
 import { mergeOwnedIds } from "@/lib/mergeOwnedIds";
+import { findComparePairSlug } from "@/lib/findComparePairSlug";
 import {
   OPTIMIZER_CATEGORIES,
   type SpendMap,
