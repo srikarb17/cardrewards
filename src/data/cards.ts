@@ -2688,7 +2688,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 2,
     cashbackCap: 2000,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Could not verify this card exists — no YES Ace found in current or legacy YES Bank lineups (possibly confused with Axis Ace or YES PaisaSave). Held pending verification; do not rely on this entry.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
 
   // Bank of Baroda IRCTC: 2x on IRCTC
