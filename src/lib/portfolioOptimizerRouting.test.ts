@@ -50,7 +50,7 @@ describe("scoreCombo routing (per-category swipe guidance)", () => {
     expect(cats).toEqual(["groceries"]);
   });
 
-  it("ties are deterministic (identical repeated calls produce identical routing)", () => {
+  it("ties resolve to lexicographically smaller card id regardless of input order", () => {
     const twinA = card({
       id: "twin-a",
       name: "Twin A",
@@ -66,10 +66,10 @@ describe("scoreCombo routing (per-category swipe guidance)", () => {
       defaultRate: 2,
     });
     const r1 = scoreCombo([twinA, twinB], { other: 5000 }).routing[0];
-    const r2 = scoreCombo([twinA, twinB], { other: 5000 }).routing[0];
+    const r2 = scoreCombo([twinB, twinA], { other: 5000 }).routing[0];
     expect(r1.monthlyReward).toBe(r2.monthlyReward);
-    expect(r1.cardId).toBe(r2.cardId);
-    expect(r1.cardId).not.toBeNull();
+    expect(r1.cardId).toBe("twin-a");
+    expect(r2.cardId).toBe("twin-a");
   });
 
   it("category with no card earning anything gets cardId=null and reward=0", () => {
