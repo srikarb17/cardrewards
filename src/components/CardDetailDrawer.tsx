@@ -96,7 +96,7 @@ export default function CardDetailDrawer({ card, open, onOpenChange, onSelectFor
                     • {categoryLabels[c.category as keyof typeof categoryLabels] ?? c.category}: cap{" "}
                     {c.unit === "rupees" ? "₹" : ""}{c.cap.toLocaleString("en-IN")}{" "}
                     {c.unit === "points" ? "pts" : ""} / {c.period}
-                    {c.note ? ` — ${c.note}` : ""}
+                    {c.note ? `. ${c.note}` : ""}
                   </li>
                 ))}
                 {card.excludedCategories && card.excludedCategories.length > 0 && (

@@ -50,7 +50,7 @@ function fmtInr(n: number): string {
 }
 
 // Static, non-computed sample rendered before any spend is entered. Values are
-// illustrative (a plausible young-professional profile) — NOT the output of the
+// illustrative (a plausible young-professional profile), NOT the output of the
 // optimizer. Never fed to the worker. Watermarked as "Example" in the UI.
 const EXAMPLE_COMBO: ComboScore = {
   cardIds: ["hdfc-millennia", "axis-ace"],
@@ -118,9 +118,9 @@ export default function Optimizer() {
   }, [cards.length]);
 
   useSeo({
-    title: "Best Credit Card Combo for Your Spends — Free Optimizer (2026) | SpendSmart",
+    title: "Best Credit Card Combo for Your Spends. Free Optimizer (2026) | SpendSmart",
     description:
-      "Enter your monthly spends and SpendSmart finds the best 1-3 card combo for your profile — net of fees, caps and exclusions. Free, unbiased.",
+      "Enter your monthly spends and SpendSmart finds the best 1-3 card combo for your profile. Net of fees, caps and exclusions. Free, unbiased.",
     canonicalPath: "/optimizer",
   });
 
@@ -129,7 +129,7 @@ export default function Optimizer() {
   const debouncedSpends = useDebouncedValue(spends, 250, flushTick);
   const ownedIdsArr = useMemo(() => Array.from(ownedIds), [ownedIds]);
 
-  // Debounced sync to URL — keyed off debounced spends so history is calm.
+  // Debounced sync to URL. Keyed off debounced spends so history is calm.
   useEffect(() => {
     const t = setTimeout(() => {
       const p = encodeQuery(debouncedSpends, ownedIdsArr, comboSize, feeFilter === "free");
@@ -254,7 +254,7 @@ export default function Optimizer() {
             The best credit card combo for <span className="italic text-muted-foreground">your</span> spends.
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-            Type in your monthly spends. We test every non-discontinued Indian credit card and every combination of 1-3 cards to find the highest net annual reward for you — caps, exclusions and fees included.
+            Type in your monthly spends. We test every non-discontinued Indian credit card and every combination of 1-3 cards to find the highest net annual reward for you. Caps, exclusions and fees included.
           </p>
         </motion.header>
 
@@ -481,7 +481,7 @@ export default function Optimizer() {
         </div>
       </div>
 
-      {/* Sticky mobile summary — visible only when verdict banner scrolled off. */}
+      {/* Sticky mobile summary. Visible only when verdict banner scrolled off. */}
       {showStickyBar && (
         <div
           className={`lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 backdrop-blur transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}

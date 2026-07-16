@@ -50,7 +50,7 @@ export default function CardDetail() {
   const { cardId } = useParams<{ cardId: string }>();
   const { cards } = useMergedCards();
 
-  // Look up in merged cards first, fall back to the seed dataset — the merged
+  // Look up in merged cards first, fall back to the seed dataset. The merged
   // hook can lag on the initial render, but every card the seed knows about is
   // a valid public URL.
   const card = useMemo(() => {
@@ -128,7 +128,7 @@ export default function CardDetail() {
     const url = `https://www.bsrikar.com${path}`;
     const shareData = {
       title: card!.name,
-      text: `${card!.name} — rewards, fees & fine print on SpendSmart`,
+      text: `${card!.name}. Rewards, fees & fine print on SpendSmart`,
       url,
     };
     try {
@@ -205,7 +205,7 @@ export default function CardDetail() {
             {card.name}
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-            {typeLabel(card.type)} card from {card.issuer}. See published reward rates by category, caps, exclusions, and the best way to redeem — all verified against issuer terms.
+            {typeLabel(card.type)} card from {card.issuer}. See published reward rates by category, caps, exclusions, and the best way to redeem. All verified against issuer terms.
           </p>
 
           {/* Trust strip */}
@@ -399,7 +399,7 @@ export default function CardDetail() {
                     {c.cap.toLocaleString("en-IN")}
                     {c.unit === "points" ? " pts" : ""} / {c.period}
                   </span>
-                  {c.note ? ` — ${c.note}` : ""}
+                  {c.note ? `. ${c.note}` : ""}
                 </li>
               ))}
               {[...(card.milestones ?? []), ...(card.milestone ? [card.milestone] : [])].map((m, i) => (

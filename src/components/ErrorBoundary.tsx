@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="premium-card max-w-md w-full p-8 text-center space-y-6">
           <h1 className="font-display text-3xl text-foreground">Something went wrong</h1>
           <p className="text-muted-foreground text-sm">
-            An unexpected error interrupted this page. Try reloading — your saved cards are kept in your browser and won't be lost.
+            An unexpected error interrupted this page. Try reloading. Your saved cards are kept in your browser and won't be lost.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Button onClick={this.handleRetry}>Try again</Button>

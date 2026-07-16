@@ -44,7 +44,7 @@ const SpendFlow = () => {
     track('spend_flow_started', {});
   }, []);
 
-  // Wrap toggle so we can emit card_selected on additions (count only — no card id needed).
+  // Wrap toggle so we can emit card_selected on additions (count only. No card id needed).
   const handleToggleCard = (id: string) => {
     const wasSelected = ownedIds.has(id);
     toggleCard(id);
@@ -61,7 +61,7 @@ const SpendFlow = () => {
   }, [category]);
 
   useSeo({
-    title: 'Spend Optimizer — Best card for this purchase | SpendSmart',
+    title: 'Spend Optimizer. Best card for this purchase | SpendSmart',
     description: 'Enter your spend amount and category, and SpendSmart ranks the cards you own by real estimated reward value.',
     canonicalPath: '/spend',
   });
@@ -192,7 +192,7 @@ const SpendFlow = () => {
               transition={{ duration: 0.2 }}
               className="max-w-2xl"
             >
-              {/* Onboarding hint — explains why owned-card selection matters */}
+              {/* Onboarding hint. Explains why owned-card selection matters */}
               {ownedIds.size === 0 && !cardsLoading && (
                 <div className="mb-4 rounded-xl border border-border bg-secondary/40 p-4 sm:p-5">
                   <div className="flex items-start gap-3">
@@ -202,7 +202,7 @@ const SpendFlow = () => {
                         Why pick the cards you own?
                       </p>
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        SpendSmart only ranks cards in your wallet — so the winner is something you can actually swipe. Your selection stays in this browser; no sign-up needed.
+                        SpendSmart only ranks cards in your wallet, so the winner is something you can actually swipe. Your selection stays in this browser; no sign-up needed.
                       </p>
                       <button
                         onClick={handleTrySample}

@@ -11,7 +11,7 @@ const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: Reac
   estimated:          { label: 'Estimated',                  cls: 'bg-reward/10 text-reward border-reward/30',        Icon: AlertTriangle },
   partial:            { label: 'Partially verified',         cls: 'bg-reward/10 text-reward border-reward/30',        Icon: Clock },
   needs_verification: { label: 'Needs verification',         cls: 'bg-secondary text-muted-foreground border-border',  Icon: HelpCircle },
-  unavailable:        { label: 'Avoid — paused',             cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
+  unavailable:        { label: 'Avoid. Paused',             cls: 'bg-loss/10 text-loss border-loss/30',               Icon: Ban },
 };
 
 const ValueTypeBadge = ({ type }: { type: ValueType }) => {
@@ -164,7 +164,7 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
               <p className="text-sm text-muted-foreground">
                 <span className="text-foreground font-medium">{sortedOptions[sortedOptions.length - 1].method}</span>
                 {' '}gives only ₹{Math.round(sortedOptions[sortedOptions.length - 1].valuePerPoint * points).toLocaleString('en-IN')}{' '}
-                — that's ₹{Math.round(bestValue - sortedOptions[sortedOptions.length - 1].valuePerPoint * points).toLocaleString('en-IN')} less than the best option.
+               , that's ₹{Math.round(bestValue - sortedOptions[sortedOptions.length - 1].valuePerPoint * points).toLocaleString('en-IN')} less than the best option.
               </p>
             </div>
           </div>

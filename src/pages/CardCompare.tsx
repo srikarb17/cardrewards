@@ -118,7 +118,7 @@ function CapsAndMilestones({ card }: { card: CreditCard }) {
         {c.unit === "rupees" ? "₹" : ""}
         {c.cap.toLocaleString("en-IN")}
         {c.unit === "points" ? " pts" : ""} / {c.period}
-        {c.note ? ` — ${c.note}` : ""}
+        {c.note ? `. ${c.note}` : ""}
       </li>,
     ),
   );
@@ -163,8 +163,8 @@ export default function CardCompare() {
 
   useSeo({
     title: cards
-      ? `${cards.a.name} vs ${cards.b.name} (2026): Rewards, Fees & Which Wins — SpendSmart`
-      : "Compare credit cards — SpendSmart",
+      ? `${cards.a.name} vs ${cards.b.name} (2026): Rewards, Fees & Which Wins. SpendSmart`
+      : "Compare credit cards. SpendSmart",
     description: cards
       ? `${cards.a.name} vs ${cards.b.name}: side-by-side rewards, caps, fees and category winners for Indian shoppers. Verified against issuer terms.`.slice(0, 158)
       : "Pick two Indian credit cards to compare rewards, caps and fees.",
@@ -178,7 +178,7 @@ export default function CardCompare() {
   const { a, b } = cards;
   const verdict =
     summary.aWins === summary.bWins
-      ? `${a.name} and ${b.name} are neck and neck — ${summary.aWins} categories each, ${summary.ties} tied.`
+      ? `${a.name} and ${b.name} are neck and neck. ${summary.aWins} categories each, ${summary.ties} tied.`
       : summary.aWins > summary.bWins
       ? `${a.name} leads in ${summary.aWins} categories · ${b.name} leads in ${summary.bWins} · ${summary.ties} tied.`
       : `${b.name} leads in ${summary.bWins} categories · ${a.name} leads in ${summary.aWins} · ${summary.ties} tied.`;
@@ -293,7 +293,7 @@ export default function CardCompare() {
             </table>
           </div>
           <p className="text-[11px] text-muted-foreground/80 mt-2 leading-relaxed">
-            Effective % uses conservative point valuation (₹pointConversion per point). Travel cards may realize more when redeemed via miles/partner transfers — see each card's detail page.
+            Effective % uses conservative point valuation (₹pointConversion per point). Travel cards may realize more when redeemed via miles/partner transfers. See each card's detail page.
           </p>
         </section>
 
@@ -315,7 +315,7 @@ export default function CardCompare() {
           </div>
         </section>
 
-        {/* Fine print — collapsible per card */}
+        {/* Fine print. Collapsible per card */}
         <section className="mb-10" aria-labelledby="fine-heading">
           <p className="section-label mb-2">Fine print</p>
           <h2 id="fine-heading" className="font-display text-2xl text-foreground tracking-tight mb-4">
@@ -332,7 +332,7 @@ export default function CardCompare() {
                   onClick={() => setOpen(!open)}
                   className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left hover:bg-secondary/40 transition-colors"
                 >
-                  <span className="text-sm font-medium text-foreground">{card.name} — fine print</span>
+                  <span className="text-sm font-medium text-foreground">{card.name}. Fine print</span>
                   {open ? (
                     <ChevronUp aria-hidden className="h-4 w-4 text-muted-foreground" />
                   ) : (
@@ -347,7 +347,7 @@ export default function CardCompare() {
                       </div>
                     )}
                     <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
-                      {card.warningNote ?? "No specific warnings on file — always confirm with the issuer's latest MITC."}
+                      {card.warningNote ?? "No specific warnings on file. Always confirm with the issuer's latest MITC."}
                     </p>
                     {card.excludedCategories && card.excludedCategories.length > 0 && (
                       <div>

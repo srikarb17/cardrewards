@@ -6,7 +6,7 @@ const LAST_UPDATED = "May 20, 2026";
 export default function Terms() {
   useSeo({
     title: "Terms of Use | SpendSmart",
-    description: "Terms of use for SpendSmart — a free Indian credit card rewards research tool. Not financial advice.",
+    description: "Terms of use for SpendSmart. A free Indian credit card rewards research tool. Not financial advice.",
     canonicalPath: "/terms",
   });
 

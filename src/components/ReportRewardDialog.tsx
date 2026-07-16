@@ -89,7 +89,7 @@ const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, t
     }
     track('reward_report_submitted', { card_id: cardId, category: category ?? null });
     setDone(true);
-    toast.success('Thanks — this helps us fix the data.');
+    toast.success('Thanks. This helps us fix the data.');
   };
 
   return (
@@ -112,7 +112,7 @@ const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, t
             <DialogHeader>
               <DialogTitle className="text-center">Report received</DialogTitle>
               <DialogDescription className="text-center">
-                Thanks — this helps us fix the data.
+                Thanks. This helps us fix the data.
               </DialogDescription>
             </DialogHeader>
             <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto min-h-[44px]">Close</Button>

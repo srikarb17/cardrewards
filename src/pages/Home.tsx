@@ -36,7 +36,7 @@ const SAMPLE_SCENARIOS = [
 
 const Home = () => {
   useSeo({
-    title: 'SpendSmart — Best Credit Card Rewards Calculator India',
+    title: 'SpendSmart. Best Credit Card Rewards Calculator India',
     description: 'Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 80+ Indian credit cards.',
     canonicalPath: '/',
     jsonLd: {
@@ -66,7 +66,7 @@ const Home = () => {
             <span className="italic text-muted-foreground">to swipe.</span>
           </h1>
           <p className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
-            Tell SpendSmart which cards you own and what you're about to spend on. We rank your cards by real estimated rupee return — caps and exclusions included.
+            Tell SpendSmart which cards you own and what you're about to spend on. We rank your cards by real estimated rupee return. Caps and exclusions included.
           </p>
 
           {/* Trust row */}
@@ -102,7 +102,7 @@ const Home = () => {
           />
         </div>
 
-        {/* Optimizer entry — flagship feature */}
+        {/* Optimizer entry. Flagship feature */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ const Home = () => {
                   Portfolio Optimizer
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Enter your monthly spends and see the best 1-3 card combo for you — net of fees, caps and exclusions. Find out exactly how much you're leaving on the table.
+                  Enter your monthly spends and see the best 1-3 card combo for you. Net of fees, caps and exclusions. Find out exactly how much you're leaving on the table.
                 </p>
               </div>
               <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform shrink-0 mt-1" />
@@ -143,7 +143,7 @@ const Home = () => {
             loop
             playsInline
             preload="metadata"
-            aria-label="SpendSmart explainer — Spend Optimizer and Redeem Optimizer in 18 seconds"
+            aria-label="SpendSmart explainer. Spend Optimizer and Redeem Optimizer in 18 seconds"
           />
         </div>
         <p className="mt-3 text-center text-xs text-muted-foreground">
@@ -171,7 +171,7 @@ const Home = () => {
             n={2}
             icon={<Calculator className="w-5 h-5" />}
             title="Enter spend amount and category"
-            body="Tell us what you're about to buy — groceries, fuel, travel, online shopping, dining and more."
+            body="Tell us what you're about to buy. Groceries, fuel, travel, online shopping, dining and more."
           />
           <Step
             n={3}

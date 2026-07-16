@@ -39,7 +39,7 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
     const next = setPreference(preferences, cardId, key, value);
     setPreferencesState(next);
     window.dispatchEvent(new Event('ss:preferences-changed'));
-    toast.success('Preference saved — your rates updated.');
+    toast.success('Preference saved. Your rates updated.');
   };
 
   const issuers = useMemo(
@@ -202,12 +202,12 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
                         {card.issuer} · {card.annualFee === 0 ? 'Free' : `₹${card.annualFee.toLocaleString('en-IN')}/yr`}
                       </p>
                       {card.discontinued ? (
-                        <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Card discontinued for new applicants — existing holders only">
+                        <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Card discontinued for new applicants. Existing holders only">
                           <AlertTriangle aria-hidden className="w-3 h-3" />
                           <span className="hidden sm:inline">Existing holders only</span>
                         </span>
                       ) : card.needsLiveMITCFetch ? (
-                        <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Verification pending — confirm current rate with issuer">
+                        <span className="flex items-center gap-0.5 text-[10px] text-amber-700 dark:text-amber-300 flex-shrink-0" title="Verification pending. Confirm current rate with issuer">
                           <AlertTriangle aria-hidden className="w-3 h-3" />
                           <span className="hidden sm:inline">Verification pending</span>
                         </span>

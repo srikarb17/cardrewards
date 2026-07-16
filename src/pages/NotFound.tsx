@@ -30,7 +30,7 @@ const NotFound = () => {
           Page not found.
         </h1>
         <p className="text-muted-foreground text-base leading-relaxed max-w-md mx-auto mb-10">
-          The page you tried to reach doesn't exist — but SpendSmart can still help you pick the right card.
+          The page you tried to reach doesn't exist, but SpendSmart can still help you pick the right card.
         </p>
 
         <ul className="space-y-2 text-left">

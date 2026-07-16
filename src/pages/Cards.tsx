@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Why do last-verified dates matter?",
-    a: "Issuer terms change frequently — fee waivers, capped categories, and exclusions are revised every few months. The 'Verified' badge on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
+    a: "Issuer terms change frequently. Fee waivers, capped categories, and exclusions are revised every few months. The 'Verified' badge on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
   },
   {
     q: "Should I still check the issuer's terms?",
@@ -50,7 +50,7 @@ export default function Cards() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   useSeo({
-    title: "All Indian Credit Cards — Compare Rewards | SpendSmart",
+    title: "All Indian Credit Cards. Compare Rewards | SpendSmart",
     description:
       "Browse 80+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
     canonicalPath: "/cards",
@@ -140,7 +140,7 @@ export default function Cards() {
           All supported Indian credit cards
         </h1>
         <p className="text-muted-foreground max-w-2xl text-sm sm:text-base leading-relaxed">
-          Browse {allCards.length}+ cards across HDFC, ICICI, Axis, SBI, Amex and more. Filter by issuer, fee, reward style, and best categories. This is a display-only directory — no application or affiliate links.
+          Browse {allCards.length}+ cards across HDFC, ICICI, Axis, SBI, Amex and more. Filter by issuer, fee, reward style, and best categories. This is a display-only directory. No application or affiliate links.
         </p>
       </header>
 

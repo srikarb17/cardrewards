@@ -26,7 +26,7 @@ const MAX_NAME = 160;
 const MAX_ISSUER = 120;
 const MAX_COMMENTS = 1000;
 const MAX_EMAIL = 254;
-// Pragmatic email regex — full RFC validation is brittle; this catches obvious mistakes.
+// Pragmatic email regex. Full RFC validation is brittle; this catches obvious mistakes.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments, source = 'card_picker' }: Props) => {
@@ -122,7 +122,7 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             <DialogHeader>
               <DialogTitle className="text-center">Request received</DialogTitle>
               <DialogDescription className="text-center">
-                Thanks for the suggestion — we'll review it and add it to the database soon.
+                Thanks for the suggestion. We'll review it and add it to the database soon.
               </DialogDescription>
             </DialogHeader>
             <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto min-h-[44px]">Close</Button>
