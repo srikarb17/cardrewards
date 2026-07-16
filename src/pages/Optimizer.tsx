@@ -349,6 +349,7 @@ export default function Optimizer() {
 
           {/* RESULTS PANEL */}
           <div
+            ref={resultsRef}
             className={`space-y-6 relative transition-opacity duration-200 ${showUpdating ? "opacity-60" : "opacity-100"}`}
             aria-busy={showUpdating || undefined}
           >
@@ -359,17 +360,32 @@ export default function Optimizer() {
               </div>
             )}
             {!result ? (
-              <div className="premium-card-elevated p-8 text-center">
-                <Wand2 className="w-8 h-8 mx-auto text-muted-foreground mb-4" />
-                <h2 className="font-display text-xl text-foreground mb-2">Enter your monthly spends</h2>
-                <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                  Fill in the categories on the left (or use a preset) and we'll find your best card combo instantly.
-                </p>
+              <div className="relative opacity-60 pointer-events-none select-none" aria-hidden>
+                <div className="absolute top-3 right-3 z-10 pointer-events-auto">
+                  <Badge variant="outline" className="bg-background/90 backdrop-blur text-[10px] uppercase tracking-wider">
+                    Example
+                  </Badge>
+                </div>
+                <section className="premium-card-elevated p-6 mb-6">
+                  <p className="section-label mb-2 inline-flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Verdict</p>
+                  <h2 className="font-display text-2xl sm:text-3xl text-foreground tracking-tight">
+                    You're leaving <span className="text-emerald">{fmtInr(8400)}</span>/year on the table
+                  </h2>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Enter your monthly spends to see your real numbers.
+                  </p>
+                </section>
+                <ComboSection
+                  title="Your best combo"
+                  icon={<Trophy className="w-3.5 h-3.5" />}
+                  combo={EXAMPLE_COMBO}
+                  cardById={cardById}
+                />
               </div>
             ) : (
               <>
                 {/* Delta headline */}
-                <section className="premium-card-elevated p-6">
+                <section ref={verdictRef} className="premium-card-elevated p-6">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
                       <p className="section-label mb-2 inline-flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Verdict</p>
