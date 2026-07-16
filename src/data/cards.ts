@@ -1609,8 +1609,13 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'telecom'],
-    warningNote: '5X reward points (10 RP per ₹100, ~2.5%) on travel, dining and international spends; 2 RP per ₹100 (~0.5%) on other eligible spends. 1 RP = ₹0.25 (cash credit / vouchers). Accelerated 5X capped at 2,000 RP per statement cycle. High 3.5% forex markup offsets the international accelerated rate. No points on fuel, utilities, telecom, rent, insurance. 1 complimentary domestic lounge visit/quarter (requires ₹20,000 previous-quarter spend from Jan 1 2025). Currently offered Lifetime Free for eligible new applicants (limited-period offer); standard joining/annual fee ₹1,000. Note: BOBCARD-wide fee/feature revision effective July 15 2026 — verify current MITC.',
-    lastVerified: '2026-07-12',
+    categoryCaps: [
+      { category: 'travel', cap: 2000, period: 'monthly', unit: 'points', note: '5X accelerated capped 2,000 RP/statement cycle shared across travel/dining/international' },
+      { category: 'dining', cap: 2000, period: 'monthly', unit: 'points', note: 'Shared 2,000 RP/cycle accelerated cap' },
+      { category: 'international', cap: 2000, period: 'monthly', unit: 'points', note: 'Shared 2,000 RP/cycle accelerated cap' },
+    ],
+    warningNote: '5X reward points (10 RP per ₹100, ~2.5%) on travel, dining and international spends; 2 RP per ₹100 (~0.5%) on other eligible spends. 1 RP = ₹0.25 (cash credit / vouchers). Accelerated 5X capped at 2,000 RP per statement cycle (shared across travel/dining/international). High 3.5% forex markup offsets the international accelerated rate. No points on fuel, utilities, telecom, rent, insurance. 1 complimentary domestic lounge visit/quarter (requires ₹20,000 previous-quarter spend from Jan 1 2025) — unaffected by the Jul 15 2026 lounge-threshold change. Accidental death cover removed for cards issued after Jul 15 2026, and discontinued for existing eligible cards from Aug 25 2026. Currently offered Lifetime Free for eligible new applicants (limited-period offer); standard joining/annual fee ₹1,000. Jul 15 2026 revision changed no reward earn rates.',
+    lastVerified: '2026-07-16',
   },
   // BoB Eterna: 3.75% on travel/dining/online, 2% forex, unlimited dom lounge. LTF offers available.
   {
@@ -1628,8 +1633,8 @@ export const allCards: CreditCard[] = [
       { category: 'travel', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/cycle accelerated cap' },
       { category: 'dining', cap: 5000, period: 'monthly', unit: 'points', note: 'Shared 5,000 RP/cycle accelerated cap' },
     ],
-    warningNote: '15 RP per ₹100 (~3.75%) on online shopping, travel, dining, movies and international spends; 3 RP per ₹100 (~0.75%) on other spends. 1 RP = ₹0.25 (redeemable as cash credit or on BOBCARD portal). Accelerated 5X capped at 5,000 RP per statement cycle (shared across the accelerated categories). Low 2% forex markup. Unlimited domestic lounge access (requires ₹40,000 previous-quarter spend) for primary + add-on cardholders; no international lounge. BOGO movie tickets on District app (max ₹250/mo). Milestones: 10,000 RP on ₹50k in 60 days + 20,000 RP on ₹5L annual spend. Currently offered Lifetime Free for eligible new applicants (₹12L+ income; existing BOB cardholders not eligible for LTF); standard fee ₹2,499. No points on fuel, utilities, rent, insurance. BOBCARD-wide fee/feature revision effective July 15 2026 — verify current MITC.',
-    lastVerified: '2026-07-12',
+    warningNote: '15 RP per ₹100 (~3.75%) on online shopping, travel, dining, movies and international spends; 3 RP per ₹100 (~0.75%) on other spends. 1 RP = ₹0.25 (redeemable as cash credit or on BOBCARD portal). Accelerated 5X capped at 5,000 RP per statement cycle (shared across the accelerated categories). Low 2% forex markup. Unlimited domestic lounge access requires ₹40,000 preceding-quarter spend until Sep 30 2026; from Oct 1 2026 the requirement rises to ₹75,000/preceding-quarter. No international lounge. BOGO movie tickets on District app (max ₹250/mo). Milestones: 10,000 RP on ₹50k in 60 days + 20,000 RP on ₹5L annual spend. Finance charge raised 3.25%→3.75%/month effective Jul 15 2026. Accidental death cover discontinued (new cards after Jul 15 2026; existing cards from Aug 25 2026). Currently offered Lifetime Free for eligible new applicants (₹12L+ income; existing BOB cardholders not eligible for LTF); standard fee ₹2,499. No points on fuel, utilities, rent, insurance. Jul 15 2026 BOBCARD revision changed no reward earn rates.',
+    lastVerified: '2026-07-16',
   },
   // BoB Cashback: 5% online (min 4 txns), 1% offline. ₹1500/month cap.
   {
@@ -1642,21 +1647,25 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 1500,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'wallet', 'government', 'education'],
-    warningNote: '5% cashback on online spends (subject to minimum monthly spend / transaction conditions), 1% on offline; capped ₹1,500/month. BOBCARD expanded its MCC exclusion list effective April 1 2026 — utilities, insurance, rent, wallet, government, education and several everyday categories no longer earn rewards. Verify current excluded MCCs before high-value spends. BOBCARD-wide fee/feature revision effective July 15 2026.',
-    lastVerified: '2026-07-12',
+    warningNote: '5% cashback on online spends (subject to minimum monthly spend / transaction conditions), 1% on offline; capped ₹1,500/month. BOBCARD expanded its MCC exclusion list effective April 1 2026 — utilities, insurance, rent, wallet, government, education and several everyday categories no longer earn rewards. Verify current excluded MCCs before high-value spends. Jul 15 2026 BOBCARD revision changed no reward earn rates for this card.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'bob-easy',
     name: 'BOB Easy',
     issuer: 'Bank of Baroda',
-    type: 'cashback',
-    annualFee: 0,
-    categoryRates: {},
-    defaultRate: 1,
-    cashbackCap: 500,
+    type: 'rewards',
+    annualFee: 500,
+    categoryRates: { groceries: 20, entertainment: 20 },
+    defaultRate: 100,
+    pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Entry-level lifetime-free-eligible card. Flat low reward rate (~1% as RP). BOBCARD expanded MCC exclusions effective April 1 2026 (utilities, insurance, rent, wallet, government, education excluded). Currently part of the BOBCARD LTF promotion for eligible applicants. BOBCARD-wide fee/feature revision effective July 15 2026.',
-    lastVerified: '2026-07-12',
+    categoryCaps: [
+      { category: 'groceries', cap: 1000, period: 'monthly', unit: 'points', note: '5X accelerated shared cap 1,000 RP/statement cycle (shared across groceries/departmental stores and movies)' },
+      { category: 'entertainment', cap: 1000, period: 'monthly', unit: 'points', note: 'Shared 1,000 RP/cycle accelerated cap' },
+    ],
+    warningNote: '5 RP per ₹100 (~1% at ₹0.20/RP) on groceries, departmental stores and movies, capped at 1,000 accelerated RP per statement cycle (shared); 1 RP per ₹100 (~0.2%) on other eligible spends. 1 RP = ₹0.20 (cash credit / vouchers). Fee ₹500 waived on ₹6,000 spend in 60 days (joining) and ₹35,000 annual spend; currently offered as limited-period Lifetime Free for eligible applicants. No lounge access. 3.5% forex markup. RuPay variant supports UPI at base rate only (Visa/MC variants do not earn on UPI). BOBCARD expanded MCC exclusions effective April 1 2026 (utilities, insurance, rent, wallet, government, education excluded). Accidental death cover removed for cards issued after Jul 15 2026. Jul 15 2026 BOBCARD revision changed no reward earn rates.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── CANARA BANK ──────────────────────
@@ -2672,7 +2681,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
     warningNote: 'Up to 40 RP per ₹100 (~10% as 1 RP = ₹0.25 for IRCTC) applies ONLY on AC1/AC2/AC3/CC/EC TRAIN tickets booked on irctc.co.in or the IRCTC Rail Connect app. Flights, buses, hotels or tour packages booked on IRCTC Air/Tourism portals do NOT qualify and earn only the 1 RP per ₹100 base. Same applies to tickets via travel agents, IXIGO, ConfirmTkt or other apps. Also includes IRCTC convenience fee waiver. RPs redeemable solely against IRCTC train ticket bookings.',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-16',
   },
 
   // BPCL SBI Card Octane — 25 RP per ₹100 on BPCL fuel, capped at 2,500 RP per statement cycle.
