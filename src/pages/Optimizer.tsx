@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatAnnualFee } from "@/lib/cardDiscovery";
+import { mergeOwnedIds } from "@/lib/mergeOwnedIds";
 import {
   OPTIMIZER_CATEGORIES,
   type SpendMap,
@@ -90,17 +91,7 @@ export default function Optimizer() {
       const valid = new Set(cards.map((c) => c.id));
       const filtered = ids.filter((id) => valid.has(id));
       if (filtered.length > 0) {
-        setOwnedIds((prev) => {
-          let changed = false;
-          const next = new Set(prev);
-          for (const id of filtered) {
-            if (!next.has(id)) {
-              next.add(id);
-              changed = true;
-            }
-          }
-          return changed ? next : prev;
-        });
+        setOwnedIds((prev) => mergeOwnedIds(prev, filtered));
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
