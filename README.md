@@ -10,7 +10,7 @@ Live: [www.bsrikar.com](https://www.bsrikar.com)
 
 - **Spend Optimizer** — best card for a specific transaction across your wallet.
 - **Redeem Optimizer** — best redemption path (cashback, transfer partner, voucher) for any rewards balance.
-- **80+ Indian credit cards** from HDFC, ICICI, Axis, SBI, Amex, IDFC and more.
+- **150+ Indian credit cards** from HDFC, ICICI, Axis, SBI, Amex, IDFC and more.
 - **Real engine** — category MCCs, monthly caps, exclusions, milestone bonuses, point conversion, travel uplift.
 - **Editorial design** — warm off-white, DM Serif Display + Inter, dual light/dark theme.
 - **Persistence** — selected cards saved to your browser's localStorage. Nothing leaves your device.
