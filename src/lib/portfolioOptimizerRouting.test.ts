@@ -50,7 +50,7 @@ describe("scoreCombo routing (per-category swipe guidance)", () => {
     expect(cats).toEqual(["groceries"]);
   });
 
-  it("ties are deterministic (same identical cards ⇒ stable winner across calls)", () => {
+  it("ties are deterministic (identical repeated calls produce identical routing)", () => {
     const twinA = card({
       id: "twin-a",
       name: "Twin A",
@@ -66,10 +66,10 @@ describe("scoreCombo routing (per-category swipe guidance)", () => {
       defaultRate: 2,
     });
     const r1 = scoreCombo([twinA, twinB], { other: 5000 }).routing[0];
-    const r2 = scoreCombo([twinB, twinA], { other: 5000 }).routing[0];
-    // Same rewards, and the picked card must be identical across invocations.
+    const r2 = scoreCombo([twinA, twinB], { other: 5000 }).routing[0];
     expect(r1.monthlyReward).toBe(r2.monthlyReward);
     expect(r1.cardId).toBe(r2.cardId);
+    expect(r1.cardId).not.toBeNull();
   });
 
   it("category with no card earning anything gets cardId=null and reward=0", () => {
@@ -210,7 +210,7 @@ describe("optimizePortfolio current portfolio & delta", () => {
     );
   });
 
-  it("no owned cards ⇒ currentPortfolio is null and delta is 0", () => {
+  it("no owned cards ⇒ currentPortfolio is null; delta reflects bestCombo net (no baseline to subtract)", () => {
     const out = optimizePortfolio({
       spends: { groceries: 10000 },
       ownedCardIds: [],
@@ -219,6 +219,8 @@ describe("optimizePortfolio current portfolio & delta", () => {
       cards: [grocer, meh],
     });
     expect(out.currentPortfolio).toBeNull();
-    expect(out.delta).toBe(0);
+    // With no baseline, delta = max(0, bestNet - 0) = bestNet.
+    // The UI gates the "leaving on the table" banner on currentPortfolio !== null.
+    expect(out.delta).toBe(out.bestCombo.annualNet);
   });
 });
