@@ -93,7 +93,7 @@ export default function ComparePicker() {
   }, [params]);
 
   useSeo({
-    title: "Compare credit cards side by side — SpendSmart",
+    title: "Compare credit cards side by side. SpendSmart",
     description:
       "Pick any two Indian credit cards and see rewards, caps, fees and which one wins for every spend category. Free, unbiased, verified data.",
     canonicalPath: "/compare",
@@ -114,7 +114,7 @@ export default function ComparePicker() {
           Compare any two Indian credit cards
         </h1>
         <p className="text-muted-foreground max-w-2xl leading-relaxed mb-8">
-          Pick two cards and we'll line up their reward rates, caps and exclusions category by category — verified against issuer terms.
+          Pick two cards and we'll line up their reward rates, caps and exclusions category by category. Verified against issuer terms.
         </p>
 
         <div className="grid gap-4 md:grid-cols-[1fr_auto_1fr] items-start">

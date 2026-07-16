@@ -122,7 +122,7 @@ const ResultPanel = ({ result }: Props) => {
 
       {/* Ranked cards */}
       <div>
-        <p className="section-label mb-2.5 px-1">Your Cards — Ranked</p>
+        <p className="section-label mb-2.5 px-1">Your Cards. Ranked</p>
         <div className="space-y-2">
           {allOwned.map((r, i) => {
             const activeRank = allOwned.filter((x, j) => j < i && !x.excluded).length + 1;

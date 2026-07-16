@@ -20,7 +20,7 @@ const RedeemFlow = () => {
   const { cards, loading: cardsLoading } = useMergedCards();
 
   useSeo({
-    title: 'Redeem Optimizer — Best value for your points | SpendSmart',
+    title: 'Redeem Optimizer. Best value for your points | SpendSmart',
     description: 'See which redemption path gives your reward points, miles or cashback the highest real rupee value.',
     canonicalPath: '/redeem',
   });
@@ -219,7 +219,7 @@ const RedeemFlow = () => {
                 </div>
               )}
 
-              {/* Case A: Cashback card — no redemption decision to make */}
+              {/* Case A: Cashback card. No redemption decision to make */}
               {selectedCardId && selectedCard?.type === 'cashback' && (
                 <div className={`premium-card p-5 space-y-3 ${selectedCard.rewardCurrencyNote ? 'border-reward/30 bg-reward/5' : 'border-emerald/20 bg-emerald/5'}`}>
                   <div className="flex items-start gap-2.5">
@@ -245,7 +245,7 @@ const RedeemFlow = () => {
                             {selectedCard.name} gives direct cashback
                           </p>
                           <p className="text-xs text-muted-foreground leading-relaxed">
-                            This card automatically credits cashback to your statement — there's nothing to redeem or optimize. Your rewards are already in rupees.
+                            This card automatically credits cashback to your statement. There's nothing to redeem or optimize. Your rewards are already in rupees.
                           </p>
                           {typeof selectedCard.defaultRate === 'number' && selectedCard.defaultRate > 0 && (
                             <p className="text-xs text-muted-foreground leading-relaxed">

@@ -52,7 +52,7 @@ const ResultPreferenceDialog = ({ cardId, cardName, trigger, closeOnApply = true
       source: 'result_panel',
     });
     if (next) {
-      toast.success('Preference saved — rate updated.');
+      toast.success('Preference saved. Rate updated.');
       if (closeOnApply) setTimeout(() => setOpen(false), 250);
     } else {
       toast('Preference cleared.');
@@ -79,7 +79,7 @@ const ResultPreferenceDialog = ({ cardId, cardName, trigger, closeOnApply = true
             Apply your card preference
           </DialogTitle>
           <DialogDescription>
-            {cardName} — turn on what applies to you and we'll recalculate the
+            {cardName}. Turn on what applies to you and we'll recalculate the
             reward at the higher rate.
           </DialogDescription>
         </DialogHeader>

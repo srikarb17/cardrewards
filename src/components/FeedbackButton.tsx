@@ -23,7 +23,7 @@ interface Props {
   cardId?: string;
   cardName?: string;
   category?: string;
-  /** Where this button is rendered — sent with `feedback_opened` for funnel analytics. */
+  /** Where this button is rendered. Sent with `feedback_opened` for funnel analytics. */
   surface?: string;
   /** Visual variant. `floating` renders a fixed bottom-right pill. */
   variant?: "inline" | "floating";

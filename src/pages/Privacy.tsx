@@ -22,9 +22,9 @@ export default function Privacy() {
 
           <h2>What we collect</h2>
           <ul>
-            <li><strong>Email address</strong> — only if you submit feedback or sign in as an admin.</li>
-            <li><strong>Anonymous analytics events</strong> — a per-session id and the pages you view. No name, no IP storage, no advertising IDs.</li>
-            <li><strong>Owned-card selections</strong> — stored only in your browser's localStorage. They never leave your device.</li>
+            <li><strong>Email address</strong>. Only if you submit feedback or sign in as an admin.</li>
+            <li><strong>Anonymous analytics events</strong>. A per-session id and the pages you view. No name, no IP storage, no advertising IDs.</li>
+            <li><strong>Owned-card selections</strong>. Stored only in your browser's localStorage. They never leave your device.</li>
           </ul>
 
           <h2>What we never collect</h2>
@@ -38,9 +38,9 @@ export default function Privacy() {
 
           <h2>Cookies & storage</h2>
           <ul>
-            <li><strong>localStorage</strong> — your theme preference and the cards you own.</li>
-            <li><strong>sessionStorage</strong> — a short-lived anonymous analytics session id.</li>
-            <li><strong>Auth cookie</strong> — only set when an admin signs in.</li>
+            <li><strong>localStorage</strong>. Your theme preference and the cards you own.</li>
+            <li><strong>sessionStorage</strong>. A short-lived anonymous analytics session id.</li>
+            <li><strong>Auth cookie</strong>. Only set when an admin signs in.</li>
           </ul>
 
           <h2>Changes</h2>

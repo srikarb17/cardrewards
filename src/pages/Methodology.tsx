@@ -23,10 +23,10 @@ export default function Methodology() {
           For each card and transaction, we look at:
         </p>
         <ul>
-          <li><strong>Earn rate</strong> — the published cashback percentage or points-per-rupee for that merchant category.</li>
-          <li><strong>Caps</strong> — monthly or quarterly limits set by the issuer. We flag when a cap is hit.</li>
-          <li><strong>Exclusions</strong> — categories where a card explicitly earns nothing (wallet loads, insurance, fuel, etc.).</li>
-          <li><strong>Redemption value</strong> — for points cards, we show both statement-credit value and travel-redemption value where available.</li>
+          <li><strong>Earn rate</strong>. The published cashback percentage or points-per-rupee for that merchant category.</li>
+          <li><strong>Caps</strong>. Monthly or quarterly limits set by the issuer. We flag when a cap is hit.</li>
+          <li><strong>Exclusions</strong>. Categories where a card explicitly earns nothing (wallet loads, insurance, fuel, etc.).</li>
+          <li><strong>Redemption value</strong>, for points cards, we show both statement-credit value and travel-redemption value where available.</li>
         </ul>
         <p>
           The result is a rupee estimate, not a guarantee. It is meant to help you choose between cards you already hold, not to persuade you to apply for a new one.
@@ -34,7 +34,7 @@ export default function Methodology() {
 
         <h2>Where our data comes from</h2>
         <p>
-          Card data is compiled from official issuer documents — Most Important Terms &amp; Conditions (MITC), product pages, and reward-program terms — and cross-checked against established Indian credit-card sources.
+          Card data is compiled from official issuer documents. Most Important Terms &amp; Conditions (MITC), product pages, and reward-program terms, and cross-checked against established Indian credit-card sources.
         </p>
         <p>
           Each card in our database stores:
@@ -52,9 +52,9 @@ export default function Methodology() {
           Not all rewards are created equal, and not all can be pinned to an exact rupee value.
         </p>
         <ul>
-          <li><strong>Cashback and statement credit</strong> — these are usually fixed by the bank. When we label a value as verified, it means the issuer publishes the rate directly.</li>
-          <li><strong>Airline and hotel transfers</strong> — these are estimates. The actual rupee value depends on the route, cabin class, award availability, taxes, and whether the issuer has recently devalued its transfer ratio. We label these clearly as estimated and explain the assumptions.</li>
-          <li><strong>Milestone bonuses</strong> — we show them as conditional footnotes, not included in the main estimate, because they depend on annual spend thresholds you may or may not meet.</li>
+          <li><strong>Cashback and statement credit</strong>. These are usually fixed by the bank. When we label a value as verified, it means the issuer publishes the rate directly.</li>
+          <li><strong>Airline and hotel transfers</strong>. These are estimates. The actual rupee value depends on the route, cabin class, award availability, taxes, and whether the issuer has recently devalued its transfer ratio. We label these clearly as estimated and explain the assumptions.</li>
+          <li><strong>Milestone bonuses</strong>. We show them as conditional footnotes, not included in the main estimate, because they depend on annual spend thresholds you may or may not meet.</li>
         </ul>
 
         <h2>What we don&apos;t do</h2>
@@ -74,7 +74,7 @@ export default function Methodology() {
 
         <h2>Found something wrong?</h2>
         <p>
-          Card data changes constantly, and we may miss an update. If a rate looks off, you can report it directly from any spend result — look for the &ldquo;Reward looks wrong?&rdquo; link next to the estimate.
+          Card data changes constantly, and we may miss an update. If a rate looks off, you can report it directly from any spend result. Look for the &ldquo;Reward looks wrong?&rdquo; link next to the estimate.
         </p>
         <p>
           If your card is not in our database yet, use the request form in the card picker or write to <a href="mailto:hello@bsrikar.com">hello@bsrikar.com</a>.
