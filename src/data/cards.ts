@@ -2802,7 +2802,7 @@ export const allCards: CreditCard[] = [
   },
 
   // PhonePe SBI Card SELECT BLACK. Co-brand with PhonePe (launched Jul 2025).
-  // 10% RP on PhonePe in-app spends (Recharges, Bills, Insurance, Flights, Hotels) —
+  // 10% RP on PhonePe in-app spends (Recharges, Bills, Insurance, Flights, Hotels),
   // surfaced via merchant context, not modeled as a category to avoid over-rewarding.
   // 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Myntra, Nykaa, MMT, Blinkit, etc).
   // 1% RP on all other spends including UPI Scan & Pay (any UPI app) and Tap & Pay.
