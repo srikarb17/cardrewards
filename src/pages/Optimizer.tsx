@@ -332,7 +332,7 @@ export default function Optimizer() {
                       <p className="section-label mb-2 inline-flex items-center gap-2"><TrendingUp className="w-3.5 h-3.5" /> Verdict</p>
                       {result.currentPortfolio && result.delta < 500 ? (
                         <h2 className="font-display text-2xl sm:text-3xl text-foreground tracking-tight">
-                          Your setup is already optimal 🎉
+                          Your current cards are already near-optimal for these spends <span aria-hidden>✓</span>
                         </h2>
                       ) : (
                         <h2 className="font-display text-2xl sm:text-3xl text-foreground tracking-tight">
