@@ -49,6 +49,25 @@ function fmtInr(n: number): string {
   return `₹${Math.round(n).toLocaleString("en-IN")}`;
 }
 
+// Static, non-computed sample rendered before any spend is entered. Values are
+// illustrative (a plausible young-professional profile) — NOT the output of the
+// optimizer. Never fed to the worker. Watermarked as "Example" in the UI.
+const EXAMPLE_COMBO: ComboScore = {
+  cardIds: ["hdfc-millennia", "axis-ace"],
+  routing: [
+    { category: "online", monthlySpend: 15000, cardId: "hdfc-millennia", monthlyReward: 750 },
+    { category: "dining", monthlySpend: 6000, cardId: "hdfc-millennia", monthlyReward: 300 },
+    { category: "groceries", monthlySpend: 6000, cardId: "axis-ace", monthlyReward: 120 },
+    { category: "utilities", monthlySpend: 2000, cardId: "axis-ace", monthlyReward: 100 },
+    { category: "fuel", monthlySpend: 3000, cardId: "axis-ace", monthlyReward: 60 },
+    { category: "other", monthlySpend: 5000, cardId: "axis-ace", monthlyReward: 75 },
+  ],
+  monthlyGross: 1405,
+  annualGross: 16860,
+  annualFees: 1000,
+  annualNet: 15860,
+};
+
 // Encode current state into query params.
 function encodeQuery(spends: SpendMap, owned: string[], size: ComboSize, ltf: boolean): URLSearchParams {
   const p = new URLSearchParams();
