@@ -2158,7 +2158,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'education', 'government', 'wallet'],
     categoryCaps: [
       { category: 'travel', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
       { category: 'international', cap: 50000, period: 'monthly', unit: 'points', note: 'accelerated cap' },
@@ -2166,11 +2166,11 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 1200000, benefit: 10000, period: 'yearly' },
     ],
-    warningNote: 'TravelOne has travel-focused accelerated earn and transfer-led redemption value. Joining/annual fee ₹4,999 with annual-fee waiver around ₹8 lakh spend. Fee waiver, eligible travel merchants and transfer ratios should be verified against current HSBC terms.',
-    lastVerified: '2026-05-03',
+    warningNote: '4 RP per ₹100 (~4% at 1:1 airline/hotel transfers) on flights, travel aggregators and foreign-currency spends, accelerated capped 50,000 RP/mo; 2 RP per ₹100 base uncapped. Fee ₹4,999 waived at ₹8L annual spend (confirmed). 10,000 bonus RP milestone at ₹12L/yr. Transfers to ~20 airline/hotel partners mostly 1:1 (Turkish/United/Hainan devalued to 2:1 in Mar 2025; Aeroplan and InterMiles removed). Accor 1:1 pushes realized value up to ~₹2/pt for hotel optimizers. 6 domestic + 4 international lounge visits/yr (no spend condition). 4 chauffeur airport transfers/yr (2026 benefit, valid till Dec 31 2026). 3.5% forex. NOTE: the 100% forex-cashback promo ENDED Jun 30 2026 — do not rely on it. Zero earn on fuel, utilities, rent, insurance, education, government/tax, jewelry and wallet loads.',
+    lastVerified: '2026-07-16',
   },
-  // HSBC Premier — ChatGPT: 3 RP/₹100 base ⇒ defaultRate 33.33; remove generic dining/intl accelerator
-  // (Travel-with-Points multipliers up to 6X flights / 12X hotels / 2X car are redemption-side, not earn-side).
+  // HSBC Premier — 3 RP/₹100 base ⇒ defaultRate 33.33; Travel-with-Points multipliers (6X flights /
+  // 12X hotels / 2X car) are redemption-side, not earn-side.
   {
     id: 'hsbc-premier',
     name: 'HSBC Premier',
@@ -2182,7 +2182,8 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Requires HSBC Premier banking relationship (high TRV threshold). 3 RP per ₹100 base uncapped. 0.99% forex markup. Travel-with-Points multipliers (up to 6X flights / 12X hotels / 2X car) are redemption/portal-side, not earn-side, and are not modeled here.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── AXIS (additional) ──────────────────────
