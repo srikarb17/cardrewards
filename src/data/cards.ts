@@ -1533,20 +1533,23 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── YES BANK ──────────────────────
-  // Yes Marquee: 4 RP/₹150 base; 1 RP = ₹0.25 (Yes Rewardz catalog). Flat value.
+  // Yes Marquee: 36 RP/₹200 online (capped 100k RP/cycle), 18 RP/₹200 offline, 10 RP/₹200 utilities.
   {
     id: 'yes-marquee',
     name: 'Yes Marquee',
     issuer: 'Yes Bank',
     type: 'rewards',
-    annualFee: 2500,
-    categoryRates: { dining: 75, travel: 75, entertainment: 75 },
-    defaultRate: 150,
+    annualFee: 4999,
+    categoryRates: { online: 5.56, utilities: 20 },
+    defaultRate: 11.11,
     pointConversion: 0.25,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'upi'],
+    categoryCaps: [
+      { category: 'online', cap: 100000, period: 'monthly', unit: 'points', note: 'Online accelerated capped 100,000 RP per statement cycle' },
+    ],
+    warningNote: '36 RP per ₹200 (~4.5% at ₹0.25/RP) on online spends, capped 100,000 RP per statement cycle; 18 RP per ₹200 (~2.25%) offline base; 10 RP per ₹200 (~1.25%) on utilities/recharge/bill payments. 1 RP = ₹0.25. Joining fee ₹9,999 (one-time; not modeled in annualFee), recurring annual fee ₹4,999 waived at ₹10L/yr. 1% forex. Post-May-2025 devaluation excludes fuel, rent, government, marketing/advertising, wallet loads and EMI transactions from earning. Redemption via YES Rewardz portal; flights/hotels valued at ₹0.25/pt but capped at 70% of invoice or 3L points/month; points expire 36 months from accrual. Lounges: unlimited international + 6 domestic/quarter — sources conflict on whether the ₹1L preceding-quarter spend criteria is enforced (verify with issuer). BOGO BookMyShow 3x/mo (ticket ≤ ₹800). 1% surcharge on rental/wallet transactions. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26 — verify before high-commitment decisions.',
+    lastVerified: '2026-07-16',
   },
-  // Yes Premia: 6 RP/₹100 base; 1 RP = ₹0.35 (Yes Rewardz). Flat value.
   {
     id: 'yes-premia',
     name: 'Yes Premia',
@@ -1557,11 +1560,13 @@ export const allCards: CreditCard[] = [
     defaultRate: 100,
     pointConversion: 0.35,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Not in YES Bank\'s current marketed lineup — likely discontinued/renamed in the 2024 revamp. Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
   {
     id: 'yes-first-preferred',
-    name: 'Yes First Preferred',
+    name: 'YES Elite+ (formerly First Preferred)',
     issuer: 'Yes Bank',
     type: 'rewards',
     annualFee: 999,
@@ -1569,21 +1574,27 @@ export const allCards: CreditCard[] = [
     defaultRate: 200,
     pointConversion: 0.20,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Renamed YES ELITE+ in the early-2024 lineup revamp. Reward structure shown is legacy Yes First Preferred data and NOT verified against current ELITE+ terms — treat with caution. YES Bank has run repeated devaluations through 2025-26.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
+  // YES Reserv (renamed from Yes First Exclusive in the early-2024 revamp).
+  // Id kept as 'yes-first-exclusive' to preserve stored user preferences and redemption mappings.
   {
     id: 'yes-first-exclusive',
-    name: 'Yes First Exclusive',
+    name: 'YES Reserv',
     issuer: 'Yes Bank',
     type: 'rewards',
-    annualFee: 10000,
-    categoryRates: { travel: 60, dining: 60, international: 60 },
-    defaultRate: 100,
-    pointConversion: 0.50,
-    travelConversion: 1.00,
-    excludedCategories: ['rent', 'insurance', 'fuel'],
-    milestone: { spendRequired: 2000000, benefit: 10000, period: 'yearly' },
-    lastVerified: '2026-04-01',
+    annualFee: 2499,
+    categoryRates: { online: 8.33, utilities: 33.33, insurance: 33.33, education: 33.33 },
+    defaultRate: 16.67,
+    pointConversion: 0.25,
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'upi'],
+    categoryCaps: [
+      { category: 'online', cap: 36000, period: 'monthly', unit: 'points', note: 'Overall statement-cycle cap of 36,000 RP; applied to online as the dominant earner (engine supports per-category not overall caps)' },
+    ],
+    warningNote: 'Renamed from Yes First Exclusive to YES Reserv in the early-2024 revamp. 24 RP per ₹200 (~3% at ₹0.25/RP) on online spends; 12 RP per ₹200 (~1.5%) offline base; 6 RP per ₹200 (~0.75%) on select categories (utilities, insurance, education, cable/streaming). Overall cap 36,000 RP per statement cycle — modeled here on the online bucket since our engine supports per-category caps, not an overall cap. Fee ₹2,499 (joining waived at ₹40k in 30 days; annual waived at ₹3L). ~1.75% forex. Exclusions: government, marketing/advertising, rent, wallet, fuel, EMI. Lounges: 3 domestic/quarter + 6 international/yr, domestic subject to ₹1L preceding-quarter spend criteria (since Apr 2025). Optional paid rewards-subscription plans (2X/3X/5X earn) available but not modeled. From Jan 2026 YES levies 1% surcharge on utility/education payments and wallet loads above monthly thresholds. YES Bank has run repeated devaluations through 2025-26 — verify before high-commitment decisions.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'yes-prosperity-edge',
@@ -1595,7 +1606,9 @@ export const allCards: CreditCard[] = [
     defaultRate: 1,
     cashbackCap: 500,
     excludedCategories: ['rent', 'insurance', 'upi'],
-    lastVerified: '2026-04-01',
+    warningNote: 'Prosperity family predates YES\'s 2024 revamp — not in the current marketed lineup (Marquée, Reserv, Elite+, POP Club, Klick, PaisaSave). Legacy data, unverified. YES Bank has run repeated devaluations through 2025-26.',
+    needsLiveMITCFetch: true,
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── BOB (BANK OF BARODA) ──────────────────────
