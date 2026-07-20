@@ -252,6 +252,14 @@ export const merchants: Merchant[] = [
     aliases: ['reliancedigital.in', 'reliance digital retail'],
     active: true,
   },
+  {
+    merchantId: 'phonepe',
+    displayName: 'PhonePe app',
+    defaultCategory: 'utilities',
+    aliases: ['phonepe app', 'phonepe recharge', 'phonepe bills', 'phonepe insurance', 'phonepe travel'],
+    warningNote: 'Accelerated rewards apply only when the spend is made in the PhonePe app (recharges, utility and bill payments, travel and insurance via PhonePe). The same spends made outside PhonePe usually earn nothing on PhonePe co-brand cards.',
+    active: true,
+  },
 ];
 
 export function getMerchant(id: string): Merchant | undefined {

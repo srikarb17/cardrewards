@@ -468,6 +468,57 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     active: true,
   }))),
 
+  // ─── PhonePe SBI Card SELECT BLACK — 10 RP per ₹100 on PhonePe in-app spends ───
+  // Post July 1 2026: insurance-via-PhonePe capped at 500 RP/month; all other
+  // PhonePe in-app spends (recharges, utility bills, bill payments, travel)
+  // share a combined 1,500 RP/month cap. 1 RP = ₹1. The schema expresses caps
+  // per rule only, so each of the shared-bucket rules carries the 1,500 RP cap
+  // and the warningNote makes the shared nature explicit.
+  ...(
+    [
+      { category: 'utilities' as const, note: 'recharges, utility bills, bill payments via the PhonePe app' },
+      { category: 'telecom' as const, note: 'mobile / DTH recharges via the PhonePe app' },
+      { category: 'travel' as const, note: 'flight and hotel bookings via the PhonePe app' },
+    ].map(({ category, note }) => ({
+      ruleId: `sbi-phonepe-select-black__phonepe-${category}`,
+      cardId: 'sbi-phonepe-select-black',
+      merchantId: 'phonepe',
+      category,
+      rewardType: 'reward_points' as const,
+      pointsPerSpend: { points: 10, spendAmount: 100 },
+      pointValue: 1.0,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 1500, period: 'monthly' as const, type: 'reward_points' as const },
+      paymentChannels: ['in_app' as const],
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
+      lastVerified: '2026-07-16',
+      confidence: 'official' as const,
+      warningNote: `10% back as Reward Points (10 RP per ₹100, 1 RP = ₹1) on ${note}. From July 1 2026 this shares a combined 1,500 RP per month cap with all other non-insurance PhonePe in-app categories (recharges, utilities, bill payments, travel). Insurance via PhonePe is capped separately at 500 RP per month. The same spends made outside the PhonePe app earn ZERO on this card. Minimum ₹100 per transaction.`,
+      active: true,
+    }))
+  ),
+  {
+    ruleId: 'sbi-phonepe-select-black__phonepe-insurance',
+    cardId: 'sbi-phonepe-select-black',
+    merchantId: 'phonepe',
+    category: 'insurance',
+    rewardType: 'reward_points',
+    pointsPerSpend: { points: 10, spendAmount: 100 },
+    pointValue: 1.0,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 500, period: 'monthly', type: 'reward_points' },
+    paymentChannels: ['in_app'],
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
+    lastVerified: '2026-07-16',
+    confidence: 'official',
+    warningNote: '10% back as Reward Points (10 RP per ₹100, 1 RP = ₹1) on insurance premiums paid via the PhonePe app. From July 1 2026 insurance-via-PhonePe is capped separately at 500 RP per month (not shared with the 1,500 RP bucket for other PhonePe in-app spends). Insurance paid outside PhonePe earns ZERO on this card. Minimum ₹100 per transaction.',
+    active: true,
+  },
+
   // ─── IRCTC HDFC — 5 RP per ₹100 on IRCTC site/Rail Connect app, 1 RP = ₹1 redemption ───
   {
     ruleId: 'hdfc-irctc__irctc',
