@@ -40,6 +40,7 @@ export interface CreditCard {
   lastVerified?: string;             // ISO date string e.g. '2026-04-01'
   sourceUrl?: string;                // official issuer page / MITC PDF that backs the data
   rewardCurrencyNote?: string;       // shown in RedeemFlow for cashback-typed cards whose "cashback" is actually locked to a program currency (NeuCoins, Fuel Points, First Citizen, Samsung Rewards, Ola Money, digital gold)
+  feeWaiver?: { spendRequired: number; period: 'yearly' }; // annual fee reversed when routed spend crosses threshold; only populated where the issuer explicitly publishes a numeric annual-spend waiver.
 }
 
 export const categories = [
