@@ -124,9 +124,12 @@ export default function Optimizer() {
     canonicalPath: "/optimizer",
   });
 
-  // Debounce spends: typing stays instant, computation lags by 250ms.
+  // Debounce spends: typing stays instant, computation lags by 150ms. The
+  // worker coalesces bursts, so a short debounce no longer risks piling up
+  // redundant compute passes.
   const [flushTick, setFlushTick] = useState(0);
-  const debouncedSpends = useDebouncedValue(spends, 250, flushTick);
+  const debouncedSpends = useDebouncedValue(spends, 150, flushTick);
+
   const ownedIdsArr = useMemo(() => Array.from(ownedIds), [ownedIds]);
 
   // Debounced sync to URL. Keyed off debounced spends so history is calm.
