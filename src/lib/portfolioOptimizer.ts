@@ -46,8 +46,9 @@ export interface ComboScore {
   routing: CategoryRouting[];
   monthlyGross: number;
   annualGross: number;
-  annualFees: number;
-  annualNet: number;
+  annualFees: number;    // gross annual fees before waivers
+  feesWaived: number;    // ₹ waived on routed spends
+  annualNet: number;     // annualGross − annualFees + feesWaived
 }
 
 export interface OptimizerInput {
