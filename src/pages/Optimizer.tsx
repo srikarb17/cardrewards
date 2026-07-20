@@ -65,6 +65,7 @@ const EXAMPLE_COMBO: ComboScore = {
   monthlyGross: 1405,
   annualGross: 16860,
   annualFees: 1000,
+  feesWaived: 0,
   annualNet: 15860,
 };
 
