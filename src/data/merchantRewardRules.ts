@@ -472,9 +472,9 @@ export const merchantRewardRules: MerchantRewardRule[] = [
   // ─── PhonePe HDFC Ultimo — 10 RP per ₹100 on PhonePe in-app spends (shared 1,000 RP/mo) ───
   ...(
     [
-      { category: 'utilities' as const, note: 'recharges, utility bills, bill payments and Pincode via the PhonePe app' },
-      { category: 'telecom' as const, note: 'mobile / DTH recharges via the PhonePe app' },
-      { category: 'travel' as const, note: 'flight and hotel bookings and Travel Switch via the PhonePe app' },
+      { category: 'utilities' as const, note: 'Recharges and Bills (utility, mobile and DTH recharges, bill payments) via the PhonePe app' },
+      { category: 'telecom' as const, note: 'mobile and DTH recharges under Recharges and Bills via the PhonePe app' },
+      { category: 'travel' as const, note: 'Travel and Stays (flights, bus, trains and hotels) via the PhonePe app' },
     ].map(({ category, note }) => ({
       ruleId: `hdfc-phonepe-ultimo__phonepe-${category}`,
       cardId: 'hdfc-phonepe-ultimo',
