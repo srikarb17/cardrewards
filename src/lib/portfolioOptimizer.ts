@@ -71,16 +71,34 @@ export interface OptimizerOutput {
 
 // ── Reward calc: single (card, category, monthlyAmount) → monthly ₹ reward ──
 // Uses the engine directly. Zero-spend or invalid inputs → 0.
+// Memoized: calculateReward is a pure function of (card definition, amount,
+// category), and card definitions do not mutate at runtime, so caching by
+// (cardId + category + amount) cannot change outputs. Cleared when the map
+// grows past a soft ceiling to bound worker memory across long sessions.
+const REWARD_CACHE = new Map<string, number>();
+const REWARD_CACHE_MAX = 50_000;
+
 export function monthlyRewardFor(
   card: CreditCard,
   category: Category,
   monthlyAmount: number,
 ): number {
   if (!Number.isFinite(monthlyAmount) || monthlyAmount <= 0) return 0;
+  const key = `${card.id}|${category}|${monthlyAmount}`;
+  const cached = REWARD_CACHE.get(key);
+  if (cached !== undefined) return cached;
   const res = calculateReward(card, monthlyAmount, category);
-  if (res.excluded) return 0;
-  return Math.max(0, res.rewardValue);
+  const value = res.excluded ? 0 : Math.max(0, res.rewardValue);
+  if (REWARD_CACHE.size >= REWARD_CACHE_MAX) REWARD_CACHE.clear();
+  REWARD_CACHE.set(key, value);
+  return value;
 }
+
+// Exposed for tests / worker restart. No production consumer should need this.
+export function __clearMonthlyRewardCache(): void {
+  REWARD_CACHE.clear();
+}
+
 
 // ── Score a fixed set of cards against a spend profile ──
 // For each active category, route to the card in the set that yields the most.
