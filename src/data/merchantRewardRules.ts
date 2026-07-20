@@ -449,24 +449,80 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     active: true,
   }))),
 
-  // ─── PhonePe HDFC Ultimo — 5% RP on 7 listed online brands ───
+  // ─── PhonePe HDFC Ultimo — 5% RP on 7 listed online brands (shared 500 RP/mo) ───
   ...(['amazon', 'flipkart', 'myntra', 'ajio', 'swiggy', 'zomato', 'uber'].map((m) => ({
     ruleId: `hdfc-phonepe-ultimo__${m}`,
     cardId: 'hdfc-phonepe-ultimo',
     merchantId: m,
     category: (['swiggy', 'zomato'].includes(m) ? 'dining' : m === 'uber' ? 'travel' : 'online') as 'online' | 'dining' | 'travel',
-    rewardType: 'cashback' as const,
-    cashbackPercent: 5,
+    rewardType: 'reward_points' as const,
+    pointsPerSpend: { points: 5, spendAmount: 100 },
+    pointValue: 1.0,
     mccBasis: 'merchant_specific' as const,
-    cap: { amount: 2000, period: 'monthly' as const, type: 'rupee_value' as const },
+    cap: { amount: 500, period: 'monthly' as const, type: 'reward_points' as const },
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning' as const,
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
-    lastVerified: '2026-05-26',
+    lastVerified: '2026-07-16',
     confidence: 'official' as const,
-    warningNote: '5% RP on this partner via PhonePe Ultimo. Shared ₹2,000/mo (2,000 RP) overall accrual cap.',
+    warningNote: '5 RP per ₹100 (5%) on direct spends at this brand via PhonePe Ultimo. 1 RP = ₹1. Shared 500 RP per month cap across all seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber).',
     active: true,
   }))),
+
+  // ─── PhonePe HDFC Ultimo — 10 RP per ₹100 on PhonePe in-app spends (shared 1,000 RP/mo) ───
+  ...(
+    [
+      { category: 'utilities' as const, note: 'recharges, utility bills, bill payments and Pincode via the PhonePe app' },
+      { category: 'telecom' as const, note: 'mobile / DTH recharges via the PhonePe app' },
+      { category: 'travel' as const, note: 'flight and hotel bookings and Travel Switch via the PhonePe app' },
+    ].map(({ category, note }) => ({
+      ruleId: `hdfc-phonepe-ultimo__phonepe-${category}`,
+      cardId: 'hdfc-phonepe-ultimo',
+      merchantId: 'phonepe',
+      category,
+      rewardType: 'reward_points' as const,
+      pointsPerSpend: { points: 10, spendAmount: 100 },
+      pointValue: 1.0,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 1000, period: 'monthly' as const, type: 'reward_points' as const },
+      paymentChannels: ['in_app' as const],
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+      lastVerified: '2026-07-16',
+      confidence: 'official' as const,
+      warningNote: `10 RP per ₹100 (10%, 1 RP = ₹1) on ${note}. Shared 1,000 RP per month cap across all PhonePe in-app categories. Same spends made outside the PhonePe app earn ZERO on this card. Minimum ₹100 per transaction. Overall card earnings capped 2,000 RP per month.`,
+      active: true,
+    }))
+  ),
+
+  // ─── PhonePe HDFC Uno — 2 RP per ₹100 on PhonePe in-app spends (shared 500 RP/mo) ───
+  // Insurance is fully excluded on this card so no insurance rule.
+  ...(
+    [
+      { category: 'utilities' as const, note: 'recharges, utility bills, bill payments and Pincode via the PhonePe app' },
+      { category: 'telecom' as const, note: 'mobile / DTH recharges via the PhonePe app' },
+      { category: 'travel' as const, note: 'flight and hotel bookings via the PhonePe app' },
+    ].map(({ category, note }) => ({
+      ruleId: `hdfc-phonepe-uno__phonepe-${category}`,
+      cardId: 'hdfc-phonepe-uno',
+      merchantId: 'phonepe',
+      category,
+      rewardType: 'reward_points' as const,
+      pointsPerSpend: { points: 2, spendAmount: 100 },
+      pointValue: 1.0,
+      mccBasis: 'merchant_specific' as const,
+      cap: { amount: 500, period: 'monthly' as const, type: 'reward_points' as const },
+      paymentChannels: ['in_app' as const],
+      requiresKnownMcc: false,
+      unknownMccPolicy: 'apply_with_warning' as const,
+      sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card',
+      lastVerified: '2026-07-16',
+      confidence: 'official' as const,
+      warningNote: `2 RP per ₹100 (2%, 1 RP = ₹1) on ${note}. Shared 500 RP per month cap across all PhonePe in-app categories. Same spends made outside the PhonePe app earn ZERO on this card. RuPay only.`,
+      active: true,
+    }))
+  ),
 
   // ─── PhonePe SBI Card SELECT BLACK — 10 RP per ₹100 on PhonePe in-app spends ───
   // Post July 1 2026: insurance-via-PhonePe capped at 500 RP/month; all other
