@@ -246,6 +246,7 @@ export function optimizePortfolio(input: OptimizerInput): OptimizerOutput {
       monthlyGross: 0,
       annualGross: 0,
       annualFees: 0,
+      feesWaived: 0,
       annualNet: 0,
     };
 
