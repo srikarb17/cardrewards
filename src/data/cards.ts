@@ -633,7 +633,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'utilities', 'telecom', 'wallet'],
     needsLiveMITCFetch: false,
-    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data. Verify with issuer).',
+    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data, verify with issuer).',
     lastVerified: '2026-07-13',
   },
   // Axis Ace (Official: axisbank.com)
