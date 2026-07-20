@@ -1428,7 +1428,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education'],
-    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L. Engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
+    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L. The engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
     lastVerified: '2026-07-12',
   },
   {
