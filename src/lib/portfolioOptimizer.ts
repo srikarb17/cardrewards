@@ -1,7 +1,13 @@
 // Portfolio Optimizer — pure module.
 // Reuses rewardEngine.calculateReward so caps/exclusions/point-value logic stay in
-// lock-step with SpendFlow. Does NOT model milestones, fee waivers, joining vouchers,
-// or transfer-partner premium valuations — surfaced separately as upside.
+// lock-step with SpendFlow. Models spend-based annual fee waivers (see scoreCombo);
+// still does NOT model milestones, joining vouchers, or transfer-partner premium
+// valuations — surfaced separately as upside.
+//
+// FEE-WAIVER CAVEAT: routing picks the best card per category independently of
+// waiver attainment, then waivers are evaluated on that routing. We do NOT
+// re-optimize routing to hit a waiver threshold; if a small extra spend on a
+// card would have crossed its threshold, the engine will not detect it.
 
 import { allCards as seedCards, type Category, type CreditCard } from "@/data/cards";
 import { calculateReward } from "@/lib/rewardEngine";
@@ -40,8 +46,9 @@ export interface ComboScore {
   routing: CategoryRouting[];
   monthlyGross: number;
   annualGross: number;
-  annualFees: number;
-  annualNet: number;
+  annualFees: number;    // gross annual fees before waivers
+  feesWaived: number;    // ₹ waived on routed spends
+  annualNet: number;     // annualGross − annualFees + feesWaived
 }
 
 export interface OptimizerInput {
@@ -105,6 +112,8 @@ export function __clearMonthlyRewardCache(): void {
 export function scoreCombo(cards: CreditCard[], spends: SpendMap): ComboScore {
   const routing: CategoryRouting[] = [];
   let monthlyGross = 0;
+  // Track routed monthly spend per card for fee-waiver evaluation.
+  const routedMonthlyByCard = new Map<string, number>();
   for (const cat of OPTIMIZER_CATEGORIES) {
     const spend = spends[cat] ?? 0;
     if (!spend || spend <= 0) continue;
@@ -129,16 +138,27 @@ export function scoreCombo(cards: CreditCard[], spends: SpendMap): ComboScore {
       monthlyReward: bestReward,
     });
     monthlyGross += bestReward;
+    if (bestCard) {
+      routedMonthlyByCard.set(bestCard.id, (routedMonthlyByCard.get(bestCard.id) ?? 0) + spend);
+    }
   }
   const annualGross = monthlyGross * 12;
   const annualFees = cards.reduce((sum, c) => sum + (c.annualFee || 0), 0);
-  const annualNet = annualGross - annualFees;
+  // Fee-waiver: only spend the optimizer itself routed to this card counts.
+  let feesWaived = 0;
+  for (const c of cards) {
+    if (!c.feeWaiver || !c.annualFee) continue;
+    const routedAnnual = (routedMonthlyByCard.get(c.id) ?? 0) * 12;
+    if (routedAnnual >= c.feeWaiver.spendRequired) feesWaived += c.annualFee;
+  }
+  const annualNet = annualGross - annualFees + feesWaived;
   return {
     cardIds: cards.map((c) => c.id),
     routing,
     monthlyGross,
     annualGross,
     annualFees,
+    feesWaived,
     annualNet,
   };
 }
@@ -146,7 +166,9 @@ export function scoreCombo(cards: CreditCard[], spends: SpendMap): ComboScore {
 // Deterministic tiebreak: higher net wins; ties → lower fee → alphabetical ids.
 function comboBetter(a: ComboScore, b: ComboScore): boolean {
   if (a.annualNet !== b.annualNet) return a.annualNet > b.annualNet;
-  if (a.annualFees !== b.annualFees) return a.annualFees < b.annualFees;
+  if (a.annualFees - a.feesWaived !== b.annualFees - b.feesWaived) {
+    return a.annualFees - a.feesWaived < b.annualFees - b.feesWaived;
+  }
   return a.cardIds.slice().sort().join(",") < b.cardIds.slice().sort().join(",");
 }
 
@@ -224,6 +246,7 @@ export function optimizePortfolio(input: OptimizerInput): OptimizerOutput {
       monthlyGross: 0,
       annualGross: 0,
       annualFees: 0,
+      feesWaived: 0,
       annualNet: 0,
     };
 

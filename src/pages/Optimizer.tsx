@@ -65,6 +65,7 @@ const EXAMPLE_COMBO: ComboScore = {
   monthlyGross: 1405,
   annualGross: 16860,
   annualFees: 1000,
+  feesWaived: 0,
   annualNet: 15860,
 };
 
@@ -412,6 +413,14 @@ export default function Optimizer() {
                       <StatCard label="Best possible net / yr" value={fmtInr(bestNet)} accent />
                     </div>
                   )}
+                  {result.currentPortfolio && (result.currentPortfolio.annualFees > 0 || result.currentPortfolio.feesWaived > 0) && (
+                    <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
+                      Your rewards work out to {fmtInr(result.currentPortfolio.annualGross)} gross per year
+                      {result.currentPortfolio.annualFees > 0 && <>, minus {fmtInr(result.currentPortfolio.annualFees)} in annual fees</>}
+                      {result.currentPortfolio.feesWaived > 0 && <>, with {fmtInr(result.currentPortfolio.feesWaived)} waived because your routed spends cross the issuer threshold</>}
+                      . Waivers are counted only when your routed spends cross the threshold on that card.
+                    </p>
+                  )}
                   {!result.currentPortfolio && (
                     <p className="mt-4 text-xs text-muted-foreground">
                       Tell us which cards you already own to see how much you're missing today.
@@ -475,8 +484,9 @@ export default function Optimizer() {
                 {/* Footnote */}
                 <p className="text-[11px] text-muted-foreground/80 leading-relaxed">
                   Estimates use conservative issuer point values, published monthly caps and exclusions.
-                  Not included in the math: milestone bonuses, fee-waiver thresholds, joining-fee vouchers,
-                  and premium transfer-partner valuations. Always verify with issuer terms before applying.
+                  Spend-based annual fee waivers are counted when your routed spends cross the issuer threshold.
+                  Not included in the math: milestone bonuses, joining-fee vouchers, and premium
+                  transfer-partner valuations. Always verify with issuer terms before applying.
                 </p>
               </>
             )}
@@ -591,10 +601,18 @@ const ComboSection = memo(function ComboSection({
                 <td className="px-3 py-2 text-foreground" colSpan={3}>Gross / year</td>
                 <td className="px-3 py-2 text-right font-mono tabular-nums text-foreground">{fmtInr(combo.annualGross)}</td>
               </tr>
-              <tr className="border-t border-border">
-                <td className="px-3 py-2 text-muted-foreground" colSpan={3}>− Annual fees</td>
-                <td className="px-3 py-2 text-right font-mono tabular-nums text-muted-foreground">{fmtInr(combo.annualFees)}</td>
-              </tr>
+              {combo.annualFees > 0 && (
+                <tr className="border-t border-border">
+                  <td className="px-3 py-2 text-muted-foreground" colSpan={3}>− Annual fees</td>
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-muted-foreground">{fmtInr(combo.annualFees)}</td>
+                </tr>
+              )}
+              {combo.feesWaived > 0 && (
+                <tr className="border-t border-border">
+                  <td className="px-3 py-2 text-emerald" colSpan={3}>+ Fees waived on your routed spends</td>
+                  <td className="px-3 py-2 text-right font-mono tabular-nums text-emerald">{fmtInr(combo.feesWaived)}</td>
+                </tr>
+              )}
               <tr className="border-t border-border bg-emerald/5">
                 <td className="px-3 py-2 text-foreground font-semibold" colSpan={3}>Net / year</td>
                 <td className="px-3 py-2 text-right font-mono tabular-nums text-emerald font-semibold">{fmtInr(combo.annualNet)}</td>
