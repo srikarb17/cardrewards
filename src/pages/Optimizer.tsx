@@ -413,6 +413,14 @@ export default function Optimizer() {
                       <StatCard label="Best possible net / yr" value={fmtInr(bestNet)} accent />
                     </div>
                   )}
+                  {result.currentPortfolio && (result.currentPortfolio.annualFees > 0 || result.currentPortfolio.feesWaived > 0) && (
+                    <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
+                      Your rewards work out to {fmtInr(result.currentPortfolio.annualGross)} gross per year
+                      {result.currentPortfolio.annualFees > 0 && <>, minus {fmtInr(result.currentPortfolio.annualFees)} in annual fees</>}
+                      {result.currentPortfolio.feesWaived > 0 && <>, with {fmtInr(result.currentPortfolio.feesWaived)} waived because your routed spends cross the issuer threshold</>}
+                      . Waivers are counted only when your routed spends cross the threshold on that card.
+                    </p>
+                  )}
                   {!result.currentPortfolio && (
                     <p className="mt-4 text-xs text-muted-foreground">
                       Tell us which cards you already own to see how much you're missing today.
