@@ -1,7 +1,13 @@
 // Portfolio Optimizer — pure module.
 // Reuses rewardEngine.calculateReward so caps/exclusions/point-value logic stay in
-// lock-step with SpendFlow. Does NOT model milestones, fee waivers, joining vouchers,
-// or transfer-partner premium valuations — surfaced separately as upside.
+// lock-step with SpendFlow. Models spend-based annual fee waivers (see scoreCombo);
+// still does NOT model milestones, joining vouchers, or transfer-partner premium
+// valuations — surfaced separately as upside.
+//
+// FEE-WAIVER CAVEAT: routing picks the best card per category independently of
+// waiver attainment, then waivers are evaluated on that routing. We do NOT
+// re-optimize routing to hit a waiver threshold; if a small extra spend on a
+// card would have crossed its threshold, the engine will not detect it.
 
 import { allCards as seedCards, type Category, type CreditCard } from "@/data/cards";
 import { calculateReward } from "@/lib/rewardEngine";
