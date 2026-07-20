@@ -400,7 +400,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150, // 1 CP/₹150 base (~0.1%)
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants, including other online sites. Earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants, including other online sites, earn only the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
     lastVerified: '2026-07-12',
   },
 
@@ -432,7 +432,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels. Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path.',
     lastVerified: '2026-05-26',
   },
 
@@ -470,7 +470,7 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
       { category: 'education', cap: 1000, period: 'monthly', unit: 'points', note: 'Grocery/education capped 1,000 RP/cycle' },
     ],
-    warningNote: 'Regular (non-Metal) Emeralde. A distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal. Verify availability with ICICI RM.',
+    warningNote: 'Regular (non-Metal) Emeralde, a distinct, lower-tier product from the invite-only Emeralde Private Metal. 6 RP per ₹200 (~3% at ₹1/pt travel redemption; ₹0.40 statement credit). Insurance/utilities earn points (rare) but are capped. Effective Feb 1 2026: ₹20,000/month reward cap on transportation category. Category caps: grocery/education 1,000 RP/cycle, insurance 5,000 RP/cycle. Excludes fuel, rent, tax, government, wallet loads. ICICI-wide (Jan 15 2026): 2% fee on gaming, 1% fee on wallet loads ≥₹5,000, 1% fee on transportation >₹50,000/mo. New issuances increasingly steered toward Emeralde Private Metal. Verify availability with ICICI RM.',
     lastVerified: '2026-07-12',
   },
   // ICICI Sapphiro: 4 RP/₹100 (2 RP/₹100 dining/travel); 1 RP = ₹0.25 statement / ₹0.40 vouchers.
@@ -633,7 +633,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'utilities', 'telecom', 'wallet'],
     needsLiveMITCFetch: false,
-    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data. Verify with issuer).',
+    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data, verify with issuer).',
     lastVerified: '2026-07-13',
   },
   // Axis Ace (Official: axisbank.com)
@@ -856,7 +856,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'], // v3 audit: e-wallet loading (MCC 6540/6541) excluded
-    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational. Engine cannot enforce non-enum sub-category caps).',
+    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational only, as the engine cannot enforce non-enum sub-category caps).',
     lastVerified: '2026-04-30',
   },
   {
@@ -1428,7 +1428,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.40,
     travelConversion: 0.40,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education'],
-    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L. Engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
+    warningNote: 'Lifetime-free co-brand (Tiger Fintech / Bajaj Capital). Tiered "Magnificent Rewards": 1 RP per ₹100 at the base tier, ramping up to 6 RP per ₹100 (~2.4% cash) once annual spend crosses ₹5L. The engine models the conservative base tier, so heavy spenders earn substantially more. 1 RP = ₹0.40 cash (max 5,000 RP/month redemption); best value via Air India Maharaja Club transfer at 1:1, or KrisFlyer at 4 RP = 1 mile. Low 1.5% forex. 2 domestic lounge visits/quarter + 2 international/year. No points on fuel; accelerated rewards exclude utilities, insurance, rent, government, education and real estate.',
     lastVerified: '2026-07-12',
   },
   {
