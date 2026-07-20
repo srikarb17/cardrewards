@@ -2321,12 +2321,12 @@ export const allCards: CreditCard[] = [
   },
 
   // PhonePe HDFC Bank Ultimo. Premium variant. Three earning buckets only:
-  // 10% RP on PhonePe in-app categories (recharges, utilities, bill payments,
-  // travel, movies, hotels, Pincode) capped 1,000 RP/mo. 5% RP on 7 listed
-  // online brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber)
-  // shared 500 RP/mo. 1% on Scan & Pay UPI capped 500 RP/mo. Everything else
-  // earns zero. 1 RP = ₹1 statement credit. Overall monthly max 2,000 RP.
-  // Source: hdfc.bank.in + phonepe.com/credit-cards/phonepe-hdfc-credit-card.
+  // 10% RP on PhonePe in-app Recharges & Bills and Travel & Stays (flights,
+  // bus, trains, hotels) capped 1,000 RP/mo. 5% RP on 7 listed online brands
+  // (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber) shared 500 RP/mo.
+  // 1% on QR Scan & Pay UPI capped 500 RP/mo. Everything else earns zero.
+  // 1 RP = ₹1 statement credit. Overall monthly max 2,000 RP.
+  // Source: HDFC PhonePe Ultimo FAQ v2.1.4 dated 18 June 2026.
   {
     id: 'hdfc-phonepe-ultimo',
     name: 'PhonePe HDFC Bank Ultimo',
@@ -2340,10 +2340,11 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'upi', cap: 500, period: 'monthly', unit: 'points', note: '1% Scan & Pay UPI capped 500 RP/mo' },
     ],
-    warningNote: 'This card earns rewards only in three specific buckets, and nothing on anything outside them. The first bucket is 10% Reward Points on spends made inside the PhonePe app across recharges, utility bills, bill payments, travel, movies, hotels, Pincode and Travel Switch, capped 1,000 RP per month and surfaced through the PhonePe merchant context. The second bucket is 5% Reward Points on direct spends at seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato and Uber) sharing a combined 500 RP per month cap. The third bucket is 1% on all UPI Scan & Pay transactions capped 500 RP per month. Generic online spends at non-listed brands, dining outside Swiggy and Zomato, groceries, fuel, insurance, wallet loads, EMI, gift cards, cash advances, credit card bill payments, rent, education, government, investments and jewellery all earn zero. 1 RP equals ₹1 as statement credit with a 500 RP minimum redemption, up to ₹7,500 per month, and no redemption fee. Points redeemed on SmartBuy are valued at ₹0.30 each. Minimum ₹100 per transaction. RuPay only. Overall monthly earning is capped at 2,000 RP. Domestic lounge access is conditional on ₹75,000 quarterly spend, up to 8 visits per year. Joining fee ₹999 is offset by a ₹499 PhonePe gift voucher and ten ₹50 scratch cards on RuPay UPI payments via PhonePe. Renewal fee is waived on ₹2 lakh annual spend. 1% fuel surcharge waiver applies on ₹400 to ₹5,000 transactions, capped ₹250 per month.',
-    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+    warningNote: 'This card earns rewards only in three specific buckets, and nothing on anything outside them. The first bucket is 10% Reward Points on spends made inside the PhonePe app under Recharges and Bills and Travel and Stays (flights, bus, trains and hotels), capped 1,000 RP per month. This bucket is MCC gated to 4111, 4112, 4511, 4722, 4784, 4814, 4899 and 4900, and works for both UPI and card number (3DS) transactions initiated inside the PhonePe app. The second bucket is 5% Reward Points on direct spends at seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato and Uber) sharing a combined 500 RP per month cap. It works on both UPI and card number (3DS) payments and is MCC gated to 4121, 4214, 5137, 5262, 5311, 5399, 5691, 5699, 5732, 5811, 5812 and 5814. The third bucket is 1% on QR Scan and Pay UPI transactions on any UPI app, capped 500 RP per month. Scan and Pay is P2M only, and card number (3DS) payments are not eligible for this bucket. Per FAQ v2.1.4 Q21 the program awards points strictly on these predefined eligible categories, so generic online spends at non listed brands, dining outside Swiggy and Zomato, groceries, fuel, insurance, wallet loads, EMI, gift cards, cash advances, credit card bill payments, rent, education, government, investments and jewellery all earn zero. 1 RP equals ₹1 as statement credit with a 500 RP minimum redemption, up to ₹7,500 per month, and no redemption fee. Points redeemed on SmartBuy are valued at ₹0.30 each. Unredeemed reward points expire 2 years from accrual. Minimum ₹100 per transaction. RuPay only. Overall monthly earning is capped at 2,000 RP. Domestic lounge access is conditional on ₹75,000 quarterly spend, up to 8 visits per year. Joining fee ₹999 is offset by a ₹499 PhonePe gift voucher and ten ₹50 scratch cards on RuPay UPI payments via PhonePe. Renewal fee is waived on ₹2 lakh annual spend. 1% fuel surcharge waiver applies on ₹400 to ₹5,000 transactions, capped ₹250 per month.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-faqs.pdf',
     lastVerified: '2026-07-16',
   },
+
 
   // IRCTC HDFC Bank. 5 RP per ₹100 on IRCTC ticketing site/Rail Connect app (= effective 5% as RP redeem 1:1 for IRCTC).
   // 1 RP per ₹100 base. Additional 5% cashback via HDFC SmartBuy on IRCTC bookings, capped ₹1,000/mo.
