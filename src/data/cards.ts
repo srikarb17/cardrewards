@@ -400,7 +400,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 150, // 1 CP/₹150 base (~0.1%)
     pointConversion: 0.15,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'emi', 'government'],
-    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants, including other online sites. Earn the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
+    warningNote: 'Base rate is 1 CP per ₹150 (~0.1%). 10X CashPoints (~1%) applies ONLY at BigBasket, BookMyShow, OYO, Swiggy and Uber on non-EMI retail spends. All other merchants, including other online sites, earn only the base rate. 1 CashPoint ≈ ₹0.15 for statement-credit redemption.',
     lastVerified: '2026-07-12',
   },
 
