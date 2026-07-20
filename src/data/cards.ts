@@ -432,7 +432,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.30,
     travelConversion: 0.75,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels. Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30–₹0.75 depending on redemption path.',
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path.',
     lastVerified: '2026-05-26',
   },
 
