@@ -2802,13 +2802,15 @@ export const allCards: CreditCard[] = [
   },
 
   // PhonePe SBI Card SELECT BLACK. Co-brand with PhonePe (launched Jul 2025).
-  // 10% RP on PhonePe in-app spends (Recharges, Bills, Insurance, Flights, Hotels),
-  // surfaced via merchant context, not modeled as a category to avoid over-rewarding.
-  // 5% RP on 1000+ online brands (Amazon, Swiggy, Zomato, Myntra, Nykaa, MMT, Blinkit, etc).
-  // 1% RP on all other spends including UPI Scan & Pay (any UPI app) and Tap & Pay.
-  // Annual fee ₹1,499 (waived on ₹3L annual spend). Min ₹100/txn for RP. 1 RP = ₹1.
-  // Milestone: ₹5,000 travel voucher on ₹5L annual spend. 4 domestic lounge visits/yr.
-  // Source: phonepe.com/credit-cards/phonepe-sbi-card-select-black-credit-card (verified 2026-06-02).
+  // The PhonePe-gated 10% (recharges, utilities, bill payments, travel, insurance
+  // via the PhonePe app) is modeled entirely via merchantRewardRules.ts under the
+  // 'phonepe' merchant, NOT as category rates on the card. Without PhonePe as the
+  // payment context those categories earn nothing (post July 1 2026 devaluation).
+  // Card-level rates only model what applies regardless of merchant: 5% RP on
+  // 1000+ online brands, 1% on UPI Scan & Pay (any UPI app), 1% on other spends.
+  // Annual fee ₹1,499 (waived on ₹3L annual spend). Min ₹100/txn. 1 RP = ₹1.
+  // Milestone: ₹5,000 Yatra voucher on ₹5L annual spend. 4 domestic lounge visits/yr.
+  // Sources: official SBI T&C effective Jul 1 2026 + Paisabazaar / Cardinsider (2026-07-16).
   {
     id: 'sbi-phonepe-select-black',
     name: 'PhonePe SBI Card SELECT BLACK',
@@ -2817,30 +2819,25 @@ export const allCards: CreditCard[] = [
     annualFee: 1499,
     categoryRates: {
       online: 20,       // 5% on 1000+ online brands → 1 RP per ₹20
-      utilities: 10,    // 10% via PhonePe bill payments
-      insurance: 10,    // 10% via PhonePe insurance
-      travel: 10,       // 10% via PhonePe flights/hotels
-      telecom: 10,      // 10% via PhonePe recharges
       upi: 100,         // 1% Scan & Pay on any UPI app
     },
-    defaultRate: 100,   // 1% on other spends
+    defaultRate: 100,   // 1% on other valid spends
     pointConversion: 1, // 1 RP = ₹1 statement credit / voucher
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi'],
+    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'utilities', 'insurance', 'education'],
     milestone: {
       spendRequired: 500000,
       benefit: 5000,
       period: 'yearly',
-      note: '₹5,000 travel voucher on ₹5L annual retail spend',
+      note: '₹5,000 Yatra voucher on ₹5L annual retail spend',
     },
     categoryCaps: [
-      { category: 'insurance', cap: 500, period: 'monthly', unit: 'points', note: '10% PhonePe insurance capped 500 RP/mo (from July 1 2026)' },
-      { category: 'utilities', cap: 1500, period: 'monthly', unit: 'points', note: '10% other PhonePe spends capped 1,500 RP/mo (from July 1 2026)' },
-      { category: 'online', cap: 1000, period: 'monthly', unit: 'points', note: '5% online brands capped 1,000 RP/mo (from July 1 2026)' },
-      { category: 'upi', cap: 2000, period: 'monthly', unit: 'points', note: '1% Scan & Pay / other spends capped 2,000 RP/mo' },
+      { category: 'online', cap: 1000, period: 'monthly', unit: 'points', note: '5% on 1,000+ online brands capped 1,000 RP/mo (from July 1 2026)' },
+      { category: 'upi', cap: 2000, period: 'monthly', unit: 'points', note: '1% Scan & Pay capped 2,000 RP/mo' },
+      { category: 'other', cap: 2000, period: 'monthly', unit: 'points', note: '1% on other valid spends capped 2,000 RP/mo' },
     ],
-    warningNote: 'DEVALUED July 1 2026. 10% RP on eligible PhonePe spends (utilities, recharges, bill payments, travel, insurance via PhonePe): insurance now capped 500 RP/mo, other PhonePe spends capped 1,500 RP/mo (was a combined 2,000). 5% RP on 1000+ online brands (no merchant restriction. Broader than HDFC Ultimo) now capped 1,000 RP/mo (was 2,000). 1% on Scan & Pay UPI (any app) and other spends capped 2,000 RP/mo. 1 RP = ₹1 (statement credit or vouchers). From July 1 2026, ZERO RP on: education, tolls/bridges, jewellery, gift cards, and on utilities/insurance/UPI done OUTSIDE PhonePe. Also excludes fuel, wallet, rent, government, EMI. Min ₹100/txn. Notably EXEMPT from the SBI-wide 60,000 RP/mo statement-credit redemption cap (Apr 1 2026). Annual fee ₹1,499 waived on ₹3L annual spend. Milestone ₹5,000 Yatra voucher on ₹5L. 4 domestic lounge/yr (1/quarter).',
+    warningNote: 'The headline 10% applies only when the spend is made through the PhonePe app. Recharges, utilities, bill payments and travel booked via PhonePe share a combined 1,500 RP per month cap, and insurance via PhonePe is capped separately at 500 RP per month. The same categories earn nothing on this card when transacted outside PhonePe from July 1 2026 onwards, so PhonePe must be selected as the merchant to see the 10% rate. Outside the PhonePe app the card earns 5% on 1,000+ online brands (no merchant restriction, broader than HDFC Ultimo) capped 1,000 RP per month, 1% on Scan and Pay UPI on any UPI app capped 2,000 RP per month, and 1% on other valid spends capped 2,000 RP per month. Rewards are 1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Zero RP from July 1 2026 on education, tolls and bridges, jewellery and gift cards, and on utilities, insurance or UPI done outside PhonePe. Also excludes fuel, wallet loads, rent, government payments and EMI. Minimum ₹100 per transaction to earn RP. Notably exempt from the SBI-wide 60,000 RP per month statement-credit redemption cap introduced April 1 2026. Annual fee ₹1,499 is waived on ₹3L annual spend; ₹5,000 Yatra voucher on ₹5L; 4 domestic lounge visits per year (1 per quarter).',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/phonepe-sbi-card-select-black.html',
-    lastVerified: '2026-07-12',
+    lastVerified: '2026-07-16',
   },
 
   // IndusInd Bank Avios Visa Infinite. Metal travel card co-brand with Qatar Airways
