@@ -484,8 +484,9 @@ export default function Optimizer() {
                 {/* Footnote */}
                 <p className="text-[11px] text-muted-foreground/80 leading-relaxed">
                   Estimates use conservative issuer point values, published monthly caps and exclusions.
-                  Not included in the math: milestone bonuses, fee-waiver thresholds, joining-fee vouchers,
-                  and premium transfer-partner valuations. Always verify with issuer terms before applying.
+                  Spend-based annual fee waivers are counted when your routed spends cross the issuer threshold.
+                  Not included in the math: milestone bonuses, joining-fee vouchers, and premium
+                  transfer-partner valuations. Always verify with issuer terms before applying.
                 </p>
               </>
             )}
