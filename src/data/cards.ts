@@ -856,7 +856,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'], // v3 audit: e-wallet loading (MCC 6540/6541) excluded
-    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational. Engine cannot enforce non-enum sub-category caps).',
+    warningNote: '10X categories capped at 7,500 pts/month; SI utilities at 3,000 pts/month; birthday 5X at 1,800 pts/year (informational only, as the engine cannot enforce non-enum sub-category caps).',
     lastVerified: '2026-04-30',
   },
   {
