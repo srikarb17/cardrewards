@@ -462,10 +462,10 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     cap: { amount: 500, period: 'monthly' as const, type: 'reward_points' as const },
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning' as const,
-    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-faqs.pdf',
     lastVerified: '2026-07-16',
     confidence: 'official' as const,
-    warningNote: '5 RP per ₹100 (5%) on direct spends at this brand via PhonePe Ultimo. 1 RP = ₹1. Shared 500 RP per month cap across all seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber).',
+    warningNote: '5 RP per ₹100 (5%) on direct spends at this brand via PhonePe Ultimo. Works on both UPI and card number (3DS) transactions and is MCC gated (4121, 4214, 5137, 5262, 5311, 5399, 5691, 5699, 5732, 5811, 5812, 5814). 1 RP = ₹1. Shared 500 RP per month cap across all seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber). Per FAQ v2.1.4.',
     active: true,
   }))),
 
