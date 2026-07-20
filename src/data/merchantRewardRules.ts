@@ -462,19 +462,19 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     cap: { amount: 500, period: 'monthly' as const, type: 'reward_points' as const },
     requiresKnownMcc: false,
     unknownMccPolicy: 'apply_with_warning' as const,
-    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-faqs.pdf',
     lastVerified: '2026-07-16',
     confidence: 'official' as const,
-    warningNote: '5 RP per ₹100 (5%) on direct spends at this brand via PhonePe Ultimo. 1 RP = ₹1. Shared 500 RP per month cap across all seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber).',
+    warningNote: '5 RP per ₹100 (5%) on direct spends at this brand via PhonePe Ultimo. Works on both UPI and card number (3DS) transactions and is MCC gated (4121, 4214, 5137, 5262, 5311, 5399, 5691, 5699, 5732, 5811, 5812, 5814). 1 RP = ₹1. Shared 500 RP per month cap across all seven listed brands (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Uber). Per FAQ v2.1.4.',
     active: true,
   }))),
 
   // ─── PhonePe HDFC Ultimo — 10 RP per ₹100 on PhonePe in-app spends (shared 1,000 RP/mo) ───
   ...(
     [
-      { category: 'utilities' as const, note: 'recharges, utility bills, bill payments and Pincode via the PhonePe app' },
-      { category: 'telecom' as const, note: 'mobile / DTH recharges via the PhonePe app' },
-      { category: 'travel' as const, note: 'flight and hotel bookings and Travel Switch via the PhonePe app' },
+      { category: 'utilities' as const, note: 'Recharges and Bills (utility, mobile and DTH recharges, bill payments) via the PhonePe app' },
+      { category: 'telecom' as const, note: 'mobile and DTH recharges under Recharges and Bills via the PhonePe app' },
+      { category: 'travel' as const, note: 'Travel and Stays (flights, bus, trains and hotels) via the PhonePe app' },
     ].map(({ category, note }) => ({
       ruleId: `hdfc-phonepe-ultimo__phonepe-${category}`,
       cardId: 'hdfc-phonepe-ultimo',
@@ -488,10 +488,10 @@ export const merchantRewardRules: MerchantRewardRule[] = [
       paymentChannels: ['in_app' as const],
       requiresKnownMcc: false,
       unknownMccPolicy: 'apply_with_warning' as const,
-      sourceUrl: 'https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card',
+      sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-faqs.pdf',
       lastVerified: '2026-07-16',
       confidence: 'official' as const,
-      warningNote: `10 RP per ₹100 (10%, 1 RP = ₹1) on ${note}. Shared 1,000 RP per month cap across all PhonePe in-app categories. Same spends made outside the PhonePe app earn ZERO on this card. Minimum ₹100 per transaction. Overall card earnings capped 2,000 RP per month.`,
+      warningNote: `10 RP per ₹100 (10%, 1 RP = ₹1) on ${note}. The bucket is MCC gated (4111, 4112, 4511, 4722, 4784, 4814, 4899, 4900) and works for both UPI and card number (3DS) transactions initiated inside the PhonePe app. Shared 1,000 RP per month cap across all PhonePe in app categories. Same spends made outside the PhonePe app earn ZERO on this card. Minimum ₹100 per transaction. Overall card earnings capped 2,000 RP per month. Per FAQ v2.1.4.`,
       active: true,
     }))
   ),
