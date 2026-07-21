@@ -1420,12 +1420,12 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'sbi-aurum', options: sbiAurumOptions },
 
   // Amex
-  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
 
   // IDFC
   { cardId: 'idfc-wealth', options: idfcOptions, notes: 'Standard IDFC RP redemption is ₹0.25/pt. Hotel 33% / flight 13% are bonus EARN, not redemption uplifts.' },
