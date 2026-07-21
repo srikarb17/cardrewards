@@ -735,7 +735,7 @@ const amexPremiumOptions: RedemptionOption[] = [
 const amexMidOptions: RedemptionOption[] = [
   {
     method: 'Transfer to Airlines / Hotel Partners',
-    description: 'Transfer to KrisFlyer (1:1), British Airways Avios (1:1), Marriott Bonvoy (1:1), Hilton Honors (1:2). Realistic ₹0.50-0.80/pt for economy/hotels; premium-cabin sweet spots reach ₹1.00-1.50/pt.',
+    description: 'Transfer Indian MR to airline and hotel partners. On Amex India the airline ratio is roughly 2 MR to 1 partner mile, less generous than the 1 to 1 offered in the US. Realistic ₹0.50 to ₹0.80 per MR for economy and hotels; premium cabin sweet spots reach ₹1.00 to ₹1.50 per MR after the 2:1 conversion.',
     valuePerPoint: 0.80,
     officialVpp: null,
     estimatedVpp: 0.80,
@@ -743,12 +743,18 @@ const amexMidOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex Membership Rewards',
-    conditions: ['Published ratios: KrisFlyer 1:1, Avios 1:1, Marriott 1:1, Hilton 1:2', 'Periodic 20-30% transfer bonuses can lift effective value past ₹1.50/pt'],
-    warningNote: 'Transfer value varies by partner, route, taxes, availability and devaluations.',
+    conditions: [
+      'Amex India airline transfer ratio is roughly 2 MR = 1 partner mile, not 1:1 as in the US',
+      'Active airline partners: Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club, Flying Blue',
+      'Hotel partners: Marriott Bonvoy at 1:1 and Hilton Honors at 1:2',
+      'Etihad Guest was removed as a transfer partner on 30 June 2026',
+      'Periodic 20 to 30 percent transfer bonuses can lift effective value further',
+    ],
+    warningNote: 'Transfer value varies by partner, route, taxes, availability and devaluations. The estimated ₹0.80 per MR already reflects the Indian 2:1 airline transfer ratio.',
     icon: 'transfer',
     isBest: true,
-    tip: 'KrisFlyer for premium-cabin SQ awards; Avios for short-haul; Marriott for hotels.',
-    steps: ['MR → Transfer Points', 'Pick partner', 'Transfer'],
+    tip: 'KrisFlyer for premium cabin SQ awards, Avios for short haul, Marriott for hotels.',
+    steps: ['MR → Transfer Points', 'Pick partner', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
   },
   {
     method: '18K / 24K Gold Collection (MRCC / Gold Charge)',
