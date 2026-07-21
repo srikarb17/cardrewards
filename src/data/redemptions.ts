@@ -822,6 +822,92 @@ const idfcOptions: RedemptionOption[] = [
 
 const idfcBasicOptions = idfcOptions;
 
+// IDFC Ashva: standard ₹0.25/pt, plus ₹0.40/pt on flights/hotels via the IDFC FIRST Travel & Shop app.
+const idfcAshvaOptions: RedemptionOption[] = [
+  {
+    method: 'Travel & Shop App (Flights / Hotels)',
+    description: 'Book flights and hotels through the IDFC FIRST Travel & Shop app for 1 RP = ₹0.40.',
+    valuePerPoint: 0.40,
+    officialVpp: 0.40,
+    estimatedVpp: 0.40,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['1 RP = ₹0.40 on flights and hotels booked via the IDFC FIRST Travel & Shop app'],
+    icon: 'plane',
+    isBest: true,
+    steps: ['Open the IDFC FIRST Travel & Shop app', 'Book a flight or hotel', 'Apply reward points at checkout'],
+  },
+  {
+    method: 'Statement Credit / Vouchers',
+    description: 'Standard IDFC FIRST reward points redemption at ₹0.25/pt.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['1 RP = ₹0.25 across statement credit and most categories', '₹99 + GST redemption fee may apply'],
+    icon: 'credit-card',
+    steps: ['IDFC FIRST app → Cards → Rewards', 'Pick Statement Credit or Gift Cards', 'Redeem at ₹0.25/pt'],
+  },
+];
+
+// BOB Eterna: 1 RP = ₹0.25 as cash credit or via the BOBCARD portal.
+const bobEternaOptions: RedemptionOption[] = [
+  {
+    method: 'Cash Credit / BOBCARD Portal',
+    description: 'Redeem BOBCARD Reward Points as cash credit or on the BOBCARD rewards portal at 1 RP = ₹0.25.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD Rewards',
+    conditions: ['1 RP = ₹0.25 as cash credit or via the BOBCARD rewards portal'],
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['Log in to the BOBCARD portal', 'Go to Rewards', 'Redeem as cash credit or portal catalogue'],
+  },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers on the BOBCARD rewards portal at 1 RP = ₹0.25.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD Rewards',
+    conditions: ['Voucher value matches the standard ₹0.25/pt cash rate'],
+    icon: 'gift',
+    steps: ['BOBCARD portal → Rewards → Gift Vouchers', 'Pick brand', 'Redeem'],
+  },
+];
+
+// IndusInd Nexxt: 1 pt = ₹0.40 modelled, redeemable as cash credit or via Points+Pay.
+const indusindNexxtOptions: RedemptionOption[] = [
+  {
+    method: 'Cash Credit / Points+Pay',
+    description: 'Redeem IndusInd Reward Points as cash credit or via the Points+Pay flow at a modelled ₹0.40/pt.',
+    valuePerPoint: 0.40,
+    officialVpp: null,
+    estimatedVpp: 0.40,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Modelled ₹0.40/pt matches the earn model used across the app', '₹149 + GST redemption fee may apply'],
+    warningNote: 'IndusInd does not publish a fixed public rupee-per-point value. ₹0.40 reflects the rate used in our earn model. Confirm current cash and Points+Pay values with IndusInd before redeeming. A ₹149 + GST redemption fee may apply.',
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['IndusInd mobile → Rewards', 'Pick Cash Credit or Points+Pay', 'Confirm current per-point value before redeeming'],
+  },
+];
+
 const indusindPremiumOptions: RedemptionOption[] = [
   {
     method: 'Transfer to KrisFlyer',
