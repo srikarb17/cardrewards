@@ -644,7 +644,7 @@ const sbiAurumOptions: RedemptionOption[] = [
 const amexPremiumOptions: RedemptionOption[] = [
   {
     method: 'Transfer to Airlines / Hotel Partners',
-    description: 'Transfer to KrisFlyer (1:1), British Airways Avios (1:1), Marriott Bonvoy (1:1), Hilton Honors (1:2). KrisFlyer premium-cabin awards are the sweet spot (~₹1.00-1.50/pt); economy and hotel transfers typically ₹0.50-0.80/pt.',
+    description: 'Transfer Indian MR to airline and hotel partners. On Amex India the airline ratio is roughly 2 MR to 1 partner mile, which is less generous than the 1 to 1 ratio Amex offers in the US. Premium cabin awards on KrisFlyer or Avios are the sweet spot at roughly ₹1.00 to ₹1.50 per MR after the 2:1 conversion; economy and hotel transfers typically land at ₹0.50 to ₹0.80 per MR.',
     valuePerPoint: 0.80,
     officialVpp: null,
     estimatedVpp: 0.80,
@@ -652,12 +652,19 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex Membership Rewards',
-    conditions: ['Published ratios: KrisFlyer 1:1, Avios 1:1, Marriott Bonvoy 1:1, Hilton 1:2', 'Realistic ₹0.50-0.80/pt for economy/hotels; KrisFlyer/Avios premium-cabin sweet spots can reach ₹1.00-1.50/pt', 'Watch for periodic 20-30% transfer bonuses (boosts effective value past ₹1.50/pt)'],
-    warningNote: 'Transfer value varies by partner, route, taxes, award availability and devaluations.',
+    conditions: [
+      'Amex India airline transfer ratio is roughly 2 MR = 1 partner mile, not 1:1 as in the US',
+      'Active airline partners include Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
+      'Hotel partners: Marriott Bonvoy at 1:1 and Hilton Honors at 1:2',
+      'Etihad Guest was removed as a transfer partner on 30 June 2026',
+      'Realistic ₹0.50 to ₹0.80 per MR for economy and hotels; KrisFlyer or Avios premium cabin sweet spots can reach ₹1.00 to ₹1.50 per MR',
+      'Watch for periodic 20 to 30 percent transfer bonuses which lift effective value further',
+    ],
+    warningNote: 'Transfer value varies by partner, route, taxes, award availability and devaluations. The estimated ₹0.80 per MR already reflects the Indian 2:1 airline transfer ratio.',
     icon: 'transfer',
     isBest: true,
-    tip: 'Best value: KrisFlyer for premium cabin Singapore Airlines / Star Alliance, or Avios for short-haul.',
-    steps: ['americanexpress.com/india → Membership Rewards → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer at published ratio'],
+    tip: 'Best value is KrisFlyer for premium cabin Singapore Airlines or Star Alliance awards, or Avios for short haul.',
+    steps: ['americanexpress.com/india → Membership Rewards → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
   },
   {
     method: 'Amex Travel Online (Travel With Points)',
