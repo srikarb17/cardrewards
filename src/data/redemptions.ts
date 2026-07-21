@@ -1605,6 +1605,13 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-diamant', options: iciciMidOptions, notes: '1 RP = ₹0.25 on iShop / statement credit. ₹99 + GST redemption fee per request. Diamant is a status/perks card (MacBook, golf, Taj Epicure) — Emeralde Private Metal is mathematically better on point value.', warning: '₹99 + GST redemption fee per request applies on Diamant.' },
   { cardId: 'icici-adani-signature', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
   { cardId: 'icici-adani-platinum', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
+
+  // Redeem-audit additions (July 16 2026): previously fell through to "coming soon".
+  { cardId: 'axis-myzone', options: axisMidOptions, notes: 'MY Zone earns EDGE Reward Points (not EDGE Miles). Standard EDGE redemption; best value via gift vouchers or TRAVEL EDGE. The Swiggy, Ajio, SonyLIV and District perks are coupon discounts, not point redemptions.' },
+  { cardId: 'bob-eterna', options: bobEternaOptions, notes: '1 RP = ₹0.25 as cash credit or via the BOBCARD rewards portal. The 5X accelerated points are an earn benefit, not a redemption uplift.' },
+  { cardId: 'idfc-digital-rupay', options: idfcBasicOptions, notes: 'Standard IDFC FIRST redemption at ₹0.25/pt. The 3X UPI earn on transactions of ₹2,000 or more is an earn rate, not a redemption uplift.' },
+  { cardId: 'idfc-ashva', options: idfcAshvaOptions, notes: 'Best value is the IDFC FIRST Travel & Shop app at ₹0.40/pt for flights and hotels; everything else redeems at the standard ₹0.25/pt. The 30X hotel and 15X flight rates are accelerated earn, not redemption uplifts.' },
+  { cardId: 'indusind-nexxt', options: indusindNexxtOptions, notes: 'Nexxt reward points redeem as cash credit or via Points+Pay at a modelled ₹0.40/pt. IndusInd does not publish a fixed public rupee-per-point value, so verify the current rate before redeeming.', warning: 'IndusInd does not publish a fixed public rupee-per-point value. Confirm the current cash and Points+Pay rate before redeeming.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
