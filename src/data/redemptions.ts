@@ -669,10 +669,10 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.amexTwp,
     sourceLabel: 'Amex Travel With Points',
-    conditions: ['Travel With Points paused effective 27 Jan 2026'],
-    warningNote: 'Travel With Points is paused from 27 Jan 2026.',
+    conditions: ['Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.'],
+    warningNote: 'Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.',
     icon: 'plane',
-    steps: ['Currently unavailable — check Amex India for updates'],
+    steps: ['Currently unavailable. Check Amex India for the latest status before attempting to book.'],
   },
   {
     method: 'Pay With Points (Statement)',
