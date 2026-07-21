@@ -698,7 +698,7 @@ const amexPremiumOptions: RedemptionOption[] = [
   },
   {
     method: '18K / 24K Gold Collection (Taj & brand vouchers)',
-    description: 'Curated voucher bundles (Taj, Tanishq, Shoppers Stop, travel) for 18,000 / 24,000 MR points. Typically ₹0.50-0.75/pt — best fixed-value redemption outside transfers.',
+    description: 'Curated voucher bundles including Taj, Tanishq, Shoppers Stop and travel, at 18,000 or 24,000 MR per bundle. Typically ₹0.50 to ₹0.75 per MR and among the best fixed value redemptions outside transfers. Platinum Travel cardholders can also redeem 18,000 MR for a Platinum Travel Collection travel voucher which can reach roughly ₹1 per MR when used against high fare bookings.',
     valuePerPoint: 0.60,
     officialVpp: null,
     estimatedVpp: 0.60,
@@ -706,8 +706,12 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: 'https://www.americanexpress.com/in/rewards/membership-rewards/redeem-points/gold-collection.html',
     sourceLabel: 'Amex Gold Collection',
-    conditions: ['Fixed bundles at 18,000 or 24,000 MR', 'Available on Platinum Charge, Gold Charge, MRCC and select MR-earning cards'],
-    warningNote: 'Bundle composition changes periodically; pick the bundle whose vouchers you would actually use.',
+    conditions: [
+      'Fixed bundles at 18,000 or 24,000 MR',
+      'Available on Platinum Charge, Gold Charge, MRCC and select MR earning cards',
+      'Platinum Travel cardholders additionally have the Platinum Travel Collection 18,000 MR travel voucher which can reach roughly ₹1 per MR on higher fare bookings',
+    ],
+    warningNote: 'Bundle composition changes periodically. Pick the bundle whose vouchers you would actually use.',
     icon: 'gift',
     steps: ['MR → Gold Collection', 'Pick 18K or 24K bundle', 'Redeem'],
   },
