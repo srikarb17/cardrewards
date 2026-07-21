@@ -80,7 +80,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     conditions: [
       'Flights/hotels via SmartBuy',
       'Maximum 70% of booking value can be paid with points',
-      'Monthly redemption cap (flights/hotels/airmiles): Infinia 1,50,000 RP; Diners Black 75,000 RP',
+      'Monthly travel redemption cap varies by card: Infinia 1,50,000 RP, Diners Black 75,000 RP, Diners Black Metal / BizBlack 1,00,000 RP',
       'Per statement cycle ceiling: 2,00,000 RP (effective Feb 1, 2026)',
       'Note: 15,000 RP/month is the SmartBuy 10X accelerated *earning* cap — not a redemption cap',
     ],
@@ -669,10 +669,10 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.amexTwp,
     sourceLabel: 'Amex Travel With Points',
-    conditions: ['Travel With Points paused effective 27 Jan 2026'],
-    warningNote: 'Travel With Points is paused from 27 Jan 2026.',
+    conditions: ['Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.'],
+    warningNote: 'Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.',
     icon: 'plane',
-    steps: ['Currently unavailable — check Amex India for updates'],
+    steps: ['Currently unavailable. Check Amex India for the latest status before attempting to book.'],
   },
   {
     method: 'Pay With Points (Statement)',
@@ -821,6 +821,92 @@ const idfcOptions: RedemptionOption[] = [
 ];
 
 const idfcBasicOptions = idfcOptions;
+
+// IDFC Ashva: standard ₹0.25/pt, plus ₹0.40/pt on flights/hotels via the IDFC FIRST Travel & Shop app.
+const idfcAshvaOptions: RedemptionOption[] = [
+  {
+    method: 'Travel & Shop App (Flights / Hotels)',
+    description: 'Book flights and hotels through the IDFC FIRST Travel & Shop app for 1 RP = ₹0.40.',
+    valuePerPoint: 0.40,
+    officialVpp: 0.40,
+    estimatedVpp: 0.40,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['1 RP = ₹0.40 on flights and hotels booked via the IDFC FIRST Travel & Shop app'],
+    icon: 'plane',
+    isBest: true,
+    steps: ['Open the IDFC FIRST Travel & Shop app', 'Book a flight or hotel', 'Apply reward points at checkout'],
+  },
+  {
+    method: 'Statement Credit / Vouchers',
+    description: 'Standard IDFC FIRST reward points redemption at ₹0.25/pt.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.idfcRewards,
+    sourceLabel: 'IDFC FIRST Rewards',
+    conditions: ['1 RP = ₹0.25 across statement credit and most categories', '₹99 + GST redemption fee may apply'],
+    icon: 'credit-card',
+    steps: ['IDFC FIRST app → Cards → Rewards', 'Pick Statement Credit or Gift Cards', 'Redeem at ₹0.25/pt'],
+  },
+];
+
+// BOB Eterna: 1 RP = ₹0.25 as cash credit or via the BOBCARD portal.
+const bobEternaOptions: RedemptionOption[] = [
+  {
+    method: 'Cash Credit / BOBCARD Portal',
+    description: 'Redeem BOBCARD Reward Points as cash credit or on the BOBCARD rewards portal at 1 RP = ₹0.25.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD Rewards',
+    conditions: ['1 RP = ₹0.25 as cash credit or via the BOBCARD rewards portal'],
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['Log in to the BOBCARD portal', 'Go to Rewards', 'Redeem as cash credit or portal catalogue'],
+  },
+  {
+    method: 'Gift Vouchers',
+    description: 'Brand vouchers on the BOBCARD rewards portal at 1 RP = ₹0.25.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD Rewards',
+    conditions: ['Voucher value matches the standard ₹0.25/pt cash rate'],
+    icon: 'gift',
+    steps: ['BOBCARD portal → Rewards → Gift Vouchers', 'Pick brand', 'Redeem'],
+  },
+];
+
+// IndusInd Nexxt: 1 pt = ₹0.40 modelled, redeemable as cash credit or via Points+Pay.
+const indusindNexxtOptions: RedemptionOption[] = [
+  {
+    method: 'Cash Credit / Points+Pay',
+    description: 'Redeem IndusInd Reward Points as cash credit or via the Points+Pay flow at a modelled ₹0.40/pt.',
+    valuePerPoint: 0.40,
+    officialVpp: null,
+    estimatedVpp: 0.40,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: SRC.indusindRewards,
+    sourceLabel: 'IndusInd Rewards',
+    conditions: ['Modelled ₹0.40/pt matches the earn model used across the app', '₹149 + GST redemption fee may apply'],
+    warningNote: 'IndusInd does not publish a fixed public rupee-per-point value. ₹0.40 reflects the rate used in our earn model. Confirm current cash and Points+Pay values with IndusInd before redeeming. A ₹149 + GST redemption fee may apply.',
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['IndusInd mobile → Rewards', 'Pick Cash Credit or Points+Pay', 'Confirm current per-point value before redeeming'],
+  },
+];
 
 const indusindPremiumOptions: RedemptionOption[] = [
   {
@@ -1420,12 +1506,12 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'sbi-aurum', options: sbiAurumOptions },
 
   // Amex
-  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
-  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points is paused effective 27 Jan 2026.' },
+  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
 
   // IDFC
   { cardId: 'idfc-wealth', options: idfcOptions, notes: 'Standard IDFC RP redemption is ₹0.25/pt. Hotel 33% / flight 13% are bonus EARN, not redemption uplifts.' },
@@ -1519,6 +1605,13 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-diamant', options: iciciMidOptions, notes: '1 RP = ₹0.25 on iShop / statement credit. ₹99 + GST redemption fee per request. Diamant is a status/perks card (MacBook, golf, Taj Epicure) — Emeralde Private Metal is mathematically better on point value.', warning: '₹99 + GST redemption fee per request applies on Diamant.' },
   { cardId: 'icici-adani-signature', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
   { cardId: 'icici-adani-platinum', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
+
+  // Redeem-audit additions (July 16 2026): previously fell through to "coming soon".
+  { cardId: 'axis-myzone', options: axisMidOptions, notes: 'MY Zone earns EDGE Reward Points (not EDGE Miles). Standard EDGE redemption; best value via gift vouchers or TRAVEL EDGE. The Swiggy, Ajio, SonyLIV and District perks are coupon discounts, not point redemptions.' },
+  { cardId: 'bob-eterna', options: bobEternaOptions, notes: '1 RP = ₹0.25 as cash credit or via the BOBCARD rewards portal. The 5X accelerated points are an earn benefit, not a redemption uplift.' },
+  { cardId: 'idfc-digital-rupay', options: idfcBasicOptions, notes: 'Standard IDFC FIRST redemption at ₹0.25/pt. The 3X UPI earn on transactions of ₹2,000 or more is an earn rate, not a redemption uplift.' },
+  { cardId: 'idfc-ashva', options: idfcAshvaOptions, notes: 'Best value is the IDFC FIRST Travel & Shop app at ₹0.40/pt for flights and hotels; everything else redeems at the standard ₹0.25/pt. The 30X hotel and 15X flight rates are accelerated earn, not redemption uplifts.' },
+  { cardId: 'indusind-nexxt', options: indusindNexxtOptions, notes: 'Nexxt reward points redeem as cash credit or via Points+Pay at a modelled ₹0.40/pt. IndusInd does not publish a fixed public rupee-per-point value, so verify the current rate before redeeming.', warning: 'IndusInd does not publish a fixed public rupee-per-point value. Confirm the current cash and Points+Pay rate before redeeming.' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
