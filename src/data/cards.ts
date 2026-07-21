@@ -993,8 +993,8 @@ export const allCards: CreditCard[] = [
     name: 'Amex Platinum Travel',
     issuer: 'Amex',
     type: 'travel',
-    annualFee: 3500,
-    // ChatGPT: defaultRate 100→50 (1 MR/₹50). Multi-tier annual milestones.
+    annualFee: 5000,
+    // defaultRate 50 = 1 MR per ₹50. Multi-tier annual milestones.
     categoryRates: { travel: 50, international: 50, dining: 50 },
     defaultRate: 50,
     pointConversion: 0.50,
@@ -1002,11 +1002,11 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
     milestones: [
       { spendRequired: 190000, benefit: 7500, period: 'yearly' },
-      { spendRequired: 400000, benefit: 10000, period: 'yearly' },
+      { spendRequired: 400000, benefit: 10000, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
       { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
     ],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via airline/hotel transfer partners only',
-    lastVerified: '2026-05-21',
+    warningNote: 'Base earn is 1 MR per ₹50, or roughly 2 percent with MR valued at ₹0.50 baseline and up to ₹1 via the Platinum Travel Collection 18,000 MR travel voucher path. No MR is earned on fuel, insurance, utilities, cash advances or POS EMI. Travel With Points has been paused since 27 Jan 2026, so travel value now comes via the Travel Collection voucher and airline or hotel transfer partners. New applications for this card are currently paused by Amex India; existing cards are unaffected. Renewal fee is ₹5,000 plus GST and is often waived for the first year via referral.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'amex-mrcc',
@@ -1023,7 +1023,8 @@ export const allCards: CreditCard[] = [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '4 × ₹1,500 txns' },
       { spendRequired: 20000, benefit: 1000, period: 'monthly' },
     ],
-    lastVerified: '2026-05-21',
+    warningNote: 'Base earn is 1 MR per ₹50, with MR valued around ₹0.30 as statement credit and higher via the Gold Collection and airline or hotel transfer partners. The two monthly milestones are the core of this card\'s value. New applications are currently paused by Amex India; existing cards are unaffected.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'amex-gold',
@@ -1042,7 +1043,8 @@ export const allCards: CreditCard[] = [
     milestones: [
       { spendRequired: 6000, benefit: 1000, period: 'monthly', note: '6 × ₹1,000 txns' },
     ],
-    lastVerified: '2026-05-21',
+    warningNote: 'Base earn is 1 MR per ₹50. Fuel spends have been excluded since 12 Jun 2025. Utilities still earn but are capped at 10,000 MR per month. The card is strongest when paired with MRCC for the 18K and 24K Gold Collection redemptions. New applications are currently paused by Amex India; existing cards are unaffected.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'amex-smartearn',
@@ -1050,13 +1052,14 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 0,
-    // ChatGPT: 10X/5X applies only to listed merchants with monthly caps. Do NOT model
+    // 10X/5X applies only to listed merchants with monthly caps. Do not model
     // generic fuel/grocery/online accelerators. Keep base only.
     categoryRates: {},
     defaultRate: 50,
     pointConversion: 0.25,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
-    lastVerified: '2026-04-30',
+    warningNote: 'Only the flat 1 MR per ₹50 base is modelled here. Accelerated 10X and 5X earn rates apply only at specific listed merchants such as Flipkart and Uber with monthly caps, and are not modelled as generic accelerators. MR is valued around ₹0.25. The card carries a very low fee and is effectively lifetime free in practice. New applications are currently paused by Amex India; existing cards are unaffected.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'amex-platinum-charge',
@@ -1065,15 +1068,15 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 66000,
     categoryRates: {},
-    defaultRate: 40, // ChatGPT: 1 MR/₹40 base for other spends
+    defaultRate: 40, // 1 MR per ₹40 base for other spends
     pointConversion: 1.00,
     travelConversion: 2.00,
     excludedCategories: ['rent', 'insurance', 'utilities', 'emi'], // fuel earns 5 MR/₹100 capped, NOT excluded
     categoryCaps: [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via transfer partners only',
-    lastVerified: '2026-05-21',
+    warningNote: 'Base earn is 1 MR per ₹40 on general spends and 5 MR per ₹100 on fuel capped at 5,000 MR per month. No MR is earned on rent, insurance, utilities or EMI. This is a charge card with no preset limit and the balance must be paid in full every month. Travel With Points has been paused since 27 Jan 2026, so value now flows through transfer partners. The India transfer ratio is roughly 2 MR to 1 partner mile on airlines, not 1 to 1 as in the US. Annual fee is ₹66,000 plus GST.',
+    lastVerified: '2026-07-16',
   },
   {
     id: 'amex-plat-reserve',
@@ -1082,12 +1085,12 @@ export const allCards: CreditCard[] = [
     type: 'rewards',
     annualFee: 10000,
     categoryRates: { travel: 50, international: 50 },
-    defaultRate: 50, // ChatGPT: 1 MR/₹50 base, not ₹100
+    defaultRate: 50, // 1 MR per ₹50 base
     pointConversion: 0.50,
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
-    warningNote: 'Amex Travel With Points paused 27 Jan 2026. Travel value via transfer partners only',
-    lastVerified: '2026-04-30',
+    warningNote: 'Base earn is 1 MR per ₹50, with accelerated earn on travel and international spend per the category rates. No MR is earned on fuel, insurance, utilities, rent or EMI. Travel With Points has been paused since 27 Jan 2026. This is one of only two Amex India cards still openly accepting new applications. Annual fee is ₹10,000 plus GST.',
+    lastVerified: '2026-07-16',
   },
 
   // ────────────────────── IDFC FIRST ──────────────────────
