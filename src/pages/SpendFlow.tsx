@@ -69,6 +69,65 @@ const SpendFlow = () => {
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
 
+  // Search box state: fuzzy match merchants + categories.
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [highlightIdx, setHighlightIdx] = useState(0);
+  const debouncedQuery = useDebouncedValue(searchQuery, 120);
+  const searchMatches = useMemo<SpendSearchMatch[]>(
+    () => searchSpend(debouncedQuery, 6),
+    [debouncedQuery],
+  );
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    setHighlightIdx(0);
+  }, [debouncedQuery]);
+
+  const applyMatch = (m: SpendSearchMatch) => {
+    setCategory(m.category);
+    if (m.kind === 'merchant') {
+      setMerchantId(m.merchant.merchantId);
+      setSearchQuery(m.merchant.displayName);
+    } else {
+      setMerchantId('');
+      setSearchQuery(categoryLabels[m.category]);
+    }
+    setResult(null);
+    setMarketTop(null);
+    setSearchOpen(false);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!searchMatches.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setHighlightIdx((i) => (i + 1) % searchMatches.length);
+      setSearchOpen(true);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setHighlightIdx((i) => (i - 1 + searchMatches.length) % searchMatches.length);
+      setSearchOpen(true);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      applyMatch(searchMatches[highlightIdx] ?? searchMatches[0]);
+    } else if (e.key === 'Escape') {
+      setSearchOpen(false);
+    }
+  };
+
+
   // Hydrate preferences from DB on mount (best-effort; localStorage is authoritative).
   useEffect(() => {
     let cancelled = false;
