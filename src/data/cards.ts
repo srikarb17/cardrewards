@@ -101,6 +101,7 @@ export const allCards: CreditCard[] = [
   // Education therefore removed from exclusions. Caps on insurance/utilities/telecom/groceries retained per MITC.
   {
     id: 'hdfc-infinia',
+    wholesaleVerified: true,
     name: 'HDFC Infinia',
     issuer: 'HDFC',
     type: 'rewards',
@@ -142,6 +143,7 @@ export const allCards: CreditCard[] = [
   // HDFC Diners Black / Black Metal. Insurance cap 5k RP/mo per HDFC MITC.
   {
     id: 'hdfc-diners-black',
+    wholesaleVerified: true,
     name: 'HDFC Diners Club Black',
     issuer: 'HDFC',
     type: 'rewards',
@@ -229,6 +231,7 @@ export const allCards: CreditCard[] = [
   // HDFC Regalia Gold: 4 RP per ₹150. pointConversion 0.30→0.20 per HDFC Nov-2025 update.
   {
     id: 'hdfc-regalia-gold',
+    wholesaleVerified: true,
     name: 'HDFC Regalia Gold',
     issuer: 'HDFC',
     type: 'rewards',
@@ -257,6 +260,7 @@ export const allCards: CreditCard[] = [
   // Cap: ₹1000 cashback per calendar month. Milestone: ₹1000 voucher on ₹1L/quarter.
   {
     id: 'hdfc-millennia',
+    wholesaleVerified: true,
     name: 'HDFC Millennia',
     issuer: 'HDFC',
     type: 'cashback',
@@ -284,6 +288,7 @@ export const allCards: CreditCard[] = [
   // Minimum ₹100/txn for any cashback. Note: HDFC is migrating holders to Swiggy Ornge / BLCK.
   {
     id: 'hdfc-swiggy',
+    wholesaleVerified: true,
     name: 'HDFC Swiggy',
     issuer: 'HDFC',
     type: 'cashback',
@@ -323,6 +328,7 @@ export const allCards: CreditCard[] = [
   // HDFC Tata Neu Infinity. UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-infinity',
+    wholesaleVerified: true,
     name: 'HDFC Tata Neu Infinity',
     issuer: 'HDFC',
     type: 'cashback',
@@ -345,6 +351,7 @@ export const allCards: CreditCard[] = [
   // HDFC Tata Neu Plus. UPI NeuCoins capped 500/mo per ChatGPT.
   {
     id: 'hdfc-tata-neu-plus',
+    wholesaleVerified: true,
     name: 'HDFC Tata Neu Plus',
     issuer: 'HDFC',
     type: 'cashback',
@@ -366,6 +373,7 @@ export const allCards: CreditCard[] = [
   // HDFC MoneyBack+: CashPoints. 2 CP/₹150 base = ₹50/pt; 10X (20 CP/₹150) only at 5 partner merchants. Modeled via merchantRewardRules (Amazon, Flipkart, Swiggy, BigBasket, Reliance Smart).
   {
     id: 'hdfc-moneyback-plus',
+    wholesaleVerified: true,
     name: 'HDFC MoneyBack+',
     issuer: 'HDFC',
     type: 'rewards',
@@ -395,6 +403,7 @@ export const allCards: CreditCard[] = [
   // HDFC Freedom: CashPoints product. 1 CP = ₹0.15. 10X applies ONLY at 5 specific partners. Modeled via merchantRewardRules (BigBasket, BookMyShow, Swiggy, Uber, OYO).
   {
     id: 'hdfc-freedom',
+    wholesaleVerified: true,
     name: 'HDFC Freedom',
     issuer: 'HDFC',
     type: 'rewards',
@@ -445,6 +454,7 @@ export const allCards: CreditCard[] = [
   // 5% Amazon Prime, 3% Amazon non-Prime, 2% Amazon Pay partners, 1% other. 2% excludes rent/tax/edu (2025).
   {
     id: 'icici-amazon-pay',
+    wholesaleVerified: true,
     name: 'Amazon Pay ICICI',
     issuer: 'ICICI',
     type: 'cashback',
@@ -597,6 +607,7 @@ export const allCards: CreditCard[] = [
   // Excluded from rewards: rent, wallet, govt, insurance, fuel, utilities, telecom
   {
     id: 'axis-atlas',
+    wholesaleVerified: true,
     name: 'Axis Atlas',
     issuer: 'Axis',
     type: 'travel',
@@ -612,6 +623,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'axis-magnus',
+    wholesaleVerified: true,
     name: 'Axis Magnus',
     issuer: 'Axis',
     type: 'rewards',
@@ -628,6 +640,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'axis-reserve',
+    wholesaleVerified: true,
     name: 'Axis Reserve',
     issuer: 'Axis',
     type: 'rewards',
@@ -648,6 +661,7 @@ export const allCards: CreditCard[] = [
   // Excluded from cashback: fuel, rent, EMI, wallet loads, govt, insurance
   {
     id: 'axis-ace',
+    wholesaleVerified: true,
     name: 'Axis Ace',
     issuer: 'Axis',
     type: 'cashback',
@@ -665,6 +679,7 @@ export const allCards: CreditCard[] = [
   // Current categoryRates approximate the merchant tiers; flagged for live MITC reconfirmation.
   {
     id: 'axis-flipkart',
+    wholesaleVerified: true,
     name: 'Axis Flipkart',
     issuer: 'Axis',
     type: 'cashback',
@@ -684,6 +699,7 @@ export const allCards: CreditCard[] = [
   // 1 EDGE pt = ₹0.20. Swiggy/District/Ajio/SonyLiv perks are coupon discounts, not points.
   {
     id: 'axis-myzone',
+    wholesaleVerified: true,
     name: 'Axis MY Zone',
     issuer: 'Axis',
     type: 'rewards',
@@ -697,6 +713,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'axis-neo',
+    wholesaleVerified: true,
     name: 'Axis Neo',
     issuer: 'Axis',
     type: 'rewards',
@@ -711,6 +728,7 @@ export const allCards: CreditCard[] = [
   // Axis Vistara. ChatGPT: Vistara/CV-points model is stale post Air India migration.
   {
     id: 'axis-vistara',
+    wholesaleVerified: true,
     name: 'Axis Vistara',
     issuer: 'Axis',
     type: 'travel',
@@ -727,6 +745,7 @@ export const allCards: CreditCard[] = [
   // Axis Privilege: 4 EDGE pts/₹200; 1 pt = ₹0.20. No broad airline partner transfer for general spends.
   {
     id: 'axis-privilege',
+    wholesaleVerified: true,
     name: 'Axis Privilege',
     issuer: 'Axis',
     type: 'rewards',
@@ -740,6 +759,7 @@ export const allCards: CreditCard[] = [
   // Axis Select: 10 EDGE pts/₹200 base = 1% effective; 1 pt = ₹0.20 (ChatGPT corrected from 0.30).
   {
     id: 'axis-select',
+    wholesaleVerified: true,
     name: 'Axis Select',
     issuer: 'Axis',
     type: 'rewards',
@@ -788,6 +808,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'axis-samsung',
+    wholesaleVerified: true,
     name: 'Axis Samsung Infinite',
     issuer: 'Axis',
     type: 'cashback',
@@ -820,6 +841,7 @@ export const allCards: CreditCard[] = [
   // 5% on online spends, 1% offline. Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
   {
     id: 'sbi-cashback',
+    wholesaleVerified: true,
     name: 'SBI Cashback',
     issuer: 'SBI',
     type: 'cashback',
@@ -1065,6 +1087,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'amex-platinum-charge',
+    wholesaleVerified: true,
     name: 'Amex Platinum Charge',
     issuer: 'Amex',
     type: 'rewards',
@@ -2240,6 +2263,7 @@ export const allCards: CreditCard[] = [
   },
   {
     id: 'axis-rewards',
+    wholesaleVerified: true,
     name: 'Axis Rewards',
     issuer: 'Axis',
     type: 'rewards',
@@ -2322,6 +2346,7 @@ export const allCards: CreditCard[] = [
   // Source: hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card (FAQ v.1, 10 Jun 2025).
   {
     id: 'hdfc-phonepe-uno',
+    wholesaleVerified: true,
     name: 'PhonePe HDFC Bank Uno',
     issuer: 'HDFC',
     type: 'cashback',
@@ -2347,6 +2372,7 @@ export const allCards: CreditCard[] = [
   // Source: HDFC PhonePe Ultimo FAQ v2.1.4 dated 18 June 2026.
   {
     id: 'hdfc-phonepe-ultimo',
+    wholesaleVerified: true,
     name: 'PhonePe HDFC Bank Ultimo',
     issuer: 'HDFC',
     type: 'cashback',
