@@ -148,6 +148,18 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
             className="overflow-hidden"
           >
             <div className="px-4 sm:px-5 pb-4 space-y-2.5 border-t border-border pt-3">
+              {showWholesaleVerified && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-emerald/10 text-emerald">
+                  <ShieldCheck className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>SpendSmart has verified that this card earns its base rate on MCC 5300 wholesale spends per the issuer's published T&C. Accelerated category rates (like online or grocery multipliers) do not apply here.</span>
+                </div>
+              )}
+              {showWholesaleWarning && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-reward/10 text-reward">
+                  <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>Wholesale (MCC 5300) spends are excluded or capped by many issuers. Verify your card's T&C before a large swipe.</span>
+                </div>
+              )}
               {breakdown.merchantNote && (
                 <div className={`rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 ${
                   breakdown.merchantApplied && breakdown.baseReward > 0
