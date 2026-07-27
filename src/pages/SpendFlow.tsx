@@ -2,10 +2,10 @@ import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
 import { merchants, merchantsForCategory } from '@/data/merchants';
-import { evaluate, EngineOutput } from '@/lib/rewardEngine';
+import { evaluate, EngineOutput, CardResult } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
@@ -25,7 +25,9 @@ const SpendFlow = () => {
   const [category, setCategory] = useState<Category | ''>('');
   const [merchantId, setMerchantId] = useState<string>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
-  const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
+  const [marketTop, setMarketTop] = useState<CardResult[] | null>(null);
+  // Value-first flow: evaluate step is first. Users may switch to card selection at any time.
+  const [step, setStep] = useState<'evaluate' | 'cards'>('evaluate');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
@@ -85,6 +87,7 @@ const SpendFlow = () => {
   const handleClearAll = () => {
     clearAll();
     setResult(null);
+    setMarketTop(null);
   };
 
   const handleTrySample = () => {
@@ -98,23 +101,56 @@ const SpendFlow = () => {
     track('sample_cards_used', { count: sample.length });
   };
 
+  const runEvaluation = (num: number, cat: Category) => {
+    if (ownedIds.size === 0) {
+      // Value-first: rank ALL cards in India so new users see something useful.
+      // Trick: pass every card id as "owned" so the engine returns them all in allOwned.
+      const allIds = new Set(cards.filter(c => !c.discontinued && !c.needsLiveMITCFetch).map(c => c.id));
+      const out = evaluate(num, cat, allIds, cards, merchantId || undefined, preferences);
+      const top = out.allOwned.filter(r => !r.excluded).slice(0, 5);
+      setMarketTop(top);
+      setResult(null);
+      track('market_result_shown', {
+        category: cat,
+        top_count: top.length,
+        top_card_id: top[0]?.card.id ?? null,
+      });
+    } else {
+      setResult(evaluate(num, cat, ownedIds, cards, merchantId || undefined, preferences));
+      setMarketTop(null);
+    }
+  };
+
   const handleEvaluate = () => {
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
+    runEvaluation(num, category);
   };
 
   // Re-run evaluation automatically when preferences change while a result is visible.
   useEffect(() => {
-    if (!result) return;
+    if (!result && !marketTop) return;
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
-    setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
+    runEvaluation(num, category);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferences]);
 
+  // When user adds their first card while looking at market top, upgrade the view to owned ranking.
+  useEffect(() => {
+    if (ownedIds.size > 0 && marketTop) {
+      const num = parseFloat(amount);
+      if (num > 0 && category) {
+        setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
+        setMarketTop(null);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ownedIds]);
+
   const isValid = parseFloat(amount) > 0 && category !== '';
   const amountNum = parseFloat(amount) || 0;
+  const hasOwned = ownedIds.size > 0;
 
   return (
     <div className="min-h-screen bg-background pt-14">
@@ -135,17 +171,17 @@ const SpendFlow = () => {
             The right card, every time.
           </h1>
           <p className="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed max-w-lg">
-            Compare the cards you already hold and instantly see which one gives you the best return on this purchase.
+            Enter what you are about to spend. We rank the best cards for it, from your wallet if you have one, or from all cards in India if you do not.
           </p>
         </motion.div>
 
         <ol className="flex items-center gap-4 mb-8" aria-label="Spend Optimizer steps">
-          {(['cards', 'evaluate'] as const).map((s, i) => (
+          {(['evaluate', 'cards'] as const).map((s, i) => (
             <li key={s}>
               <button
                 onClick={() => setStep(s)}
                 aria-current={step === s ? 'step' : undefined}
-                aria-label={`Step ${i + 1}: ${s === 'cards' ? 'Select cards' : 'Evaluate'}`}
+                aria-label={`Step ${i + 1}: ${s === 'evaluate' ? 'Evaluate' : 'Select cards'}`}
                 className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
               >
                 <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
@@ -158,7 +194,7 @@ const SpendFlow = () => {
                 <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
                   step === s ? 'text-foreground' : 'text-muted-foreground'
                 }`}>
-                  {s === 'cards' ? 'Select Cards' : 'Evaluate'}
+                  {s === 'evaluate' ? 'Evaluate' : (hasOwned ? 'Your cards' : 'Add cards')}
                 </span>
               </button>
             </li>
@@ -176,7 +212,7 @@ const SpendFlow = () => {
                 className="premium-btn-outline px-3 py-1.5 text-xs"
               >
                 <ArrowLeftRight aria-hidden className="w-3.5 h-3.5" />
-                Change selected cards
+                {hasOwned ? `Change selected cards (${ownedIds.size})` : 'Add your cards'}
               </button>
             </li>
           )}
@@ -202,7 +238,7 @@ const SpendFlow = () => {
                         Why pick the cards you own?
                       </p>
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        SpendSmart only ranks cards in your wallet, so the winner is something you can actually swipe. Your selection stays in this browser; no sign-up needed.
+                        Once you tell us which cards are in your wallet, SpendSmart ranks them for every spend, so the winner is one you can actually swipe. Your selection stays in this browser, no sign-up needed.
                       </p>
                       <button
                         onClick={handleTrySample}
@@ -220,10 +256,11 @@ const SpendFlow = () => {
                 <SpendCardSelector selectedIds={ownedIds} onToggle={handleToggleCard} onClearAll={handleClearAll} />
                 <button
                   onClick={() => setStep('evaluate')}
-                  disabled={ownedIds.size === 0}
                   className="premium-btn w-full mt-6 py-3.5"
                 >
-                  Continue with {ownedIds.size} card{ownedIds.size !== 1 ? 's' : ''}
+                  {ownedIds.size === 0
+                    ? 'Skip and evaluate a spend'
+                    : `Continue with ${ownedIds.size} card${ownedIds.size !== 1 ? 's' : ''}`}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -241,6 +278,14 @@ const SpendFlow = () => {
                 {/* Input panel */}
                 <div className="w-full lg:w-[420px] lg:flex-shrink-0">
                   <div className="premium-card-elevated p-5 sm:p-7">
+                    {!hasOwned && (
+                      <div className="mb-5 rounded-xl border border-border bg-secondary/40 p-3.5 flex items-start gap-2.5">
+                        <Info className="w-3.5 h-3.5 mt-0.5 text-foreground flex-shrink-0" />
+                        <p className="text-[11px] text-muted-foreground leading-relaxed">
+                          No cards selected yet, so we rank the top cards in India for this spend. Tap "I own this" on any result to add it to your wallet.
+                        </p>
+                      </div>
+                    )}
                     {/* Amount */}
                     <div className="mb-6">
                       <label htmlFor="spend-amount" className="section-label mb-3 block">Amount</label>
@@ -256,6 +301,7 @@ const SpendFlow = () => {
                             const raw = e.target.value.replace(/[^0-9]/g, '');
                             setAmount(raw);
                             setResult(null);
+                            setMarketTop(null);
                           }}
                           placeholder="0"
                           className="w-full bg-secondary/40 border border-border rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
@@ -266,7 +312,7 @@ const SpendFlow = () => {
                         {amountPresets.map(preset => (
                           <button
                             key={preset}
-                            onClick={() => { setAmount(String(preset)); setResult(null); }}
+                            onClick={() => { setAmount(String(preset)); setResult(null); setMarketTop(null); }}
                             className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all duration-150 ${
                               amount === String(preset)
                                 ? 'bg-foreground text-background'
@@ -286,7 +332,7 @@ const SpendFlow = () => {
                         {categories.map((cat) => (
                           <button
                             key={cat}
-                            onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); }}
+                            onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
                             role="radio"
                             aria-checked={category === cat}
                             className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
@@ -310,7 +356,7 @@ const SpendFlow = () => {
                         <select
                           id="spend-merchant"
                           value={merchantId}
-                          onChange={(e) => { setMerchantId(e.target.value); setResult(null); }}
+                          onChange={(e) => { setMerchantId(e.target.value); setResult(null); setMarketTop(null); }}
                           className="w-full bg-secondary/40 border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
                         >
                           <option value="">No specific merchant</option>
@@ -322,7 +368,7 @@ const SpendFlow = () => {
                         </select>
                         <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed flex items-start gap-1.5">
                           <Info aria-hidden className="w-3 h-3 mt-0.5 flex-shrink-0" />
-                          <span>Merchant rewards can vary by MCC, payment path, wallet/voucher use, issuer exclusions, and caps. SpendSmart applies merchant-specific rules only when verified.</span>
+                          <span>Merchant rewards can vary by MCC, payment path, wallet or voucher use, issuer exclusions, and caps. SpendSmart applies merchant-specific rules only when verified.</span>
                         </p>
                       </div>
                     )}
@@ -335,7 +381,7 @@ const SpendFlow = () => {
                       className="premium-btn w-full py-3.5 hidden md:inline-flex disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Sparkles aria-hidden className="w-4 h-4" />
-                      Reveal best card
+                      {hasOwned ? 'Reveal best card' : 'Show top cards in India'}
                     </button>
                     {!isValid && (
                       <p className="mt-2 text-xs text-muted-foreground hidden md:block" aria-live="polite">
@@ -350,7 +396,7 @@ const SpendFlow = () => {
                   <AnimatePresence mode="wait">
                     {result ? (
                       <motion.div
-                        key={`${amount}-${category}`}
+                        key={`owned-${amount}-${category}`}
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
@@ -359,15 +405,34 @@ const SpendFlow = () => {
                       >
                         <SpendResultPanel result={result} amount={amountNum} category={category || undefined} />
                       </motion.div>
+                    ) : marketTop ? (
+                      <motion.div
+                        key={`market-${amount}-${category}`}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.3, delay: 0.05 }}
+                        className="lg:sticky lg:top-20"
+                      >
+                        <MarketTopPanel
+                          results={marketTop}
+                          amount={amountNum}
+                          category={category || undefined}
+                          ownedIds={ownedIds}
+                          onOwn={handleToggleCard}
+                        />
+                      </motion.div>
                     ) : (
                       <motion.div
                         key="empty"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="premium-card p-8 sm:p-12 text-center hidden md:block"
+                        className="premium-card p-5 sm:p-12 text-center"
                       >
-                        <p className="text-muted-foreground text-sm">
-                          Enter a transaction amount and category, then click "Reveal best card" to see your results.
+                        <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
+                          {hasOwned
+                            ? 'Enter a transaction amount and category, then tap the button to see the best card from your wallet.'
+                            : 'Enter a transaction amount and category to see the top cards in India for this spend.'}
                         </p>
                       </motion.div>
                     )}
@@ -388,7 +453,9 @@ const SpendFlow = () => {
                   className="premium-btn w-full py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Sparkles aria-hidden className="w-4 h-4" />
-                  {isValid ? 'Reveal best card' : 'Enter amount & category'}
+                  {isValid
+                    ? (hasOwned ? 'Reveal best card' : 'Show top cards in India')
+                    : 'Enter amount & category'}
                 </button>
               </div>
               {/* Spacer to prevent the sticky CTA from covering the last result row */}
@@ -401,5 +468,124 @@ const SpendFlow = () => {
     </div>
   );
 };
+
+// ─── Market top 5 panel (shown when user has zero owned cards) ─────────────
+const MarketTopPanel = ({
+  results,
+  amount,
+  category,
+  ownedIds,
+  onOwn,
+}: {
+  results: CardResult[];
+  amount: number;
+  category?: string;
+  ownedIds: Set<string>;
+  onOwn: (id: string) => void;
+}) => {
+  const best = results[0];
+  const rest = results.slice(1);
+  return (
+    <div className="space-y-5">
+      <div className="premium-card-elevated p-5 sm:p-7 space-y-4">
+        <div>
+          <p className="section-label mb-2">Top cards in India for this spend</p>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Ranked across all Indian credit cards in our database for {category ? `a ${category} spend` : 'this spend'} of ₹{amount.toLocaleString('en-IN')}. Tap "I own this" on any card to add it to your wallet and switch to a personal ranking.
+          </p>
+        </div>
+
+        {best && (
+          <div className="pt-2 border-t border-border">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[11px] uppercase tracking-wide text-emerald font-medium mb-1 inline-flex items-center gap-1.5">
+                  <Trophy className="w-3 h-3" /> Best in India
+                </p>
+                <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
+                  {best.card.name}
+                </h2>
+                <p className="text-xs text-muted-foreground mt-1">{best.card.issuer} · {best.card.type}</p>
+              </div>
+              <div className="text-right flex-shrink-0">
+                <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+                  ₹{best.rewardValue.toLocaleString('en-IN')}
+                </span>
+                <p className="text-[11px] text-muted-foreground mt-0.5">estimated reward</p>
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-foreground/80 leading-relaxed bg-secondary/40 rounded-xl p-3">
+              {best.breakdown.baseExplanation}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <OwnToggle owned={ownedIds.has(best.card.id)} onClick={() => onOwn(best.card.id)} />
+              <Link
+                to={`/cards/${best.card.id}`}
+                className="premium-btn-outline px-3 py-2 text-xs"
+              >
+                View card details
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {rest.length > 0 && (
+        <div>
+          <div className="flex items-baseline justify-between mb-3 px-1">
+            <p className="section-label">Next best cards in India</p>
+            <span className="text-[10px] text-muted-foreground/70">{rest.length} card{rest.length === 1 ? '' : 's'}</span>
+          </div>
+          <div className="space-y-2">
+            {rest.map((r, i) => (
+              <div key={r.card.id} className="premium-card p-4 sm:p-5">
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-secondary text-muted-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
+                    {i + 2}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-medium text-sm text-foreground truncate">{r.card.name}</p>
+                      <span className="font-mono font-semibold text-base tabular-nums text-foreground flex-shrink-0">
+                        ₹{r.rewardValue.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{r.card.issuer} · {r.card.type}</p>
+                    <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">{r.breakdown.baseExplanation}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      <OwnToggle owned={ownedIds.has(r.card.id)} onClick={() => onOwn(r.card.id)} />
+                      <Link to={`/cards/${r.card.id}`} className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2 self-center">
+                        Details
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
+        Estimates use issuer-published rates. Actual reward varies by MCC, monthly cap, billing cycle, and exclusions. Confirm with the issuer before a large purchase.
+      </p>
+    </div>
+  );
+};
+
+const OwnToggle = ({ owned, onClick }: { owned: boolean; onClick: () => void }) => (
+  <button
+    onClick={onClick}
+    aria-pressed={owned}
+    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-150 ${
+      owned
+        ? 'bg-emerald/10 text-emerald hover:bg-emerald/15'
+        : 'bg-foreground text-background hover:opacity-90'
+    }`}
+  >
+    {owned ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+    {owned ? 'In your wallet' : 'I own this'}
+  </button>
+);
 
 export default SpendFlow;
