@@ -52,7 +52,7 @@ export default function Cards() {
   useSeo({
     title: "All Indian Credit Cards. Compare Rewards | SpendSmart",
     description:
-      "Browse 80+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
+      "Browse 160+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
     canonicalPath: "/cards",
     jsonLd: [
       {

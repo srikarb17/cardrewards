@@ -59,7 +59,7 @@ const routes: RouteMeta[] = [
     path: "/",
     title: "SpendSmart — Best Credit Card Rewards Calculator India",
     description:
-      "Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 80+ Indian credit cards.",
+      "Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 160+ Indian credit cards.",
   },
   {
     path: "/spend",
@@ -77,7 +77,7 @@ const routes: RouteMeta[] = [
     path: "/cards",
     title: "All Indian Credit Cards — Compare Rewards | SpendSmart",
     description:
-      "Browse 80+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
+      "Browse 160+ Indian credit cards. Filter by issuer, fee, reward type, and best categories. See caps, exclusions, and best redemption paths.",
   },
   {
     path: "/privacy",

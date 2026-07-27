@@ -2,7 +2,7 @@
 
 > Indian credit card rewards calculator. Pick the cards you own and instantly see which one gives the best return for any spend or redemption.
 
-SpendSmart compares 80+ Indian credit cards from HDFC, ICICI, Axis, SBI, Amex, IDFC and more. It applies real category rates, monthly caps, exclusions, milestone bonuses and point conversion to rank the cards a user actually holds — for both spend optimisation and reward redemption.
+SpendSmart compares 160+ Indian credit cards from HDFC, ICICI, Axis, SBI, Amex, IDFC and more. It applies real category rates, monthly caps, exclusions, milestone bonuses and point conversion to rank the cards a user actually holds — for both spend optimisation and reward redemption.
 
 ## Pages
 
