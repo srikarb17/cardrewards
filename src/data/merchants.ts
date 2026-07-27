@@ -260,7 +260,101 @@ export const merchants: Merchant[] = [
     warningNote: 'Accelerated rewards apply only when the spend is made in the PhonePe app (recharges, utility and bill payments, travel and insurance via PhonePe). The same spends made outside PhonePe usually earn nothing on PhonePe co-brand cards.',
     active: true,
   },
+  // ── Wholesale / B2B (MCC 5300) ──
+  {
+    merchantId: 'metro-cash-carry',
+    displayName: 'Metro Cash & Carry',
+    defaultCategory: 'wholesale',
+    aliases: ['metro', 'metro wholesale', 'metro cash and carry', 'metro india'],
+    warningNote: 'Wholesale (MCC 5300) spends are excluded or capped by many Indian issuers. Verify your card T&C before a large swipe.',
+    active: true,
+  },
+  {
+    merchantId: 'booker-wholesale',
+    displayName: 'Booker Wholesale',
+    defaultCategory: 'wholesale',
+    aliases: ['booker'],
+    warningNote: 'Wholesale (MCC 5300) spends are excluded or capped by many Indian issuers. Verify your card T&C before a large swipe.',
+    active: true,
+  },
+  {
+    merchantId: 'udaan',
+    displayName: 'Udaan',
+    defaultCategory: 'wholesale',
+    aliases: ['udaan.com', 'udaan b2b'],
+    warningNote: 'Wholesale (MCC 5300) spends are excluded or capped by many Indian issuers. Verify your card T&C before a large swipe.',
+    active: true,
+  },
+  {
+    merchantId: 'jiomart-wholesale',
+    displayName: 'JioMart Wholesale',
+    defaultCategory: 'wholesale',
+    aliases: ['jiomart b2b', 'jio mart wholesale', 'jiomart partner'],
+    warningNote: 'Wholesale (MCC 5300) spends are excluded or capped by many Indian issuers. Verify your card T&C before a large swipe.',
+    active: true,
+  },
+  // ── Common everyday merchants ──
+  {
+    merchantId: 'dmart',
+    displayName: 'DMart',
+    defaultCategory: 'groceries',
+    aliases: ['d-mart', 'd mart', 'avenue supermarts'],
+    active: true,
+  },
+  {
+    merchantId: 'apollo-pharmacy',
+    displayName: 'Apollo Pharmacy',
+    defaultCategory: 'pharmacy',
+    aliases: ['apollo', 'apollo 24|7', 'apollo247'],
+    active: true,
+  },
+  {
+    merchantId: 'netmeds',
+    displayName: 'Netmeds',
+    defaultCategory: 'pharmacy',
+    aliases: ['netmeds.com'],
+    active: true,
+  },
+  {
+    merchantId: 'airtel',
+    displayName: 'Airtel',
+    defaultCategory: 'telecom',
+    aliases: ['airtel thanks', 'airtel postpaid', 'airtel prepaid', 'airtel dth', 'airtel xstream'],
+    active: true,
+  },
+  {
+    merchantId: 'jio',
+    displayName: 'Jio',
+    defaultCategory: 'telecom',
+    aliases: ['reliance jio', 'jio recharge', 'myjio'],
+    active: true,
+  },
+  {
+    merchantId: 'petrol-pump',
+    displayName: 'Petrol pump (HP / IOCL / BPCL)',
+    defaultCategory: 'fuel',
+    aliases: ['petrol', 'diesel', 'fuel', 'hp petrol', 'hpcl', 'iocl', 'indian oil', 'indianoil', 'bpcl', 'bharat petroleum', 'hindustan petroleum'],
+    warningNote: 'Fuel earn varies sharply by issuer, pump network, and payment path (POS vs app). Many cards exclude fuel entirely; check card T&C.',
+    active: true,
+  },
+  {
+    merchantId: 'nobroker-rent',
+    displayName: 'NoBroker Rent Pay',
+    defaultCategory: 'rent',
+    aliases: ['nobroker', 'no broker', 'nobroker pay'],
+    warningNote: 'Rent payments through fintech routes carry a convenience fee and are excluded from rewards by most issuers.',
+    active: true,
+  },
+  {
+    merchantId: 'cred-rent',
+    displayName: 'CRED Rent Pay',
+    defaultCategory: 'rent',
+    aliases: ['cred rent', 'credrent', 'cred pay rent'],
+    warningNote: 'Rent payments through fintech routes carry a convenience fee and are excluded from rewards by most issuers.',
+    active: true,
+  },
 ];
+
 
 export function getMerchant(id: string): Merchant | undefined {
   return merchants.find((m) => m.merchantId === id && m.active);

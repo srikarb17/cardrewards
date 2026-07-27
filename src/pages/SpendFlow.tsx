@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
 import { merchants, merchantsForCategory } from '@/data/merchants';
 import { evaluate, EngineOutput, CardResult } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check, Search, AlertTriangle } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
@@ -15,9 +15,46 @@ import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 import { track } from '@/lib/analytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
+
+// Grouped category layout for the picker. Each category also has a
+// short example line to make the grid scannable at a glance.
+const categoryGroups: { heading: string; items: Category[] }[] = [
+  { heading: 'Shopping', items: ['online', 'fashion', 'electronics', 'departmental_stores'] },
+  { heading: 'Food & Grocery', items: ['groceries', 'dining'] },
+  { heading: 'Travel', items: ['travel', 'fuel'] },
+  { heading: 'Bills & Payments', items: ['utilities', 'telecom', 'rent', 'insurance', 'upi', 'government', 'education'] },
+  { heading: 'Other', items: ['entertainment', 'pharmacy', 'wholesale', 'international', 'other'] },
+];
+
+const categoryExamples: Record<Category, string> = {
+  online: 'Amazon, Flipkart',
+  fashion: 'Myntra, Ajio, Nykaa',
+  electronics: 'Croma, Reliance Digital',
+  departmental_stores: 'DMart, Reliance Smart',
+  groceries: 'BigBasket, DMart, Zepto',
+  dining: 'Swiggy, Zomato, restaurants',
+  travel: 'Flights, hotels, Uber',
+  fuel: 'HP, IOCL, BPCL pumps',
+  utilities: 'Electricity, water, gas',
+  telecom: 'Airtel, Jio recharge',
+  rent: 'House rent, NoBroker',
+  insurance: 'Policy premiums',
+  upi: 'QR scan and pay',
+  government: 'Taxes, passport',
+  education: 'School and college fees',
+  entertainment: 'BookMyShow, OTT',
+  pharmacy: 'Apollo, Netmeds',
+  wholesale: 'Metro, Udaan (MCC 5300)',
+  international: 'Overseas swipes, forex',
+  other: 'Anything offline',
+};
+
+
 
 const SpendFlow = () => {
   const [searchParams] = useSearchParams();
@@ -31,6 +68,65 @@ const SpendFlow = () => {
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
+
+  // Search box state: fuzzy match merchants + categories.
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [highlightIdx, setHighlightIdx] = useState(0);
+  const debouncedQuery = useDebouncedValue(searchQuery, 120);
+  const searchMatches = useMemo<SpendSearchMatch[]>(
+    () => searchSpend(debouncedQuery, 6),
+    [debouncedQuery],
+  );
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, [searchOpen]);
+
+  useEffect(() => {
+    setHighlightIdx(0);
+  }, [debouncedQuery]);
+
+  const applyMatch = (m: SpendSearchMatch) => {
+    setCategory(m.category);
+    if (m.kind === 'merchant') {
+      setMerchantId(m.merchant.merchantId);
+      setSearchQuery(m.merchant.displayName);
+    } else {
+      setMerchantId('');
+      setSearchQuery(categoryLabels[m.category]);
+    }
+    setResult(null);
+    setMarketTop(null);
+    setSearchOpen(false);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!searchMatches.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setHighlightIdx((i) => (i + 1) % searchMatches.length);
+      setSearchOpen(true);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setHighlightIdx((i) => (i - 1 + searchMatches.length) % searchMatches.length);
+      setSearchOpen(true);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      applyMatch(searchMatches[highlightIdx] ?? searchMatches[0]);
+    } else if (e.key === 'Escape') {
+      setSearchOpen(false);
+    }
+  };
+
 
   // Hydrate preferences from DB on mount (best-effort; localStorage is authoritative).
   useEffect(() => {
@@ -325,27 +421,104 @@ const SpendFlow = () => {
                       </div>
                     </div>
 
+                    {/* Search: "What are you spending on?" */}
+                    <div className="mb-6" ref={searchBoxRef}>
+                      <label htmlFor="spend-search" className="section-label mb-3 block">What are you spending on?</label>
+                      <div className="relative">
+                        <Search aria-hidden className="card-search-icon" />
+                        <input
+                          id="spend-search"
+                          type="text"
+                          role="combobox"
+                          aria-expanded={searchOpen && searchMatches.length > 0}
+                          aria-controls="spend-search-listbox"
+                          aria-autocomplete="list"
+                          value={searchQuery}
+                          onChange={(e) => { setSearchQuery(e.target.value); setSearchOpen(true); }}
+                          onFocus={() => setSearchOpen(true)}
+                          onKeyDown={handleSearchKeyDown}
+                          placeholder="Try Metro, Swiggy, Amazon, fuel, rent..."
+                          className="card-search-input"
+                          autoComplete="off"
+                        />
+                        {searchOpen && searchMatches.length > 0 && (
+                          <ul
+                            id="spend-search-listbox"
+                            role="listbox"
+                            className="absolute z-20 mt-1.5 w-full max-h-72 overflow-auto rounded-xl border border-border bg-popover shadow-lg custom-scroll"
+                          >
+                            {searchMatches.map((m, i) => {
+                              const key = m.kind === 'merchant' ? `m:${m.merchant.merchantId}` : `c:${m.category}`;
+                              return (
+                                <li
+                                  key={key}
+                                  role="option"
+                                  aria-selected={i === highlightIdx}
+                                  onMouseDown={(e) => { e.preventDefault(); applyMatch(m); }}
+                                  onMouseEnter={() => setHighlightIdx(i)}
+                                  className={`px-3.5 py-2.5 cursor-pointer text-sm flex items-center justify-between gap-3 ${
+                                    i === highlightIdx ? 'bg-accent text-foreground' : 'text-foreground'
+                                  }`}
+                                >
+                                  <span className="truncate">{m.label}</span>
+                                  <span className="text-[11px] text-muted-foreground shrink-0">{m.sublabel}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+
                     {/* Category */}
                     <fieldset className="mb-6">
                       <legend className="section-label mb-3 block">Category</legend>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Spend category">
-                        {categories.map((cat) => (
-                          <button
-                            key={cat}
-                            onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
-                            role="radio"
-                            aria-checked={category === cat}
-                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
-                              category === cat
-                                ? 'bg-foreground text-background'
-                                : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
-                            }`}
-                          >
-                            {categoryLabels[cat]}
-                          </button>
+                      <div className="space-y-4" role="radiogroup" aria-label="Spend category">
+                        {categoryGroups.map((group) => (
+                          <div key={group.heading}>
+                            <div className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80 font-semibold mb-2">
+                              {group.heading}
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                              {group.items.map((cat) => {
+                                const selected = category === cat;
+                                return (
+                                  <button
+                                    key={cat}
+                                    onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
+                                    role="radio"
+                                    aria-checked={selected}
+                                    className={`px-3 py-2.5 rounded-xl transition-all duration-150 text-left min-h-[52px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
+                                      selected
+                                        ? 'bg-foreground text-background'
+                                        : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
+                                    }`}
+                                  >
+                                    <div className="text-sm sm:text-xs font-medium leading-tight">{categoryLabels[cat]}</div>
+                                    <div className={`hidden sm:block mt-0.5 text-[10px] leading-tight truncate ${
+                                      selected ? 'text-background/70' : 'text-muted-foreground/70'
+                                    }`}>
+                                      {categoryExamples[cat]}
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </fieldset>
+
+                    {category === 'wholesale' && (
+                      <div className="mb-6 rounded-xl border border-[hsl(var(--reward-gold))]/30 bg-[hsl(var(--reward-gold))]/5 p-3.5 flex items-start gap-2.5">
+                        <AlertTriangle aria-hidden className="w-4 h-4 mt-0.5 text-[hsl(var(--reward-gold))] flex-shrink-0" />
+                        <p className="text-[11px] text-foreground/80 leading-relaxed">
+                          Wholesale (MCC 5300) spends are excluded or capped by many issuers. Verify your card's T&C before a large swipe.
+                        </p>
+                      </div>
+                    )}
+
+
 
                     {/* Merchant / App (optional) */}
                     {category && (
