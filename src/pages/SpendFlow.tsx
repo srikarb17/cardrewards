@@ -2,10 +2,10 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
 import { merchants, merchantsForCategory } from '@/data/merchants';
-import { evaluate, EngineOutput, CardResult } from '@/lib/rewardEngine';
+import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check, Search, AlertTriangle } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Plus, Check, Search, AlertTriangle, ShieldCheck, TrendingUp } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
@@ -17,6 +17,7 @@ import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
+import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
@@ -62,12 +63,20 @@ const SpendFlow = () => {
   const [category, setCategory] = useState<Category | ''>('');
   const [merchantId, setMerchantId] = useState<string>('');
   const [result, setResult] = useState<EngineOutput | null>(null);
-  const [marketTop, setMarketTop] = useState<CardResult[] | null>(null);
-  // Value-first flow: evaluate step is first. Users may switch to card selection at any time.
-  const [step, setStep] = useState<'evaluate' | 'cards'>('evaluate');
+  // Cards-first flow: users pick their cards, then evaluate a spend.
+  const [step, setStep] = useState<'cards' | 'evaluate'>('cards');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
+
+  // Returning users with a saved wallet skip straight to the evaluate step.
+  // Runs once, after cards finish loading and owned IDs have been pruned.
+  const autoJumpedRef = useRef(false);
+  useEffect(() => {
+    if (cardsLoading || autoJumpedRef.current) return;
+    autoJumpedRef.current = true;
+    if (ownedIds.size > 0) setStep('evaluate');
+  }, [cardsLoading, ownedIds]);
 
   // Search box state: fuzzy match merchants + categories.
   const [searchQuery, setSearchQuery] = useState('');
@@ -105,7 +114,6 @@ const SpendFlow = () => {
       setSearchQuery(categoryLabels[m.category]);
     }
     setResult(null);
-    setMarketTop(null);
     setSearchOpen(false);
   };
 
@@ -160,7 +168,7 @@ const SpendFlow = () => {
 
   useSeo({
     title: 'Spend Optimizer. Best card for this purchase | SpendSmart',
-    description: 'Enter your spend amount and category, and SpendSmart ranks the cards you own by real estimated reward value.',
+    description: 'Pick the cards in your wallet, then enter a spend. SpendSmart ranks your cards and suggests unowned cards that would earn more.',
     canonicalPath: '/spend',
   });
 
@@ -183,7 +191,6 @@ const SpendFlow = () => {
   const handleClearAll = () => {
     clearAll();
     setResult(null);
-    setMarketTop(null);
   };
 
   const handleTrySample = () => {
@@ -198,23 +205,7 @@ const SpendFlow = () => {
   };
 
   const runEvaluation = (num: number, cat: Category) => {
-    if (ownedIds.size === 0) {
-      // Value-first: rank ALL cards in India so new users see something useful.
-      // Trick: pass every card id as "owned" so the engine returns them all in allOwned.
-      const allIds = new Set(cards.filter(c => !c.discontinued && !c.needsLiveMITCFetch).map(c => c.id));
-      const out = evaluate(num, cat, allIds, cards, merchantId || undefined, preferences);
-      const top = out.allOwned.filter(r => !r.excluded).slice(0, 5);
-      setMarketTop(top);
-      setResult(null);
-      track('market_result_shown', {
-        category: cat,
-        top_count: top.length,
-        top_card_id: top[0]?.card.id ?? null,
-      });
-    } else {
-      setResult(evaluate(num, cat, ownedIds, cards, merchantId || undefined, preferences));
-      setMarketTop(null);
-    }
+    setResult(evaluate(num, cat, ownedIds, cards, merchantId || undefined, preferences));
   };
 
   const handleEvaluate = () => {
@@ -225,28 +216,60 @@ const SpendFlow = () => {
 
   // Re-run evaluation automatically when preferences change while a result is visible.
   useEffect(() => {
-    if (!result && !marketTop) return;
+    if (!result) return;
     const num = parseFloat(amount);
     if (!num || num <= 0 || !category) return;
     runEvaluation(num, category);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferences]);
 
-  // When user adds their first card while looking at market top, upgrade the view to owned ranking.
+  // Re-run automatically when the owned set changes while viewing a result.
   useEffect(() => {
-    if (ownedIds.size > 0 && marketTop) {
-      const num = parseFloat(amount);
-      if (num > 0 && category) {
-        setResult(evaluate(num, category, ownedIds, cards, merchantId || undefined, preferences));
-        setMarketTop(null);
-      }
-    }
+    if (!result) return;
+    const num = parseFloat(amount);
+    if (!num || num <= 0 || !category) return;
+    runEvaluation(num, category);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ownedIds]);
 
   const isValid = parseFloat(amount) > 0 && category !== '';
   const amountNum = parseFloat(amount) || 0;
   const hasOwned = ownedIds.size > 0;
+
+  // Compute upgrade suggestions: unowned cards that beat the user's best owned reward.
+  const bestOwnedReward = useMemo(() => {
+    if (!result) return 0;
+    const best = result.allOwned.find((r) => !r.excluded);
+    return best?.rewardValue ?? 0;
+  }, [result]);
+
+  const suggestions = useMemo<UpgradeSuggestion[]>(() => {
+    if (!result || !category || amountNum <= 0) return [];
+    return computeUpgradeSuggestions(
+      amountNum,
+      category,
+      ownedIds,
+      cards,
+      bestOwnedReward,
+      merchantId || undefined,
+      preferences,
+      3,
+    );
+  }, [result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
+
+  // Fire analytics once per suggestion set render.
+  const lastSuggestionKeyRef = useRef<string>('');
+  useEffect(() => {
+    if (!result || suggestions.length === 0 || !category) return;
+    const key = `${category}|${amountNum}|${suggestions.map((s) => s.result.card.id).join(',')}`;
+    if (lastSuggestionKeyRef.current === key) return;
+    lastSuggestionKeyRef.current = key;
+    track('upgrade_suggestion_shown', {
+      category,
+      count: suggestions.length,
+      top_suggestion_id: suggestions[0].result.card.id,
+    });
+  }, [suggestions, result, category, amountNum]);
 
   return (
     <div className="min-h-screen bg-background pt-14">
@@ -267,17 +290,17 @@ const SpendFlow = () => {
             The right card, every time.
           </h1>
           <p className="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed max-w-lg">
-            Enter what you are about to spend. We rank the best cards for it, from your wallet if you have one, or from all cards in India if you do not.
+            Pick the cards in your wallet, then enter a spend. SpendSmart ranks your cards and flags upgrades you do not yet own.
           </p>
         </motion.div>
 
         <ol className="flex items-center gap-4 mb-8" aria-label="Spend Optimizer steps">
-          {(['evaluate', 'cards'] as const).map((s, i) => (
+          {(['cards', 'evaluate'] as const).map((s, i) => (
             <li key={s}>
               <button
                 onClick={() => setStep(s)}
                 aria-current={step === s ? 'step' : undefined}
-                aria-label={`Step ${i + 1}: ${s === 'evaluate' ? 'Evaluate' : 'Select cards'}`}
+                aria-label={`Step ${i + 1}: ${s === 'cards' ? 'Select cards' : 'Evaluate'}`}
                 className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
               >
                 <span className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-mono font-semibold transition-all duration-200 ${
@@ -290,7 +313,7 @@ const SpendFlow = () => {
                 <span className={`text-sm font-medium transition-colors duration-200 hidden sm:inline ${
                   step === s ? 'text-foreground' : 'text-muted-foreground'
                 }`}>
-                  {s === 'evaluate' ? 'Evaluate' : (hasOwned ? 'Your cards' : 'Add cards')}
+                  {s === 'cards' ? (hasOwned ? 'Your cards' : 'Add cards') : 'Evaluate'}
                 </span>
               </button>
             </li>
@@ -331,10 +354,10 @@ const SpendFlow = () => {
                     <Lightbulb className="w-4 h-4 mt-0.5 flex-shrink-0 text-foreground" />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-foreground mb-1">
-                        Why pick the cards you own?
+                        Start with the cards you own.
                       </p>
                       <p className="text-xs text-muted-foreground leading-relaxed">
-                        Once you tell us which cards are in your wallet, SpendSmart ranks them for every spend, so the winner is one you can actually swipe. Your selection stays in this browser, no sign-up needed.
+                        Tell us which cards are in your wallet. SpendSmart then ranks them for every spend, so the winner is one you can actually swipe. Your selection stays in this browser, no sign-up needed.
                       </p>
                       <button
                         onClick={handleTrySample}
@@ -352,10 +375,12 @@ const SpendFlow = () => {
                 <SpendCardSelector selectedIds={ownedIds} onToggle={handleToggleCard} onClearAll={handleClearAll} />
                 <button
                   onClick={() => setStep('evaluate')}
-                  className="premium-btn w-full mt-6 py-3.5"
+                  disabled={ownedIds.size === 0}
+                  aria-disabled={ownedIds.size === 0}
+                  className="premium-btn w-full mt-6 py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {ownedIds.size === 0
-                    ? 'Skip and evaluate a spend'
+                    ? 'Select at least one card to continue'
                     : `Continue with ${ownedIds.size} card${ownedIds.size !== 1 ? 's' : ''}`}
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -378,7 +403,7 @@ const SpendFlow = () => {
                       <div className="mb-5 rounded-xl border border-border bg-secondary/40 p-3.5 flex items-start gap-2.5">
                         <Info className="w-3.5 h-3.5 mt-0.5 text-foreground flex-shrink-0" />
                         <p className="text-[11px] text-muted-foreground leading-relaxed">
-                          No cards selected yet, so we rank the top cards in India for this spend. Tap "I own this" on any result to add it to your wallet.
+                          No cards selected yet. Add at least one card so SpendSmart can rank your wallet for this spend.
                         </p>
                       </div>
                     )}
@@ -397,7 +422,6 @@ const SpendFlow = () => {
                             const raw = e.target.value.replace(/[^0-9]/g, '');
                             setAmount(raw);
                             setResult(null);
-                            setMarketTop(null);
                           }}
                           placeholder="0"
                           className="w-full bg-secondary/40 border border-border rounded-xl pl-10 pr-4 py-3.5 text-foreground text-2xl font-mono font-semibold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
@@ -408,7 +432,7 @@ const SpendFlow = () => {
                         {amountPresets.map(preset => (
                           <button
                             key={preset}
-                            onClick={() => { setAmount(String(preset)); setResult(null); setMarketTop(null); }}
+                            onClick={() => { setAmount(String(preset)); setResult(null); }}
                             className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all duration-150 ${
                               amount === String(preset)
                                 ? 'bg-foreground text-background'
@@ -485,7 +509,7 @@ const SpendFlow = () => {
                                 return (
                                   <button
                                     key={cat}
-                                    onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
+                                    onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); }}
                                     role="radio"
                                     aria-checked={selected}
                                     className={`px-3 py-2.5 rounded-xl transition-all duration-150 text-left min-h-[52px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
@@ -529,7 +553,7 @@ const SpendFlow = () => {
                         <select
                           id="spend-merchant"
                           value={merchantId}
-                          onChange={(e) => { setMerchantId(e.target.value); setResult(null); setMarketTop(null); }}
+                          onChange={(e) => { setMerchantId(e.target.value); setResult(null); }}
                           className="w-full bg-secondary/40 border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring/30 transition-all duration-200"
                         >
                           <option value="">No specific merchant</option>
@@ -549,23 +573,25 @@ const SpendFlow = () => {
 
                     <button
                       onClick={handleEvaluate}
-                      disabled={!isValid}
-                      aria-disabled={!isValid}
+                      disabled={!isValid || !hasOwned}
+                      aria-disabled={!isValid || !hasOwned}
                       className="premium-btn w-full py-3.5 hidden md:inline-flex disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Sparkles aria-hidden className="w-4 h-4" />
-                      {hasOwned ? 'Reveal best card' : 'Show top cards in India'}
+                      Reveal best card
                     </button>
-                    {!isValid && (
+                    {(!isValid || !hasOwned) && (
                       <p className="mt-2 text-xs text-muted-foreground hidden md:block" aria-live="polite">
-                        Enter an amount and pick a category to continue.
+                        {!hasOwned
+                          ? 'Add at least one card to continue.'
+                          : 'Enter an amount and pick a category to continue.'}
                       </p>
                     )}
                   </div>
                 </div>
 
                 {/* Results panel */}
-                <div className="flex-1 min-w-0" aria-live="polite" aria-atomic="false">
+                <div className="flex-1 min-w-0 space-y-5" aria-live="polite" aria-atomic="false">
                   <AnimatePresence mode="wait">
                     {result ? (
                       <motion.div
@@ -574,26 +600,8 @@ const SpendFlow = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.3, delay: 0.05 }}
-                        className="lg:sticky lg:top-20"
                       >
                         <SpendResultPanel result={result} amount={amountNum} category={category || undefined} />
-                      </motion.div>
-                    ) : marketTop ? (
-                      <motion.div
-                        key={`market-${amount}-${category}`}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.3, delay: 0.05 }}
-                        className="lg:sticky lg:top-20"
-                      >
-                        <MarketTopPanel
-                          results={marketTop}
-                          amount={amountNum}
-                          category={category || undefined}
-                          ownedIds={ownedIds}
-                          onOwn={handleToggleCard}
-                        />
                       </motion.div>
                     ) : (
                       <motion.div
@@ -605,11 +613,29 @@ const SpendFlow = () => {
                         <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                           {hasOwned
                             ? 'Enter a transaction amount and category, then tap the button to see the best card from your wallet.'
-                            : 'Enter a transaction amount and category to see the top cards in India for this spend.'}
+                            : 'Add at least one card, then enter a spend to see your best pick.'}
                         </p>
                       </motion.div>
                     )}
                   </AnimatePresence>
+
+                  {/* Upgrade suggestions or positive confirmation */}
+                  {result && result.allOwned.some((r) => !r.excluded) && (
+                    suggestions.length > 0 ? (
+                      <UpgradeSuggestionsPanel
+                        suggestions={suggestions}
+                        category={category || undefined}
+                        onOwn={handleToggleCard}
+                      />
+                    ) : (
+                      <div className="premium-card p-4 sm:p-5 flex items-start gap-3">
+                        <ShieldCheck className="w-4 h-4 mt-0.5 text-emerald flex-shrink-0" />
+                        <p className="text-xs text-foreground/80 leading-relaxed">
+                          You're already using the best card in our database for this spend.
+                        </p>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
 
@@ -621,14 +647,16 @@ const SpendFlow = () => {
               >
                 <button
                   onClick={handleEvaluate}
-                  disabled={!isValid}
-                  aria-disabled={!isValid}
+                  disabled={!isValid || !hasOwned}
+                  aria-disabled={!isValid || !hasOwned}
                   className="premium-btn w-full py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Sparkles aria-hidden className="w-4 h-4" />
-                  {isValid
-                    ? (hasOwned ? 'Reveal best card' : 'Show top cards in India')
-                    : 'Enter amount & category'}
+                  {!hasOwned
+                    ? 'Add a card first'
+                    : isValid
+                      ? 'Reveal best card'
+                      : 'Enter amount & category'}
                 </button>
               </div>
               {/* Spacer to prevent the sticky CTA from covering the last result row */}
@@ -642,107 +670,83 @@ const SpendFlow = () => {
   );
 };
 
-// ─── Market top 5 panel (shown when user has zero owned cards) ─────────────
-const MarketTopPanel = ({
-  results,
-  amount,
+// ─── Upgrade suggestions panel ─────────────────────────────────────────────
+const UpgradeSuggestionsPanel = ({
+  suggestions,
   category,
-  ownedIds,
   onOwn,
 }: {
-  results: CardResult[];
-  amount: number;
+  suggestions: UpgradeSuggestion[];
   category?: string;
-  ownedIds: Set<string>;
   onOwn: (id: string) => void;
 }) => {
-  const best = results[0];
-  const rest = results.slice(1);
+  const isWholesale = category === 'wholesale';
   return (
-    <div className="space-y-5">
-      <div className="premium-card-elevated p-5 sm:p-7 space-y-4">
-        <div>
-          <p className="section-label mb-2">Top cards in India for this spend</p>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Ranked across all Indian credit cards in our database for {category ? `a ${category} spend` : 'this spend'} of ₹{amount.toLocaleString('en-IN')}. Tap "I own this" on any card to add it to your wallet and switch to a personal ranking.
-          </p>
+    <section aria-label="Upgrade suggestions" className="space-y-3">
+      <div className="flex items-baseline justify-between px-1">
+        <div className="flex items-center gap-2">
+          <TrendingUp aria-hidden className="w-3.5 h-3.5 text-emerald" />
+          <h3 className="section-label">Cards you don't own that would earn more</h3>
         </div>
-
-        {best && (
-          <div className="pt-2 border-t border-border">
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-wide text-emerald font-medium mb-1 inline-flex items-center gap-1.5">
-                  <Trophy className="w-3 h-3" /> Best in India
-                </p>
-                <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
-                  {best.card.name}
-                </h2>
-                <p className="text-xs text-muted-foreground mt-1">{best.card.issuer} · {best.card.type}</p>
-              </div>
-              <div className="text-right flex-shrink-0">
-                <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-                  ₹{best.rewardValue.toLocaleString('en-IN')}
-                </span>
-                <p className="text-[11px] text-muted-foreground mt-0.5">estimated reward</p>
-              </div>
-            </div>
-            <p className="mt-3 text-xs text-foreground/80 leading-relaxed bg-secondary/40 rounded-xl p-3">
-              {best.breakdown.baseExplanation}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <OwnToggle owned={ownedIds.has(best.card.id)} onClick={() => onOwn(best.card.id)} />
-              <Link
-                to={`/cards/${best.card.id}`}
-                className="premium-btn-outline px-3 py-2 text-xs"
-              >
-                View card details
-              </Link>
-            </div>
-          </div>
-        )}
+        <span className="text-[10px] text-muted-foreground/70">
+          {suggestions.length} card{suggestions.length === 1 ? '' : 's'}
+        </span>
       </div>
-
-      {rest.length > 0 && (
-        <div>
-          <div className="flex items-baseline justify-between mb-3 px-1">
-            <p className="section-label">Next best cards in India</p>
-            <span className="text-[10px] text-muted-foreground/70">{rest.length} card{rest.length === 1 ? '' : 's'}</span>
-          </div>
-          <div className="space-y-2">
-            {rest.map((r, i) => (
-              <div key={r.card.id} className="premium-card p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-secondary text-muted-foreground flex items-center justify-center text-xs font-bold font-mono flex-shrink-0">
-                    {i + 2}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-medium text-sm text-foreground truncate">{r.card.name}</p>
-                      <span className="font-mono font-semibold text-base tabular-nums text-foreground flex-shrink-0">
-                        ₹{r.rewardValue.toLocaleString('en-IN')}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">{r.card.issuer} · {r.card.type}</p>
-                    <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">{r.breakdown.baseExplanation}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      <OwnToggle owned={ownedIds.has(r.card.id)} onClick={() => onOwn(r.card.id)} />
-                      <Link to={`/cards/${r.card.id}`} className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2 self-center">
-                        Details
-                      </Link>
-                    </div>
-                  </div>
+      <div className="space-y-2">
+        {suggestions.map((s) => {
+          const { card, rewardValue, breakdown } = s.result;
+          const showVerified = isWholesale && card.wholesaleVerified;
+          const showUnverified = isWholesale && !card.wholesaleVerified;
+          return (
+            <div key={card.id} className="premium-card p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-medium text-sm text-foreground truncate">{card.name}</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">{card.issuer} · {card.type}</p>
+                </div>
+                <div className="text-right flex-shrink-0">
+                  <span className="block font-mono font-semibold text-base tabular-nums text-foreground">
+                    ₹{rewardValue.toLocaleString('en-IN')}
+                  </span>
+                  <span className="block text-[10px] font-medium text-emerald mt-0.5 tabular-nums">
+                    +₹{Math.round(s.delta).toLocaleString('en-IN')} vs your best
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      )}
-
+              {breakdown.baseExplanation && (
+                <p className="mt-2 text-[11px] text-muted-foreground leading-relaxed">
+                  {breakdown.baseExplanation}
+                </p>
+              )}
+              {showVerified && (
+                <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald/10 text-emerald text-[10px] font-medium">
+                  <ShieldCheck className="w-3 h-3" />
+                  Verified: earns base rate on wholesale (MCC 5300)
+                </div>
+              )}
+              {showUnverified && (
+                <div className="mt-2 inline-flex items-start gap-1.5 px-2 py-1 rounded-md bg-[hsl(var(--reward-gold))]/10 text-[hsl(var(--reward-gold))] text-[10px] font-medium">
+                  <AlertTriangle className="w-3 h-3 mt-0.5" />
+                  <span>Wholesale (MCC 5300) treatment unverified. Confirm with the issuer.</span>
+                </div>
+              )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <OwnToggle owned={false} onClick={() => onOwn(card.id)} />
+                <Link
+                  to={`/cards/${card.id}`}
+                  className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2 self-center"
+                >
+                  View card details
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
       <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
         Estimates use issuer-published rates. Actual reward varies by MCC, monthly cap, billing cycle, and exclusions. Confirm with the issuer before a large purchase.
       </p>
-    </div>
+    </section>
   );
 };
 
