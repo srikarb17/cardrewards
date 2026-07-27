@@ -243,9 +243,11 @@ const SpendFlow = () => {
     return best?.rewardValue ?? 0;
   }, [result]);
 
-  const suggestions = useMemo<UpgradeSuggestion[]>(() => {
-    if (!result || !category || amountNum <= 0) return [];
-    return computeUpgradeSuggestions(
+  const suggestionResult = useMemo(() => {
+    if (!result || !category || amountNum <= 0) {
+      return { suggestions: [] as UpgradeSuggestion[], hasUnverifiedBetter: false };
+    }
+    return computeUpgradeSuggestionsDetailed(
       amountNum,
       category,
       ownedIds,
@@ -256,6 +258,8 @@ const SpendFlow = () => {
       3,
     );
   }, [result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
+  const suggestions = suggestionResult.suggestions;
+  const hasUnverifiedBetter = suggestionResult.hasUnverifiedBetter;
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
