@@ -266,7 +266,7 @@ export const merchants: Merchant[] = [
     displayName: 'Metro Cash & Carry',
     defaultCategory: 'wholesale',
     aliases: ['metro', 'metro wholesale', 'metro cash and carry', 'metro india'],
-    warningNote: 'Wholesale (MCC 5300) spends are excluded or capped by many Indian issuers. Verify your card T&C before a large swipe.',
+    warningNote: 'Metro typically processes as MCC 5300 (wholesale). Cards marked verified earn their base rate here; accelerated category rates (like online or grocery multipliers) do not apply.',
     active: true,
   },
   {

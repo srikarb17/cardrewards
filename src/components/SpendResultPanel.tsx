@@ -71,10 +71,12 @@ const reasonToneClass: Record<ReasonTone, string> = {
 };
 
 // ─── Per-card row ───────────────────────────────────────────────────
-const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean }) => {
+const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false, category }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean; category?: string }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
   const reason = getRowReason(result, isBest);
+  const showWholesaleVerified = category === 'wholesale' && card.wholesaleVerified;
+  const showWholesaleWarning = category === 'wholesale' && !card.wholesaleVerified;
 
   const motionProps = prefersReducedMotion
     ? {}
@@ -119,6 +121,18 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
               {reason.label}
             </span>
           )}
+          {showWholesaleVerified && (
+            <span className="mt-2 ml-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
+              <ShieldCheck className="w-3 h-3" />
+              Verified: earns base rate on wholesale (MCC 5300)
+            </span>
+          )}
+          {showWholesaleWarning && (
+            <span className="mt-2 ml-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
+              <AlertTriangle className="w-3 h-3" />
+              Wholesale earn not verified for this card
+            </span>
+          )}
         </div>
 
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 mt-1 flex-shrink-0 ${expanded ? 'rotate-180' : ''}`} />
@@ -134,6 +148,18 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
             className="overflow-hidden"
           >
             <div className="px-4 sm:px-5 pb-4 space-y-2.5 border-t border-border pt-3">
+              {showWholesaleVerified && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-emerald/10 text-emerald">
+                  <ShieldCheck className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>SpendSmart has verified that this card earns its base rate on MCC 5300 wholesale spends per the issuer's published T&C. Accelerated category rates (like online or grocery multipliers) do not apply here.</span>
+                </div>
+              )}
+              {showWholesaleWarning && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-reward/10 text-reward">
+                  <AlertTriangle className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>Wholesale (MCC 5300) spends are excluded or capped by many issuers. Verify your card's T&C before a large swipe.</span>
+                </div>
+              )}
               {breakdown.merchantNote && (
                 <div className={`rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 ${
                   breakdown.merchantApplied && breakdown.baseReward > 0
@@ -311,6 +337,18 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   {bestOwned.card.name}
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
+                {category === 'wholesale' && bestOwned.card.wholesaleVerified && (
+                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
+                    <ShieldCheck className="w-3 h-3" />
+                    Verified: earns base rate on wholesale (MCC 5300)
+                  </span>
+                )}
+                {category === 'wholesale' && !bestOwned.card.wholesaleVerified && (
+                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
+                    <AlertTriangle className="w-3 h-3" />
+                    Wholesale earn not verified for this card
+                  </span>
+                )}
               </div>
               <div className="text-right flex-shrink-0">
                 <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
@@ -510,6 +548,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   isBest={false}
                   idx={i}
                   prefersReducedMotion={!!prefersReducedMotion}
+                  category={category}
                 />
               ))}
             </div>
