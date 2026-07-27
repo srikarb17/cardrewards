@@ -17,7 +17,7 @@ import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
-import { computeUpgradeSuggestionsDetailed, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
+import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
@@ -243,11 +243,9 @@ const SpendFlow = () => {
     return best?.rewardValue ?? 0;
   }, [result]);
 
-  const suggestionResult = useMemo(() => {
-    if (!result || !category || amountNum <= 0) {
-      return { suggestions: [] as UpgradeSuggestion[], hasUnverifiedBetter: false };
-    }
-    return computeUpgradeSuggestionsDetailed(
+  const suggestions = useMemo<UpgradeSuggestion[]>(() => {
+    if (!result || !category || amountNum <= 0) return [];
+    return computeUpgradeSuggestions(
       amountNum,
       category,
       ownedIds,
@@ -258,8 +256,6 @@ const SpendFlow = () => {
       3,
     );
   }, [result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
-  const suggestions = suggestionResult.suggestions;
-  const hasUnverifiedBetter = suggestionResult.hasUnverifiedBetter;
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
