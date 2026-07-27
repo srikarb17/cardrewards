@@ -337,6 +337,18 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
                   {bestOwned.card.name}
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
+                {category === 'wholesale' && bestOwned.card.wholesaleVerified && (
+                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
+                    <ShieldCheck className="w-3 h-3" />
+                    Verified: earns base rate on wholesale (MCC 5300)
+                  </span>
+                )}
+                {category === 'wholesale' && !bestOwned.card.wholesaleVerified && (
+                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
+                    <AlertTriangle className="w-3 h-3" />
+                    Wholesale earn not verified for this card
+                  </span>
+                )}
               </div>
               <div className="text-right flex-shrink-0">
                 <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
