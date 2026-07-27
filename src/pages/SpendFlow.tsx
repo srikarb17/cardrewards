@@ -631,6 +631,13 @@ const SpendFlow = () => {
                         category={category || undefined}
                         onOwn={handleToggleCard}
                       />
+                    ) : hasUnverifiedBetter ? (
+                      <div className="premium-card p-4 sm:p-5 flex items-start gap-3">
+                        <ShieldCheck className="w-4 h-4 mt-0.5 text-muted-foreground flex-shrink-0" />
+                        <p className="text-xs text-foreground/80 leading-relaxed">
+                          We found cards that could earn more, but none have recently verified data for this spend yet, so we are not suggesting them. We only recommend cards we have checked against issuer terms.
+                        </p>
+                      </div>
                     ) : (
                       <div className="premium-card p-4 sm:p-5 flex items-start gap-3">
                         <ShieldCheck className="w-4 h-4 mt-0.5 text-emerald flex-shrink-0" />
