@@ -421,27 +421,104 @@ const SpendFlow = () => {
                       </div>
                     </div>
 
+                    {/* Search: "What are you spending on?" */}
+                    <div className="mb-6" ref={searchBoxRef}>
+                      <label htmlFor="spend-search" className="section-label mb-3 block">What are you spending on?</label>
+                      <div className="relative">
+                        <Search aria-hidden className="card-search-icon" />
+                        <input
+                          id="spend-search"
+                          type="text"
+                          role="combobox"
+                          aria-expanded={searchOpen && searchMatches.length > 0}
+                          aria-controls="spend-search-listbox"
+                          aria-autocomplete="list"
+                          value={searchQuery}
+                          onChange={(e) => { setSearchQuery(e.target.value); setSearchOpen(true); }}
+                          onFocus={() => setSearchOpen(true)}
+                          onKeyDown={handleSearchKeyDown}
+                          placeholder="Try Metro, Swiggy, Amazon, fuel, rent..."
+                          className="card-search-input"
+                          autoComplete="off"
+                        />
+                        {searchOpen && searchMatches.length > 0 && (
+                          <ul
+                            id="spend-search-listbox"
+                            role="listbox"
+                            className="absolute z-20 mt-1.5 w-full max-h-72 overflow-auto rounded-xl border border-border bg-popover shadow-lg custom-scroll"
+                          >
+                            {searchMatches.map((m, i) => {
+                              const key = m.kind === 'merchant' ? `m:${m.merchant.merchantId}` : `c:${m.category}`;
+                              return (
+                                <li
+                                  key={key}
+                                  role="option"
+                                  aria-selected={i === highlightIdx}
+                                  onMouseDown={(e) => { e.preventDefault(); applyMatch(m); }}
+                                  onMouseEnter={() => setHighlightIdx(i)}
+                                  className={`px-3.5 py-2.5 cursor-pointer text-sm flex items-center justify-between gap-3 ${
+                                    i === highlightIdx ? 'bg-accent text-foreground' : 'text-foreground'
+                                  }`}
+                                >
+                                  <span className="truncate">{m.label}</span>
+                                  <span className="text-[11px] text-muted-foreground shrink-0">{m.sublabel}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+
                     {/* Category */}
                     <fieldset className="mb-6">
                       <legend className="section-label mb-3 block">Category</legend>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Spend category">
-                        {categories.map((cat) => (
-                          <button
-                            key={cat}
-                            onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
-                            role="radio"
-                            aria-checked={category === cat}
-                            className={`px-3 py-3.5 sm:py-2.5 rounded-xl text-sm sm:text-xs font-medium transition-all duration-150 text-left min-h-[48px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
-                              category === cat
-                                ? 'bg-foreground text-background'
-                                : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
-                            }`}
-                          >
-                            {categoryLabels[cat]}
-                          </button>
+                      <div className="space-y-4" role="radiogroup" aria-label="Spend category">
+                        {categoryGroups.map((group) => (
+                          <div key={group.heading}>
+                            <div className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80 font-semibold mb-2">
+                              {group.heading}
+                            </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                              {group.items.map((cat) => {
+                                const selected = category === cat;
+                                return (
+                                  <button
+                                    key={cat}
+                                    onClick={() => { setCategory(cat); setMerchantId(''); setResult(null); setMarketTop(null); }}
+                                    role="radio"
+                                    aria-checked={selected}
+                                    className={`px-3 py-2.5 rounded-xl transition-all duration-150 text-left min-h-[52px] sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${
+                                      selected
+                                        ? 'bg-foreground text-background'
+                                        : 'bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent'
+                                    }`}
+                                  >
+                                    <div className="text-sm sm:text-xs font-medium leading-tight">{categoryLabels[cat]}</div>
+                                    <div className={`hidden sm:block mt-0.5 text-[10px] leading-tight truncate ${
+                                      selected ? 'text-background/70' : 'text-muted-foreground/70'
+                                    }`}>
+                                      {categoryExamples[cat]}
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </fieldset>
+
+                    {category === 'wholesale' && (
+                      <div className="mb-6 rounded-xl border border-[hsl(var(--reward-gold))]/30 bg-[hsl(var(--reward-gold))]/5 p-3.5 flex items-start gap-2.5">
+                        <AlertTriangle aria-hidden className="w-4 h-4 mt-0.5 text-[hsl(var(--reward-gold))] flex-shrink-0" />
+                        <p className="text-[11px] text-foreground/80 leading-relaxed">
+                          Wholesale (MCC 5300) spends are excluded or capped by many issuers. Verify your card's T&C before a large swipe.
+                        </p>
+                      </div>
+                    )}
+
+
 
                     {/* Merchant / App (optional) */}
                     {category && (
