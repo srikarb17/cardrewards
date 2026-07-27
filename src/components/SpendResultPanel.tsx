@@ -121,6 +121,18 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
               {reason.label}
             </span>
           )}
+          {showWholesaleVerified && (
+            <span className="mt-2 ml-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
+              <ShieldCheck className="w-3 h-3" />
+              Verified: earns base rate on wholesale (MCC 5300)
+            </span>
+          )}
+          {showWholesaleWarning && (
+            <span className="mt-2 ml-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
+              <AlertTriangle className="w-3 h-3" />
+              Wholesale earn not verified for this card
+            </span>
+          )}
         </div>
 
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 mt-1 flex-shrink-0 ${expanded ? 'rotate-180' : ''}`} />
