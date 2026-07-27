@@ -744,9 +744,6 @@ const UpgradeSuggestionsPanel = ({
         })}
       </div>
       <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
-        Only cards with recently verified data for this category are suggested.
-      </p>
-      <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
         Estimates use issuer-published rates. Actual reward varies by MCC, monthly cap, billing cycle, and exclusions. Confirm with the issuer before a large purchase.
       </p>
     </section>
