@@ -388,6 +388,39 @@ export type Database = {
         }
         Relationships: []
       }
+      user_spend_log: {
+        Row: {
+          amount: number
+          card_id: string
+          category: string
+          created_at: string
+          cycle_key: string
+          entry_id: string
+          logged_at: string
+          session_id: string
+        }
+        Insert: {
+          amount: number
+          card_id: string
+          category: string
+          created_at?: string
+          cycle_key: string
+          entry_id: string
+          logged_at?: string
+          session_id: string
+        }
+        Update: {
+          amount?: number
+          card_id?: string
+          category?: string
+          created_at?: string
+          cycle_key?: string
+          entry_id?: string
+          logged_at?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

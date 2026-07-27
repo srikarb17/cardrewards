@@ -636,6 +636,16 @@ const SpendFlow = () => {
                       </div>
                     )
                   )}
+
+                  {result && result.allOwned.some((r) => !r.excluded) && (
+                    <p className="text-xs text-muted-foreground">
+                      Track your caps and milestones for these cards in the{' '}
+                      <Link to="/tracker" className="text-foreground underline underline-offset-2">
+                        Tracker
+                      </Link>
+                      .
+                    </p>
+                  )}
                 </div>
               </div>
 
