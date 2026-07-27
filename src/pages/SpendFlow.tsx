@@ -513,7 +513,7 @@ const SpendFlow = () => {
                       <div className="mb-6 rounded-xl border border-[hsl(var(--reward-gold))]/30 bg-[hsl(var(--reward-gold))]/5 p-3.5 flex items-start gap-2.5">
                         <AlertTriangle aria-hidden className="w-4 h-4 mt-0.5 text-[hsl(var(--reward-gold))] flex-shrink-0" />
                         <p className="text-[11px] text-foreground/80 leading-relaxed">
-                          Wholesale (MCC 5300) spends are excluded or capped by many issuers. Verify your card's T&C before a large swipe.
+                          Many issuers exclude or cap wholesale (MCC 5300) spends, while some earn only the base rate. SpendSmart marks verified cards with a badge in the results.
                         </p>
                       </div>
                     )}
