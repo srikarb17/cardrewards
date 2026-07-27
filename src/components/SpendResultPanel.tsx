@@ -71,10 +71,12 @@ const reasonToneClass: Record<ReasonTone, string> = {
 };
 
 // ─── Per-card row ───────────────────────────────────────────────────
-const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean }) => {
+const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = false, category }: { result: CardResult; rank: number; isBest: boolean; idx?: number; prefersReducedMotion?: boolean; category?: string }) => {
   const [expanded, setExpanded] = useState(isBest);
   const { card, rewardValue, excluded, breakdown } = result;
   const reason = getRowReason(result, isBest);
+  const showWholesaleVerified = category === 'wholesale' && card.wholesaleVerified;
+  const showWholesaleWarning = category === 'wholesale' && !card.wholesaleVerified;
 
   const motionProps = prefersReducedMotion
     ? {}
