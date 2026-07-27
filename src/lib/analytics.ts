@@ -32,7 +32,8 @@ export type AnalyticsEvent =
   | "reward_report_submitted"
   | "card_request_submitted"
   | "preference_changed"
-  | "market_result_shown";
+  | "market_result_shown"
+  | "upgrade_suggestion_shown";
 
 // Bucket a rupee amount into coarse ranges so we never log raw transaction values.
 export function amountBucket(amount: number): string {
