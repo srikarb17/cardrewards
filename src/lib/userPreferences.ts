@@ -101,7 +101,7 @@ export type PreferencesMap = Record<string, Record<string, unknown>>;
 const LS_KEY = 'ss_card_preferences_v1';
 const SID_KEY = 'ss_pref_session_id'; // persistent across tabs (localStorage)
 
-function getPrefSessionId(): string {
+export function getPrefSessionId(): string {
   try {
     let id = localStorage.getItem(SID_KEY);
     if (!id) {
