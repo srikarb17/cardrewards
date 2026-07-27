@@ -37,7 +37,7 @@ const SAMPLE_SCENARIOS = [
 const Home = () => {
   useSeo({
     title: 'SpendSmart. Best Credit Card Rewards Calculator India',
-    description: 'Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 80+ Indian credit cards.',
+    description: 'Select the cards you own and instantly see which one gives the best reward for any spend or redemption. Built for 160+ Indian credit cards.',
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -165,7 +165,7 @@ const Home = () => {
             n={1}
             icon={<ListChecks className="w-5 h-5" />}
             title="Select the cards you own"
-            body="Pick from 80+ Indian credit cards across HDFC, ICICI, Axis, SBI, Amex and more. Your selection stays in your browser."
+            body="Pick from 160+ Indian credit cards across HDFC, ICICI, Axis, SBI, Amex and more. Your selection stays in your browser."
           />
           <Step
             n={2}
