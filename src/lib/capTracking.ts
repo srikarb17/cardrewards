@@ -113,7 +113,7 @@ export function computeCardTracker(
 
   // Overall cashback cap — monthly by convention.
   if (card.cashbackCap && card.cashbackCap > 0) {
-    const scoped = entriesInScope(entries: allEntries, cardId: card.id, currentCycleKey: currentCycleKey, period: 'monthly' as const);
+    const scoped = entriesInScope(allEntries, card.id, currentCycleKey, 'monthly');
     const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
     const pct = clamp01(used / card.cashbackCap);
     caps.push({
