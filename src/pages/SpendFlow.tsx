@@ -17,7 +17,7 @@ import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
-import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
+import { computeUpgradeSuggestionsDetailed, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
