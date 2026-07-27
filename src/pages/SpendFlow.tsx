@@ -17,7 +17,7 @@ import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
-import { computeUpgradeSuggestionsDetailed, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
+import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
@@ -243,11 +243,9 @@ const SpendFlow = () => {
     return best?.rewardValue ?? 0;
   }, [result]);
 
-  const suggestionResult = useMemo(() => {
-    if (!result || !category || amountNum <= 0) {
-      return { suggestions: [] as UpgradeSuggestion[], hasUnverifiedBetter: false };
-    }
-    return computeUpgradeSuggestionsDetailed(
+  const suggestions = useMemo<UpgradeSuggestion[]>(() => {
+    if (!result || !category || amountNum <= 0) return [];
+    return computeUpgradeSuggestions(
       amountNum,
       category,
       ownedIds,
@@ -258,8 +256,6 @@ const SpendFlow = () => {
       3,
     );
   }, [result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
-  const suggestions = suggestionResult.suggestions;
-  const hasUnverifiedBetter = suggestionResult.hasUnverifiedBetter;
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
@@ -631,13 +627,6 @@ const SpendFlow = () => {
                         category={category || undefined}
                         onOwn={handleToggleCard}
                       />
-                    ) : hasUnverifiedBetter ? (
-                      <div className="premium-card p-4 sm:p-5 flex items-start gap-3">
-                        <ShieldCheck className="w-4 h-4 mt-0.5 text-muted-foreground flex-shrink-0" />
-                        <p className="text-xs text-foreground/80 leading-relaxed">
-                          We found cards that could earn more, but none have recently verified data for this spend yet, so we are not suggesting them. We only recommend cards we have checked against issuer terms.
-                        </p>
-                      </div>
                     ) : (
                       <div className="premium-card p-4 sm:p-5 flex items-start gap-3">
                         <ShieldCheck className="w-4 h-4 mt-0.5 text-emerald flex-shrink-0" />
@@ -754,9 +743,6 @@ const UpgradeSuggestionsPanel = ({
           );
         })}
       </div>
-      <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
-        Only cards with recently verified data for this category are suggested.
-      </p>
       <p className="text-[10px] text-muted-foreground/70 leading-relaxed px-1">
         Estimates use issuer-published rates. Actual reward varies by MCC, monthly cap, billing cycle, and exclusions. Confirm with the issuer before a large purchase.
       </p>
