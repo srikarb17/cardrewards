@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
 import { merchants, merchantsForCategory } from '@/data/merchants';
 import { evaluate, EngineOutput, CardResult } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
-import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check } from 'lucide-react';
+import { ArrowRight, Sparkles, ArrowLeft, Loader2, ArrowLeftRight, Lightbulb, Wand2, Info, Trophy, Plus, Check, Search, AlertTriangle } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMergedCards } from '@/hooks/useCardOverrides';
 import CardDataBanner from '@/components/CardDataBanner';
@@ -15,9 +15,46 @@ import { SAMPLE_OWNED_CARD_IDS } from '@/data/sampleCards';
 import { track } from '@/lib/analytics';
 import FeedbackButton from '@/components/FeedbackButton';
 import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } from '@/lib/userPreferences';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
+
+// Grouped category layout for the picker. Each category also has a
+// short example line to make the grid scannable at a glance.
+const categoryGroups: { heading: string; items: Category[] }[] = [
+  { heading: 'Shopping', items: ['online', 'fashion', 'electronics', 'departmental_stores'] },
+  { heading: 'Food & Grocery', items: ['groceries', 'dining'] },
+  { heading: 'Travel', items: ['travel', 'fuel'] },
+  { heading: 'Bills & Payments', items: ['utilities', 'telecom', 'rent', 'insurance', 'upi', 'government', 'education'] },
+  { heading: 'Other', items: ['entertainment', 'pharmacy', 'wholesale', 'international', 'other'] },
+];
+
+const categoryExamples: Record<Category, string> = {
+  online: 'Amazon, Flipkart',
+  fashion: 'Myntra, Ajio, Nykaa',
+  electronics: 'Croma, Reliance Digital',
+  departmental_stores: 'DMart, Reliance Smart',
+  groceries: 'BigBasket, DMart, Zepto',
+  dining: 'Swiggy, Zomato, restaurants',
+  travel: 'Flights, hotels, Uber',
+  fuel: 'HP, IOCL, BPCL pumps',
+  utilities: 'Electricity, water, gas',
+  telecom: 'Airtel, Jio recharge',
+  rent: 'House rent, NoBroker',
+  insurance: 'Policy premiums',
+  upi: 'QR scan and pay',
+  government: 'Taxes, passport',
+  education: 'School and college fees',
+  entertainment: 'BookMyShow, OTT',
+  pharmacy: 'Apollo, Netmeds',
+  wholesale: 'Metro, Udaan (MCC 5300)',
+  international: 'Overseas swipes, forex',
+  other: 'Anything offline',
+};
+
+
 
 const SpendFlow = () => {
   const [searchParams] = useSearchParams();
