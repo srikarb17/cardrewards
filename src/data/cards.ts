@@ -41,6 +41,7 @@ export interface CreditCard {
   sourceUrl?: string;                // official issuer page / MITC PDF that backs the data
   rewardCurrencyNote?: string;       // shown in RedeemFlow for cashback-typed cards whose "cashback" is actually locked to a program currency (NeuCoins, Fuel Points, First Citizen, Samsung Rewards, Ola Money, digital gold)
   feeWaiver?: { spendRequired: number; period: 'yearly' }; // annual fee reversed when routed spend crosses threshold; only populated where the issuer explicitly publishes a numeric annual-spend waiver.
+  wholesaleVerified?: boolean;       // true = issuer T&C confirms base rate earn on MCC 5300 wholesale; UI shows a reassuring badge instead of the generic wholesale warning.
 }
 
 export const categories = [
