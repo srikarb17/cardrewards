@@ -1093,7 +1093,7 @@ export const allCards: CreditCard[] = [
     issuer: 'Amex',
     type: 'rewards',
     annualFee: 66000,
-    categoryRates: {},
+    categoryRates: { wholesale: 100 }, // per Amex India MR T&C effective 15 Sep 2023: MCC 5300 wholesale earns 1 MR per ₹100 (reduced from base 1 MR per ₹40).
     defaultRate: 40, // 1 MR per ₹40 base for other spends
     pointConversion: 1.00,
     travelConversion: 2.00,
@@ -1101,7 +1101,7 @@ export const allCards: CreditCard[] = [
     categoryCaps: [
       { category: 'fuel', cap: 5000, period: 'monthly', unit: 'points', note: '5 MR/₹100 capped 5,000 MR/mo' },
     ],
-    warningNote: 'Base earn is 1 MR per ₹40 on general spends and 5 MR per ₹100 on fuel capped at 5,000 MR per month. No MR is earned on rent, insurance, utilities or EMI. This is a charge card with no preset limit and the balance must be paid in full every month. Travel With Points has been paused since 27 Jan 2026, so value now flows through transfer partners. The India transfer ratio is roughly 2 MR to 1 partner mile on airlines, not 1 to 1 as in the US. Annual fee is ₹66,000 plus GST.',
+    warningNote: 'Base earn is 1 MR per ₹40 on general spends and 5 MR per ₹100 on fuel capped at 5,000 MR per month. Wholesale (MCC 5300) earns a reduced 1 MR per ₹100 per Amex India MR terms effective 15 Sep 2023. No MR is earned on rent, insurance, utilities or EMI. This is a charge card with no preset limit and the balance must be paid in full every month. Travel With Points has been paused since 27 Jan 2026, so value now flows through transfer partners. The India transfer ratio is roughly 2 MR to 1 partner mile on airlines, not 1 to 1 as in the US. Annual fee is ₹66,000 plus GST.',
     lastVerified: '2026-07-16',
   },
   {
