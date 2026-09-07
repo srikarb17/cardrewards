@@ -4,7 +4,7 @@
 // and so preferences can survive across browser-session-id rotations on the
 // same device (best-effort hydrate by session_id).
 
-import { supabase } from '@/integrations/supabase/client';
+import { sessionScopedSupabase } from './sessionClient';
 
 export type PreferenceKey =
   | 'amazon_prime_member'
@@ -153,7 +153,7 @@ async function persistRemote(cardId: string, key: PreferenceKey, value: unknown)
   try {
     const session_id = getPrefSessionId();
     // Cast to any: this table is not yet in the generated types.
-    await (supabase as any)
+    await (sessionScopedSupabase(session_id) as any)
       .from('user_card_preferences')
       .upsert(
         {
@@ -176,7 +176,7 @@ export async function hydratePreferencesFromRemote(): Promise<PreferencesMap> {
   const local = loadPreferences();
   try {
     const session_id = getPrefSessionId();
-    const { data } = await (supabase as any)
+    const { data } = await (sessionScopedSupabase(session_id) as any)
       .from('user_card_preferences')
       .select('card_id, preference_key, preference_value')
       .eq('session_id', session_id);

@@ -3,8 +3,8 @@
 // and reuses the persistent session id from userPreferences.
 
 import type { Category } from '@/data/cards';
-import { supabase } from '@/integrations/supabase/client';
 import { getPrefSessionId } from './userPreferences';
+import { sessionScopedSupabase } from './sessionClient';
 
 export interface SpendLogEntry {
   id: string;
@@ -113,9 +113,9 @@ export function entriesForCardInCycle(
 // ── Remote mirror (fire-and-forget) ───────────────────────────────────────
 async function persistRemoteInsert(entry: SpendLogEntry) {
   try {
-    if (!supabase?.from) return;
     const session_id = getPrefSessionId();
-    await (supabase as any).from('user_spend_log').insert({
+    const db = sessionScopedSupabase(session_id);
+    await (db as any).from('user_spend_log').insert({
       session_id,
       entry_id: entry.id,
       card_id: entry.cardId,
@@ -131,9 +131,8 @@ async function persistRemoteInsert(entry: SpendLogEntry) {
 
 async function persistRemoteDelete(entryId: string) {
   try {
-    if (!supabase?.from) return;
     const session_id = getPrefSessionId();
-    await (supabase as any)
+    await (sessionScopedSupabase(session_id) as any)
       .from('user_spend_log')
       .delete()
       .eq('session_id', session_id)
@@ -147,9 +146,8 @@ async function persistRemoteDelete(entryId: string) {
 export async function hydrateSpendLogFromRemote(): Promise<SpendLogEntry[]> {
   const local = safeRead();
   try {
-    if (!supabase?.from) return local;
     const session_id = getPrefSessionId();
-    const { data } = await (supabase as any)
+    const { data } = await (sessionScopedSupabase(session_id) as any)
       .from('user_spend_log')
       .select('entry_id, card_id, category, amount, logged_at, cycle_key')
       .eq('session_id', session_id);
