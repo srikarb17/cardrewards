@@ -28,7 +28,7 @@ export default function Terms() {
           <p>SpendSmart is provided "as is", free of charge, without any warranty of any kind. We are not liable for any decision, gain, loss or damage arising from use of the tool.</p>
 
           <h2>Corrections</h2>
-          <p>Card data may contain errors. If you spot one, use the in-app feedback button or write to <a href="mailto:hello@bsrikar.com">hello@bsrikar.com</a> and we will review.</p>
+          <p>Card data may contain errors. If you spot one, use the in-app feedback button or write to <a href="mailto:bsrikar15@gmail.com">bsrikar15@gmail.com</a> and we will review.</p>
 
           <h2>Acceptable use</h2>
           <p>Do not attempt to scrape, overload or reverse-engineer the service. Do not submit anyone else's personal or financial data through the feedback form.</p>
