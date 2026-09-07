@@ -34,7 +34,7 @@ export default function Privacy() {
           <p>We use a managed backend (Lovable Cloud) for authentication and database storage. We do not run advertising trackers, retargeting pixels or third-party analytics.</p>
 
           <h2>Your rights (DPDPA)</h2>
-          <p>Under India's Digital Personal Data Protection Act you may request access to, correction of, or deletion of any personal data we hold about you. Write to <a href="mailto:hello@bsrikar.com">hello@bsrikar.com</a> and we will respond within 30 days.</p>
+          <p>Under India's Digital Personal Data Protection Act you may request access to, correction of, or deletion of any personal data we hold about you. Write to <a href="mailto:bsrikar15@gmail.com">bsrikar15@gmail.com</a> and we will respond within 30 days.</p>
 
           <h2>Cookies & storage</h2>
           <ul>

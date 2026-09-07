@@ -77,7 +77,7 @@ export default function Methodology() {
           Card data changes constantly, and we may miss an update. If a rate looks off, you can report it directly from any spend result. Look for the &ldquo;Reward looks wrong?&rdquo; link next to the estimate.
         </p>
         <p>
-          If your card is not in our database yet, use the request form in the card picker or write to <a href="mailto:hello@bsrikar.com">hello@bsrikar.com</a>.
+          If your card is not in our database yet, use the request form in the card picker or write to <a href="mailto:bsrikar15@gmail.com">bsrikar15@gmail.com</a>.
         </p>
         <p>
           We review every submission and update the database as soon as we can verify the change.
