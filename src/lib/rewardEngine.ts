@@ -198,12 +198,34 @@ function buildMerchantHint(cardId: string, category: Category, merchantId?: stri
   return `Earns an accelerated rate at ${top}${suffix} - pick a merchant to see the higher rate.`;
 }
 
+// Progressive calendar-month spend tier (e.g. Axis Magnus: 35 RP per ₹200 on
+// monthly spend above ₹1,50,000). Only the portion of this transaction that sits
+// above the threshold earns the accelerated rate; it is never retroactive.
+function computeTieredPoints(
+  card: CreditCard,
+  amount: number,
+  spendRatio: number,
+  priorMonthlySpend: number,
+): { points: number; tierNote?: string } {
+  const tier = card.monthlySpendTier;
+  const prior = Number.isFinite(priorMonthlySpend) && priorMonthlySpend > 0 ? priorMonthlySpend : 0;
+  if (!tier || prior + amount <= tier.thresholdSpend) {
+    return { points: safeDivide(amount, spendRatio) };
+  }
+  const belowAmount = Math.max(0, Math.min(amount, tier.thresholdSpend - prior));
+  const aboveAmount = amount - belowAmount;
+  const points = safeDivide(belowAmount, spendRatio) + safeDivide(aboveAmount, tier.spendPerPoint);
+  const tierNote = `₹${Math.round(aboveAmount).toLocaleString('en-IN')} of this spend sits above the ₹${tier.thresholdSpend.toLocaleString('en-IN')} monthly threshold and earns the accelerated rate (₹${tier.spendPerPoint.toFixed(2)}/pt); the rest earns the base rate`;
+  return { points, tierNote };
+}
+
 export function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
   preferences?: PreferencesMap,
+  priorMonthlySpend: number = 0,
 ): CardResult {
   // ── Guard: reject invalid amounts before any math ──
   if (!isValidAmount(amount)) {
