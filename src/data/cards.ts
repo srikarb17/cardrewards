@@ -999,7 +999,11 @@ export const allCards: CreditCard[] = [
     issuer: 'SBI',
     type: 'rewards',
     annualFee: 1499,
-    categoryRates: { health: 10, dining: 50, entertainment: 50, travel: 50 }, // 10X = 1 RP per ₹10 on Apollo; 2X = 1 RP per ₹50
+    // 2X = 1 RP per ₹50 on dining / entertainment / travel.
+    // The 10X Apollo rate is merchant specific (Apollo 24|7 and Apollo Pharmacy only),
+    // so it lives in merchantRewardRules as sbi-apollo__apollo-pharmacy. A blanket
+    // 'pharmacy' rate here would wrongly pay 10X at every chemist.
+    categoryRates: { dining: 50, entertainment: 50, travel: 50 },
     defaultRate: 200, // 1 RP per ₹200 on other spends
     pointConversion: 1.00, // 1 RP = ₹1 Health Credit (Apollo-only redemption)
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet'],
