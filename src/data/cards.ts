@@ -42,6 +42,9 @@ export interface CreditCard {
   rewardCurrencyNote?: string;       // shown in RedeemFlow for cashback-typed cards whose "cashback" is actually locked to a program currency (NeuCoins, Fuel Points, First Citizen, Samsung Rewards, Ola Money, digital gold)
   feeWaiver?: { spendRequired: number; period: 'yearly' }; // annual fee reversed when routed spend crosses threshold; only populated where the issuer explicitly publishes a numeric annual-spend waiver.
   wholesaleVerified?: boolean;       // true = issuer T&C confirms base rate earn on MCC 5300 wholesale; UI shows a reassuring badge instead of the generic wholesale warning.
+  // Progressive (not retroactive) calendar-month spend tier for points cards: spend up to
+  // thresholdSpend earns the normal rate, only the excess earns at spendPerPoint (₹ per point).
+  monthlySpendTier?: { thresholdSpend: number; spendPerPoint: number; note?: string };
 }
 
 export const categories = [
@@ -635,7 +638,12 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.30,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     needsLiveMITCFetch: false,
-    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L. Engine models base tier only. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via 5:2 transfer to legacy Group A miles partners (Burgundy variant up to 5:4 improves this). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
+    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L. The engine models both tiers progressively within a calendar month. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via 5:2 transfer to legacy Group A miles partners (Burgundy variant up to 5:4 improves this). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
+    monthlySpendTier: {
+      thresholdSpend: 150000,
+      spendPerPoint: 200 / 35,
+      note: 'Spend above ₹1,50,000 in a calendar month earns 35 EDGE RP per ₹200 on the excess only.',
+    },
     feeWaiver: { spendRequired: 2500000, period: 'yearly' },
     lastVerified: '2026-07-13',
   },

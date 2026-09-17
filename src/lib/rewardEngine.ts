@@ -198,12 +198,34 @@ function buildMerchantHint(cardId: string, category: Category, merchantId?: stri
   return `Earns an accelerated rate at ${top}${suffix} - pick a merchant to see the higher rate.`;
 }
 
+// Progressive calendar-month spend tier (e.g. Axis Magnus: 35 RP per ₹200 on
+// monthly spend above ₹1,50,000). Only the portion of this transaction that sits
+// above the threshold earns the accelerated rate; it is never retroactive.
+function computeTieredPoints(
+  card: CreditCard,
+  amount: number,
+  spendRatio: number,
+  priorMonthlySpend: number,
+): { points: number; tierNote?: string } {
+  const tier = card.monthlySpendTier;
+  const prior = Number.isFinite(priorMonthlySpend) && priorMonthlySpend > 0 ? priorMonthlySpend : 0;
+  if (!tier || prior + amount <= tier.thresholdSpend) {
+    return { points: safeDivide(amount, spendRatio) };
+  }
+  const belowAmount = Math.max(0, Math.min(amount, tier.thresholdSpend - prior));
+  const aboveAmount = amount - belowAmount;
+  const points = safeDivide(belowAmount, spendRatio) + safeDivide(aboveAmount, tier.spendPerPoint);
+  const tierNote = `₹${Math.round(aboveAmount).toLocaleString('en-IN')} of this spend sits above the ₹${tier.thresholdSpend.toLocaleString('en-IN')} monthly threshold and earns the accelerated rate (₹${tier.spendPerPoint.toFixed(2)}/pt); the rest earns the base rate`;
+  return { points, tierNote };
+}
+
 export function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
   preferences?: PreferencesMap,
+  priorMonthlySpend: number = 0,
 ): CardResult {
   // ── Guard: reject invalid amounts before any math ──
   if (!isValidAmount(amount)) {
@@ -377,13 +399,16 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = safeDivide(amount, spendRatio);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
 
     // Headline value = cashback floor. Travel shown as upside.
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
+    if (tiered.tierNote) baseExplanation += ` · ${tiered.tierNote}`;
+
 
     if (card.travelConversion && travelVal > cashbackVal) {
       redeemViaTravelBetter = true;
@@ -397,11 +422,14 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = safeDivide(amount, spendRatio);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
 
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
+    if (tiered.tierNote) baseExplanation += ` · ${tiered.tierNote}`;
+
 
     // Surface travel redemption as upside - do NOT inflate headline reward.
     if (card.travelConversion) {

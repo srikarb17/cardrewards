@@ -78,12 +78,31 @@ function entriesInScope(
   return entries.filter((e) => e.cardId === cardId && keys.has(e.cycleKey));
 }
 
+// Calendar-month spend accumulated on this card before each entry, so cards with a
+// progressive monthly spend tier (e.g. Axis Magnus above ₹1,50,000) are valued in the
+// tracker exactly as the reward engine values them.
+function priorMonthlySpendMap(entries: SpendLogEntry[], cardId: string): Map<string, number> {
+  const map = new Map<string, number>();
+  const running = new Map<string, number>();
+  const ordered = entries
+    .filter((e) => e.cardId === cardId)
+    .slice()
+    .sort((a, b) => (a.loggedAt < b.loggedAt ? -1 : a.loggedAt > b.loggedAt ? 1 : a.id < b.id ? -1 : 1));
+  for (const e of ordered) {
+    const prior = running.get(e.cycleKey) ?? 0;
+    map.set(e.id, prior);
+    running.set(e.cycleKey, prior + e.amount);
+  }
+  return map;
+}
+
 function rewardValue(
   card: CreditCard,
   entry: SpendLogEntry,
   preferences?: PreferencesMap,
+  priorMonthlySpend: number = 0,
 ): number {
-  const r = calculateReward(card, entry.amount, entry.category, undefined, preferences);
+  const r = calculateReward(card, entry.amount, entry.category, undefined, preferences, priorMonthlySpend);
   return r.excluded ? 0 : r.rewardValue;
 }
 
@@ -110,11 +129,12 @@ export function computeCardTracker(
 ): CardTrackerSummary {
   const caps: CapUsage[] = [];
   const milestones: MilestoneProgress[] = [];
+  const priorSpend = priorMonthlySpendMap(allEntries, card.id);
 
   // Overall cashback cap - monthly by convention.
   if (card.cashbackCap && card.cashbackCap > 0) {
     const scoped = entriesInScope(allEntries, card.id, currentCycleKey, 'monthly');
-    const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
+    const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences, priorSpend.get(e.id) ?? 0), 0);
     const pct = clamp01(used / card.cashbackCap);
     caps.push({
       key: 'overall',
@@ -137,7 +157,7 @@ export function computeCardTracker(
       const scoped = entriesInScope(allEntries, card.id, currentCycleKey, cc.period).filter(
         (e) => e.category === cc.category,
       );
-      const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
+      const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences, priorSpend.get(e.id) ?? 0), 0);
       const rawPct = used / capRupees;
       caps.push({
         key: `cat:${cc.category}:${cc.period}`,
