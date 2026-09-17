@@ -190,6 +190,9 @@ export function summariseReport(r: DataHealthReport) {
     duplicates: r.duplicateIds.length,
     malformed: r.malformedCards.length,
     orphanRedemptions: r.orphanRedemptions.length,
+    unmappedCategoryKeys: r.unmappedCategoryKeys.length,
+    deadCategoryCaps: r.deadCategoryCaps.length,
+    milestoneConflicts: r.milestoneConflicts.length,
     errors: r.issues.filter((i) => i.severity === "error").length,
     warnings: r.issues.filter((i) => i.severity === "warn").length,
   };
