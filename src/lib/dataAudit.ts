@@ -28,6 +28,12 @@ export interface DataHealthReport {
   duplicateIds: string[];
   malformedCards: CreditCard[]; // missing issuer/name/type
   orphanRedemptions: string[]; // redemption.cardId not in cards
+  /** categoryRates / categoryCaps keys that are not real spend categories, so they can never fire. */
+  unmappedCategoryKeys: { cardId: string; key: string; field: "categoryRates" | "categoryCaps" }[];
+  /** categoryCaps on a category the same card also excludes, so the cap is dead. */
+  deadCategoryCaps: { cardId: string; category: string }[];
+  /** Cards carrying both the legacy `milestone` and the `milestones` tier list. */
+  milestoneConflicts: string[];
   issues: AuditIssue[];
   generatedAt: string;
 }
