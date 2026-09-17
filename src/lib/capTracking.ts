@@ -78,12 +78,31 @@ function entriesInScope(
   return entries.filter((e) => e.cardId === cardId && keys.has(e.cycleKey));
 }
 
+// Calendar-month spend accumulated on this card before each entry, so cards with a
+// progressive monthly spend tier (e.g. Axis Magnus above ₹1,50,000) are valued in the
+// tracker exactly as the reward engine values them.
+function priorMonthlySpendMap(entries: SpendLogEntry[], cardId: string): Map<string, number> {
+  const map = new Map<string, number>();
+  const running = new Map<string, number>();
+  const ordered = entries
+    .filter((e) => e.cardId === cardId)
+    .slice()
+    .sort((a, b) => (a.loggedAt < b.loggedAt ? -1 : a.loggedAt > b.loggedAt ? 1 : a.id < b.id ? -1 : 1));
+  for (const e of ordered) {
+    const prior = running.get(e.cycleKey) ?? 0;
+    map.set(e.id, prior);
+    running.set(e.cycleKey, prior + e.amount);
+  }
+  return map;
+}
+
 function rewardValue(
   card: CreditCard,
   entry: SpendLogEntry,
   preferences?: PreferencesMap,
+  priorMonthlySpend: number = 0,
 ): number {
-  const r = calculateReward(card, entry.amount, entry.category, undefined, preferences);
+  const r = calculateReward(card, entry.amount, entry.category, undefined, preferences, priorMonthlySpend);
   return r.excluded ? 0 : r.rewardValue;
 }
 
