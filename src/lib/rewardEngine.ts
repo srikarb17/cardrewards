@@ -399,13 +399,16 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = safeDivide(amount, spendRatio);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
 
     // Headline value = cashback floor. Travel shown as upside.
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
+    if (tiered.tierNote) baseExplanation += ` · ${tiered.tierNote}`;
+
 
     if (card.travelConversion && travelVal > cashbackVal) {
       redeemViaTravelBetter = true;
