@@ -2,8 +2,10 @@
 // This NEVER mutates cards or reward logic — it only reports issues so admins
 // can prioritise verification work.
 
-import type { CreditCard } from "@/data/cards";
+import { categories, type CreditCard } from "@/data/cards";
 import type { CardRedemption } from "@/data/redemptions";
+
+const KNOWN_CATEGORIES = new Set<string>(categories as readonly string[]);
 
 export type AuditSeverity = "info" | "warn" | "error";
 
