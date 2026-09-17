@@ -138,3 +138,34 @@ describe('computeCardTracker', () => {
     expect(s.milestones[0].pct).toBeCloseTo(0.3, 5);
   });
 });
+
+describe('capTracking - milestone precedence matches the reward engine', () => {
+  const bothFields: CreditCard = {
+    ...baseCashback,
+    id: 'test-both-milestones',
+    cashbackCap: undefined,
+    milestone: { spendRequired: 5000, benefit: 100, period: 'monthly' },
+    milestones: [
+      { spendRequired: 5000, benefit: 100, period: 'monthly' },
+      { spendRequired: 20000, benefit: 500, period: 'monthly' },
+    ],
+  };
+
+  const entry = (id: string, amount: number): SpendLogEntry => ({
+    id,
+    sessionId: 's',
+    cardId: 'test-both-milestones',
+    category: 'dining',
+    amount,
+    loggedAt: '2026-09-17T00:00:00.000Z',
+    cycleKey: '2026-09',
+  });
+
+  it('uses milestones[] only and does not double count the legacy milestone field', () => {
+    const summary = computeCardTracker(bothFields, [entry('a', 6000)], '2026-09');
+    expect(summary.milestones).toHaveLength(2);
+    expect(summary.milestones.map((m) => m.required)).toEqual([5000, 20000]);
+    expect(summary.milestones.filter((m) => m.unlocked)).toHaveLength(1);
+    expect(summary.nextMilestone?.required).toBe(20000);
+  });
+});
