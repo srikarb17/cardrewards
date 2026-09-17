@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, normalizeCategory } from './rewardEngine';
+import { calculateReward, evaluate, normalizeCategory } from './rewardEngine';
 import { allCards, type CreditCard } from '@/data/cards';
 
 const findCard = (id: string): CreditCard => {
