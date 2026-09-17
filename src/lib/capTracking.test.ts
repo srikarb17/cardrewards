@@ -153,7 +153,6 @@ describe('capTracking - milestone precedence matches the reward engine', () => {
 
   const entry = (id: string, amount: number): SpendLogEntry => ({
     id,
-    sessionId: 's',
     cardId: 'test-both-milestones',
     category: 'dining',
     amount,
