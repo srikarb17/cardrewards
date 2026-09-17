@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cards } from '@/data/cards';
+import { allCards as cards } from '@/data/cards';
 import { calculateReward } from './rewardEngine';
 import { computeCardTracker } from './capTracking';
 import type { SpendLogEntry } from './spendLog';
