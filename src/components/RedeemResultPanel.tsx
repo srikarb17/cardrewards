@@ -363,17 +363,30 @@ const RedemptionOptionCard = ({
                 </div>
               )}
 
-              {option.sourceUrl && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {option.sourceUrl && (
+                  <a
+                    href={option.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    Source: {option.sourceLabel || 'Official page'}
+                  </a>
+                )}
+                {option.lastVerified && (
+                  <span className="text-[11px] text-muted-foreground">
+                    Checked {new Date(option.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </span>
+                )}
                 <a
-                  href={option.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                  href={`mailto:bsrikar15@gmail.com?subject=${encodeURIComponent(`Redemption correction: ${option.method}`)}`}
+                  className="text-[11px] text-muted-foreground hover:underline"
                 >
-                  <ExternalLink className="w-3 h-3" />
-                  Source: {option.sourceLabel || 'Official page'}
+                  Report a different rate
                 </a>
-              )}
+              </div>
 
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
