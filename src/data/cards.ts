@@ -2808,7 +2808,7 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'travel',
     annualFee: 20000,
-    categoryRates: { travel: 20, airlines: 20 }, // 5 EDGE Miles/₹100
+    categoryRates: { travel: 20 }, // 5 EDGE Miles/₹100 on Travel EDGE and direct airline bookings (both resolve to the 'travel' category)
     defaultRate: 50, // 2 EDGE Miles/₹100
     pointConversion: 1.00,
     travelConversion: 1.30,
