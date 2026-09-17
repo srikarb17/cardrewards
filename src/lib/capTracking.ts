@@ -129,11 +129,12 @@ export function computeCardTracker(
 ): CardTrackerSummary {
   const caps: CapUsage[] = [];
   const milestones: MilestoneProgress[] = [];
+  const priorSpend = priorMonthlySpendMap(allEntries, card.id);
 
   // Overall cashback cap - monthly by convention.
   if (card.cashbackCap && card.cashbackCap > 0) {
     const scoped = entriesInScope(allEntries, card.id, currentCycleKey, 'monthly');
-    const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
+    const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences, priorSpend.get(e.id) ?? 0), 0);
     const pct = clamp01(used / card.cashbackCap);
     caps.push({
       key: 'overall',
@@ -156,7 +157,7 @@ export function computeCardTracker(
       const scoped = entriesInScope(allEntries, card.id, currentCycleKey, cc.period).filter(
         (e) => e.category === cc.category,
       );
-      const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
+      const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences, priorSpend.get(e.id) ?? 0), 0);
       const rawPct = used / capRupees;
       caps.push({
         key: `cat:${cc.category}:${cc.period}`,
