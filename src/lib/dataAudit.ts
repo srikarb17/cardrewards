@@ -128,6 +128,37 @@ export function auditCardData(
 
   const withWarnings = cards.filter((c) => !!c.warningNote);
 
+  // Rate / cap keys that are not real spend categories can never fire in the
+  // reward engine, so an accelerated rate parked on one is silently dead.
+  // excludedCategories is deliberately NOT checked: issuers exclude things the
+  // app has no spend category for (wallet loads, EMI, jewellery) and recording
+  // them there is useful documentation.
+  const unmappedCategoryKeys: DataHealthReport["unmappedCategoryKeys"] = [];
+  const deadCategoryCaps: DataHealthReport["deadCategoryCaps"] = [];
+  const milestoneConflicts: string[] = [];
+  for (const c of cards) {
+    for (const key of Object.keys(c.categoryRates ?? {})) {
+      if (!KNOWN_CATEGORIES.has(key)) {
+        unmappedCategoryKeys.push({ cardId: c.id, key, field: "categoryRates" });
+        push(c, "categoryRates", "warn", `Rate key "${key}" is not a spend category, so it never applies.`);
+      }
+    }
+    for (const cap of c.categoryCaps ?? []) {
+      if (!KNOWN_CATEGORIES.has(cap.category)) {
+        unmappedCategoryKeys.push({ cardId: c.id, key: cap.category, field: "categoryCaps" });
+        push(c, "categoryCaps", "warn", `Cap category "${cap.category}" is not a spend category, so it never applies.`);
+      }
+      if ((c.excludedCategories ?? []).includes(cap.category)) {
+        deadCategoryCaps.push({ cardId: c.id, category: cap.category });
+        push(c, "categoryCaps", "warn", `Cap on "${cap.category}" is dead: the card already excludes that category.`);
+      }
+    }
+    if (c.milestone && c.milestones && c.milestones.length > 0) {
+      milestoneConflicts.push(c.id);
+      push(c, "milestones", "warn", "Card sets both `milestone` and `milestones`; only `milestones` is used.");
+    }
+  }
+
   return {
     totalCards: cards.length,
     missingLastVerified,
@@ -139,6 +170,9 @@ export function auditCardData(
     duplicateIds,
     malformedCards,
     orphanRedemptions,
+    unmappedCategoryKeys,
+    deadCategoryCaps,
+    milestoneConflicts,
     issues,
     generatedAt: now.toISOString(),
   };
