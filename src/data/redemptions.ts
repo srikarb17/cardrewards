@@ -119,7 +119,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airlines / Marriott Bonvoy',
-    description: 'Transfer to airline programs (KrisFlyer 1:1 is the sweet spot — 1 RP ≈ ₹1) or Marriott Bonvoy at 2:1 (worth ~₹0.50/RP — weaker route).',
+    description: 'Transfer to airline programs (KrisFlyer 1:1 is the sweet spot, 1 RP ≈ ₹1) or Marriott Bonvoy at 2:1 (worth ~₹0.50/RP, weaker route).',
     valuePerPoint: 1.00,
     officialVpp: null,
     estimatedVpp: 1.00,
@@ -130,7 +130,7 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     conditions: ['Transfer ratio published by HDFC', 'Realised rupee value depends on partner'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, hotel/date and partner devaluation.',
     icon: 'transfer',
-    tip: 'KrisFlyer 1:1 is the most reliable route — Singapore Airlines, Star Alliance partners. Marriott direct at 2:1 is significantly weaker per point.',
+    tip: 'KrisFlyer 1:1 is the most reliable route, Singapore Airlines, Star Alliance partners. Marriott direct at 2:1 is significantly weaker per point.',
     steps: ['HDFC NetBanking → Cards → Reward Points → Transfer', 'Pick airline/Marriott', 'Enter loyalty ID', 'Transfer (1:1 or published ratio)', 'Book award on partner site'],
   },
   {
@@ -177,9 +177,9 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     sourceUrl: SRC.hdfcInfinia,
     sourceLabel: 'HDFC Infinia T&C',
     conditions: ['Value varies per item'],
-    warningNote: 'Catalog VPP varies per product — ₹0.20 is an indicative ceiling.',
+    warningNote: 'Catalog VPP varies per product, ₹0.20 is an indicative ceiling.',
     icon: 'shopping',
-    tip: 'Worst-value route — avoid unless no alternative.',
+    tip: 'Worst-value route, avoid unless no alternative.',
     steps: ['NetBanking → Reward Points → Catalog', 'Browse and confirm'],
   },
 ];
@@ -478,7 +478,7 @@ stampVerified(axisEdgeMilesOptions);
 const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Reserve transfers at 5:2 to KrisFlyer/Aeroplan/JAL — significantly weaker than Atlas\'s 1:2. Best legacy partner gets you ~₹0.40-0.60/pt.',
+    description: 'Reserve transfers at 5:2 to KrisFlyer/Aeroplan/JAL, significantly weaker than Atlas\'s 1:2. Best legacy partner gets you ~₹0.40-0.60/pt.',
     valuePerPoint: 0.50,
     officialVpp: null,
     estimatedVpp: 0.50,
@@ -486,7 +486,7 @@ const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeRewards,
     sourceLabel: 'Axis EDGE Rewards',
-    conditions: ['Published transfer ratios (Reserve uses 5:2 for Group A — half of Atlas)', 'Magnus and several premium cards devalued post-2024'],
+    conditions: ['Published transfer ratios (Reserve uses 5:2 for Group A, half of Atlas)', 'Magnus and several premium cards devalued post-2024'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption. 5:2 ratio halves per-point value vs Atlas.',
     icon: 'transfer',
     isBest: true,
@@ -622,7 +622,7 @@ const sbiStandardOptions: RedemptionOption[] = [
   },
 ];
 
-// SBI MILES family (Miles, Miles Prime, Miles Elite) — Travel Credits, NOT RP.
+// SBI MILES family (Miles, Miles Prime, Miles Elite), Travel Credits, NOT RP.
 const sbiMilesOptions: RedemptionOption[] = [
   {
     method: 'Travel Credit Adjustment',
@@ -660,7 +660,7 @@ const sbiMilesOptions: RedemptionOption[] = [
 const sbiAurumOptions: RedemptionOption[] = [
   {
     method: 'Travel Redemption (Aurum)',
-    description: 'Premium travel via SBI Card portal — Aurum-specific enhanced value.',
+    description: 'Premium travel via SBI Card portal, Aurum-specific enhanced value.',
     valuePerPoint: 1.00,
     officialVpp: 1.00,
     estimatedVpp: 1.00,
@@ -779,8 +779,8 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex MR Catalog',
-    conditions: ['Voucher/product value varies — typically ₹0.20-0.30/pt'],
-    warningNote: 'Catalog is consistently the lowest-value option — avoid unless points are about to be forfeited.',
+    conditions: ['Voucher/product value varies, typically ₹0.20-0.30/pt'],
+    warningNote: 'Catalog is consistently the lowest-value option, avoid unless points are about to be forfeited.',
     icon: 'gift',
     steps: ['MR → Gift Cards / Catalog', 'Pick item', 'Redeem'],
   },
@@ -856,7 +856,7 @@ const amexMidOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex MR',
-    conditions: ['Fixed ~₹0.25/pt — last-resort liquidity'],
+    conditions: ['Fixed ~₹0.25/pt, last-resort liquidity'],
     warningNote: 'Half the value of Gold Collection and a quarter of premium-cabin transfers. Avoid if you can transfer.',
     icon: 'credit-card',
     steps: ['MR → Pay With Points', 'Confirm'],
@@ -872,13 +872,13 @@ const amexMidOptions: RedemptionOption[] = [
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex MR Catalog',
     conditions: ['Typically ₹0.20-0.30/pt'],
-    warningNote: 'Lowest-value option — avoid unless points are about to be forfeited.',
+    warningNote: 'Lowest-value option, avoid unless points are about to be forfeited.',
     icon: 'gift',
     steps: ['MR → Gift Cards / Catalog', 'Redeem'],
   },
 ];
 
-// IDFC FIRST — standard ₹0.25/pt; 33%/13% are bonus EARN, not redemption uplift.
+// IDFC FIRST, standard ₹0.25/pt; 33%/13% are bonus EARN, not redemption uplift.
 const idfcOptions: RedemptionOption[] = [
   {
     method: 'Statement Credit / Vouchers',
@@ -1036,7 +1036,7 @@ const indusindPremiumOptions: RedemptionOption[] = [
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
     conditions: ['Card-specific portal rate'],
-    warningNote: 'No verified public VPP — confirm in your card portal before redeeming.',
+    warningNote: 'No verified public VPP, confirm in your card portal before redeeming.',
     icon: 'plane',
     steps: ['IndusInd → Cards → Rewards → Travel', 'Search & book'],
   },
@@ -1120,7 +1120,7 @@ const indusindMidOptions: RedemptionOption[] = [
 ];
 stampVerified(indusindMidOptions);
 
-// Kotak — June 2025 devaluation
+// Kotak, June 2025 devaluation
 const kotakOptions: RedemptionOption[] = [
   {
     method: 'Shopping / Vouchers / Mobile Recharge',
@@ -1202,7 +1202,7 @@ export const kotakSolitaireOptions: RedemptionOption[] = stampVerified([
   },
 ]);
 
-// YES Bank — capped at ₹0.25/pt across tiers (public source supports only this).
+// YES Bank, capped at ₹0.25/pt across tiers (public source supports only this).
 const yesOptions: RedemptionOption[] = [
   {
     method: 'Travel / Gift Vouchers',
@@ -1237,11 +1237,11 @@ const yesOptions: RedemptionOption[] = [
   },
 ];
 
-// RBL — capped at ₹0.25/pt per public wording.
+// RBL, capped at ₹0.25/pt per public wording.
 const rblOptions: RedemptionOption[] = [
   {
     method: 'Vouchers / Travel / Statement',
-    description: 'RBL Reward Point redemption — up to ₹0.25/pt across categories per public wording.',
+    description: 'RBL Reward Point redemption, up to ₹0.25/pt across categories per public wording.',
     valuePerPoint: 0.25,
     officialVpp: 0.25,
     estimatedVpp: 0.25,
@@ -1263,7 +1263,7 @@ const rblOptions: RedemptionOption[] = [
 
 const rblBasicOptions = rblOptions;
 
-// Scapia — only Scapia App travel; no statement-credit route.
+// Scapia, only Scapia App travel; no statement-credit route.
 const scapiaOptions: RedemptionOption[] = [
   {
     method: 'Scapia App Travel',
@@ -1294,8 +1294,8 @@ const genericRewardOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: '',
     sourceLabel: 'Issuer rewards portal',
-    conditions: ['Indicative rate — verify with issuer'],
-    warningNote: 'No public verified VPP — confirm with your issuer.',
+    conditions: ['Indicative rate, verify with issuer'],
+    warningNote: 'No public verified VPP, confirm with your issuer.',
     icon: 'gift',
     isBest: true,
     steps: ["Log in to issuer's website/app", 'Cards → Rewards → Gift Vouchers', 'Pick brand & redeem'],
@@ -1310,8 +1310,8 @@ const genericRewardOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: '',
     sourceLabel: 'Issuer rewards portal',
-    conditions: ['Indicative rate — verify with issuer'],
-    warningNote: 'No public verified VPP — confirm with your issuer.',
+    conditions: ['Indicative rate, verify with issuer'],
+    warningNote: 'No public verified VPP, confirm with your issuer.',
     icon: 'credit-card',
     steps: ['Bank app → Rewards → Statement Credit', 'Confirm'],
   },
@@ -1342,7 +1342,7 @@ function makeIrctcOptions(vpp: number): RedemptionOption[] {
       warningNote: 'Flights, hotels, buses, tour packages and other bookings on IRCTC Air/Tourism portals do NOT qualify for point redemption. Tickets booked via travel agents or third-party apps (IXIGO, ConfirmTkt, etc.) also do not qualify.',
       icon: 'plane',
       isBest: true,
-      tip: 'These points are effectively locked to IRCTC train tickets — plan trips accordingly.',
+      tip: 'These points are effectively locked to IRCTC train tickets, plan trips accordingly.',
       steps: [
         'Sign in to irctc.co.in or the IRCTC Rail Connect app',
         'Book an AC-class train ticket',
@@ -1366,13 +1366,13 @@ const hsbcTravelOneOptions: RedemptionOption[] = [
     sourceUrl: 'https://www.hsbc.co.in/credit-cards/products/travel-one/',
     sourceLabel: 'HSBC TravelOne',
     conditions: [
-      'Transfer ratios & partner list are subject to change — verify in HSBC app / TravelOne T&C',
+      'Transfer ratios & partner list are subject to change, verify in HSBC app / TravelOne T&C',
       'Realised rupee value depends on partner, award availability, taxes and cabin',
     ],
-    warningNote: 'No verified public rupee-per-point value. Estimated ~₹0.50-1.00/pt across partners depending on route/cabin — confirm current HSBC transfer ratios and award pricing before relying on this value.',
+    warningNote: 'No verified public rupee-per-point value. Estimated ~₹0.50-1.00/pt across partners depending on route/cabin, confirm current HSBC transfer ratios and award pricing before relying on this value.',
     icon: 'transfer',
     isBest: true,
-    tip: 'TravelOne is designed for partner transfers — statement credit is a distant second.',
+    tip: 'TravelOne is designed for partner transfers, statement credit is a distant second.',
     steps: ['HSBC India app → Cards → Rewards → Transfer', 'Pick airline/hotel partner', 'Enter loyalty ID', 'Transfer at published ratio', 'Book award on partner site'],
   },
   {
@@ -1385,8 +1385,8 @@ const hsbcTravelOneOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: 'https://www.hsbc.co.in/credit-cards/products/travel-one/',
     sourceLabel: 'HSBC TravelOne',
-    conditions: ['Fallback redemption path — value indicative only'],
-    warningNote: 'No verified public rupee-per-point value for statement credit / catalogue — confirm current rate with HSBC before redeeming.',
+    conditions: ['Fallback redemption path, value indicative only'],
+    warningNote: 'No verified public rupee-per-point value for statement credit / catalogue, confirm current rate with HSBC before redeeming.',
     icon: 'credit-card',
     steps: ['HSBC app → Rewards → Statement Credit / Catalogue', 'Confirm rate at checkout'],
   },
@@ -1405,11 +1405,11 @@ const aviosOptions: RedemptionOption[] = [
     sourceUrl: 'https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html',
     sourceLabel: 'IndusInd Avios',
     conditions: [
-      'Avios earned directly — redeemed on Qatar Privilege Club / British Airways Executive Club',
+      'Avios earned directly, redeemed on Qatar Privilege Club / British Airways Executive Club',
       'Oneworld partner awards available (JAL, Cathay Pacific, Iberia, etc.)',
       'Estimated ~₹1.2/Avios reflects cards.ts travelConversion; actual value varies by route & cabin',
     ],
-    warningNote: 'Value varies significantly by route and cabin. Best-value redemptions are Qatar Qsuite, JAL premium and Cathay Pacific business/first — short-haul economy is closer to ₹0.80-1.00/Avios.',
+    warningNote: 'Value varies significantly by route and cabin. Best-value redemptions are Qatar Qsuite, JAL premium and Cathay Pacific business/first, short-haul economy is closer to ₹0.80-1.00/Avios.',
     icon: 'plane',
     isBest: true,
     tip: 'Save Avios for Oneworld premium-cabin sweet spots (Qatar Qsuite, JAL, Cathay). Fixed cash redemptions are much weaker.',
@@ -1479,7 +1479,7 @@ const hdfcIrctcOptions: RedemptionOption[] = [
       'Redeemable ONLY against AC1 / AC2 / AC3 / CC / EC train ticket bookings on irctc.co.in or the IRCTC Rail Connect app',
       '1 RP = ₹1 on IRCTC train tickets',
     ],
-    warningNote: 'Flights, buses, hotels and tour packages on IRCTC Air/Tourism portals do NOT qualify at 1 RP = ₹1 — those fall back to the SmartBuy ₹0.30/pt path.',
+    warningNote: 'Flights, buses, hotels and tour packages on IRCTC Air/Tourism portals do NOT qualify at 1 RP = ₹1, those fall back to the SmartBuy ₹0.30/pt path.',
     icon: 'plane',
     isBest: true,
     tip: 'IRCTC train redemption at ₹1/pt is 3-4× better than any other route on this card.',
@@ -1525,7 +1525,7 @@ const adaniOneOptions: RedemptionOption[] = [
   },
 ];
 
-// ICICI Premium (no confirmed broad transfer) — Sapphiro, Times Black.
+// ICICI Premium (no confirmed broad transfer), Sapphiro, Times Black.
 // Emeralde / Emeralde Private stay on iciciPremiumOptions (Air India transfer is confirmed there).
 const iciciPremiumNoTransferOptions: RedemptionOption[] = [
   {
@@ -1539,7 +1539,7 @@ const iciciPremiumNoTransferOptions: RedemptionOption[] = [
     sourceUrl: SRC.iciciRewards,
     sourceLabel: 'ICICI iShop',
     conditions: ['All categories valued at ₹0.25/pt on iShop'],
-    warningNote: 'No confirmed broad partner-transfer path for this card — only Emeralde Private Metal has confirmed 1:1 Air India transfer.',
+    warningNote: 'No confirmed broad partner-transfer path for this card, only Emeralde Private Metal has confirmed 1:1 Air India transfer.',
     icon: 'shopping',
     isBest: true,
     steps: ['ICICI iMobile / Net Banking → Rewards → iShop', 'Browse flights / products / vouchers', 'Redeem (₹0.25/pt)'],
@@ -1711,18 +1711,18 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards best used for IndiGo bookings.' },
 
   // HDFC Millennia
-  { cardId: 'hdfc-millennia', options: hdfcMillenniaOptions, notes: 'Statement Credit gives full ₹1/CashPoint — always preferred.' },
+  { cardId: 'hdfc-millennia', options: hdfcMillenniaOptions, notes: 'Statement Credit gives full ₹1/CashPoint, always preferred.' },
 
   // HDFC Basic
   { cardId: 'hdfc-shoppers-stop', options: hdfcBasicOptions },
 
   // HDFC Marriott Bonvoy
-  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'This card earns Marriott Bonvoy points DIRECTLY — SmartBuy/vouchers/statement-credit do not apply.', warning: 'Marriott Bonvoy point value varies by hotel, date, taxes and availability.' },
+  { cardId: 'hdfc-marriott-bonvoy', options: hdfcMarriottOptions, notes: 'This card earns Marriott Bonvoy points DIRECTLY, SmartBuy/vouchers/statement-credit do not apply.', warning: 'Marriott Bonvoy point value varies by hotel, date, taxes and availability.' },
 
   // ICICI Premium
   { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde: iShop is verified ₹0.25/pt; partner transfers are estimates.' },
   { cardId: 'icici-emeralde-private', options: iciciPremiumOptions },
-  { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Sapphiro — iShop / statement credit only at ₹0.25/pt.' },
+  { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Sapphiro, iShop / statement credit only at ₹0.25/pt.' },
   { cardId: 'icici-times-black', options: iciciTimesBlackOptions, notes: 'Statement redemption is ₹0.40 per reward point. The official up to ₹1 headline is not tied to a named route, so it stays flagged for verification. No confirmed broad partner transfer path.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // ICICI Mid
@@ -1736,7 +1736,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner transfers run at 1 EDGE Mile to 2 partner points, Marriott Bonvoy at 2 to 1, with a total cap of 1,50,000 EDGE Miles per year.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // Axis EDGE Rewards (premium)
-  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024 — verify ratios in Axis Mobile.' },
+  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024, verify ratios in Axis Mobile.' },
   { cardId: 'axis-reserve', options: axisEdgeRewardsPremiumOptions },
   { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'Post Citi-Axis migration.' },
   { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions },
@@ -1752,7 +1752,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'axis-lic-signature', options: axisMidOptions, notes: 'LIC Signature: gift card 1:1 has historically been offered, but treat any value above standard EDGE rate as needs-verification.' },
 
   // SBI Standard RP
-  { cardId: 'sbi-elite', options: sbiStandardOptions, notes: 'Elite earns standard SBI RP — different mechanics from SBI MILES family.' },
+  { cardId: 'sbi-elite', options: sbiStandardOptions, notes: 'Elite earns standard SBI RP, different mechanics from SBI MILES family.' },
   { cardId: 'sbi-prime', options: sbiStandardOptions },
   { cardId: 'sbi-simply-click', options: sbiStandardOptions },
   { cardId: 'sbi-simply-save', options: sbiStandardOptions },
@@ -1760,8 +1760,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'sbi-bpcl', options: sbiStandardOptions },
   { cardId: 'sbi-yatra', options: sbiStandardOptions, notes: 'Yatra card points best used for travel bookings.' },
   { cardId: 'sbi-pulse', options: sbiStandardOptions },
-  { cardId: 'sbi-irctc', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings — not statement credit, vouchers or SBI Rewardz catalogue.' },
-  { cardId: 'sbi-irctc-premier', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings — not statement credit, vouchers or SBI Rewardz catalogue.' },
+  { cardId: 'sbi-irctc', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings, not statement credit, vouchers or SBI Rewardz catalogue.' },
+  { cardId: 'sbi-irctc-premier', options: sbiIrctcOptions, notes: 'IRCTC RPs redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings, not statement credit, vouchers or SBI Rewardz catalogue.' },
 
   // SBI MILES
   { cardId: 'sbi-miles-elite', options: sbiMilesOptions, notes: 'SBI MILES uses Travel Credits, not regular SBI Reward Points.', warning: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.' },
@@ -1787,7 +1787,7 @@ export const cardRedemptions: CardRedemption[] = [
 
   // IndusInd
   { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'KrisFlyer transfer is the verified route; cash/voucher VPPs need card-specific verification.' },
-  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend devalued — verify current ratios.' },
+  { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend devalued, verify current ratios.' },
   { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions },
   { cardId: 'indusind-platinum-aura', options: indusindMidOptions },
   { cardId: 'indusind-tiger', options: indusindMidOptions },
@@ -1823,11 +1823,11 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'union-regalia', options: genericRewardOptions },
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
-  { cardId: 'hsbc-travelone', options: hsbcTravelOneOptions, notes: 'TravelOne is transfer-led — airline/hotel partner transfers give the best value. No verified public rupee-per-point value.', warning: 'No verified public rupee-per-point value for TravelOne transfers — confirm current HSBC transfer ratios.' },
+  { cardId: 'hsbc-travelone', options: hsbcTravelOneOptions, notes: 'TravelOne is transfer-led, airline/hotel partner transfers give the best value. No verified public rupee-per-point value.', warning: 'No verified public rupee-per-point value for TravelOne transfers, confirm current HSBC transfer ratios.' },
   { cardId: 'hsbc-premier', options: genericRewardOptions },
   { cardId: 'bob-irctc', options: bobIrctcOptions, notes: 'BOB IRCTC RPs (1 RP = ₹0.25) redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings.' },
 
-  // HDFC Freedom — CashPoints redeem at ₹0.15 each for Freedom statement-credit.
+  // HDFC Freedom, CashPoints redeem at ₹0.15 each for Freedom statement-credit.
   {
     cardId: 'hdfc-freedom',
     options: [
@@ -1842,7 +1842,7 @@ export const cardRedemptions: CardRedemption[] = [
         sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/credit-cards/freedom',
         sourceLabel: 'HDFC Freedom T&C',
         conditions: ['1 CashPoint = ₹0.15 for Freedom statement credit'],
-        warningNote: 'CashPoint value of ₹0.15 applies for Freedom redemption; partner / catalog values may differ — verify against current HDFC terms.',
+        warningNote: 'CashPoint value of ₹0.15 applies for Freedom redemption; partner / catalog values may differ, verify against current HDFC terms.',
         icon: 'credit-card',
         isBest: true,
         steps: ['NetBanking → Cards → CashPoints → Statement Credit', 'Confirm'],
@@ -1853,20 +1853,20 @@ export const cardRedemptions: CardRedemption[] = [
 
   // AU Zenith+ / RBL Insignia / Equitas Selfe / Axis Horizon / SBI BPCL Octane / IDFC WOW
   { cardId: 'au-zenith', options: genericRewardOptions, notes: 'AU rewards catalog redemption ≈ ₹0.20/pt; verify partner transfer paths before relying on higher values.' },
-  { cardId: 'rbl-insignia', options: rblOptions, notes: 'RBL Insignia catalog redemption ≈ ₹0.25/pt; international transfer value varies — verify partner ratios.' },
+  { cardId: 'rbl-insignia', options: rblOptions, notes: 'RBL Insignia catalog redemption ≈ ₹0.25/pt; international transfer value varies, verify partner ratios.' },
   { cardId: 'equitas-selfe', options: genericRewardOptions, notes: 'Blue tier: 1 RP ≈ ₹0.35 vouchers / ₹0.15 cashback. Verify tier and current redemption rates.' },
-  { cardId: 'axis-horizon', options: axisEdgeMilesOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Partner transfers are estimates — verify ratios.' },
+  { cardId: 'axis-horizon', options: axisEdgeMilesOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Partner transfers are estimates, verify ratios.' },
   { cardId: 'sbi-bpcl-octane', options: sbiStandardOptions, notes: 'BPCL fuel earn caps at 2,500 RP per statement cycle. Verify current RP value and surcharge waiver.' },
   { cardId: 'idfc-wow', options: idfcBasicOptions, notes: 'Secured card; verify redemption fee and per-point value with IDFC FIRST.' },
 
   // Newly mapped rewards/travel cards (previously fell through to "coming soon")
-  { cardId: 'axis-olympus', options: axisEdgeMilesOptions, notes: 'Olympus earns EDGE Miles. April 2, 2026 devaluation: transfer ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). Realised value has dropped ~50% — verify current ratios in Axis Mobile before large transfers.', warning: 'Axis Olympus transfer partners devalued 1:4 → 1:2 on April 2, 2026 for legacy Group A airlines/hotels.' },
-  { cardId: 'indusind-avios', options: aviosOptions, notes: 'Card earns Avios directly. Redeem on Qatar Privilege Club / British Airways Executive Club or Oneworld partners. Sweet spots: Qatar Qsuite, JAL, Cathay premium cabins.', warning: 'Avios value varies significantly by route and cabin — estimate only.' },
+  { cardId: 'axis-olympus', options: axisEdgeMilesOptions, notes: 'Olympus earns EDGE Miles. April 2, 2026 devaluation: transfer ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). Realised value has dropped ~50%, verify current ratios in Axis Mobile before large transfers.', warning: 'Axis Olympus transfer partners devalued 1:4 → 1:2 on April 2, 2026 for legacy Group A airlines/hotels.' },
+  { cardId: 'indusind-avios', options: aviosOptions, notes: 'Card earns Avios directly. Redeem on Qatar Privilege Club / British Airways Executive Club or Oneworld partners. Sweet spots: Qatar Qsuite, JAL, Cathay premium cabins.', warning: 'Avios value varies significantly by route and cabin, estimate only.' },
   { cardId: 'sbi-apollo', options: apolloHealthOptions, notes: 'RPs redeem ONLY as Apollo Health Credits (₹1 each) within the Apollo ecosystem.', warning: 'NOT redeemable as statement credit, vouchers or cash.' },
-  { cardId: 'scapia-federal-rupay', options: scapiaOptions, notes: 'RuPay variant — coins still redeem only via the Scapia app for travel.', warning: 'No official statement-credit redemption path found.' },
+  { cardId: 'scapia-federal-rupay', options: scapiaOptions, notes: 'RuPay variant, coins still redeem only via the Scapia app for travel.', warning: 'No official statement-credit redemption path found.' },
   { cardId: 'sbi-phonepe-select-black', options: phonepeSbiSelectBlackOptions, notes: '1 RP = ₹1 as statement credit or SBI Card Rewards vouchers. Minimum 500 RP per redemption.' },
   { cardId: 'hdfc-irctc', options: hdfcIrctcOptions, notes: 'Best value is IRCTC train redemption at ₹1/pt. Non-IRCTC use falls back to SmartBuy at ₹0.30/pt.' },
-  { cardId: 'icici-diamant', options: iciciMidOptions, notes: '1 RP = ₹0.25 on iShop / statement credit. ₹99 + GST redemption fee per request. Diamant is a status/perks card (MacBook, golf, Taj Epicure) — Emeralde Private Metal is mathematically better on point value.', warning: '₹99 + GST redemption fee per request applies on Diamant.' },
+  { cardId: 'icici-diamant', options: iciciMidOptions, notes: '1 RP = ₹0.25 on iShop / statement credit. ₹99 + GST redemption fee per request. Diamant is a status/perks card (MacBook, golf, Taj Epicure), Emeralde Private Metal is mathematically better on point value.', warning: '₹99 + GST redemption fee per request applies on Diamant.' },
   { cardId: 'icici-adani-signature', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
   { cardId: 'icici-adani-platinum', options: adaniOneOptions, notes: 'Adani Reward Points redeem at ₹1 each ONLY within the Adani One app.', warning: 'NOT redeemable as statement credit, vouchers or cash outside the Adani ecosystem.' },
 
