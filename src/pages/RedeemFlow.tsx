@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getRedemptionForCard } from '@/data/redemptions';
+import { sortRedemptionOptions } from '@/lib/redemptionSort';
 import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
@@ -37,9 +38,11 @@ const RedeemFlow = () => {
   const redemption = selectedCardId ? getRedemptionForCard(selectedCardId) : null;
   const pointsNum = parseFloat(points) || 0;
 
+  // Trust-aware ordering: verified routes are not pushed below unverified ones
+  // that only win on a modelled value, and unavailable routes always sort last.
   const sortedOptions = useMemo(() => {
     if (!redemption) return [];
-    return [...redemption.options].sort((a, b) => b.valuePerPoint - a.valuePerPoint);
+    return sortRedemptionOptions(redemption.options);
   }, [redemption]);
 
   // Exclude 'unavailable' options (e.g. Amex Travel With Points paused, valuePerPoint 0)

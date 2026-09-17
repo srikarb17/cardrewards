@@ -310,6 +310,50 @@ const RedemptionOptionCard = ({
                 </div>
               )}
 
+              {(option.transferRatio || option.minTransferPoints || option.transferCapPoints ||
+                option.redemptionFee || option.cashRedemptionCap || option.travelRedemptionCap) && (
+                <dl className="grid gap-1.5 text-[11px] bg-secondary/20 rounded-xl p-3.5">
+                  {option.transferRatio && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Transfer ratio</dt>
+                      <dd className="text-foreground/80">{option.transferRatio}</dd>
+                    </div>
+                  )}
+                  {option.minTransferPoints && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Minimum</dt>
+                      <dd className="text-foreground/80 font-mono">{option.minTransferPoints.toLocaleString('en-IN')} points</dd>
+                    </div>
+                  )}
+                  {option.transferCapPoints && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Transfer cap</dt>
+                      <dd className="text-foreground/80 font-mono">
+                        {option.transferCapPoints.toLocaleString('en-IN')} points{option.transferCapPeriod ? ` per ${option.transferCapPeriod === 'yearly' ? 'year' : 'month'}` : ''}
+                      </dd>
+                    </div>
+                  )}
+                  {option.redemptionFee && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Fee</dt>
+                      <dd className="text-foreground/80">{option.redemptionFee}</dd>
+                    </div>
+                  )}
+                  {option.cashRedemptionCap && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Cash cap</dt>
+                      <dd className="text-foreground/80">{option.cashRedemptionCap}</dd>
+                    </div>
+                  )}
+                  {option.travelRedemptionCap && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Travel cap</dt>
+                      <dd className="text-foreground/80">{option.travelRedemptionCap}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+
               {option.warningNote && (
                 <div className="rounded-xl p-3 border border-reward/30 bg-reward/5">
                   <p className="text-[11px] leading-relaxed flex items-start gap-1.5 text-reward">
@@ -319,17 +363,30 @@ const RedemptionOptionCard = ({
                 </div>
               )}
 
-              {option.sourceUrl && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {option.sourceUrl && (
+                  <a
+                    href={option.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    Source: {option.sourceLabel || 'Official page'}
+                  </a>
+                )}
+                {option.lastVerified && (
+                  <span className="text-[11px] text-muted-foreground">
+                    Checked {new Date(option.lastVerified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </span>
+                )}
                 <a
-                  href={option.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] text-insight hover:underline"
+                  href={`mailto:bsrikar15@gmail.com?subject=${encodeURIComponent(`Redemption correction: ${option.method}`)}`}
+                  className="text-[11px] text-muted-foreground hover:underline"
                 >
-                  <ExternalLink className="w-3 h-3" />
-                  Source: {option.sourceLabel || 'Official page'}
+                  Report a different rate
                 </a>
-              )}
+              </div>
 
               {option.steps && option.steps.length > 0 && (
                 <div className="bg-secondary/20 rounded-xl p-3.5">
