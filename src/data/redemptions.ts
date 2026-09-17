@@ -28,7 +28,24 @@ export interface RedemptionOption {
   tip?: string;
   isBest?: boolean;
   steps?: string[];
-  /** Legacy field — retained for back-compat. Mirrors warningNote when set. */
+  /** ISO date this option was last checked against a current official source. */
+  lastVerified?: string;
+  /** Display ratio, e.g. '1 EDGE Mile : 2 partner points'. */
+  transferRatio?: string;
+  /** Partner points received per 1 card point (0.5 means 2 card points per partner point). */
+  transferRatioNumeric?: number;
+  /** Minimum card points per transfer request. */
+  minTransferPoints?: number;
+  /** Cap on points transferable to partners in the stated period. */
+  transferCapPoints?: number;
+  transferCapPeriod?: 'monthly' | 'yearly';
+  /** Fee charged per redemption request, as published. */
+  redemptionFee?: string;
+  /** Limit on cash / statement-credit redemption, as published. */
+  cashRedemptionCap?: string;
+  /** Cap on points usable for flight/hotel redemption, as published. */
+  travelRedemptionCap?: string;
+  /** Legacy field, retained for back-compat. Mirrors warningNote when set. */
   warning?: string;
 }
 
@@ -37,6 +54,17 @@ export interface CardRedemption {
   options: RedemptionOption[];
   notes?: string;
   warning?: string;
+  /** ISO date the mapping was last checked against current official sources. */
+  lastVerified?: string;
+}
+
+/** Date of the current-source verification pass. */
+export const REDEMPTION_VERIFIED_ON = '2026-09-17';
+
+/** Stamps lastVerified on every option in a template that was checked this pass. */
+function stampVerified(opts: RedemptionOption[], date = REDEMPTION_VERIFIED_ON): RedemptionOption[] {
+  opts.forEach(o => { o.lastVerified = date; });
+  return opts;
 }
 
 // ── Common source URLs (kept as constants for reuse) ─────────
@@ -77,12 +105,12 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.hdfcSmartBuy,
     sourceLabel: 'HDFC SmartBuy',
+    travelRedemptionCap: 'Flight and hotel redemption: 1,50,000 points per month on Infinia, 75,000 on Diners Black, 50,000 on other HDFC cards',
     conditions: [
-      'Flights/hotels via SmartBuy',
+      'Flights and hotels booked on SmartBuy',
       'Maximum 70% of booking value can be paid with points',
-      'Monthly travel redemption cap varies by card: Infinia 1,50,000 RP, Diners Black 75,000 RP, Diners Black Metal / BizBlack 1,00,000 RP',
-      'Per statement cycle ceiling: 2,00,000 RP (effective Feb 1, 2026)',
-      'Note: 15,000 RP/month is the SmartBuy 10X accelerated *earning* cap — not a redemption cap',
+      'Flight and hotel redemption cap per month: Infinia 1,50,000 points, Diners Black 75,000 points, other HDFC cards 50,000 points',
+      'The 15,000 points per month SmartBuy 10X limit is an earning cap, not a redemption cap',
     ],
     icon: 'plane',
     isBest: true,
@@ -120,16 +148,21 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     steps: ['SmartBuy → Gift Vouchers', 'Pick brand & denomination', 'Pay with points', 'Code emailed'],
   },
   {
-    method: 'Statement Credit',
-    description: 'Convert points to statement credit.',
+    method: 'Statement Credit (cashback)',
+    description: 'Convert points to statement credit at ₹0.30 per point on Infinia and Diners Black class cards.',
     valuePerPoint: 0.30,
     officialVpp: 0.30,
     estimatedVpp: 0.30,
     valueType: 'verified',
     confidence: 'high',
     sourceUrl: SRC.hdfcInfinia,
-    sourceLabel: 'HDFC Infinia T&C',
-    conditions: ['Standard cash-equivalent rate'],
+    sourceLabel: 'HDFC Infinia MITC',
+    cashRedemptionCap: 'Cashback conversion is capped per statement cycle as published in the card MITC',
+    conditions: [
+      'Cashback conversion at ₹0.30 per point on this card class',
+      'Cashback redemption is subject to the per statement cycle cap published in the card MITC',
+      'Cashback caps are separate from the flight and hotel redemption caps',
+    ],
     icon: 'credit-card',
     steps: ['HDFC NetBanking → Reward Points → Statement Credit', 'Enter points and confirm'],
   },
@@ -163,10 +196,12 @@ const hdfcMidOptions: RedemptionOption[] = [
     confidence: 'high',
     sourceUrl: SRC.hdfcRegalia,
     sourceLabel: 'HDFC Regalia T&C',
+    travelRedemptionCap: 'Flight and hotel redemption capped at 50,000 points per month on these cards',
     conditions: [
-      'Flights/hotels via SmartBuy',
+      'Flights and hotels booked on SmartBuy',
       'Maximum 70% of booking value can be paid with points',
-      'Cap: 4,000 RP/month and 2,000 RP/day where applicable',
+      'Flight and hotel redemption capped at 50,000 points per month on cards outside Infinia and Diners Black',
+      'Card level daily and monthly SmartBuy limits can also apply, for example 4,000 points per month and 2,000 points per day on some variants',
     ],
     icon: 'plane',
     isBest: true,
@@ -182,26 +217,34 @@ const hdfcMidOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.hdfcRegalia,
     sourceLabel: 'HDFC Regalia T&C',
-    conditions: ['Up to ₹0.35/pt depending on voucher/product'],
-    warningNote: 'Value can be up to ₹0.35/pt depending on voucher/product.',
+    conditions: ['Up to ₹0.35 per point depending on the voucher or product', 'Voucher rules are separate from cashback and travel redemption caps'],
+    warningNote: 'Value can be up to ₹0.35 per point depending on the voucher or product chosen.',
     icon: 'gift',
     steps: ['SmartBuy or NetBanking → Vouchers/Catalog', 'Pick item', 'Redeem'],
   },
   {
-    method: 'Statement Credit',
-    description: 'Convert to statement credit.',
+    method: 'Statement Credit (cashback)',
+    description: 'Convert points to statement credit at up to ₹0.20 per point, the rate applicable from 1 November 2025 on Regalia and Regalia Gold class cards.',
     valuePerPoint: 0.20,
     officialVpp: 0.20,
     estimatedVpp: 0.20,
     valueType: 'verified',
     confidence: 'high',
     sourceUrl: SRC.hdfcRegalia,
-    sourceLabel: 'HDFC Regalia T&C',
-    conditions: ['Standard cash-equivalent rate'],
+    sourceLabel: 'HDFC Regalia MITC',
+    cashRedemptionCap: 'Cashback conversion is capped per statement cycle as published in the card MITC',
+    conditions: [
+      'Cashback value is up to ₹0.20 per point effective 1 November 2025 for Regalia and Regalia Gold class cards',
+      'Cashback conversion is subject to the per statement cycle cap published in the card MITC',
+      'This cashback rate is separate from the SmartBuy flight and hotel rate',
+    ],
     icon: 'credit-card',
     steps: ['NetBanking → Reward Points → Statement Credit', 'Enter points'],
   },
 ];
+stampVerified(hdfcPremiumOptions);
+stampVerified(hdfcMidOptions);
+
 
 const hdfcBasicOptions: RedemptionOption[] = [
   {
@@ -405,7 +448,7 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Transfer to KrisFlyer, Aeroplan, JAL (Group A, 1:2 unchanged, 30k EM/yr cap), or Flying Blue, Air India, ITC, IHG (Group B, 1:2, 1.2L EM/yr cap). Accor, Marriott, Qatar removed April 2, 2026.',
+    description: 'Transfer EDGE Miles to airline and hotel partners. The current Axis T&C ratio is 1 EDGE Mile to 2 partner points, with Marriott Bonvoy the exception at 2 EDGE Miles to 1 Bonvoy point. Listed Group A and Group B partners include Qatar Privilege Club, Singapore Airlines KrisFlyer, Air Canada Aeroplan, Ethiopian ShebaMiles, Air India Maharaja Club, Flying Blue, ITC, IHG and Marriott Bonvoy.',
     valuePerPoint: 1.30,
     officialVpp: null,
     estimatedVpp: 1.30,
@@ -413,18 +456,23 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeMiles,
     sourceLabel: 'Axis Atlas T&C',
+    transferRatio: '1 EDGE Mile : 2 partner points (Marriott Bonvoy 2 EDGE Miles : 1 point)',
+    transferRatioNumeric: 2,
+    transferCapPoints: 150000,
+    transferCapPeriod: 'yearly',
     conditions: [
-      'Annual caps: 30,000 EM Group A; 1,20,000 EM Group B. New BA/Finnair/Vietnam partners at 2:1 — avoid on Atlas.',
-      'Atlas Group A (KrisFlyer, Aeroplan, JAL): 30,000 EDGE Miles/year cap',
-      'Atlas Group B (Air India, ITC, IHG, Flying Blue): 1,20,000 EDGE Miles/year cap',
-      'British Airways / Finnair / Vietnam Airlines transfer at 2:1 (worse) — generally avoid',
+      '1 EDGE Mile transfers to 2 partner points across listed airline and hotel partners',
+      'Marriott Bonvoy is the exception at 2 EDGE Miles to 1 Bonvoy point',
+      'Total transfer cap is 1,50,000 EDGE Miles per year across all partners',
+      'Listed partners include Qatar Privilege Club, Singapore Airlines KrisFlyer, Air Canada Aeroplan, Ethiopian ShebaMiles, Air India Maharaja Club, Flying Blue, ITC and IHG',
     ],
-    warningNote: 'Accor ALL, Marriott Bonvoy and Qatar Privilege Club were REMOVED from Atlas transfer partners on April 2, 2026. Realistic point value has dropped from ~₹2 to ~₹1-1.3.',
+    warningNote: 'Rupee value of a transfer depends on route, cabin, taxes, award availability and partner devaluations. Partner lists and ratios can change, so confirm in Axis Mobile before a large transfer.',
     icon: 'transfer',
-    tip: 'Group A KrisFlyer or JAL at 1:2 is the best remaining route. Group B Air India / ITC are solid for domestic use.',
+    tip: 'At 1 to 2, airline partners are the strongest route. Marriott at 2 to 1 is the weakest and is best avoided.',
     steps: ['Axis Mobile → Cards → EDGE Miles → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer'],
   },
 ];
+stampVerified(axisEdgeMilesOptions);
 
 // Axis EDGE Rewards cards (Magnus, Reserve, Privilege, Select)
 const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
@@ -652,34 +700,40 @@ const amexPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex Membership Rewards',
+    transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
+    transferRatioNumeric: 0.5,
     conditions: [
-      'Amex India airline transfer ratio is roughly 2 MR = 1 partner mile, not 1:1 as in the US',
+      'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
       'Active airline partners include Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
-      'Hotel partners: Marriott Bonvoy at 1:1 and Hilton Honors at 1:2',
-      'Etihad Guest was removed as a transfer partner on 30 June 2026',
-      'Realistic ₹0.50 to ₹0.80 per MR for economy and hotels; KrisFlyer or Avios premium cabin sweet spots can reach ₹1.00 to ₹1.50 per MR',
+      'Hotel partners are Marriott Bonvoy at 1 to 1 and Hilton Honors at 1 to 2',
+      'Points can only be transferred to a loyalty account held in your own name',
+      'Transfers are irreversible once submitted',
+      'Realistic ₹0.50 to ₹0.80 per MR for economy and hotels. KrisFlyer or Avios premium cabin sweet spots can reach ₹1.00 to ₹1.50 per MR.',
       'Watch for periodic 20 to 30 percent transfer bonuses which lift effective value further',
     ],
-    warningNote: 'Transfer value varies by partner, route, taxes, award availability and devaluations. The estimated ₹0.80 per MR already reflects the Indian 2:1 airline transfer ratio.',
+    warningNote: 'Transfer value varies by partner, route, taxes, award availability and devaluations. Transfers go only to your own loyalty account and cannot be reversed, so confirm award space before transferring.',
     icon: 'transfer',
     isBest: true,
     tip: 'Best value is KrisFlyer for premium cabin Singapore Airlines or Star Alliance awards, or Avios for short haul.',
     steps: ['americanexpress.com/india → Membership Rewards → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
   },
   {
-    method: 'Amex Travel Online (Travel With Points)',
-    description: 'Direct travel bookings via Amex Travel.',
-    valuePerPoint: 0,
+    method: 'Amex Travel (book with points)',
+    description: 'Book flights and hotels through Amex Travel in India and pay with Membership Rewards points.',
+    valuePerPoint: 0.45,
     officialVpp: null,
-    estimatedVpp: null,
-    valueType: 'unavailable',
-    confidence: 'high',
+    estimatedVpp: 0.45,
+    valueType: 'estimated',
+    confidence: 'medium',
     sourceUrl: SRC.amexTwp,
-    sourceLabel: 'Amex Travel With Points',
-    conditions: ['Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.'],
-    warningNote: 'Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India before relying on this option.',
+    sourceLabel: 'Amex Travel',
+    conditions: [
+      'Amex India currently lists travel booking with points as an available redemption route',
+      'Per point value varies by fare, hotel and booking, so check the points price at checkout',
+    ],
+    warningNote: 'Amex does not publish a single fixed rupee per point value for travel bookings, so ₹0.45 is an estimate. Compare the points price against the cash fare before booking.',
     icon: 'plane',
-    steps: ['Currently unavailable. Check Amex India for the latest status before attempting to book.'],
+    steps: ['americanexpress.com/india → Membership Rewards → Travel', 'Search flights or hotels', 'Choose to pay with points', 'Check the points to rupee rate shown at checkout'],
   },
   {
     method: 'Pay With Points (Statement)',
@@ -743,18 +797,39 @@ const amexMidOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.amexMR,
     sourceLabel: 'Amex Membership Rewards',
+    transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
+    transferRatioNumeric: 0.5,
     conditions: [
-      'Amex India airline transfer ratio is roughly 2 MR = 1 partner mile, not 1:1 as in the US',
-      'Active airline partners: Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club, Flying Blue',
-      'Hotel partners: Marriott Bonvoy at 1:1 and Hilton Honors at 1:2',
-      'Etihad Guest was removed as a transfer partner on 30 June 2026',
+      'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
+      'Active airline partners are Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
+      'Hotel partners are Marriott Bonvoy at 1 to 1 and Hilton Honors at 1 to 2',
+      'Points can only be transferred to a loyalty account held in your own name',
+      'Transfers are irreversible once submitted',
       'Periodic 20 to 30 percent transfer bonuses can lift effective value further',
     ],
-    warningNote: 'Transfer value varies by partner, route, taxes, availability and devaluations. The estimated ₹0.80 per MR already reflects the Indian 2:1 airline transfer ratio.',
+    warningNote: 'Transfer value varies by partner, route, taxes, availability and devaluations. Transfers go only to your own loyalty account and cannot be reversed.',
     icon: 'transfer',
     isBest: true,
     tip: 'KrisFlyer for premium cabin SQ awards, Avios for short haul, Marriott for hotels.',
     steps: ['MR → Transfer Points', 'Pick partner', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
+  },
+  {
+    method: 'Amex Travel (book with points)',
+    description: 'Book flights and hotels through Amex Travel in India and pay with Membership Rewards points.',
+    valuePerPoint: 0.45,
+    officialVpp: null,
+    estimatedVpp: 0.45,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.amexTwp,
+    sourceLabel: 'Amex Travel',
+    conditions: [
+      'Amex India currently lists travel booking with points as an available redemption route',
+      'Per point value varies by fare, hotel and booking, so check the points price at checkout',
+    ],
+    warningNote: 'Amex does not publish a single fixed rupee per point value for travel bookings, so ₹0.45 is an estimate.',
+    icon: 'plane',
+    steps: ['americanexpress.com/india → Membership Rewards → Travel', 'Search flights or hotels', 'Pay with points', 'Check the points to rupee rate at checkout'],
   },
   {
     method: '18K / 24K Gold Collection (MRCC / Gold Charge)',
@@ -909,7 +984,7 @@ const bobEternaOptions: RedemptionOption[] = [
 const indusindNexxtOptions: RedemptionOption[] = [
   {
     method: 'Cash Credit / Points+Pay',
-    description: 'Redeem IndusInd Reward Points as cash credit or via the Points+Pay flow at a modelled ₹0.40/pt.',
+    description: 'Redeem IndusInd Reward Points as cash credit or through the Points+Pay flow at a modelled ₹0.40 per point.',
     valuePerPoint: 0.40,
     officialVpp: null,
     estimatedVpp: 0.40,
@@ -917,13 +992,21 @@ const indusindNexxtOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
-    conditions: ['Modelled ₹0.40/pt matches the earn model used across the app', '₹149 + GST redemption fee may apply'],
-    warningNote: 'IndusInd does not publish a fixed public rupee-per-point value. ₹0.40 reflects the rate used in our earn model. Confirm current cash and Points+Pay values with IndusInd before redeeming. A ₹149 + GST redemption fee may apply.',
+    redemptionFee: 'Cash credit redemption fee ₹149 plus GST per request. twid redemptions carry their own fee.',
+    cashRedemptionCap: 'Cash credit is limited to 50% of the total reward point balance or the product monthly cap, whichever is lower',
+    conditions: [
+      'Modelled ₹0.40 per point matches the earn model used across the app',
+      'Cash credit redemption fee is ₹149 plus GST per the 2025 IndusInd notice',
+      'Cash credit is limited to 50% of the total point balance or the product monthly cap, whichever is lower',
+      'Fees differ by redemption type. Vouchers, travel and twid redemptions do not all carry the cash credit fee.',
+    ],
+    warningNote: 'IndusInd does not publish a fixed public rupee per point value, so ₹0.40 reflects the rate used in our earn model. Confirm the current cash and Points+Pay value before redeeming.',
     icon: 'credit-card',
     isBest: true,
     steps: ['IndusInd mobile → Rewards', 'Pick Cash Credit or Points+Pay', 'Confirm current per-point value before redeeming'],
   },
 ];
+stampVerified(indusindNexxtOptions);
 
 const indusindPremiumOptions: RedemptionOption[] = [
   {
@@ -967,14 +1050,14 @@ const indusindPremiumOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
-    conditions: ['₹149 + GST redemption fee may apply'],
-    warningNote: 'No verified public VPP — confirm with IndusInd before redeeming.',
+    conditions: ['Voucher redemption does not carry the ₹149 plus GST cash credit fee. Check the fee shown at checkout.'],
+    warningNote: 'No verified public rupee per point value for vouchers. Confirm with IndusInd before redeeming.',
     icon: 'gift',
     steps: ['IndusInd → Rewards → Gift Cards', 'Pick brand', 'Redeem'],
   },
   {
     method: 'Cash Credit',
-    description: 'Convert to cash credit (capped at 50% of balance).',
+    description: 'Convert points to cash credit against the card outstanding.',
     valuePerPoint: 0.20,
     officialVpp: null,
     estimatedVpp: 0.20,
@@ -982,12 +1065,19 @@ const indusindPremiumOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
-    conditions: ['Cash credit capped at 50% of balance', '₹149 + GST fee'],
-    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    redemptionFee: '₹149 plus GST per cash credit redemption request. twid redemptions carry their own fee.',
+    cashRedemptionCap: 'Limited to 50% of the total reward point balance or the product monthly cap, whichever is lower',
+    conditions: [
+      'Cash credit redemption fee is ₹149 plus GST per the 2025 IndusInd notice',
+      'Cash credit is limited to 50% of the total point balance or the product monthly cap, whichever is lower',
+      'This fee applies to cash credit. Other redemption types are priced separately.',
+    ],
+    warningNote: 'No verified public rupee per point value for cash credit. Confirm with IndusInd before redeeming.',
     icon: 'credit-card',
     steps: ['IndusInd → Rewards → Cash Credit', 'Confirm'],
   },
 ];
+stampVerified(indusindPremiumOptions);
 
 const indusindMidOptions: RedemptionOption[] = [
   {
@@ -1000,15 +1090,15 @@ const indusindMidOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
-    conditions: ['₹149 + GST redemption fee may apply'],
-    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    conditions: ['Voucher redemption does not carry the ₹149 plus GST cash credit fee. Check the fee shown at checkout.'],
+    warningNote: 'No verified public rupee per point value for vouchers. Confirm with IndusInd.',
     icon: 'gift',
     isBest: true,
     steps: ['IndusInd → Rewards → Gift Cards', 'Redeem'],
   },
   {
     method: 'Cash Credit',
-    description: 'Cash credit (capped at 50% of balance).',
+    description: 'Convert points to cash credit against the card outstanding.',
     valuePerPoint: 0.15,
     officialVpp: null,
     estimatedVpp: 0.15,
@@ -1016,12 +1106,19 @@ const indusindMidOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
-    conditions: ['Capped at 50% of balance', '₹149 + GST fee'],
-    warningNote: 'No verified public VPP — confirm with IndusInd.',
+    redemptionFee: '₹149 plus GST per cash credit redemption request. twid redemptions carry their own fee.',
+    cashRedemptionCap: 'Limited to 50% of the total reward point balance or the product monthly cap, whichever is lower',
+    conditions: [
+      'Cash credit redemption fee is ₹149 plus GST per the 2025 IndusInd notice',
+      'Cash credit is limited to 50% of the total point balance or the product monthly cap, whichever is lower',
+      'This fee applies to cash credit. Other redemption types are priced separately.',
+    ],
+    warningNote: 'No verified public rupee per point value for cash credit. Confirm with IndusInd.',
     icon: 'credit-card',
     steps: ['IndusInd → Cash Credit', 'Confirm'],
   },
 ];
+stampVerified(indusindMidOptions);
 
 // Kotak — June 2025 devaluation
 const kotakOptions: RedemptionOption[] = [
@@ -1057,8 +1154,53 @@ const kotakOptions: RedemptionOption[] = [
     steps: ['Kotak → Rewards → Cash Credit', 'Confirm (₹0.07/pt)'],
   },
 ];
+stampVerified(kotakOptions);
 
 const kotakBasicOptions = kotakOptions;
+
+// Kotak Solitaire: earns Air Miles, redeemable via partner transfer or vouchers.
+// Exported so the mapping is ready when the Solitaire card is added to the catalogue.
+export const kotakSolitaireOptions: RedemptionOption[] = stampVerified([
+  {
+    method: 'Transfer Air Miles to airline partners',
+    description: 'Transfer Kotak Air Miles to Etihad Guest, Qatar Privilege Club, British Airways Executive Club, United MileagePlus, Cathay and Flying Blue at 2 Air Miles to 1 partner mile, Marriott Bonvoy at 3 to 1, and Air India Maharaja Club at 1 to 1.',
+    valuePerPoint: 0.50,
+    officialVpp: null,
+    estimatedVpp: 0.50,
+    valueType: 'estimated',
+    confidence: 'medium',
+    sourceUrl: SRC.kotakRewards,
+    sourceLabel: 'Kotak Solitaire T&C',
+    transferRatio: 'Etihad, Qatar, British Airways, United, Cathay, Flying Blue 2:1. Marriott Bonvoy 3:1. Air India 1:1.',
+    transferRatioNumeric: 0.5,
+    minTransferPoints: 2000,
+    conditions: [
+      'Airline partners Etihad Guest, Qatar Privilege Club, British Airways, United MileagePlus, Cathay and Flying Blue convert at 2 Air Miles to 1 partner mile',
+      'Marriott Bonvoy converts at 3 Air Miles to 1 point, Air India Maharaja Club at 1 to 1',
+      'Minimum 2,000 Air Miles per partner transfer',
+      'No maximum cap published on partner transfers',
+    ],
+    warningNote: 'Air India at 1 to 1 is the strongest ratio. Rupee value still depends on route, cabin, taxes and award availability.',
+    icon: 'transfer',
+    isBest: true,
+    steps: ['Kotak app → Cards → Rewards → Air Miles', 'Pick partner programme', 'Enter loyalty ID', 'Transfer a minimum of 2,000 Air Miles'],
+  },
+  {
+    method: 'Vouchers',
+    description: 'Redeem Air Miles for vouchers at ₹0.50 per Air Mile.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: SRC.kotakRewards,
+    sourceLabel: 'Kotak Solitaire T&C',
+    minTransferPoints: 500,
+    conditions: ['₹0.50 per Air Mile on vouchers', 'Minimum 500 Air Miles per voucher redemption'],
+    icon: 'gift',
+    steps: ['Kotak app → Rewards → Vouchers', 'Pick brand', 'Redeem a minimum of 500 Air Miles'],
+  },
+]);
 
 // YES Bank — capped at ₹0.25/pt across tiers (public source supports only this).
 const yesOptions: RedemptionOption[] = [
@@ -1418,9 +1560,113 @@ const iciciPremiumNoTransferOptions: RedemptionOption[] = [
   },
 ];
 
+// ICICI Times Black: official page states 1 RP can be worth up to ₹1,
+// while statement redemption is ₹0.40 per RP.
+const iciciTimesBlackOptions: RedemptionOption[] = stampVerified([
+  {
+    method: 'Statement Credit',
+    description: 'Adjust points against the card outstanding at ₹0.40 per reward point.',
+    valuePerPoint: 0.40,
+    officialVpp: 0.40,
+    estimatedVpp: 0.40,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/times-black-credit-card',
+    sourceLabel: 'ICICI Times Black',
+    conditions: ['Statement redemption is ₹0.40 per reward point'],
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['ICICI iMobile or Net Banking → Rewards', 'Choose Statement Credit', 'Confirm at ₹0.40 per point'],
+  },
+  {
+    method: 'Select redemptions worth up to ₹1 per point',
+    description: 'The official Times Black page states a reward point can be worth up to ₹1, without naming the specific catalogue or partner route that delivers it.',
+    valuePerPoint: 0.40,
+    officialVpp: null,
+    estimatedVpp: 1.00,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/times-black-credit-card',
+    sourceLabel: 'ICICI Times Black',
+    conditions: [
+      'The up to ₹1 figure appears on the official page as a maximum, not a guaranteed rate',
+      'The specific redemption route that reaches ₹1 is not published, so the modelled value stays at the verified ₹0.40 statement rate',
+    ],
+    warningNote: 'Reason this is unverified: ICICI publishes an up to ₹1 headline without naming the qualifying redemption route. Confirm the applicable rate in the rewards catalogue before redeeming, and report a correction if your account shows a different value.',
+    icon: 'gift',
+    steps: ['ICICI iMobile or Net Banking → Rewards', 'Open the Times Black catalogue', 'Check the points price shown against the rupee value before redeeming'],
+  },
+]);
+
+// BOB Easy: 1 RP = ₹0.20 as cash credit or vouchers, per BOBCARD rewards terms.
+const bobEasyOptions: RedemptionOption[] = stampVerified([
+  {
+    method: 'Cash Credit / Vouchers',
+    description: 'Redeem BOB Easy reward points as cash credit against the statement or as vouchers on the BOBCARD rewards portal at ₹0.20 per point.',
+    valuePerPoint: 0.20,
+    officialVpp: 0.20,
+    estimatedVpp: 0.20,
+    valueType: 'verified',
+    confidence: 'medium',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD rewards',
+    conditions: [
+      '1 reward point equals ₹0.20 as cash credit or vouchers',
+      'Redemption is handled in the BOBCARD app or rewards portal',
+    ],
+    warningNote: 'BOBCARD does not publish airline or hotel transfer partners for this card, so no transfer route is modelled here.',
+    icon: 'credit-card',
+    isBest: true,
+    steps: ['BOBCARD app or portal → Rewards', 'Choose Cash Credit or Vouchers', 'Redeem at ₹0.20 per point'],
+  },
+  {
+    method: 'Redemption fee and minimum',
+    description: 'BOBCARD does not publish a redemption fee or minimum point balance for this card on a current official page.',
+    valuePerPoint: 0.20,
+    officialVpp: null,
+    estimatedVpp: 0.20,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://www.bobcard.co.in/',
+    sourceLabel: 'BOBCARD rewards',
+    conditions: ['Check the fee and minimum shown at checkout before redeeming'],
+    warningNote: 'Reason this is unverified: no current official BOBCARD page states a redemption fee or minimum for BOB Easy. Confirm in the app, and use the report link if the rate you see differs.',
+    icon: 'coins',
+    steps: ['BOBCARD app → Rewards → Redeem', 'Check the fee and minimum shown before confirming'],
+  },
+]);
+
+// HSBC Smart Value: 1 RP = ₹0.25 per aggregator data; HSBC does not publish a current page.
+const hsbcSmartValueOptions: RedemptionOption[] = stampVerified([
+  {
+    method: 'Vouchers / Catalogue / Statement Credit',
+    description: 'Redeem HSBC reward points for vouchers, catalogue items or statement credit at a modelled ₹0.25 per point.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://www.hsbc.co.in/credit-cards/',
+    sourceLabel: 'HSBC India credit cards',
+    conditions: [
+      'Modelled ₹0.25 per point matches the earn model used across the app',
+      'No airline or hotel transfer partners are published for this card, so none are modelled here',
+    ],
+    warningNote: 'Reason this is unverified: Smart Value is no longer in the marketed HSBC lineup and HSBC does not publish a current rupee per point value for it. Confirm the rate in the HSBC app before redeeming, and report a correction if it differs.',
+    icon: 'gift',
+    isBest: true,
+    steps: ['HSBC India app → Cards → Rewards', 'Pick vouchers, catalogue or statement credit', 'Check the rate shown at checkout'],
+  },
+]);
+
 // Concrete IRCTC template instances (parameterised).
 const sbiIrctcOptions = makeIrctcOptions(1.00);   // sbi-irctc, sbi-irctc-premier
 const bobIrctcOptions = makeIrctcOptions(0.25);   // bob-irctc
+
+// Templates re-checked against current official sources in this pass.
+stampVerified(amexPremiumOptions);
+stampVerified(amexMidOptions);
+
 
 // Mirror warningNote → legacy `warning` and write back
 function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
@@ -1430,7 +1676,7 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
 // Apply mirroring to all templates
 [
   hdfcPremiumOptions, hdfcMidOptions, hdfcBasicOptions, hdfcMillenniaOptions, hdfcMarriottOptions,
-  iciciPremiumOptions, iciciPremiumNoTransferOptions, iciciMidOptions,
+  iciciPremiumOptions, iciciPremiumNoTransferOptions, iciciMidOptions, iciciTimesBlackOptions,
   axisEdgeMilesOptions, axisEdgeRewardsPremiumOptions, axisMidOptions,
   sbiStandardOptions, sbiMilesOptions, sbiAurumOptions,
   amexPremiumOptions, amexMidOptions,
@@ -1442,6 +1688,7 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
   hsbcTravelOneOptions, aviosOptions, apolloHealthOptions,
   phonepeSbiSelectBlackOptions, hdfcIrctcOptions, adaniOneOptions,
   sbiIrctcOptions, bobIrctcOptions,
+  bobEasyOptions, hsbcSmartValueOptions, kotakSolitaireOptions,
 ].forEach(group => {
   group.forEach(o => { if (!o.warning && o.warningNote) o.warning = o.warningNote; });
 });
@@ -1450,15 +1697,15 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
 
 export const cardRedemptions: CardRedemption[] = [
   // HDFC Premium
-  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1/pt verified on SmartBuy travel. Travel redemption cap 1,50,000 RP/month; 2,00,000 RP per statement cycle overall ceiling.' },
-  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia (1,50,000 RP/mo travel cap; 2,00,000 RP/cycle ceiling).' },
-  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel ₹1/pt within 75,000 RP/month cap.' },
-  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
-  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel ₹1/pt within 1,00,000 RP/month cap.' },
+  { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1 per point verified on SmartBuy travel, within the 1,50,000 points per month flight and hotel redemption cap.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia, with a 1,50,000 points per month flight and hotel redemption cap.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'hdfc-diners-black', options: hdfcPremiumOptions, notes: 'Diners Black: SmartBuy travel at ₹1 per point within the 75,000 points per month flight and hotel redemption cap.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'hdfc-diners-black-metal', options: hdfcPremiumOptions, notes: 'Diners Black Metal: SmartBuy travel at ₹1 per point within the 50,000 points per month flight and hotel redemption cap that applies to cards outside Infinia and Diners Black.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel at ₹1 per point within the 50,000 points per month flight and hotel redemption cap that applies to cards outside Infinia and Diners Black.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // HDFC Mid
   { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions },
-  { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia: SmartBuy ₹0.50/pt within 4,000 RP/month and 2,000 RP/day cap.' },
+  { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia: SmartBuy at ₹0.50 per point. Cashback value is up to ₹0.20 per point from 1 November 2025. Flight and hotel redemption capped at 50,000 points per month.', lastVerified: REDEMPTION_VERIFIED_ON },
   { cardId: 'hdfc-regalia-gold', options: hdfcMidOptions },
   { cardId: 'hdfc-bizpower', options: hdfcMidOptions },
   { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards best used for IndiGo bookings.' },
@@ -1476,7 +1723,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde: iShop is verified ₹0.25/pt; partner transfers are estimates.' },
   { cardId: 'icici-emeralde-private', options: iciciPremiumOptions },
   { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Sapphiro — iShop / statement credit only at ₹0.25/pt.' },
-  { cardId: 'icici-times-black', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Times Black — iShop / statement credit only at ₹0.25/pt.' },
+  { cardId: 'icici-times-black', options: iciciTimesBlackOptions, notes: 'Statement redemption is ₹0.40 per reward point. The official up to ₹1 headline is not tied to a named route, so it stays flagged for verification. No confirmed broad partner transfer path.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
@@ -1486,7 +1733,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
 
   // Axis EDGE Miles
-  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles = ₹1 each on TRAVEL EDGE (verified). Partner transfers are estimates.' },
+  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner transfers run at 1 EDGE Mile to 2 partner points, Marriott Bonvoy at 2 to 1, with a total cap of 1,50,000 EDGE Miles per year.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // Axis EDGE Rewards (premium)
   { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024 — verify ratios in Axis Mobile.' },
@@ -1523,12 +1770,12 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'sbi-aurum', options: sbiAurumOptions },
 
   // Amex
-  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
-  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
-  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
-  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
-  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
-  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Travel With Points has been paused since 27 Jan 2026. Verify current status with Amex India.' },
+  { cardId: 'amex-platinum-charge', options: amexPremiumOptions, notes: 'Transfer to airlines for best estimated value (premium cabin awards).', warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
+  { cardId: 'amex-plat-reserve', options: amexPremiumOptions, warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
+  { cardId: 'amex-platinum-travel', options: amexMidOptions, warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
+  { cardId: 'amex-mrcc', options: amexMidOptions, warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
+  { cardId: 'amex-gold', options: amexMidOptions, warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
+  { cardId: 'amex-smartearn', options: amexMidOptions, warning: 'Amex Membership Rewards transfers go only to a loyalty account in your own name and cannot be reversed. Amex has announced that Reward Multiplier will be discontinued from 30 September 2026, which affects bonus earning rather than point redemption. ShopWise e-vouchers continue.' },
 
   // IDFC
   { cardId: 'idfc-wealth', options: idfcOptions, notes: 'Standard IDFC RP redemption is ₹0.25/pt. Hotel 33% / flight 13% are bonus EARN, not redemption uplifts.' },
@@ -1628,6 +1875,8 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'bob-eterna', options: bobEternaOptions, notes: '1 RP = ₹0.25 as cash credit or via the BOBCARD rewards portal. The 5X accelerated points are an earn benefit, not a redemption uplift.' },
   { cardId: 'idfc-digital-rupay', options: idfcBasicOptions, notes: 'Standard IDFC FIRST redemption at ₹0.25/pt. The 3X UPI earn on transactions of ₹2,000 or more is an earn rate, not a redemption uplift.' },
   { cardId: 'idfc-ashva', options: idfcAshvaOptions, notes: 'Best value is the IDFC FIRST Travel & Shop app at ₹0.40/pt for flights and hotels; everything else redeems at the standard ₹0.25/pt. The 30X hotel and 15X flight rates are accelerated earn, not redemption uplifts.' },
+  { cardId: 'bob-easy', options: bobEasyOptions, notes: 'BOB Easy reward points redeem at ₹0.20 each as cash credit or vouchers. No transfer partners are published for this card.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'hsbc-smart-value', options: hsbcSmartValueOptions, notes: 'Modelled at ₹0.25 per point. HSBC does not publish a current rupee per point value for this card, so the option stays flagged for verification.', lastVerified: REDEMPTION_VERIFIED_ON },
   { cardId: 'indusind-nexxt', options: indusindNexxtOptions, notes: 'Nexxt reward points redeem as cash credit or via Points+Pay at a modelled ₹0.40/pt. IndusInd does not publish a fixed public rupee-per-point value, so verify the current rate before redeeming.', warning: 'IndusInd does not publish a fixed public rupee-per-point value. Confirm the current cash and Points+Pay rate before redeeming.' },
 ];
 
