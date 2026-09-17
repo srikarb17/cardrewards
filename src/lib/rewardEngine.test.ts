@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluate, normalizeCategory } from './rewardEngine';
+import { calculateReward, evaluate, normalizeCategory } from './rewardEngine';
 import { allCards, type CreditCard } from '@/data/cards';
 
 const findCard = (id: string): CreditCard => {
@@ -639,3 +639,25 @@ describe('merchant-gated rate migration — real dataset', () => {
 });
 
 
+
+describe('rewardEngine - Apollo SBI merchant rule', () => {
+  const apollo = allCards.find(c => c.id === 'sbi-apollo')!;
+
+  it('pays the 10X Apollo rate only at Apollo, as 1 RP per Rs.10 worth Rs.1 each', () => {
+    const r = calculateReward(apollo, 1000, 'pharmacy', 'apollo-pharmacy');
+    expect(r.excluded).toBe(false);
+    expect(r.rewardValue).toBe(100);
+    expect(r.breakdown.merchantApplied).toBe('Apollo Pharmacy');
+  });
+
+  it('falls back to the base rate at a non-Apollo pharmacy', () => {
+    const r = calculateReward(apollo, 1000, 'pharmacy', 'netmeds');
+    // 1 RP per Rs.200 at Rs.1 per point = Rs.5
+    expect(r.rewardValue).toBe(5);
+  });
+
+  it('does not pay the Apollo rate when no merchant is picked', () => {
+    const r = calculateReward(apollo, 1000, 'pharmacy');
+    expect(r.rewardValue).toBe(5);
+  });
+});

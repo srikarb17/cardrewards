@@ -68,7 +68,7 @@ function CapRow({ cap }: { cap: CapUsage }) {
 
 const Tracker = () => {
   useSeo({
-    title: 'Spend Tracker — Track cap usage and milestones | SpendSmart',
+    title: 'Spend Tracker - Track cap usage and milestones | SpendSmart',
     description:
       'Log your card swipes and track cashback caps and milestone progress by billing cycle. Free tool from SpendSmart.',
     canonicalPath: '/tracker',

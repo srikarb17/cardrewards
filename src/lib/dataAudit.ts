@@ -2,8 +2,10 @@
 // This NEVER mutates cards or reward logic — it only reports issues so admins
 // can prioritise verification work.
 
-import type { CreditCard } from "@/data/cards";
+import { categories, type CreditCard } from "@/data/cards";
 import type { CardRedemption } from "@/data/redemptions";
+
+const KNOWN_CATEGORIES = new Set<string>(categories as readonly string[]);
 
 export type AuditSeverity = "info" | "warn" | "error";
 
@@ -26,6 +28,12 @@ export interface DataHealthReport {
   duplicateIds: string[];
   malformedCards: CreditCard[]; // missing issuer/name/type
   orphanRedemptions: string[]; // redemption.cardId not in cards
+  /** categoryRates / categoryCaps keys that are not real spend categories, so they can never fire. */
+  unmappedCategoryKeys: { cardId: string; key: string; field: "categoryRates" | "categoryCaps" }[];
+  /** categoryCaps on a category the same card also excludes, so the cap is dead. */
+  deadCategoryCaps: { cardId: string; category: string }[];
+  /** Cards carrying both the legacy `milestone` and the `milestones` tier list. */
+  milestoneConflicts: string[];
   issues: AuditIssue[];
   generatedAt: string;
 }
@@ -120,6 +128,37 @@ export function auditCardData(
 
   const withWarnings = cards.filter((c) => !!c.warningNote);
 
+  // Rate / cap keys that are not real spend categories can never fire in the
+  // reward engine, so an accelerated rate parked on one is silently dead.
+  // excludedCategories is deliberately NOT checked: issuers exclude things the
+  // app has no spend category for (wallet loads, EMI, jewellery) and recording
+  // them there is useful documentation.
+  const unmappedCategoryKeys: DataHealthReport["unmappedCategoryKeys"] = [];
+  const deadCategoryCaps: DataHealthReport["deadCategoryCaps"] = [];
+  const milestoneConflicts: string[] = [];
+  for (const c of cards) {
+    for (const key of Object.keys(c.categoryRates ?? {})) {
+      if (!KNOWN_CATEGORIES.has(key)) {
+        unmappedCategoryKeys.push({ cardId: c.id, key, field: "categoryRates" });
+        push(c, "categoryRates", "warn", `Rate key "${key}" is not a spend category, so it never applies.`);
+      }
+    }
+    for (const cap of c.categoryCaps ?? []) {
+      if (!KNOWN_CATEGORIES.has(cap.category)) {
+        unmappedCategoryKeys.push({ cardId: c.id, key: cap.category, field: "categoryCaps" });
+        push(c, "categoryCaps", "warn", `Cap category "${cap.category}" is not a spend category, so it never applies.`);
+      }
+      if ((c.excludedCategories ?? []).includes(cap.category)) {
+        deadCategoryCaps.push({ cardId: c.id, category: cap.category });
+        push(c, "categoryCaps", "warn", `Cap on "${cap.category}" is dead: the card already excludes that category.`);
+      }
+    }
+    if (c.milestone && c.milestones && c.milestones.length > 0) {
+      milestoneConflicts.push(c.id);
+      push(c, "milestones", "warn", "Card sets both `milestone` and `milestones`; only `milestones` is used.");
+    }
+  }
+
   return {
     totalCards: cards.length,
     missingLastVerified,
@@ -131,6 +170,9 @@ export function auditCardData(
     duplicateIds,
     malformedCards,
     orphanRedemptions,
+    unmappedCategoryKeys,
+    deadCategoryCaps,
+    milestoneConflicts,
     issues,
     generatedAt: now.toISOString(),
   };
@@ -148,6 +190,9 @@ export function summariseReport(r: DataHealthReport) {
     duplicates: r.duplicateIds.length,
     malformed: r.malformedCards.length,
     orphanRedemptions: r.orphanRedemptions.length,
+    unmappedCategoryKeys: r.unmappedCategoryKeys.length,
+    deadCategoryCaps: r.deadCategoryCaps.length,
+    milestoneConflicts: r.milestoneConflicts.length,
     errors: r.issues.filter((i) => i.severity === "error").length,
     warnings: r.issues.filter((i) => i.severity === "warn").length,
   };

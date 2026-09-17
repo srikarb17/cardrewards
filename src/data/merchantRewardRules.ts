@@ -784,6 +784,27 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: '10% value-back credited to your BLINKIT WALLET (not the card statement), capped ₹200/month, minimum order ₹499, ecom payment mode only. Not valid on wallet loads or gift cards.',
     active: true,
   },
+  // Apollo SBI Card SELECT on Apollo 24|7 / Apollo Pharmacy. The 10X rate is
+  // merchant specific, so it is modelled here rather than as a blanket
+  // 'pharmacy' category rate (which would wrongly pay 10X at any chemist).
+  // 1 RP = ₹1 Apollo Health Credit, redeemable only inside the Apollo ecosystem.
+  {
+    ruleId: 'sbi-apollo__apollo-pharmacy',
+    cardId: 'sbi-apollo',
+    merchantId: 'apollo-pharmacy',
+    category: 'pharmacy',
+    rewardType: 'reward_points',
+    pointsPerSpend: { points: 10, spendAmount: 100 },
+    pointValue: 1.0,
+    mccBasis: 'merchant_specific',
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html',
+    lastVerified: '2026-05-26',
+    confidence: 'official',
+    warningNote: 'Points are Apollo Health Credits, redeemable only at Apollo 24|7, Apollo Pharmacy and Apollo Hospitals. They cannot be taken as statement credit, vouchers or cash.',
+    active: true,
+  },
 ];
 
 export function getActiveRules(): MerchantRewardRule[] {

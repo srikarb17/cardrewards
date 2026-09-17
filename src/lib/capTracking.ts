@@ -111,7 +111,7 @@ export function computeCardTracker(
   const caps: CapUsage[] = [];
   const milestones: MilestoneProgress[] = [];
 
-  // Overall cashback cap — monthly by convention.
+  // Overall cashback cap - monthly by convention.
   if (card.cashbackCap && card.cashbackCap > 0) {
     const scoped = entriesInScope(allEntries, card.id, currentCycleKey, 'monthly');
     const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
@@ -154,14 +154,23 @@ export function computeCardTracker(
     }
   }
 
-  // TODO: cashbackSubCaps (online/offline bucket attribution) — CardResult does not
+  // TODO: cashbackSubCaps (online/offline bucket attribution) - CardResult does not
   // currently expose which sub-cap bucket the reward fell into, so skipped in v1.
 
   // Milestones (single + multi-tier).
-  const rawMilestones: Milestone[] = [
-    ...(card.milestone ? [card.milestone] : []),
-    ...(card.milestones ?? []),
-  ].sort((a, b) => a.spendRequired - b.spendRequired);
+  // Precedence must match rewardEngine.calculateReward: when milestones[] is
+  // present it is the authoritative tier list and the legacy single `milestone`
+  // field is ignored. Concatenating both would double count a card that carries
+  // the legacy field alongside the tier list.
+  const rawMilestones: Milestone[] = (
+    card.milestones && card.milestones.length > 0
+      ? card.milestones
+      : card.milestone
+        ? [card.milestone]
+        : []
+  )
+    .slice()
+    .sort((a, b) => a.spendRequired - b.spendRequired);
 
   for (const m of rawMilestones) {
     const scoped = entriesInScope(allEntries, card.id, currentCycleKey, m.period);

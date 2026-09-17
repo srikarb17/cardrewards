@@ -77,3 +77,47 @@ describe("auditCardData", () => {
     expect(r.malformedCards).toHaveLength(1);
   });
 });
+
+describe("auditCardData - category key hygiene", () => {
+  it("flags categoryRates keys that are not spend categories", () => {
+    const r = auditCardData([baseCard({ id: "a", categoryRates: { online: 1, airlines: 2 } })], [], NOW);
+    expect(r.unmappedCategoryKeys).toEqual([
+      { cardId: "a", key: "airlines", field: "categoryRates" },
+    ]);
+  });
+
+  it("does not flag excludedCategories that are outside the spend categories", () => {
+    const r = auditCardData([baseCard({ id: "a", excludedCategories: ["wallet", "emi"] })], [], NOW);
+    expect(r.unmappedCategoryKeys).toHaveLength(0);
+  });
+
+  it("flags a category cap on a category the card excludes", () => {
+    const r = auditCardData(
+      [
+        baseCard({
+          id: "a",
+          excludedCategories: ["insurance"],
+          categoryCaps: [{ category: "insurance", cap: 1000, period: "monthly", unit: "points" }],
+        }),
+      ],
+      [],
+      NOW,
+    );
+    expect(r.deadCategoryCaps).toEqual([{ cardId: "a", category: "insurance" }]);
+  });
+
+  it("flags cards that set both milestone and milestones", () => {
+    const r = auditCardData(
+      [
+        baseCard({
+          id: "a",
+          milestone: { spendRequired: 100, benefit: 10, period: "monthly" },
+          milestones: [{ spendRequired: 100, benefit: 10, period: "monthly" }],
+        }),
+      ],
+      [],
+      NOW,
+    );
+    expect(r.milestoneConflicts).toEqual(["a"]);
+  });
+});
