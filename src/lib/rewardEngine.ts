@@ -422,11 +422,14 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const points = safeDivide(amount, spendRatio);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
 
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
+    if (tiered.tierNote) baseExplanation += ` · ${tiered.tierNote}`;
+
 
     // Surface travel redemption as upside - do NOT inflate headline reward.
     if (card.travelConversion) {
