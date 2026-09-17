@@ -111,7 +111,7 @@ export function computeCardTracker(
   const caps: CapUsage[] = [];
   const milestones: MilestoneProgress[] = [];
 
-  // Overall cashback cap — monthly by convention.
+  // Overall cashback cap - monthly by convention.
   if (card.cashbackCap && card.cashbackCap > 0) {
     const scoped = entriesInScope(allEntries, card.id, currentCycleKey, 'monthly');
     const used = scoped.reduce((sum, e) => sum + rewardValue(card, e, preferences), 0);
@@ -154,7 +154,7 @@ export function computeCardTracker(
     }
   }
 
-  // TODO: cashbackSubCaps (online/offline bucket attribution) — CardResult does not
+  // TODO: cashbackSubCaps (online/offline bucket attribution) - CardResult does not
   // currently expose which sub-cap bucket the reward fell into, so skipped in v1.
 
   // Milestones (single + multi-tier).

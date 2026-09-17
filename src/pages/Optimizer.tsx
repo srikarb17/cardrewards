@@ -592,7 +592,7 @@ const ComboSection = memo(function ComboSection({
                   <tr key={r.category} className="border-t border-border">
                     <td className="px-3 py-2 text-foreground">{categoryLabels[r.category]}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums text-muted-foreground">{fmtInr(r.monthlySpend)}</td>
-                    <td className="px-3 py-2 text-foreground">{c?.name ?? "—"}</td>
+                    <td className="px-3 py-2 text-foreground">{c?.name ?? "-"}</td>
                     <td className="px-3 py-2 text-right font-mono tabular-nums text-emerald">{fmtInr(r.monthlyReward)}</td>
                   </tr>
                 );

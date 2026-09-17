@@ -43,7 +43,7 @@ const categoryAliases: Record<string, Category> = {
   'grocery online': 'online',
   'grocery_online': 'online',
   'subscriptions': 'online',
-  'others': 'other', // neutral fallback — do NOT map to 'online'
+  'others': 'other', // neutral fallback - do NOT map to 'online'
 };
 
 export function normalizeCategory(input: string): Category {
@@ -51,11 +51,11 @@ export function normalizeCategory(input: string): Category {
   if (categoryAliases[lower]) return categoryAliases[lower];
   // Direct match
   if ((Object.keys(categoryLabels) as Category[]).includes(lower as Category)) return lower as Category;
-  return 'other'; // neutral fallback (was 'online' — inflated rates on unknown categories)
+  return 'other'; // neutral fallback (was 'online' - inflated rates on unknown categories)
 }
 
 // ─── STEP 2–4: CALCULATE REWARD FOR A SINGLE CARD ───────
-// Safe divide helper — returns 0 when divisor is invalid (0, NaN, negative, Infinity).
+// Safe divide helper - returns 0 when divisor is invalid (0, NaN, negative, Infinity).
 // Prevents NaN/Infinity from propagating into reward math.
 function safeDivide(numerator: number, divisor: number): number {
   if (!Number.isFinite(divisor) || divisor <= 0) return 0;
@@ -90,7 +90,7 @@ export type PreferencesMap = Record<string, Record<string, unknown>>;
 // Per-card preference overrides: when the user opts in to a membership/variant,
 // the engine should apply the elevated rate instead of the conservative default.
 // Returns { rate, note } when a preference applies for (card, category); otherwise null.
-// Also returns a "hint" when no preference is set but one is available — surfaced
+// Also returns a "hint" when no preference is set but one is available - surfaced
 // so the user discovers the upside.
 interface PreferenceRateOverride {
   rate?: number;
@@ -115,37 +115,37 @@ function resolvePreferenceOverride(
       // Only add the "assumes Amazon" caveat on the legacy no-merchant path.
       // When the user explicitly picked Amazon, the caveat is redundant.
       const merchantCaveat = !merchantId
-        ? ' Assumes this is an Amazon.in / Amazon Pay transaction — other merchants earn 1%.'
+        ? ' Assumes this is an Amazon.in / Amazon Pay transaction - other merchants earn 1%.'
         : '';
       if (prefs.amazon_prime_member === true) {
         return {
           rate: 5,
-          appliedNote: 'Amazon Prime member rate applied — 5% on Amazon.in shopping & travel via Amazon Pay.' + merchantCaveat,
+          appliedNote: 'Amazon Prime member rate applied - 5% on Amazon.in shopping & travel via Amazon Pay.' + merchantCaveat,
         };
       }
       return {
         rate: 3,
-        hint: "Get 5% if you're a Prime member — set preferences on your card." + merchantCaveat,
+        hint: "Get 5% if you're a Prime member - set preferences on your card." + merchantCaveat,
       };
     }
   }
   if (cardId === 'hdfc-tata-neu-infinity' && category === 'upi') {
     if (prefs.tata_neu_upi_id === true) {
-      return { rate: 1.5, appliedNote: 'Tata Neu UPI ID rate applied — 1.5% NeuCoins (capped 500/mo).' };
+      return { rate: 1.5, appliedNote: 'Tata Neu UPI ID rate applied - 1.5% NeuCoins (capped 500/mo).' };
     }
-    return { hint: 'Pay via the Tata Neu UPI ID to earn 1.5% — set preferences on your card.' };
+    return { hint: 'Pay via the Tata Neu UPI ID to earn 1.5% - set preferences on your card.' };
   }
   if (cardId === 'kiwi-rupay' && category === 'upi') {
     if (prefs.kiwi_neon_member === true) {
       return {
         rate: 5,
-        appliedNote: 'Kiwi Neon member rate applied — 5% on UPI scans. Monthly cashback cap = 1% of your total credit limit (not modeled here).',
+        appliedNote: 'Kiwi Neon member rate applied - 5% on UPI scans. Monthly cashback cap = 1% of your total credit limit (not modeled here).',
       };
     }
-    return { hint: 'Kiwi Neon members earn 5% on UPI — set preferences on your card.' };
+    return { hint: 'Kiwi Neon members earn 5% on UPI - set preferences on your card.' };
   }
   if (cardId === 'hdfc-pixel-play') {
-    // Pixel Play packs — 5% on any 2 of 5 the user picked, 3% on 1 of 3 e-comm.
+    // Pixel Play packs - 5% on any 2 of 5 the user picked, 3% on 1 of 3 e-comm.
     // Each 5%/3% bucket is capped at 500 CashPoints/month (1 CP = ₹1).
     const packMap: Array<{ pref: string; label: string; matches: (c: Category, m?: string) => boolean }> = [
       {
@@ -162,21 +162,21 @@ function resolvePreferenceOverride(
       if (prefs[p.pref] === true && p.matches(category, merchantId)) {
         return {
           rate: 5,
-          appliedNote: `5% ${p.label} pack applied — capped 500 CashPoints/month.`,
+          appliedNote: `5% ${p.label} pack applied - capped 500 CashPoints/month.`,
         };
       }
     }
     // E-comm 3% (Amazon / Flipkart).
     if (category === 'online' && merchantId === 'amazon' && prefs.pixel_play_ecom_amazon === true) {
-      return { rate: 3, appliedNote: '3% Amazon e-comm choice applied — capped 500 CashPoints/month.' };
+      return { rate: 3, appliedNote: '3% Amazon e-comm choice applied - capped 500 CashPoints/month.' };
     }
     if (category === 'online' && merchantId === 'flipkart' && prefs.pixel_play_ecom_flipkart === true) {
-      return { rate: 3, appliedNote: '3% Flipkart e-comm choice applied — capped 500 CashPoints/month.' };
+      return { rate: 3, appliedNote: '3% Flipkart e-comm choice applied - capped 500 CashPoints/month.' };
     }
-    // No matching pack/ecom preference — hint only when category is a possible pack.
+    // No matching pack/ecom preference - hint only when category is a possible pack.
     const anyPref = Object.values(prefs).some((v) => v === true);
     if (!anyPref) {
-      return { hint: 'Rate depends on your chosen Pixel packs — set preferences on your card to see up to 5%.' };
+      return { hint: 'Rate depends on your chosen Pixel packs - set preferences on your card to see up to 5%.' };
     }
   }
   return null;
@@ -195,7 +195,7 @@ function buildMerchantHint(cardId: string, category: Category, merchantId?: stri
     .filter((n, i, arr) => arr.indexOf(n) === i);
   const top = names.slice(0, 3).join(', ');
   const suffix = names.length > 3 ? ' & more' : '';
-  return `Earns an accelerated rate at ${top}${suffix} — pick a merchant to see the higher rate.`;
+  return `Earns an accelerated rate at ${top}${suffix} - pick a merchant to see the higher rate.`;
 }
 
 export function calculateReward(
@@ -277,22 +277,22 @@ export function calculateReward(
       p.replace('_', ' ');
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
       const periodWord = periodNoun(rule.cap.period);
-      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant — running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
+      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant - running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
       const capRupees = rule.cap.amount * rule.pointValue;
       if (baseReward > capRupees) {
         const periodWord = periodNoun(rule.cap.period);
-        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant — running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
+        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant - running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
         baseReward = capRupees;
         baseExplanation += ` · ${capApplied}`;
       }
     }
 
     let warning: string | undefined;
-    if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
-    else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
+    if (card.discontinued) warning = card.warningNote ?? 'Discontinued - no longer issued';
+    else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification - values may be stale';
 
     const merchantNote = merchantResolution.warning
       ? `Merchant-specific reward applied for ${merchantDisplay ?? 'merchant'}. ${merchantResolution.warning}`
@@ -315,7 +315,7 @@ export function calculateReward(
     };
   }
 
-  // STEP 2b: Determine reward rate — preference override > category-specific > default
+  // STEP 2b: Determine reward rate - preference override > category-specific > default
   const baseCategoryRate = card.categoryRates[category];
   const categoryRate =
     prefOverride?.rate !== undefined ? prefOverride.rate : baseCategoryRate;
@@ -350,7 +350,7 @@ export function calculateReward(
       const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
       if (sub && baseReward > sub.cap) {
         baseReward = sub.cap;
-        subCapNote = `₹${sub.cap.toLocaleString('en-IN')} monthly total on the ${bucketLabel} sub-cap — running limit across all txns this month, not per-transaction (assumes unused so far)`;
+        subCapNote = `₹${sub.cap.toLocaleString('en-IN')} monthly total on the ${bucketLabel} sub-cap - running limit across all txns this month, not per-transaction (assumes unused so far)`;
       }
     }
 
@@ -358,7 +358,7 @@ export function calculateReward(
     if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} — clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} monthly total cap (running limit across all txns this month, not per-transaction; assumes unused so far)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} - clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} monthly total cap (running limit across all txns this month, not per-transaction; assumes unused so far)`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (subCapNote) {
@@ -374,7 +374,7 @@ export function calculateReward(
     // ── C. Travel Cards ──
     // Travel cards use spend_ratio (defaultRate/categoryRates = ₹ per point)
     if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
-      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
@@ -388,13 +388,13 @@ export function calculateReward(
     if (card.travelConversion && travelVal > cashbackVal) {
       redeemViaTravelBetter = true;
       travelValue = Math.round(travelVal);
-      travelExplanation = `${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.travelConversion}/pt (travel) = ₹${Math.round(travelVal).toLocaleString('en-IN')} — worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
+      travelExplanation = `${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.travelConversion}/pt (travel) = ₹${Math.round(travelVal).toLocaleString('en-IN')} - worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
     }
 
   } else {
     // ── B. Reward Point Cards ──
     if (card.pointConversion === undefined && typeof console !== 'undefined' && import.meta.env?.DEV) {
-      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion — falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
+      console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
     const points = safeDivide(amount, spendRatio);
@@ -403,7 +403,7 @@ export function calculateReward(
     baseReward = cashbackVal;
     baseExplanation = `₹${amount.toLocaleString('en-IN')} ÷ ₹${spendRatio}/pt = ${Math.round(points).toLocaleString('en-IN')} pts × ₹${card.pointConversion ?? 0.25}/pt = ₹${Math.round(cashbackVal).toLocaleString('en-IN')}`;
 
-    // Surface travel redemption as upside — do NOT inflate headline reward.
+    // Surface travel redemption as upside - do NOT inflate headline reward.
     if (card.travelConversion) {
       const travelVal = points * card.travelConversion;
       travelValue = Math.round(travelVal);
@@ -411,7 +411,7 @@ export function calculateReward(
 
       if (travelVal > cashbackVal) {
         redeemViaTravelBetter = true;
-        travelExplanation += ` — worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
+        travelExplanation += ` - worth ₹${Math.round(travelVal - cashbackVal).toLocaleString('en-IN')} more than cashback`;
       }
     }
   }
@@ -429,7 +429,7 @@ export function calculateReward(
     if (baseReward > capInRupees) {
       const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
       const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
-      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} — this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap (assumes unused so far this ${periodLabel})`;
+      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} - this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap (assumes unused so far this ${periodLabel})`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
@@ -437,7 +437,7 @@ export function calculateReward(
 
   // ── E. Milestone Cards ──
   // Milestones are CONDITIONAL bonuses tied to total period spend (e.g. ₹1L/quarter).
-  // We must NOT pro-rate them into a single transaction's reward — that overstates value.
+  // We must NOT pro-rate them into a single transaction's reward - that overstates value.
   // Surface them separately as informational context only.
   const totalValue = Math.round(baseReward);
 
@@ -455,8 +455,8 @@ export function calculateReward(
 
   // ── F. Card-level warnings (discontinued / pending live MITC) ──
   let warning: string | undefined;
-  if (card.discontinued) warning = card.warningNote ?? 'Discontinued — no longer issued';
-  else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification — values may be stale';
+  if (card.discontinued) warning = card.warningNote ?? 'Discontinued - no longer issued';
+  else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification - values may be stale';
 
   // Merchant fallback note (only when user picked a merchant but no rule matched)
   let merchantNote: string | undefined;
@@ -527,7 +527,7 @@ export function evaluate(
   const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId, preferences));
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
-  // Calculate for market cards — exclude discontinued cards from recommendations.
+  // Calculate for market cards - exclude discontinued cards from recommendations.
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
     .map(c => calculateReward(c, amount, category, merchantId))
@@ -558,7 +558,7 @@ export function evaluate(
   } else if (bestOwned?.breakdown.redeemViaTravelBetter && bestOwned.breakdown.travelValue) {
     insight = `Tip: Redeem via travel partners for ₹${bestOwned.breakdown.travelValue.toLocaleString('en-IN')} instead of cashback.`;
   } else if (bestOwned) {
-    insight = `${bestOwned.card.name} is your best bet — you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
+    insight = `${bestOwned.card.name} is your best bet - you're maximizing rewards on this ${categoryLabels[category]} transaction.`;
   } else {
     insight = `None of your cards earn rewards on ${categoryLabels[category]}. Consider adding a card that covers this category.`;
   }
