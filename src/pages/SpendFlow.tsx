@@ -18,6 +18,8 @@ import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } fr
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
 import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
+import { currentCycleKey, getMonthlyTotal, loadSpendLog, setMonthlyTotal, type SpendLogEntry } from '@/lib/spendLog';
+import { cardsWithMonthlyTier, monthlySpendByCard, tierProgress } from '@/lib/monthlyProgress';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
