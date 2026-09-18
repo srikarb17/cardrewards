@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon, ArrowLeftRight, Sparkles, LineChart } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, ArrowLeftRight, Sparkles } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
@@ -9,7 +9,6 @@ const TopNav = () => {
   const isCards = location.pathname === '/cards';
   const isCompare = location.pathname.startsWith('/compare');
   const isOptimizer = location.pathname === '/optimizer';
-  const isTracker = location.pathname === '/tracker';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
@@ -62,18 +61,6 @@ const TopNav = () => {
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>Optimizer</span>
-          </Link>
-          <Link
-            to="/tracker"
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
-              isTracker
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-            }`}
-          >
-            <LineChart className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Monthly Progress</span>
-            <span className="sm:hidden">Progress</span>
           </Link>
           <Link
             to="/redeem"

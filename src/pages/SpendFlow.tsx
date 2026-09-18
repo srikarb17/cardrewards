@@ -18,8 +18,7 @@ import { loadPreferences, hydratePreferencesFromRemote, type PreferencesMap } fr
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
 import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
-import { currentCycleKey, getMonthlyTotal, loadSpendLog, setMonthlyTotal, type SpendLogEntry } from '@/lib/spendLog';
-import { cardsWithMonthlyTier, monthlySpendByCard, tierProgress } from '@/lib/monthlyProgress';
+import { cardsWithMonthlyTier, tierProgress } from '@/lib/monthlyProgress';
 
 
 const amountPresets = [500, 2000, 5000, 10000];
@@ -71,28 +70,23 @@ const SpendFlow = () => {
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
 
-  // Optional monthly spend totals. Only cards with a progressive monthly threshold
-  // (for example Axis Magnus above ₹1,50,000) need this, so we ask for nothing else.
-  const [spendEntries, setSpendEntries] = useState<SpendLogEntry[]>(() => loadSpendLog());
-  const cycleKey = useMemo(() => currentCycleKey(), []);
-  const monthlySpend = useMemo(
-    () => monthlySpendByCard(spendEntries, cycleKey),
-    [spendEntries, cycleKey],
-  );
+  // One-off, unsaved context input. Only cards with a progressive monthly
+  // threshold (for example Axis Magnus above ₹1,50,000) need it. Nothing here is
+  // stored or tracked: it applies to this calculation only.
   const tierCards = useMemo(
     () => cardsWithMonthlyTier(cards, ownedIds),
     [cards, ownedIds],
   );
   const [tierDrafts, setTierDrafts] = useState<Record<string, string>>({});
-  const saveMonthlyTotal = (cardId: string, amount: number) => {
-    setSpendEntries(setMonthlyTotal(cardId, amount, cycleKey));
-    setTierDrafts((d) => ({ ...d, [cardId]: amount > 0 ? String(Math.round(amount)) : '' }));
-    void track('monthly_total_set', {
-      card_id: cardId,
-      amount_bucket:
-        amount <= 0 ? '0' : amount < 25000 ? '<25k' : amount < 100000 ? '25k-1L' : amount < 150000 ? '1L-1.5L' : '1.5L+',
-    });
-  };
+  const monthlySpend = useMemo(() => {
+    const totals: Record<string, number> = {};
+    for (const [cardId, raw] of Object.entries(tierDrafts)) {
+      const n = Number(raw);
+      if (Number.isFinite(n) && n > 0) totals[cardId] = n;
+    }
+    return totals;
+  }, [tierDrafts]);
+
 
 
   // Returning users with a saved wallet skip straight to the evaluate step.
@@ -674,51 +668,37 @@ const SpendFlow = () => {
                     )
                   )}
 
-                  {/* Monthly total, asked only for cards where it changes the answer. */}
+                  {/* One-off context input, asked only for cards where it changes the answer. */}
                   {tierCards.length > 0 && (
                     <div className="premium-card p-4 sm:p-5 space-y-3">
                       <div className="flex items-start gap-3">
                         <TrendingUp className="w-4 h-4 mt-0.5 text-foreground flex-shrink-0" />
                         <p className="text-xs text-foreground/80 leading-relaxed">
                           {tierCards.length === 1
-                            ? `${tierCards[0].name} pays a higher rate after a monthly spend threshold. Tell us your total spend this month on it and the result above adjusts.`
-                            : 'Some of your cards pay a higher rate after a monthly spend threshold. Tell us your total spend this month and the result above adjusts.'}
+                            ? `${tierCards[0].name} pays a higher rate after a monthly spend threshold. We cannot see your statement, so we do not know what you have already spent. If you want that included, type it below for this calculation only.`
+                            : 'Some of your cards pay a higher rate after a monthly spend threshold. We cannot see your statement, so we do not know what you have already spent. If you want that included, type it below for this calculation only.'}
                         </p>
                       </div>
                       {tierCards.map((card) => {
-                        const saved = getMonthlyTotal(spendEntries, card.id, cycleKey);
                         const spent = monthlySpend[card.id] ?? 0;
                         const progress = tierProgress(card, spent);
-                        const draft = tierDrafts[card.id] ?? (saved > 0 ? String(Math.round(saved)) : '');
+                        const draft = tierDrafts[card.id] ?? '';
                         return (
                           <div key={card.id} className="space-y-1.5">
                             <label htmlFor={`spend-total-${card.id}`} className="text-xs text-muted-foreground">
-                              Spent this month on {card.name}
+                              Already spent this month on {card.name} (optional)
                             </label>
-                            <div className="flex items-center gap-2">
-                              <input
-                                id={`spend-total-${card.id}`}
-                                type="number"
-                                inputMode="decimal"
-                                min={0}
-                                placeholder="₹ total"
-                                value={draft}
-                                onChange={(e) => setTierDrafts((d) => ({ ...d, [card.id]: e.target.value }))}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') saveMonthlyTotal(card.id, Number(draft) || 0);
-                                }}
-                                className="h-10 w-36 px-3 rounded-lg border border-border bg-background text-sm"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => saveMonthlyTotal(card.id, Number(draft) || 0)}
-                                disabled={Number(draft) === saved}
-                                className="h-10 px-4 rounded-lg bg-foreground text-background text-sm font-medium disabled:opacity-40"
-                              >
-                                Save
-                              </button>
-                            </div>
-                            {progress && (
+                            <input
+                              id={`spend-total-${card.id}`}
+                              type="number"
+                              inputMode="decimal"
+                              min={0}
+                              placeholder="₹ total"
+                              value={draft}
+                              onChange={(e) => setTierDrafts((d) => ({ ...d, [card.id]: e.target.value }))}
+                              className="h-10 w-36 px-3 rounded-lg border border-border bg-background text-sm"
+                            />
+                            {progress && spent > 0 && (
                               <p className="text-[11px] text-muted-foreground">
                                 {progress.crossed
                                   ? `Past ₹${progress.threshold.toLocaleString('en-IN')} this month, so this spend is valued at the accelerated rate.`
@@ -729,20 +709,9 @@ const SpendFlow = () => {
                         );
                       })}
                       <p className="text-[11px] text-muted-foreground leading-relaxed">
-                        We cannot see your bank statement, so this is only the total you enter here. It is
-                        saved on this device and reused on the Monthly Progress page.
+                        Nothing you type here is saved or tracked. It only adjusts the result on this screen.
                       </p>
                     </div>
-                  )}
-
-                  {result && result.allOwned.some((r) => !r.excluded) && (
-                    <p className="text-xs text-muted-foreground">
-                      See cap and milestone progress for these cards on{' '}
-                      <Link to="/tracker" className="text-foreground underline underline-offset-2">
-                        Monthly Progress
-                      </Link>
-                      . One total per card, no transaction logging needed.
-                    </p>
                   )}
                 </div>
               </div>

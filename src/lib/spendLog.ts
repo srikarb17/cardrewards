@@ -1,4 +1,4 @@
-// Local-first spend swipe log for the /tracker page.
+// Local-first spend log kept for data compatibility with earlier versions.
 // localStorage is authoritative; Supabase mirror is best-effort (fire-and-forget)
 // and reuses the persistent session id from userPreferences.
 
