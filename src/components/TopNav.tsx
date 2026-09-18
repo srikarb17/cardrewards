@@ -72,7 +72,8 @@ const TopNav = () => {
             }`}
           >
             <LineChart className="w-3.5 h-3.5 shrink-0" />
-            <span>Tracker</span>
+            <span className="hidden sm:inline">Monthly Progress</span>
+            <span className="sm:hidden">Progress</span>
           </Link>
           <Link
             to="/redeem"
