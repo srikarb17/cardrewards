@@ -102,6 +102,69 @@ export function clearCycle(cycleKey: string, cardId?: string): SpendLogEntry[] {
   return next;
 }
 
+// ── Monthly totals (low friction path) ───────────────────────────────────
+// Instead of logging every swipe, a user can state one running total per card
+// per calendar month. It is stored as a single synthetic entry so every existing
+// cap, milestone and tier calculation keeps working untouched.
+
+export const MONTHLY_TOTAL_PREFIX = 'mt_';
+
+export function monthlyTotalId(cycleKey: string, cardId: string): string {
+  return `${MONTHLY_TOTAL_PREFIX}${cycleKey}_${cardId}`;
+}
+
+export function isMonthlyTotalEntry(entry: SpendLogEntry): boolean {
+  return entry.id.startsWith(MONTHLY_TOTAL_PREFIX);
+}
+
+export function getMonthlyTotalEntry(
+  entries: SpendLogEntry[],
+  cardId: string,
+  cycleKey: string,
+): SpendLogEntry | undefined {
+  return entries.find((e) => e.id === monthlyTotalId(cycleKey, cardId));
+}
+
+export function getMonthlyTotal(
+  entries: SpendLogEntry[],
+  cardId: string,
+  cycleKey: string,
+): number {
+  return getMonthlyTotalEntry(entries, cardId, cycleKey)?.amount ?? 0;
+}
+
+/** Set (or clear, when amount <= 0) the single monthly total for a card. */
+export function setMonthlyTotal(
+  cardId: string,
+  amount: number,
+  cycleKey: string = currentCycleKey(),
+  category: Category = 'other',
+): SpendLogEntry[] {
+  const id = monthlyTotalId(cycleKey, cardId);
+  const rest = safeRead().filter((e) => e.id !== id);
+  void persistRemoteDelete(id);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    safeWrite(rest);
+    return rest;
+  }
+
+  const entry: SpendLogEntry = {
+    id,
+    cardId,
+    category,
+    amount,
+    // Anchored to the start of the cycle so it counts as spend that happened
+    // before any individually logged swipe in the same month.
+    loggedAt: `${cycleKey}-01T00:00:00.000Z`,
+    cycleKey,
+  };
+  const next = [...rest, entry];
+  safeWrite(next);
+  void persistRemoteInsert(entry);
+  return next;
+}
+
 export function entriesForCardInCycle(
   entries: SpendLogEntry[],
   cardId: string,
