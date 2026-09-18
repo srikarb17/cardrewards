@@ -35,6 +35,7 @@ export type AnalyticsEvent =
   | "market_result_shown"
   | "upgrade_suggestion_shown"
   | "swipe_logged"
+  | "monthly_total_set"
   | "cap_warning_shown"
   | "milestone_unlocked";
 
