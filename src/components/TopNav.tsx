@@ -1,14 +1,22 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon, ArrowLeftRight, Sparkles } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, Sparkles } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
 const TopNav = () => {
   const location = useLocation();
-  const isRedeem = location.pathname === '/redeem';
-  const isCards = location.pathname === '/cards';
-  const isCompare = location.pathname.startsWith('/compare');
-  const isOptimizer = location.pathname === '/optimizer';
+  const links = [
+    { to: '/spend', label: 'Spend', shortLabel: 'Spend', Icon: Sparkles },
+    { to: '/redeem', label: 'Redeem', shortLabel: 'Redeem', Icon: Coins },
+    { to: '/cards', label: 'Browse Cards', shortLabel: 'Cards', Icon: CardsIcon },
+  ];
+
+  const isActive = (to: string) => {
+    if (to === '/cards') {
+      return location.pathname === '/cards' || location.pathname.startsWith('/cards/');
+    }
+    return location.pathname === to || location.pathname.startsWith(`${to}/`);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
@@ -28,52 +36,22 @@ const TopNav = () => {
           SpendSmart
         </Link>
         <div className="flex items-center gap-1 min-w-0">
-          <Link
-            to="/cards"
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
-              isCards
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-            }`}
-          >
-            <CardsIcon className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Browse Cards</span>
-            <span className="sm:hidden">Cards</span>
-          </Link>
-          <Link
-            to="/compare"
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
-              isCompare
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-            }`}
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-            <span>Compare</span>
-          </Link>
-          <Link
-            to="/optimizer"
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
-              isOptimizer
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" />
-            <span>Optimizer</span>
-          </Link>
-          <Link
-            to="/redeem"
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
-              isRedeem
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-            }`}
-          >
-            <Coins className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">View Best Redemption Options</span>
-            <span className="sm:hidden">Redeem</span>
-          </Link>
+          {links.map(({ to, label, shortLabel, Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isActive(to) ? 'page' : undefined}
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors duration-200 ${
+                isActive(to)
+                  ? 'bg-foreground text-background'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">{label}</span>
+              <span className="sm:hidden">{shortLabel}</span>
+            </Link>
+          ))}
           <ThemeToggle />
         </div>
       </div>

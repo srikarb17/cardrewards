@@ -66,7 +66,7 @@ const Home = () => {
             <span className="italic text-muted-foreground">to swipe.</span>
           </h1>
           <p className="text-muted-foreground text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
-            Tell SpendSmart which cards you own and what you're about to spend on. We rank your cards by real estimated rupee return. Caps and exclusions included.
+            Enter what you're about to buy. SpendSmart instantly shows which card pays the most, in rupees. Caps and exclusions included.
           </p>
 
           {/* Trust row */}
@@ -88,8 +88,8 @@ const Home = () => {
             to="/spend"
             icon={<CreditCard className="w-5 h-5" />}
             title="Use a card now"
-            description="Compare the cards you already hold and instantly see which one gives the best return for this purchase."
-            cta="Check best card for a spend"
+            description="Enter the amount and what you're buying. See the best card in seconds, then narrow the answer to the cards you own."
+            cta="Find the best card for a spend"
             delay={0.15}
           />
           <ModeCard
@@ -118,7 +118,7 @@ const Home = () => {
                 <Sparkles className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="section-label mb-1">New · Flagship</p>
+                <p className="section-label mb-1">Planning tool</p>
                 <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight mb-1.5">
                   Portfolio Optimizer
                 </h2>
