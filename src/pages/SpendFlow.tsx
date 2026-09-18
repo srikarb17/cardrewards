@@ -207,7 +207,9 @@ const SpendFlow = () => {
   };
 
   const runEvaluation = (num: number, cat: Category) => {
-    setResult(evaluate(num, cat, ownedIds, cards, merchantId || undefined, preferences));
+    setResult(
+      evaluate(num, cat, ownedIds, cards, merchantId || undefined, preferences, monthlySpend),
+    );
   };
 
   const handleEvaluate = () => {
