@@ -10,8 +10,11 @@ import {
   currentCycleKey,
   deleteEntry,
   entriesForCardInCycle,
+  getMonthlyTotal,
   hydrateSpendLogFromRemote,
+  isMonthlyTotalEntry,
   loadSpendLog,
+  setMonthlyTotal,
   type SpendLogEntry,
 } from '@/lib/spendLog';
 import {
@@ -66,11 +69,13 @@ function CapRow({ cap }: { cap: CapUsage }) {
   );
 }
 
+const QUICK_ADDS = [5000, 10000, 25000];
+
 const Tracker = () => {
   useSeo({
-    title: 'Spend Tracker - Track cap usage and milestones | SpendSmart',
+    title: 'Monthly Progress - Caps, milestones and thresholds | SpendSmart',
     description:
-      'Log your card swipes and track cashback caps and milestone progress by billing cycle. Free tool from SpendSmart.',
+      'Enter one monthly spend total per card and see cap usage, milestone progress and monthly spend thresholds. Free tool from SpendSmart.',
     canonicalPath: '/tracker',
   });
 
@@ -101,7 +106,21 @@ const Tracker = () => {
     [cards, ownedIds],
   );
 
-  // Add-row state
+  // Monthly total editing state, keyed by card id.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+
+  const saveTotal = (cardId: string, amount: number) => {
+    const next = setMonthlyTotal(cardId, amount, cycleKey);
+    setEntries(next);
+    setDrafts((d) => ({ ...d, [cardId]: amount > 0 ? String(Math.round(amount)) : '' }));
+    void track('monthly_total_set', {
+      card_id: cardId,
+      amount_bucket:
+        amount <= 0 ? '0' : amount < 25000 ? '<25k' : amount < 100000 ? '25k-1L' : amount < 150000 ? '1L-1.5L' : '1.5L+',
+    });
+  };
+
+  // Optional detailed log (kept for anyone who already used it).
   const [formCardId, setFormCardId] = useState<string>('');
   const [formCategory, setFormCategory] = useState<Category>('other');
   const [formAmount, setFormAmount] = useState<string>('');
@@ -125,17 +144,15 @@ const Tracker = () => {
   };
 
   const handleDelete = (id: string) => {
-    const next = deleteEntry(id);
-    setEntries(next);
+    setEntries(deleteEntry(id));
   };
 
   const handleClearCard = (cardId: string) => {
-    if (!confirm('Remove all logged swipes for this card in the current cycle?')) return;
-    const next = clearCycle(cycleKey, cardId);
-    setEntries(next);
+    if (!confirm('Reset this card to zero for the current month?')) return;
+    setEntries(clearCycle(cycleKey, cardId));
+    setDrafts((d) => ({ ...d, [cardId]: '' }));
   };
 
-  // Compute summaries per owned card
   const summaries: Array<{ card: (typeof cards)[number]; summary: CardTrackerSummary }> = useMemo(() => {
     return ownedCards.map((card) => ({
       card,
@@ -172,80 +189,35 @@ const Tracker = () => {
     <div className="min-h-[calc(100vh-3.5rem)] pt-20 pb-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <header className="mb-6">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Spend Tracker</p>
-          <h1 className="font-display text-3xl sm:text-4xl text-foreground">Cycle: {cycleLabel}</h1>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Monthly Progress</p>
+          <h1 className="font-display text-3xl sm:text-4xl text-foreground">{cycleLabel}</h1>
           <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-            Caps reset on your statement date. This tracker uses the calendar month as an approximation,
-            so verify against your statement.
+            Enter one running total per card for this month. That is enough to show cap usage, milestone
+            progress and monthly spend thresholds. We cannot read your bank statement, so everything here
+            is estimated from the totals you enter. Caps reset on your statement date, while this page uses
+            the calendar month as an approximation.
           </p>
         </header>
 
-        {/* Add row */}
-        <section className="mb-8 p-4 sm:p-5 border border-border rounded-2xl bg-card">
-          <h2 className="font-display text-lg text-foreground mb-3">Log a swipe</h2>
-          {ownedCards.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              You have no cards selected yet.{' '}
-              <Link to="/spend" className="text-foreground underline underline-offset-2">
-                Pick your cards
-              </Link>{' '}
-              first, then come back to log swipes.
-            </p>
-          ) : (
-            <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto]">
-              <select
-                aria-label="Card"
-                value={formCardId}
-                onChange={(e) => setFormCardId(e.target.value)}
-                className="h-10 px-3 rounded-lg border border-border bg-background text-sm"
-              >
-                {ownedCards.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              <select
-                aria-label="Category"
-                value={formCategory}
-                onChange={(e) => setFormCategory(e.target.value as Category)}
-                className="h-10 px-3 rounded-lg border border-border bg-background text-sm"
-              >
-                {categories.map((c) => (
-                  <option key={c} value={c}>
-                    {categoryLabels[c]}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                inputMode="decimal"
-                min={0}
-                placeholder="Amount ₹"
-                value={formAmount}
-                onChange={(e) => setFormAmount(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleAdd();
-                }}
-                className="h-10 w-full sm:w-32 px-3 rounded-lg border border-border bg-background text-sm"
-              />
-              <button
-                type="button"
-                onClick={handleAdd}
-                disabled={!formCardId || !formAmount || Number(formAmount) <= 0}
-                className="h-10 px-4 rounded-lg bg-foreground text-background text-sm font-medium inline-flex items-center gap-1.5 disabled:opacity-40"
-              >
-                <Plus className="w-4 h-4" /> Add
-              </button>
-            </div>
-          )}
-        </section>
-
-        {/* Per-card panels */}
-        {ownedCards.length > 0 && (
+        {ownedCards.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            You have no cards selected yet.{' '}
+            <Link to="/spend" className="text-foreground underline underline-offset-2">
+              Pick your cards
+            </Link>{' '}
+            first, then come back to set your monthly totals.
+          </p>
+        ) : (
           <section className="space-y-5">
             {summaries.map(({ card, summary }) => {
+              const saved = getMonthlyTotal(entries, card.id, cycleKey);
               const cycleEntries = entriesForCardInCycle(entries, card.id, cycleKey);
+              const loggedSwipes = cycleEntries.filter((e) => !isMonthlyTotalEntry(e));
+              const draft = drafts[card.id] ?? (saved > 0 ? String(Math.round(saved)) : '');
+              const draftNum = Number(draft);
+              const tier = card.monthlySpendTier;
+              const totalThisMonth = cycleEntries.reduce((s, e) => s + e.amount, 0);
+
               return (
                 <article key={card.id} className="p-4 sm:p-5 border border-border rounded-2xl bg-card">
                   <div className="flex items-start justify-between gap-3 mb-3">
@@ -253,14 +225,70 @@ const Tracker = () => {
                       <h3 className="font-display text-lg text-foreground">{card.name}</h3>
                       <p className="text-xs text-muted-foreground">{card.issuer}</p>
                     </div>
-                    {cycleEntries.length > 0 && (
+                    {totalThisMonth > 0 && (
                       <button
                         type="button"
                         onClick={() => handleClearCard(card.id)}
                         className="text-xs text-muted-foreground hover:text-destructive inline-flex items-center gap-1"
                       >
-                        <Trash2 className="w-3.5 h-3.5" /> Clear this month
+                        <Trash2 className="w-3.5 h-3.5" /> Reset month
                       </button>
+                    )}
+                  </div>
+
+                  {/* One number per card */}
+                  <div className="mb-4 space-y-2">
+                    <label
+                      htmlFor={`total-${card.id}`}
+                      className="text-xs uppercase tracking-wider text-muted-foreground"
+                    >
+                      Spent so far this month
+                    </label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        id={`total-${card.id}`}
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        placeholder="₹ total"
+                        value={draft}
+                        onChange={(e) => setDrafts((d) => ({ ...d, [card.id]: e.target.value }))}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') saveTotal(card.id, Number(draft) || 0);
+                        }}
+                        className="h-10 w-36 px-3 rounded-lg border border-border bg-background text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => saveTotal(card.id, Number(draft) || 0)}
+                        disabled={!Number.isFinite(draftNum) || draftNum < 0 || draftNum === saved}
+                        className="h-10 px-4 rounded-lg bg-foreground text-background text-sm font-medium disabled:opacity-40"
+                      >
+                        Save
+                      </button>
+                      {QUICK_ADDS.map((step) => (
+                        <button
+                          key={step}
+                          type="button"
+                          onClick={() => saveTotal(card.id, saved + step)}
+                          className="h-10 px-3 rounded-lg border border-border text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                        >
+                          <Plus className="w-3 h-3" /> ₹{formatCurrency(step)}
+                        </button>
+                      ))}
+                    </div>
+                    {loggedSwipes.length > 0 && (
+                      <p className="text-xs text-muted-foreground">
+                        Counting your monthly total plus {loggedSwipes.length} individually logged
+                        swipe{loggedSwipes.length === 1 ? '' : 's'}: ₹{formatCurrency(totalThisMonth)} in all.
+                      </p>
+                    )}
+                    {tier && (
+                      <p className="text-xs text-muted-foreground">
+                        {totalThisMonth >= tier.thresholdSpend
+                          ? `You are past ₹${formatCurrency(tier.thresholdSpend)} this month, so further spend earns the accelerated rate.`
+                          : `₹${formatCurrency(tier.thresholdSpend - totalThisMonth)} more this month before the accelerated rate above ₹${formatCurrency(tier.thresholdSpend)} kicks in.`}
+                      </p>
                     )}
                   </div>
 
@@ -310,13 +338,13 @@ const Tracker = () => {
                     </div>
                   )}
 
-                  {cycleEntries.length > 0 && (
+                  {loggedSwipes.length > 0 && (
                     <details className="mt-4">
                       <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">
-                        {cycleEntries.length} swipe{cycleEntries.length === 1 ? '' : 's'} logged this cycle
+                        {loggedSwipes.length} individual swipe{loggedSwipes.length === 1 ? '' : 's'} logged this month
                       </summary>
                       <ul className="mt-2 divide-y divide-border border-t border-border">
-                        {cycleEntries.map((e) => (
+                        {loggedSwipes.map((e) => (
                           <li key={e.id} className="flex items-center justify-between py-2 text-xs">
                             <span className="text-foreground">
                               {categoryLabels[e.category as Category] ?? e.category}
@@ -349,9 +377,69 @@ const Tracker = () => {
           </section>
         )}
 
+        {/* Optional per transaction logging, no longer the main journey. */}
+        {ownedCards.length > 0 && (
+          <details className="mt-8 p-4 sm:p-5 border border-border rounded-2xl bg-card">
+            <summary className="cursor-pointer text-sm font-medium text-foreground">
+              Log a single transaction instead (optional)
+            </summary>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Useful when you want a category to count towards a category cap. Most people only need the
+              monthly total above.
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto]">
+              <select
+                aria-label="Card"
+                value={formCardId}
+                onChange={(e) => setFormCardId(e.target.value)}
+                className="h-10 px-3 rounded-lg border border-border bg-background text-sm"
+              >
+                {ownedCards.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Category"
+                value={formCategory}
+                onChange={(e) => setFormCategory(e.target.value as Category)}
+                className="h-10 px-3 rounded-lg border border-border bg-background text-sm"
+              >
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {categoryLabels[c]}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="number"
+                inputMode="decimal"
+                min={0}
+                placeholder="Amount ₹"
+                value={formAmount}
+                onChange={(e) => setFormAmount(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAdd();
+                }}
+                className="h-10 w-full sm:w-32 px-3 rounded-lg border border-border bg-background text-sm"
+              />
+              <button
+                type="button"
+                onClick={handleAdd}
+                disabled={!formCardId || !formAmount || Number(formAmount) <= 0}
+                className="h-10 px-4 rounded-lg bg-foreground text-background text-sm font-medium inline-flex items-center gap-1.5 disabled:opacity-40"
+              >
+                <Plus className="w-4 h-4" /> Add
+              </button>
+            </div>
+          </details>
+        )}
+
         <p className="mt-8 text-xs text-muted-foreground">
-          Reward and cap figures are estimates based on issuer-published rates. Actual caps, buckets, and
-          cycle dates vary by card and billing date. Confirm on your statement.
+          Reward and cap figures are estimates based on issuer-published rates and the totals you enter.
+          There is no bank or statement connection. Actual caps, buckets and cycle dates vary by card and
+          billing date. Confirm on your statement.
         </p>
       </div>
     </div>
