@@ -1,196 +1,78 @@
+# SpendSmart UX review and redesign proposal
 
-# Merchant-Gated Rate Migration Plan
+A product review of the live app as it is today: home, navigation, Spend, Redeem, card directory, results panels and leftover tracker language. No code changed.
 
-## Goal
-Move merchant-restricted rates out of `categoryRates`/`defaultRate` (which the Spend Optimizer treats as category-wide) and into `merchantRewardRules.ts`, so the elevated rate only fires when the user picks a covered merchant. Follow the pattern already used for `hdfc-swiggy`, `hdfc-phonepe-uno/ultimo`, `hdfc-irctc`.
+## What is already good
 
-Non-goals: no schema changes to `merchantRewardRules.ts`, no refactor of `rewardEngine.ts` core, no redemption changes, no `pointConversion` changes.
+- The core promise is sharp and Indian-specific: "stop guessing which card to swipe" is an everyday problem, and the answer is a rupee number, not a points number.
+- The underlying data and reward engine are the real asset: caps, exclusions, merchant rules, milestones, wholesale verification, monthly thresholds. Almost no competitor models this honestly.
+- Honesty is a feature. Estimated vs verified labelling, the "we cannot see your statement" line, and issuer-confirmation prompts build trust and should stay.
+- The Spend search box (type "Swiggy", "Metro", "fuel") is the single best interaction in the app and should become the front door.
+- The visual language is calm, editorial and consistent. Nothing here needs a redesign.
+- Results already rank the full wallet and suggest better cards the user does not own, which is a genuinely useful upsell moment.
 
----
+## Where it feels heavy today
 
-## a) Per-card before → after
+- Five competing destinations in the top bar (Cards, Compare, Optimizer, Redeem, plus the logo home), none of which is the main job. "View Best Redemption Options" as a nav label is a sentence, not a link.
+- Home offers three entry points of equal visual weight, and the Portfolio Optimizer is badged "Flagship" even though the everyday job is the one-swipe question.
+- Spend forces wallet setup before the user is allowed to ask anything. A first-time visitor must pick cards from a long list before seeing a single number. That is the steepest cliff in the product.
+- Even after setup, the evaluate step asks for amount, then a search box, then a full grouped category grid, then an optional merchant dropdown, and then requires pressing "Reveal best card". Four inputs and a submit for a question that has two real inputs.
+- The category grid duplicates the search box. Twenty tiles plus five group headings is a wall.
+- Results lead with rupee value but surround it with caution blocks, unverified-wholesale warnings, MCC copy and disclaimers at the same visual level as the answer.
+- The Magnus monthly-threshold input still sits in the results column for anyone holding that card, reintroducing tracker-like friction on a screen that should be read-only.
+- Redeem asks users to know their exact point balance before it will say anything, and leads with a warning box rather than an answer.
 
-### 1. `hdfc-moneyback-plus` (type: `rewards`, 1 CP = ₹0.25)
+## The 5 highest-impact changes
 
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ online: 7.5 }` (10X best-case, ~3.3%) | `{}` (remove `online`) |
-| `defaultRate` | `75` (2X, ~0.67%) | `75` (unchanged) |
-| No-merchant "online" rate | ~3.3% overstated | ~0.67% base — correct |
+1. **Make Spend answer first, ask second.** Land on one line: amount plus "what are you buying". Show the best card the instant both are filled, with no submit button. Drop the mandatory wallet gate: for a new user, answer from all cards and label it "best card in India for this", with a quiet "I only own some of these" control that filters the same result in place. Wallet setup becomes an optional refinement, never a toll gate.
+2. **Collapse four inputs into two.** Search is the primary input. The category grid becomes a fallback shown only when the search finds nothing, or behind a "browse categories" link. The merchant dropdown disappears as a separate field because search already resolves merchants.
+3. **Rewrite the answer in plain English.** One card name, one rupee figure, one sentence of reason ("5% back on Amazon, and this spend stays under the monthly limit"). Everything else - caps, exclusions, MCC caveats, verification status, point conversion - moves behind a single "Why this card?" expander and a "See all your cards" list. Same data, one layer down.
+4. **Cut navigation to three items.** Spend, Redeem, Cards. Compare and Optimizer stop being top-level tabs and become contextual: Compare from any two cards in a results list or card page, Optimizer from the Cards page and from home as a secondary "planning" card. This removes the two destinations a first-time user cannot evaluate.
+5. **Remove the last tracker surface.** The Magnus "already spent this month" box should not live in the results column by default. Replace it with a one-line note under the Magnus row ("this rate changes after ₹1.5L in a month") that opens the one-off input only if tapped. Nothing saved, nothing implied about bank access, and the rule stays intact in the engine.
 
-Merchant rules to add (all `cardId: 'hdfc-moneyback-plus'`, `mccBasis: 'merchant_specific'`, `rewardType: 'reward_points'`, `pointsPerSpend: { points: 10, spendAmount: 150 }`, `pointValue: 0.25`, `cap: { amount: 2500, period: 'monthly', type: 'reward_points' }`, `confidence: 'official'`):
-- `amazon` (category `online`)
-- `flipkart` (category `online`)
-- `swiggy` (category `dining`) — need to ensure resolver checks 'dining' when merchant Swiggy chosen; current rules pattern for HDFC Swiggy uses category `dining`, matches
-- `bigbasket` (category `groceries`)
-- **New merchant**: `reliance-smart` (category `groceries`) — see (d)
+## What to remove or de-emphasize
 
-`warningNote` reworded: strike "best-case" and describe the base rate as default.
+- Remove: the mandatory card-selection step, the always-visible category grid, the standalone merchant dropdown, the "Reveal best card" submit on desktop, the results-column threshold input, the "Flagship" badge on Optimizer.
+- De-emphasize: Compare and Optimizer out of the nav, the Redeem warning banner below the first answer, the disclaimer block to footnote size, sample scenarios on home to a single rotating example.
+- Keep untouched: card data, reward engine, verification metadata, redemption sorting, wholesale badges, all disclaimers as text.
 
-### 2. `hdfc-freedom` (type: `rewards`, 1 CP = ₹0.15)
+## Ideal navigation
 
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ online: 15 }` (10X, ~1%) | `{}` |
-| `defaultRate` | `150` | `150` (1 CP/₹150, ~0.1%) |
+```text
+SpendSmart        Spend   Redeem   Cards        [theme]
 
-Merchant rules (`pointsPerSpend: { points: 10, spendAmount: 150 }`, `pointValue: 0.15`, no explicit cap in HDFC terms beyond the general ₹2,000 CP/month cap already in note — keep note, do not model the ambiguous cap here):
-- `bigbasket` (groceries)
-- `bookmyshow` (online)
-- `swiggy` (dining)
-- `uber` (travel)
-- **New merchant**: `oyo` (travel) — see (d)
-
-### 3. `hdfc-pixel-play` & `hdfc-pixel-go` — SPECIAL CASE, see (c)
-
-### 4. `jupiter-edge-plus` (type: `cashback`)
-
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ online: 10, travel: 5, upi: 1 }` | `{ upi: 1 }` (UPI 1% appears to be genuinely category-wide via Jupiter; keep) |
-| `defaultRate` | `1` | `1` |
-
-Rules to add (`rewardType: 'cashback'`, `confidence: 'cross_checked'`, `paymentChannels: ['in_app']` for the Jupiter-app travel path, cap shared with card `cashbackCap: 2000` — model an explicit `cap: { amount: 2000, period: 'monthly', type: 'rupee_value' }` per rule):
-- Top-brand online 10%: apply to `amazon`, `flipkart`, `myntra` (category `online`, `cashbackPercent: 10`). Mark `confidence: 'needs_verification'` if we can't cite an official partner list; add `warningNote` telling user to confirm partner eligibility.
-- Travel-via-Jupiter-app 5%: create a new source-based rule via `sourceId: 'jupiter-app'` (category `travel`, `cashbackPercent: 5`, `mccBasis: 'source_specific'`) OR skip if `sourceId` is not wired for travel. **Assumption:** rather than invent a source, add rules for `makemytrip-hotels`, `makemytrip-flights`, `easemytrip`, `cleartrip`, `ixigo` at 5% category `travel`. Confirm before I commit which OTA set Jupiter supports.
-
-### 5. `sbi-ola` (type: `cashback`) — partial migration only
-
-The `sbi-ola__ola` rule already exists (7% on Ola app, ₹1,000 cap). The card still incorrectly advertises 7% travel + 5% online at category level.
-
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ travel: 7, online: 5 }` | `{}` |
-| `defaultRate` | `1` | `1` |
-
-Rules to add:
-- Keep existing `sbi-ola__ola` (verified).
-- Add 5% `online` rules for `amazon` and `flipkart` with `confidence: 'needs_verification'` (SBI Ola Money partner list not officially published post-Ola-Postpaid transition). `warningNote`: "SBI has not published a current online-partner list post-Ola Money → Ola Postpaid transition — verify eligibility." Or, more conservatively, **drop the 5% online claim entirely** and reflect that in the card `warningNote`. **Assumption:** drop it. Confirm.
-
-### 6. `axis-samsung` (type: `cashback`)
-
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ electronics: 5, online: 5 }` | `{}` |
-| `defaultRate` | `1` | `1` |
-
-Rules to add:
-- **New merchant** `samsung-shop` (see d), category `electronics`, `cashbackPercent: 10`, `cap: { amount: 2500, period: 'monthly', type: 'rupee_value' }`, `warningNote` includes ₹5,000 min-txn requirement and the SRP-only redemption caveat.
-- Optionally partner rules at 5% — only if we can name specific verified partner sites. **Assumption:** we can't, so omit and note in `warningNote`.
-
-### 7. `icici-amazon-pay` (type: `cashback`)
-
-The `icici-amazonpay__amazon` rule (3% non-Prime) already exists in `merchantRewardRules.ts`, and `resolvePreferenceOverride` handles Prime = 5%. The category defaults are still overstating rewards for non-Amazon online/travel.
-
-| Field | Before | After |
-|---|---|---|
-| `categoryRates` | `{ online: 3, travel: 3 }` | `{}` |
-| `defaultRate` | `1` | `1` |
-
-Rules to add:
-- Add a second `icici-amazonpay__amazon` rule for category `travel` (Amazon Pay travel bookings) — same 3% cashback, `merchantId: 'amazon'`, `category: 'travel'` — because current rule is category `online` only.
-- Keep the Prime preference logic. See (f) below.
-
----
-
-## b) UX impact — preserve discovery
-
-When we drop `categoryRates.online = 15` on Freedom (etc.), that card falls in generic-category rankings. To keep it discoverable:
-
-Reuse the existing `preferenceHint?: string` field on `CardResult` (already surfaced in the UI for Amazon Prime / Tata Neu UPI / Kiwi Neon). Extend `rewardEngine.ts`:
-
-- After computing the fallback rate for a card, check `getActiveRules().filter(r => r.cardId === card.id && r.category === category && r.merchantId)`. If any rules exist and the current computation used the fallback (no merchant chosen), attach a `preferenceHint` like: `"Earns up to 10X at Amazon, Flipkart, Swiggy, BigBasket & Reliance Smart — pick a merchant to see the higher rate."` Cap the list at 3 merchant display names + "& more" to keep the line short.
-
-This centralises the hint generation instead of hard-coding per card. One helper: `buildMerchantHint(cardId, category)` in `rewardEngine.ts`.
-
-## c) Pixel Play / Pixel Go — packs, not merchants
-
-The elevated rates depend on user-chosen packs at issuance, not merchants. Merchant rules are the wrong tool.
-
-**Proposal:** treat packs as per-card preferences (like `amazon_prime_member`).
-
-New `PreferenceKey`s in `src/lib/userPreferences.ts`:
-- `pixel_play_pack_1: 'dining' | 'travel' | 'groceries' | 'electronics' | 'fashion'`
-- `pixel_play_pack_2: same enum`
-- `pixel_play_ecom: 'amazon' | 'flipkart' | 'payzapp'`
-- `pixel_go_pack: 'travel' | 'dining'` (or whatever Go's actual pack set is — verify)
-
-Preference values are strings, not booleans — the current `PreferenceDefs` schema will need to accept string-typed preferences. Two ways:
-1. Extend `CardPreferenceDef` with an optional `options: string[]` and a `valueType: 'boolean' | 'enum'` discriminator, and update `ResultPreferenceDialog.tsx` to render a `<Select>` for enum prefs. (Preferred — small dialog change.)
-2. Keep them boolean and encode one boolean per pack (`pixel_play_dining_pack`, ...). Simpler but noisier UI.
-
-**Assumption:** go with option 1.
-
-Conservative no-preference default:
-- Pixel Play: `categoryRates` → `{}`; `defaultRate: 1`. `preferenceHint`: "Rate depends on your chosen packs — set preferences to see up to 5%." (Also fine to keep a single conservative floor like `defaultRate: 1` and let user opt in.)
-- Pixel Go: same treatment.
-
-In `resolvePreferenceOverride`, add branches:
-- If category matches the user's chosen pack, return `{ rate: 5, appliedNote: '5% ${pack} pack applied — capped 500 CP/mo.' }`.
-- If merchant matches chosen ecom + category `online`, return `{ rate: 3, appliedNote: ... }`.
-- The existing merchant caveat pattern applies.
-
-Existing `warningNote` on both cards can shorten now that the "best-case" caveat is replaced by explicit prefs.
-
-## d) Merchants to add to `src/data/merchants.ts`
-
-Existing (reuse as-is): `amazon`, `flipkart`, `swiggy`, `bigbasket`, `bookmyshow`, `uber`, `ola`, `myntra`, `easemytrip`, `makemytrip-hotels`, `makemytrip-flights`, `cleartrip`, `ixigo`, `tatacliq`.
-
-Add:
-- `reliance-smart` — displayName "Reliance Smart / SmartBazaar", category `groceries`, aliases `['reliance smart superstore','smart bazaar','smartbazaar','reliance retail']`. Warning: rewards depend on payment path (POS vs online).
-- `oyo` — displayName "OYO", category `travel`, aliases `['oyo rooms','oyo.com']`.
-- `samsung-shop` — displayName "Samsung Shop (Samsung.com / app / Exclusive Stores)", category `electronics`, aliases `['samsung.com','samsung shop','samsung exclusive store']`. Warning: buying Samsung products via Amazon/Flipkart/Croma does NOT qualify.
-
-Dedupe concerns: none — none of these ids exist. Keep `active: true`, `warningNote` conservative.
-
-## e) Test plan (`src/lib/rewardEngine.test.ts`)
-
-Add:
-1. `hdfc-freedom` — ₹10,000 category `online`, **no merchant** → rate = 1 CP/₹150 (~₹10, not ~₹100). Asserts 10X does not leak.
-2. `hdfc-freedom` — ₹10,000 category `dining` merchant `swiggy` → 10X CP applied, value ≈ ₹100.
-3. `hdfc-moneyback-plus` — ₹10,000 online no merchant → base 2X; same category merchant `amazon` → 10X.
-4. `hdfc-moneyback-plus` — 10X monthly cap 2,500 CP applied when spend high enough.
-5. `jupiter-edge-plus` — ₹10,000 online no merchant → 1% default; merchant `amazon` → 10%.
-6. `sbi-ola` — ₹5,000 travel no merchant → 1% (not 7%); merchant `ola` → 7%. (Rule already exists — this is a regression guard on the categoryRates removal.)
-7. `axis-samsung` — ₹10,000 electronics no merchant → 1%; merchant `samsung-shop` → 10% capped ₹2,500.
-8. `icici-amazon-pay` — ₹5,000 online no merchant, no Prime pref → 1% (was 3%); merchant `amazon` no Prime → 3% (existing rule).
-9. `icici-amazon-pay` — merchant `amazon` **with** `amazon_prime_member=true` → 5% (Prime pref wins over merchant rule — regression guard for (f)).
-10. `hdfc-pixel-play` — no preference, ₹10,000 dining → 1%; with `pixel_play_pack_1='dining'` → 5% capped 500 CP.
-11. `buildMerchantHint` — Freedom generic online returns hint mentioning ≥3 merchants.
-
-Update: any existing tests that assert 7.5%/15%/10%/7%/5%/3% at category-only inputs for these cards must be revised to the new base rates.
-
-## f) Precedence: `resolvePreferenceOverride` vs merchant rules
-
-Confirmed from `rewardEngine.ts` line 206:
-```ts
-if (merchantResolution.kind === 'apply' && prefOverride?.rate === undefined) { ... }
+Home         -> one search field, straight into Spend
+/spend       -> primary job, answer-first
+/redeem      -> secondary job, answer-first
+/cards       -> directory, card detail, compare and optimizer live inside
 ```
-Preference override with an explicit `rate` short-circuits the merchant-rule branch. So for `icici-amazon-pay`:
-- No Prime pref + merchant Amazon → `prefOverride.rate = 3` (from resolver line 125) → the merchant rule (also 3%) is skipped; note & value are consistent.
-- Prime pref true + merchant Amazon → `prefOverride.rate = 5` → merchant rule 3% skipped; correct Prime rate applied.
-- No merchant + Prime true → `prefOverride.rate = 5`, but now `categoryRates` is empty, so if the preference doesn't fire (e.g. category not online/travel) the fallback is `defaultRate = 1`. Currently `resolvePreferenceOverride` fires for `!merchantId && (category === 'online' || category === 'travel')` — behaviour preserved.
 
-**Risk:** none introduced. Add test #9 above as a lock.
+Compare stays reachable at /compare and Optimizer at /optimizer, linked from card pages, result rows and the Cards page header, not from the global bar.
 
-Small cleanup: the existing `icici-amazonpay__amazon` rule is `category: 'online'` only. After we drop `categoryRates.travel = 3`, add a mirror rule for `category: 'travel'` so Amazon Pay travel bookings without Prime still show 3%.
+## Ideal Spend page flow
 
----
+```text
+1  How much?          [ ₹ 2,000 ]    500 | 2,000 | 5,000 | 10,000
+2  On what?           [ Swiggy____ ]  fuzzy list: merchants + categories
 
-## Technical/order of implementation
+   (result appears the moment both are set, no button)
 
-1. `src/data/merchants.ts` — add 3 new merchants.
-2. `src/data/merchantRewardRules.ts` — add rules per (a).
-3. `src/data/cards.ts` — trim `categoryRates` for 7 cards; tighten `warningNote`s.
-4. `src/lib/userPreferences.ts` — add pixel-pack preference defs (enum-valued).
-5. `src/components/ResultPreferenceDialog.tsx` — render `<Select>` when `valueType==='enum'`.
-6. `src/lib/rewardEngine.ts` — pixel-pack branches in `resolvePreferenceOverride`; add `buildMerchantHint` helper and attach to `CardResult.preferenceHint` when fallback is used and merchant rules exist.
-7. `src/lib/rewardEngine.test.ts` — 11 new/updated tests.
-8. Run `bunx vitest run` — must be all green.
+   HDFC Millennia                            ₹100 back
+   5% cashback on Swiggy. Under the monthly limit for this card.
+   [ Why this card? ]  [ See all your cards ]
 
-## Open questions to confirm before build
+   Showing best card in India. [ Pick the cards I own ] to see yours.
 
-- Jupiter Edge+ travel path: OTA-partner set vs "any travel via Jupiter app". Which OTAs?
-- SBI Ola online 5%: drop entirely, or keep at `confidence: needs_verification` with Amazon/Flipkart?
-- Pixel Play pack UI: confirm option 1 (enum Select in the preference dialog) vs one-boolean-per-pack.
-- Pixel Go pack set: is it really just `travel` + `dining`, or a wider list?
+   Cards that would earn more   (only when the user owns cards)
+```
+
+On mobile the result is the sticky element, not the button. The wallet picker opens as a sheet, remembers the selection as it does today, and closing it re-ranks in place.
+
+## Technical notes
+
+- No change to `src/lib/rewardEngine.ts`, `src/data/cards.ts`, `src/lib/capTracking.ts`, redemption data or sorting. This is presentation only.
+- `SpendFlow.tsx` loses its `step` state machine; the cards step becomes a sheet. `evaluate` runs on debounced input rather than a click.
+- `SpendResultPanel.tsx` gains a collapsed-by-default detail region; the existing breakdown content moves inside it unchanged.
+- `TopNav.tsx` drops two links; routes stay registered.
+- The Magnus one-off input keeps its current unsaved behaviour, just moved behind a disclosure.
+- Existing tests for merge, suggestions, caps and Magnus tiers should all still pass; new tests cover auto-evaluate and the no-wallet default path.
