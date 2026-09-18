@@ -68,7 +68,7 @@ describe('tracker matches the engine for the Magnus tier', () => {
   });
 
   it('accumulates calendar-month spend across logged entries', () => {
-    const card = { ...magnus, categoryCaps: [{ category: 'travel', cap: 1000000, period: 'monthly', unit: 'rupees' as const }] };
+    const card = { ...magnus, categoryCaps: [{ category: 'travel', cap: 1000000, period: 'monthly' as const, unit: 'rupees' as const }] };
     const entries = [entry('a', 140000, '2026-09-01T00:00:00Z'), entry('b', 20000, '2026-09-05T00:00:00Z')];
     const summary = computeCardTracker(card, entries, '2026-09');
     const used = summary.caps.find((c) => c.categoryScope === 'travel')!.used;

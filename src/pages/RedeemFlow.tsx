@@ -52,8 +52,12 @@ const RedeemFlow = () => {
     () => sortedOptions.filter(o => o.valueType !== 'unavailable'),
     [sortedOptions]
   );
+  // Ordering is trust-aware, so the first/last entries are not necessarily the
+  // highest/lowest rupee value. Derive the value extremes from the values themselves.
   const bestValue = valuedOptions.length > 0 ? valuedOptions[0].valuePerPoint * pointsNum : 0;
-  const worstValue = valuedOptions.length > 0 ? valuedOptions[valuedOptions.length - 1].valuePerPoint * pointsNum : 0;
+  const worstValue = valuedOptions.length > 0
+    ? Math.min(...valuedOptions.map(o => o.valuePerPoint)) * pointsNum
+    : 0;
 
   const hasResults = redemption && pointsNum > 0;
 
