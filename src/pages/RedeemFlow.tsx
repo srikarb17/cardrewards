@@ -96,12 +96,6 @@ const RedeemFlow = () => {
           <p className="text-muted-foreground mt-2 text-sm sm:text-base leading-relaxed max-w-lg">
             See which redemption path gives your rewards the highest real-world value before you cash out or transfer.
           </p>
-          <div className="mt-4 max-w-2xl rounded-xl border border-reward/30 bg-reward/5 p-3 text-[11px] leading-relaxed text-reward flex items-start gap-2">
-            <span aria-hidden>⚠️</span>
-            <span>
-              Reward values marked <strong>Estimated</strong> are not fixed by the bank. Actual value depends on route, hotel, award availability, taxes, voucher inventory, portal pricing and issuer devaluations.
-            </span>
-          </div>
         </motion.div>
 
         {/* Desktop: split layout. Mobile: stacked */}
@@ -342,6 +336,16 @@ const RedeemFlow = () => {
                 </motion.div>
               )}
             </AnimatePresence>
+
+            {/* Estimated-value caveat, pushed below the first answer */}
+            {hasResults && (
+              <div className="mt-5 max-w-2xl rounded-xl border border-reward/30 bg-reward/5 p-3 text-[11px] leading-relaxed text-reward flex items-start gap-2">
+                <span aria-hidden>⚠️</span>
+                <span>
+                  Reward values marked <strong>Estimated</strong> are not fixed by the bank. Actual value depends on route, hotel, award availability, taxes, voucher inventory, portal pricing and issuer devaluations.
+                </span>
+              </div>
+            )}
           </div>
         </div>
         {/* Mobile bottom safe-area spacer (parity with SpendFlow) */}

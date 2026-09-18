@@ -21,6 +21,7 @@ function getSessionId(): string {
 
 export type AnalyticsEvent =
   | "spend_flow_started"
+  | "spend_wallet_filter"
   | "spend_result_viewed"
   | "card_selected"
   | "redeem_flow_started"

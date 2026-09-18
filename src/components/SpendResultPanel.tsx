@@ -17,6 +17,8 @@ interface Props {
   result: EngineOutput;
   amount: number;
   category?: string;
+  /** 'catalog' ranks every supported card; 'wallet' ranks only the user's saved cards. */
+  scope?: 'wallet' | 'catalog';
 }
 
 // ─── Compact, scannable per-row reason ──────────────────────────────
@@ -222,12 +224,15 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
 };
 
 // ─── Hero "Why this card wins" reasons (display-only) ──────────────
-function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[] {
+function buildWinReasons(best: CardResult, runnerUp: CardResult | null, scope: 'wallet' | 'catalog'): string[] {
   const reasons: string[] = [];
   const { card, breakdown, rewardValue } = best;
+  const catalog = scope === 'catalog';
 
   if (Object.keys(card.categoryRates ?? {}).length > 0 && breakdown.baseReward > 0) {
-    reasons.push('Higher reward rate for this category vs your other cards.');
+    reasons.push(catalog
+      ? 'Higher reward rate for this category than any other card we support.'
+      : 'Higher reward rate for this category vs your other cards.');
   }
   if (breakdown.redeemViaTravelBetter && breakdown.travelValue) {
     reasons.push(`Reward points are worth more (₹${breakdown.travelValue.toLocaleString('en-IN')}) when redeemed via travel.`);
@@ -235,14 +240,18 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
   if (runnerUp && !runnerUp.excluded && rewardValue > runnerUp.rewardValue) {
     const delta = rewardValue - runnerUp.rewardValue;
     if (delta > 0) {
-      reasons.push(`Earns ₹${delta.toLocaleString('en-IN')} more than your next-best card (${runnerUp.card.name}).`);
+      reasons.push(catalog
+        ? `Earns ₹${delta.toLocaleString('en-IN')} more than the next-best card (${runnerUp.card.name}).`
+        : `Earns ₹${delta.toLocaleString('en-IN')} more than your next-best card (${runnerUp.card.name}).`);
     }
   }
   if (breakdown.milestoneBonus) {
     reasons.push(`Adds toward a conditional milestone bonus of ₹${breakdown.milestoneBonus.toLocaleString('en-IN')} (not included in this estimate).`);
   }
   if (!breakdown.capApplied && !breakdown.warning && reasons.length === 0) {
-    reasons.push('Best of your selected cards for this transaction.');
+    reasons.push(catalog
+      ? 'The highest reward of any card we support for this transaction.'
+      : 'Best of your selected cards for this transaction.');
   }
   if (breakdown.capApplied) {
     reasons.push(`Note: ${breakdown.capApplied}.`);
@@ -251,7 +260,7 @@ function buildWinReasons(best: CardResult, runnerUp: CardResult | null): string[
 }
 
 // ─── Main panel ────────────────────────────────────────────────────
-const SpendResultPanel = ({ result, amount, category }: Props) => {
+const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props) => {
   const prefersReducedMotion = useReducedMotion();
   const allOwned = result.allOwned ?? [];
   const bestMarket = result.bestMarket ?? null;
@@ -268,9 +277,17 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
     : null;
 
   const allExcluded = allOwned.length > 0 && !bestOwned;
-  const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp) : [];
+  const winReasons = bestOwned ? buildWinReasons(bestOwned, runnerUp, scope) : [];
+  const primaryReason = bestOwned
+    ? (winReasons[0] ?? 'Best card for this spend.')
+    : '';
+  // The headline already shows the primary reason; the disclosure lists the rest.
+  const detailReasons = winReasons.filter((r) => r !== primaryReason);
 
-  const [calcOpen, setCalcOpen] = useState(false);
+  const [whyOpen, setWhyOpen] = useState(false);
+  const scrollToAllCards = () => {
+    document.getElementById('ss-all-cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Privacy-friendly: log category + counts only. Never amount.
   useEffect(() => {
@@ -306,7 +323,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         </motion.div>
       )}
 
-      {/* ─── TIER 1: Hero Best Card ─── */}
+      {/* ─── TIER 1: Hero Best Card. Name, rupees, one reason, details behind "Why?" ─── */}
       {bestOwned && (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
@@ -327,184 +344,232 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
               ? { duration: 0.3 }
               : { duration: 0.6, delay: 0.4 }
           }
-          className="premium-card-elevated p-5 sm:p-7 space-y-5"
+          className="premium-card-elevated p-5 sm:p-7 space-y-4"
         >
-          <div>
-            <p className="section-label mb-3">Best card for this spend</p>
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
-                  {bestOwned.card.name}
-                </h2>
-                <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
-                {category === 'wholesale' && bestOwned.card.wholesaleVerified && (
-                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
-                    <ShieldCheck className="w-3 h-3" />
-                    Verified: earns base rate on wholesale (MCC 5300)
-                  </span>
-                )}
-                {category === 'wholesale' && !bestOwned.card.wholesaleVerified && (
-                  <span className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
-                    <AlertTriangle className="w-3 h-3" />
-                    Wholesale earn not verified for this card
-                  </span>
-                )}
-              </div>
-              <div className="text-right flex-shrink-0">
-                <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
-                  {prefersReducedMotion ? (
-                    <>₹{bestOwned.rewardValue.toLocaleString('en-IN')}</>
-                  ) : (
-                    <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
-                  )}
-                </span>
-                <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
-                <div className="mt-1.5 flex justify-end">
-                  <ReportRewardDialog
-                    cardId={bestOwned.card.id}
-                    cardName={bestOwned.card.name}
-                    category={category}
-                    amount={amount}
-                    shownReward={bestOwned.rewardValue}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {effectiveReturn && (
-            <div className="flex items-center gap-3 p-3 bg-secondary/40 rounded-xl">
-              <Trophy className="w-4 h-4 text-emerald flex-shrink-0" />
-              <p className="text-sm text-foreground">
-                <span className="font-mono font-semibold text-emerald">{effectiveReturn}%</span>
-                <span className="text-muted-foreground ml-1.5">effective return on ₹{amount.toLocaleString('en-IN')}</span>
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="section-label mb-2">
+                {scope === 'catalog' ? 'Best card in India for this spend' : 'Best card for this spend'}
               </p>
+              <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight truncate">
+                {bestOwned.card.name}
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">{bestOwned.card.issuer}</p>
             </div>
-          )}
-
-          {/* Why this card wins */}
-          {winReasons.length > 0 && (
-            <div className="border-t border-border pt-5">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="w-4 h-4 text-emerald" />
-                <p className="section-label">Why this card wins</p>
-              </div>
-              <ul className="space-y-2">
-                {winReasons.map((r, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-foreground/90 leading-relaxed">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald flex-shrink-0" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {/* Card-level note (e.g. on-app vs off-app earning rules for co-branded cards) */}
-          {bestOwned.breakdown.cardNote && (
-            <div className="border-t border-border pt-4">
-              <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
-                <Info className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-[11px] uppercase tracking-wide text-reward font-medium mb-1">Important. Read before swiping</p>
-                  <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.cardNote}</p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Preference prompt. Actionable inline shortcut to elevate the rate */}
-          {(bestOwned.breakdown.preferenceHint || bestOwned.breakdown.preferenceApplied) && (
-            <div className={bestOwned.breakdown.cardNote ? '' : 'border-t border-border pt-4'}>
-              {bestOwned.breakdown.preferenceApplied ? (
-                <div className="flex items-start gap-2.5 p-3 bg-emerald/5 border border-emerald/20 rounded-xl">
-                  <Sparkles className="w-4 h-4 text-emerald mt-0.5 flex-shrink-0" />
-                  <p className="text-xs text-foreground/90 leading-relaxed flex-1">
-                    {bestOwned.breakdown.preferenceApplied}
-                  </p>
-                </div>
-              ) : (
-                <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
-                  <Sparkles className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
-                  <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                    <p className="text-xs text-foreground/90 leading-relaxed">
-                      {bestOwned.breakdown.preferenceHint}
-                    </p>
-                    <ResultPreferenceDialog
-                      cardId={bestOwned.card.id}
-                      cardName={bestOwned.card.name}
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-
-
-          {/* How this estimate was calculated */}
-          <div className="border-t border-border pt-4">
-            <button
-              onClick={() => setCalcOpen(!calcOpen)}
-              className="w-full flex items-center justify-between text-left group"
-              aria-expanded={calcOpen}
-            >
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-foreground">
-                <Calculator className="w-3.5 h-3.5" />
-                How this estimate was calculated
+            <div className="text-right flex-shrink-0">
+              <span className="block font-mono font-bold text-2xl sm:text-3xl text-emerald tabular-nums">
+                {prefersReducedMotion ? (
+                  <>₹{bestOwned.rewardValue.toLocaleString('en-IN')}</>
+                ) : (
+                  <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
+                )}
               </span>
-              <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${calcOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            <AnimatePresence>
-              {calcOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
-                >
-                  <div className="pt-3 space-y-2.5">
-                    <div className="bg-secondary/30 rounded-xl p-3.5">
-                      <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Base reward</p>
-                      <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.baseExplanation}</p>
-                    </div>
-
-                    {bestOwned.breakdown.capApplied && (
-                      <div className="bg-reward/5 border border-reward/20 rounded-xl p-3.5">
-                        <p className="text-[11px] uppercase tracking-wide text-reward mb-1">Cap applied</p>
-                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.capApplied}.</p>
-                      </div>
-                    )}
-
-                    {bestOwned.breakdown.travelExplanation && (
-                      <div className="bg-secondary/30 rounded-xl p-3.5">
-                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">If redeemed via travel</p>
-                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.travelExplanation}</p>
-                      </div>
-                    )}
-
-                    {bestOwned.breakdown.milestoneExplanation && (
-                      <div className="bg-secondary/30 rounded-xl p-3.5 border border-dashed border-border">
-                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Milestone bonus (conditional)</p>
-                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.milestoneExplanation}</p>
-                      </div>
-                    )}
-
-                    {effectiveReturn && (
-                      <div className="flex justify-between items-center pt-1 px-1">
-                        <span className="text-[11px] uppercase tracking-wide text-muted-foreground">Effective return</span>
-                        <span className="font-mono font-semibold text-emerald text-sm">{effectiveReturn}%</span>
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
+              <div className="mt-1.5 flex justify-end">
+                <ReportRewardDialog
+                  cardId={bestOwned.card.id}
+                  cardName={bestOwned.card.name}
+                  category={category}
+                  amount={amount}
+                  shownReward={bestOwned.rewardValue}
+                />
+              </div>
+            </div>
           </div>
+
+          <p className="text-sm text-foreground/90 leading-relaxed">{primaryReason}</p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => setWhyOpen(!whyOpen)}
+              aria-expanded={whyOpen}
+              className="premium-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+            >
+              Why this card?
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${whyOpen ? 'rotate-180' : ''}`} />
+            </button>
+            <button
+              onClick={scrollToAllCards}
+              className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2 transition-colors"
+            >
+              See all cards
+            </button>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {whyOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden"
+              >
+                <div className="pt-4 border-t border-border space-y-4">
+                  {/* Why this card wins */}
+                  {detailReasons.length > 0 && (
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <Sparkles className="w-4 h-4 text-emerald" />
+                        <p className="section-label">Why this card wins</p>
+                      </div>
+                      <ul className="space-y-2">
+                        {detailReasons.map((r, i) => (
+                          <li key={i} className="flex items-start gap-2 text-sm text-foreground/90 leading-relaxed">
+                            <span className="mt-1.5 w-1 h-1 rounded-full bg-emerald flex-shrink-0" />
+                            <span>{r}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Wholesale caveats */}
+                  {category === 'wholesale' && bestOwned.card.wholesaleVerified && (
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald/10 text-emerald">
+                      <ShieldCheck className="w-3 h-3" />
+                      Verified: earns base rate on wholesale (MCC 5300)
+                    </span>
+                  )}
+                  {category === 'wholesale' && !bestOwned.card.wholesaleVerified && (
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-reward/10 text-reward">
+                      <AlertTriangle className="w-3 h-3" />
+                      Wholesale earn not verified for this card
+                    </span>
+                  )}
+
+                  {effectiveReturn && (
+                    <div className="flex items-center gap-3 p-3 bg-secondary/40 rounded-xl">
+                      <Trophy className="w-4 h-4 text-emerald flex-shrink-0" />
+                      <p className="text-sm text-foreground">
+                        <span className="font-mono font-semibold text-emerald">{effectiveReturn}%</span>
+                        <span className="text-muted-foreground ml-1.5">effective return on ₹{amount.toLocaleString('en-IN')}</span>
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Card-level note (e.g. on-app vs off-app earning rules for co-branded cards) */}
+                  {bestOwned.breakdown.cardNote && (
+                    <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
+                      <Info className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-[11px] uppercase tracking-wide text-reward font-medium mb-1">Important. Read before swiping</p>
+                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.cardNote}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Preference prompt. Actionable inline shortcut to elevate the rate */}
+                  {(bestOwned.breakdown.preferenceHint || bestOwned.breakdown.preferenceApplied) && (
+                    <>
+                      {bestOwned.breakdown.preferenceApplied ? (
+                        <div className="flex items-start gap-2.5 p-3 bg-emerald/5 border border-emerald/20 rounded-xl">
+                          <Sparkles className="w-4 h-4 text-emerald mt-0.5 flex-shrink-0" />
+                          <p className="text-xs text-foreground/90 leading-relaxed flex-1">
+                            {bestOwned.breakdown.preferenceApplied}
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="flex items-start gap-2.5 p-3.5 bg-reward/5 border border-reward/20 rounded-xl">
+                          <Sparkles className="w-4 h-4 text-reward mt-0.5 flex-shrink-0" />
+                          <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                            <p className="text-xs text-foreground/90 leading-relaxed">
+                              {bestOwned.breakdown.preferenceHint}
+                            </p>
+                            <ResultPreferenceDialog
+                              cardId={bestOwned.card.id}
+                              cardName={bestOwned.card.name}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+
+                  {/* How this estimate was calculated */}
+                  <div>
+                    <p className="text-xs font-medium text-foreground mb-2 inline-flex items-center gap-2">
+                      <Calculator className="w-3.5 h-3.5" />
+                      How this estimate was calculated
+                    </p>
+                    <div className="space-y-2.5">
+                      <div className="bg-secondary/30 rounded-xl p-3.5">
+                        <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Base reward</p>
+                        <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.baseExplanation}</p>
+                      </div>
+
+                      {bestOwned.breakdown.capApplied && (
+                        <div className="bg-reward/5 border border-reward/20 rounded-xl p-3.5">
+                          <p className="text-[11px] uppercase tracking-wide text-reward mb-1">Cap applied</p>
+                          <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.capApplied}.</p>
+                        </div>
+                      )}
+
+                      {bestOwned.breakdown.travelExplanation && (
+                        <div className="bg-secondary/30 rounded-xl p-3.5">
+                          <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">If redeemed via travel</p>
+                          <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.travelExplanation}</p>
+                        </div>
+                      )}
+
+                      {bestOwned.breakdown.milestoneExplanation && (
+                        <div className="bg-secondary/30 rounded-xl p-3.5 border border-dashed border-border">
+                          <p className="text-[11px] uppercase tracking-wide text-muted-foreground mb-1">Milestone bonus (conditional)</p>
+                          <p className="text-xs text-foreground/90 leading-relaxed">{bestOwned.breakdown.milestoneExplanation}</p>
+                        </div>
+                      )}
+
+                      {effectiveReturn && (
+                        <div className="flex justify-between items-center pt-1 px-1">
+                          <span className="text-[11px] uppercase tracking-wide text-muted-foreground">Effective return</span>
+                          <span className="font-mono font-semibold text-emerald text-sm">{effectiveReturn}%</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Verification status */}
+                  {(() => {
+                    const v = describeVerification(bestOwned.card.lastVerified, {
+                      needsLiveMITCFetch: bestOwned.card.needsLiveMITCFetch,
+                      discontinued: bestOwned.card.discontinued,
+                    });
+                    const isWarning = v.freshness === 'pending' || v.freshness === 'discontinued';
+                    const tone =
+                      v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
+                      v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
+                      v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
+                      isWarning ? 'text-amber-700 dark:text-amber-300 border-amber-500/40 bg-amber-500/10' :
+                      'text-muted-foreground border-border bg-secondary/30';
+                    return (
+                      <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
+                        <div className="flex items-start gap-2 text-[11px] flex-wrap">
+                          {isWarning || v.freshness === 'unknown' ? (
+                            <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                          ) : (
+                            <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                          )}
+                          <span className="font-medium">{v.label}</span>
+                          {v.absolute && (
+                            <span className="text-muted-foreground">
+                              · {v.absolute} ({v.relative})
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[10px] text-muted-foreground leading-relaxed">
+                          Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
+                        </p>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
+
+
 
       {/* Engine insight */}
       <div className={`premium-card p-4 ${isLossInsight ? 'border-loss/30' : ''}`}>
@@ -530,7 +595,7 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         const totalShown = ranked.length;
         if (totalShown === 0) return null;
         return (
-          <div className="pt-2">
+          <div className="pt-2 scroll-mt-20" id="ss-all-cards">
             <div className="flex items-baseline justify-between mb-3 px-1">
               <p className="section-label">
                 {allExcluded ? 'Your cards' : 'Full ranked comparison'}
@@ -579,41 +644,8 @@ const SpendResultPanel = ({ result, amount, category }: Props) => {
         </div>
       )}
 
-      {/* ─── TIER 3: Issuer terms disclaimer ─── */}
+      {/* ─── TIER 3: Quiet footnotes. Details live inside the "Why this card?" disclosure ─── */}
       <div className="pt-2 space-y-2">
-        {bestOwned && (() => {
-          const v = describeVerification(bestOwned.card.lastVerified, {
-            needsLiveMITCFetch: bestOwned.card.needsLiveMITCFetch,
-            discontinued: bestOwned.card.discontinued,
-          });
-          const isWarning = v.freshness === 'pending' || v.freshness === 'discontinued';
-          const tone =
-            v.freshness === 'fresh' ? 'text-emerald border-emerald/30 bg-emerald/5' :
-            v.freshness === 'recent' ? 'text-foreground/70 border-border bg-secondary/30' :
-            v.freshness === 'stale' ? 'text-reward border-reward/30 bg-reward/5' :
-            isWarning ? 'text-amber-700 dark:text-amber-300 border-amber-500/40 bg-amber-500/10' :
-            'text-muted-foreground border-border bg-secondary/30';
-          return (
-            <div className={`rounded-xl border ${tone} p-3 space-y-2`}>
-              <div className="flex items-start gap-2 text-[11px] flex-wrap">
-                {isWarning || v.freshness === 'unknown' ? (
-                  <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
-                ) : (
-                  <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
-                )}
-                <span className="font-medium">{v.label}</span>
-                {v.absolute && (
-                  <span className="text-muted-foreground">
-                    · {v.absolute} ({v.relative})
-                  </span>
-                )}
-              </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
-                Estimates use issuer-published rates from MITC and product pages. Actual reward varies by MCC code, monthly cap, billing cycle and exclusions. Confirm with your card before a large purchase.
-              </p>
-            </div>
-          );
-        })()}
         <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
           <p className="text-[10px] text-muted-foreground leading-relaxed">
             Reward rates are indicative and may change.{" "}
