@@ -71,28 +71,23 @@ const SpendFlow = () => {
   const { cards, loading: cardsLoading } = useMergedCards();
   const { ownedIds, toggle: toggleCard, clearAll, setOwnedIds } = useOwnedCards(cards, cardsLoading);
 
-  // Optional monthly spend totals. Only cards with a progressive monthly threshold
-  // (for example Axis Magnus above ₹1,50,000) need this, so we ask for nothing else.
-  const [spendEntries, setSpendEntries] = useState<SpendLogEntry[]>(() => loadSpendLog());
-  const cycleKey = useMemo(() => currentCycleKey(), []);
-  const monthlySpend = useMemo(
-    () => monthlySpendByCard(spendEntries, cycleKey),
-    [spendEntries, cycleKey],
-  );
+  // One-off, unsaved context input. Only cards with a progressive monthly
+  // threshold (for example Axis Magnus above ₹1,50,000) need it. Nothing here is
+  // stored or tracked: it applies to this calculation only.
   const tierCards = useMemo(
     () => cardsWithMonthlyTier(cards, ownedIds),
     [cards, ownedIds],
   );
   const [tierDrafts, setTierDrafts] = useState<Record<string, string>>({});
-  const saveMonthlyTotal = (cardId: string, amount: number) => {
-    setSpendEntries(setMonthlyTotal(cardId, amount, cycleKey));
-    setTierDrafts((d) => ({ ...d, [cardId]: amount > 0 ? String(Math.round(amount)) : '' }));
-    void track('monthly_total_set', {
-      card_id: cardId,
-      amount_bucket:
-        amount <= 0 ? '0' : amount < 25000 ? '<25k' : amount < 100000 ? '25k-1L' : amount < 150000 ? '1L-1.5L' : '1.5L+',
-    });
-  };
+  const monthlySpend = useMemo(() => {
+    const totals: Record<string, number> = {};
+    for (const [cardId, raw] of Object.entries(tierDrafts)) {
+      const n = Number(raw);
+      if (Number.isFinite(n) && n > 0) totals[cardId] = n;
+    }
+    return totals;
+  }, [tierDrafts]);
+
 
 
   // Returning users with a saved wallet skip straight to the evaluate step.
