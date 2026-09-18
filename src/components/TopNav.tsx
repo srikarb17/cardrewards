@@ -9,7 +9,6 @@ const TopNav = () => {
   const isCards = location.pathname === '/cards';
   const isCompare = location.pathname.startsWith('/compare');
   const isOptimizer = location.pathname === '/optimizer';
-  const isTracker = location.pathname === '/tracker';
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
