@@ -538,6 +538,9 @@ export function evaluate(
   cards: CreditCard[],
   merchantId?: string,
   preferences?: PreferencesMap,
+  // Optional calendar-month spend already made on each owned card, used by cards
+  // with a progressive monthly spend tier (e.g. Axis Magnus above ₹1,50,000).
+  priorMonthlySpendByCard?: Record<string, number>,
 ): EngineOutput {
   // ── Guard: invalid amount or empty card list → safe empty result ──
   if (!Number.isFinite(amount) || amount < 0 || !Array.isArray(cards) || cards.length === 0) {
