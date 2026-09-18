@@ -555,7 +555,9 @@ export function evaluate(
   const marketCards = cards.filter(c => !ownedIds.has(c.id));
 
   // Calculate for all owned cards
-  const allOwned = ownedCards.map(c => calculateReward(c, amount, category, merchantId, preferences));
+  const allOwned = ownedCards.map(c =>
+    calculateReward(c, amount, category, merchantId, preferences, priorMonthlySpendByCard?.[c.id] ?? 0),
+  );
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
   // Calculate for market cards - exclude discontinued cards from recommendations.
