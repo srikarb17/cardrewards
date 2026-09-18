@@ -251,6 +251,15 @@ const SpendFlow = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferences]);
 
+  // Re-run when the user updates a monthly spend total while viewing a result.
+  useEffect(() => {
+    if (!result) return;
+    const num = parseFloat(amount);
+    if (!num || num <= 0 || !category) return;
+    runEvaluation(num, category);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [monthlySpend]);
+
   // Re-run automatically when the owned set changes while viewing a result.
   useEffect(() => {
     if (!result) return;
