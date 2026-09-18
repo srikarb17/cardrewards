@@ -163,16 +163,16 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
       )}
 
       {/* Lowest-value warning */}
-      {sortedOptions.length > 1 && (
+      {lowestOption && lowestLoss > 0 && (
         <div className="premium-card p-4 border-loss/20">
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-loss" />
             <div>
               <p className="section-label mb-1 text-loss">Avoid</p>
               <p className="text-sm text-muted-foreground">
-                <span className="text-foreground font-medium">{sortedOptions[sortedOptions.length - 1].method}</span>
-                {' '}gives only ₹{Math.round(sortedOptions[sortedOptions.length - 1].valuePerPoint * points).toLocaleString('en-IN')}{' '}
-               , that's ₹{Math.round(bestValue - sortedOptions[sortedOptions.length - 1].valuePerPoint * points).toLocaleString('en-IN')} less than the best option.
+                <span className="text-foreground font-medium">{lowestOption.method}</span>
+                {' '}gives only ₹{Math.round(lowestOption.valuePerPoint * points).toLocaleString('en-IN')}{' '}
+               , that's ₹{lowestLoss.toLocaleString('en-IN')} less than the top pick.
               </p>
             </div>
           </div>
