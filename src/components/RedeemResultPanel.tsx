@@ -51,6 +51,14 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
   const bestOption = sortedOptions[0];
   const bestValuePerPoint = bestOption.valuePerPoint;
 
+  // Ordering is trust-aware, so the last entry is not necessarily the lowest value.
+  // Pick the genuinely lowest-value usable route for the "Avoid" callout.
+  const usableOptions = sortedOptions.filter(o => o.valueType !== 'unavailable');
+  const lowestOption = usableOptions.length > 1
+    ? usableOptions.reduce((lo, o) => (o.valuePerPoint < lo.valuePerPoint ? o : lo))
+    : null;
+  const lowestLoss = lowestOption ? Math.round(bestValue - lowestOption.valuePerPoint * points) : 0;
+
   // Trust summary across all options.
   const counts = sortedOptions.reduce(
     (acc, o) => {
