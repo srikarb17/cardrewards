@@ -323,6 +323,7 @@ const RedeemFlow = () => {
                     notes={redemption?.notes}
                     warning={redemption?.warning}
                   />
+                  <TransferMilesPanel options={redemption?.options ?? []} points={pointsNum} />
                 </motion.div>
               ) : (
                 <motion.div
