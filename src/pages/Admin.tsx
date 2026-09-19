@@ -663,25 +663,38 @@ export default function Admin() {
                     <CardTitle className="text-base truncate">{req.card_name}</CardTitle>
                     <div className="flex flex-wrap gap-2 mt-1.5 text-xs">
                       <Badge variant="secondary">{req.issuer}</Badge>
+                      {req.card_variant && <Badge variant="outline">{req.card_variant}</Badge>}
                       <Badge variant={req.status === 'new' ? 'default' : 'outline'}>{req.status}</Badge>
                       <Badge variant="outline">{formatRelative(req.created_at)}</Badge>
                     </div>
                   </div>
                 </div>
               </CardHeader>
-              {(req.comments || req.status === 'new') && (
+              {(req.comments || req.source_url || req.reviewer_note || req.status === 'new') && (
                 <CardContent className="space-y-2 text-sm">
                   {req.comments && <p className="whitespace-pre-wrap">{req.comments}</p>}
+                  {req.source_url && (
+                    <a href={req.source_url} target="_blank" rel="noopener noreferrer" className="text-xs underline break-all">
+                      {req.source_url}
+                    </a>
+                  )}
+                  {req.reviewer_note && (
+                    <p className="text-xs text-muted-foreground whitespace-pre-wrap">Note: {req.reviewer_note}</p>
+                  )}
                   {req.status === 'new' && (
-                    <div className="flex gap-2 pt-2">
+                    <div className="flex gap-2 pt-2 flex-wrap">
                       <Button size="sm" variant="outline" onClick={async () => {
                         await supabase.from("request_card_submissions").update({ status: 'reviewed' }).eq('id', req.id);
                         loadAll();
                       }}>Mark reviewed</Button>
                       <Button size="sm" variant="outline" onClick={async () => {
-                        await supabase.from("request_card_submissions").update({ status: 'actioned' }).eq('id', req.id);
+                        await supabase.from("request_card_submissions").update({ status: 'actioned', reviewed_at: new Date().toISOString() }).eq('id', req.id);
                         loadAll();
                       }}>Mark actioned</Button>
+                      <Button size="sm" variant="outline" onClick={async () => {
+                        await supabase.from("request_card_submissions").update({ status: 'duplicate', reviewed_at: new Date().toISOString() }).eq('id', req.id);
+                        loadAll();
+                      }}>Duplicate</Button>
                       <Button size="sm" variant="ghost" onClick={async () => {
                         await supabase.from("request_card_submissions").update({ status: 'dismissed' }).eq('id', req.id);
                         loadAll();
@@ -690,6 +703,7 @@ export default function Admin() {
                   )}
                 </CardContent>
               )}
+
             </Card>
           ))}
         </TabsContent>
