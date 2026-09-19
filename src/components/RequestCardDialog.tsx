@@ -145,8 +145,9 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             <DialogHeader>
               <DialogTitle className="text-center">Request received</DialogTitle>
               <DialogDescription className="text-center">
-                Thanks for the suggestion. We'll review it and add it to the database soon.
+                We have logged {cardName.trim() || 'your card'}. We check every request against the bank's own terms before adding it, so it may take a little while to appear.
               </DialogDescription>
+
             </DialogHeader>
             <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto min-h-[44px]">Close</Button>
           </div>
