@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildTransferQuotes, findTransferOption } from './transferMiles';
-import { getRedemptionForCard } from '@/data/redemptions';
+import { getRedemptionForCard, kotakSolitaireOptions } from '@/data/redemptions';
 import type { RedemptionOption } from '@/data/redemptions';
 
 function transferOptionFor(cardId: string): RedemptionOption {
