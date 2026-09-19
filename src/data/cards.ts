@@ -1660,6 +1660,30 @@ export const allCards: CreditCard[] = [
     needsLiveMITCFetch: true,
     lastVerified: '2026-07-16',
   },
+  // YES Bank Paisabazaar PaisaSave (upgraded structure launched Dec 16 2025).
+  // 12 RP per ₹200 (6%) on dining and travel, shared ₹3,000/month cashback cap.
+  // 1 RP = ₹1 statement credit, so modelled as a cashback card. Requested by users
+  // via the card-request form (2026-09-06) and added 2026-09-19.
+  {
+    id: 'yes-paisasave',
+    name: 'YES Bank Paisabazaar PaisaSave',
+    issuer: 'Yes Bank',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: { dining: 6, travel: 6 },
+    defaultRate: 1,
+    categoryCaps: [
+      { category: 'dining', cap: 3000, period: 'monthly', unit: 'rupees', note: 'Shared 6% cap across dining and travel' },
+      { category: 'travel', cap: 3000, period: 'monthly', unit: 'rupees', note: 'Shared 6% cap across dining and travel' },
+    ],
+    excludedCategories: ['rent', 'insurance', 'fuel', 'utilities', 'government'],
+    feeWaiver: { spendRequired: 120000, period: 'yearly' },
+    warningNote: '6% is paid as 12 reward points per ₹200 on dining and travel, with 1 reward point equal to ₹1 of statement credit. The 6% earning is capped at ₹3,000 per month shared across dining and travel; spends beyond the cap drop to 1%. All other online, offline and UPI spends earn 1%. UPI transactions do not earn the 6% dining and travel rate. Joining fee is nil and the ₹499 fee applies from the second year, waived on ₹1.2L of annual spend. The RuPay virtual variant is reported as lifetime free; that variant fee, plus the full exclusion list (education, jewellery, wallet loads, EMI and similar), forex markup and any redemption minimum are NOT confirmed from the YES Bank MITC and remain needs_verification. Exclusions modelled here conservatively as fuel, rent, utilities, insurance and government.',
+    sourceUrl: 'https://www.paisabazaar.com/yes-bank/paisabazaar-paisasave-credit-card/',
+    lastVerified: '2026-09-19',
+  },
+
+
 
   // ────────────────────── BOB (BANK OF BARODA) ──────────────────────
   {
