@@ -1402,6 +1402,17 @@ const hsbcTravelOneOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: 'https://www.hsbc.co.in/credit-cards/products/travel-one/',
     sourceLabel: 'HSBC TravelOne',
+    pointCurrency: 'TravelOne points',
+    transferPartners: [
+      {
+        program: 'HSBC airline and hotel partners',
+        type: 'airline',
+        currency: 'partner miles or points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'HSBC publishes the partner list and ratios inside the app. We do not show a conversion until we can verify it.',
+      },
+    ],
     conditions: [
       'Transfer ratios & partner list are subject to change, verify in HSBC app / TravelOne T&C',
       'Realised rupee value depends on partner, award availability, taxes and cabin',
