@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Coins, CreditCard as CardsIcon, Sparkles } from 'lucide-react';
+import { Coins, CreditCard as CardsIcon, Scale, Sparkles } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import logo from '@/assets/logo.png';
 
@@ -7,6 +7,7 @@ const TopNav = () => {
   const location = useLocation();
   const links = [
     { to: '/spend', label: 'Spend', shortLabel: 'Spend', Icon: Sparkles },
+    { to: '/compare', label: 'Compare', shortLabel: 'Compare', Icon: Scale },
     { to: '/redeem', label: 'Redeem', shortLabel: 'Redeem', Icon: Coins },
     { to: '/cards', label: 'Browse Cards', shortLabel: 'Cards', Icon: CardsIcon },
   ];
