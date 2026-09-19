@@ -56,10 +56,14 @@ interface CardRequestRow {
   id: string;
   card_name: string;
   issuer: string;
+  card_variant: string | null;
+  source_url: string | null;
   comments: string | null;
+  reviewer_note: string | null;
   status: string;
   created_at: string;
 }
+
 
 const sortedCards = [...allCards].sort((a, b) => a.name.localeCompare(b.name));
 
