@@ -10,7 +10,7 @@ export function cardDetailPath(card: Pick<CreditCard, "id">): string {
 }
 
 export function cardTitle(card: CreditCard): string {
-  return `${card.name} Credit Card: Rewards, Fees & Fine Print (2026) — SpendSmart`;
+  return `${card.name} Credit Card: Rewards, Fees & Fine Print (2026) | SpendSmart`;
 }
 
 export function cardDescription(card: CreditCard): string {
@@ -29,7 +29,7 @@ export function cardDescription(card: CreditCard): string {
   const top = rows.slice(0, 2).map((r) => `${r.label} ${formatEffectivePct(r.effectivePct)}`).join(", ");
   const topBit = top ? ` Top rates: ${top}.` : "";
 
-  const raw = `${card.issuer} ${card.name} — ${typeLabel} card, ${feeStr}.${topBit} Compare caps, exclusions & redemption paths.`;
+  const raw = `${card.issuer} ${card.name}: ${typeLabel} card, ${feeStr}.${topBit} Compare caps, exclusions & redemption paths.`;
   return raw.length > 158 ? raw.slice(0, 155) + "…" : raw;
 }
 
@@ -48,7 +48,7 @@ export function cardFinancialProductJsonLd(card: CreditCard) {
     feesAndCommissionsSpecification:
       card.annualFee > 0
         ? `Annual fee ₹${card.annualFee.toLocaleString("en-IN")}.`
-        : "Lifetime free — no annual fee.",
+        : "Lifetime free, no annual fee.",
   } as Record<string, unknown>;
 }
 
