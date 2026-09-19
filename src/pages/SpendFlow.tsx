@@ -200,7 +200,7 @@ const SpendFlow = () => {
   // category so results appear as soon as an amount is entered.
   useEffect(() => {
     const categoryParam = searchParams.get('category');
-    if (categoryParam && (categories as string[]).includes(categoryParam)) {
+    if (categoryParam && (categories as readonly string[]).includes(categoryParam)) {
       setCategory(categoryParam as Category);
       setSearchQuery((prev) => (prev.trim() === '' ? categoryLabels[categoryParam as Category] : prev));
     }
