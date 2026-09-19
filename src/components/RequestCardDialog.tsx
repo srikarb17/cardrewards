@@ -24,10 +24,14 @@ interface Props {
 
 const MAX_NAME = 160;
 const MAX_ISSUER = 120;
+const MAX_VARIANT = 120;
+const MAX_SOURCE = 500;
 const MAX_COMMENTS = 1000;
 const MAX_EMAIL = 254;
 // Pragmatic email regex. Full RFC validation is brittle; this catches obvious mistakes.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL_RE = /^https?:\/\/.+/i;
+
 
 const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments, source = 'card_picker' }: Props) => {
   const [open, setOpen] = useState(false);
