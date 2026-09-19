@@ -263,7 +263,7 @@ export default function CardCompare() {
         <section className="mb-10" aria-labelledby="cats-heading">
           <p className="section-label mb-2">Category-by-category</p>
           <h2 id="cats-heading" className="font-display text-2xl sm:text-3xl text-foreground tracking-tight mb-4">
-            Which card wins each spend category
+            How each card earns, category by category
           </h2>
           <div className="overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-sm min-w-[520px]">
