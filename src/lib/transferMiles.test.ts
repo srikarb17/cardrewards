@@ -44,10 +44,10 @@ describe('buildTransferQuotes', () => {
   });
 
   it('flags balances below the Kotak Solitaire 2,000 Air Mile minimum', () => {
-    const option = transferOptionFor('kotak-solitaire') ?? null;
-    if (!option) return;
+    const option = findTransferOption(kotakSolitaireOptions)!;
     const quotes = buildTransferQuotes(option, 1000);
     expect(quotes.every(q => q.belowMinimum)).toBe(true);
+    expect(quotes.find(q => q.partner.program.includes('Air India'))!.units).toBe(1000);
   });
 
   it('never shows a conversion when the ratio is not verified data', () => {
