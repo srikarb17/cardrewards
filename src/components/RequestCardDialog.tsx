@@ -71,6 +71,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     e.preventDefault();
     const trimmedName = cardName.trim();
     const trimmedIssuer = issuer.trim();
+    const trimmedVariant = variant.trim();
+    const trimmedSource = sourceUrl.trim();
     const trimmedEmail = email.trim();
 
     if (!trimmedName) {
@@ -80,12 +82,19 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     if (
       trimmedName.length > MAX_NAME ||
       trimmedIssuer.length > MAX_ISSUER ||
+      trimmedVariant.length > MAX_VARIANT ||
+      trimmedSource.length > MAX_SOURCE ||
       comments.length > MAX_COMMENTS ||
       trimmedEmail.length > MAX_EMAIL
     ) {
       toast.error('One of the fields is too long.');
       return;
     }
+    if (trimmedSource && !URL_RE.test(trimmedSource)) {
+      setSourceError('Please paste a full link starting with https://');
+      return;
+    }
+    setSourceError(null);
     if (trimmedEmail && !EMAIL_RE.test(trimmedEmail)) {
       setEmailError('Please enter a valid email address.');
       return;
@@ -96,6 +105,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     const { error } = await supabase.from('request_card_submissions').insert({
       card_name: trimmedName,
       issuer: trimmedIssuer || null,
+      card_variant: trimmedVariant || null,
+      source_url: trimmedSource || null,
       comments: comments.trim() || null,
       email: trimmedEmail || null,
       source,
@@ -109,7 +120,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     }
     track('card_request_submitted', { source });
     setDone(true);
-    toast.success('Thanks! We\'ll review your card request.');
+    toast.success('Request received. We will review this card.');
+
   };
 
 
