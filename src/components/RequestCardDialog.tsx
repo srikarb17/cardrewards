@@ -37,6 +37,9 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
   const [open, setOpen] = useState(false);
   const [cardName, setCardName] = useState(prefillCardName ?? '');
   const [issuer, setIssuer] = useState(prefillIssuer ?? '');
+  const [variant, setVariant] = useState('');
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [sourceError, setSourceError] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
   const [comments, setComments] = useState(prefillComments ?? '');
@@ -46,11 +49,15 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
   const reset = () => {
     setCardName(prefillCardName ?? '');
     setIssuer(prefillIssuer ?? '');
+    setVariant('');
+    setSourceUrl('');
+    setSourceError(null);
     setEmail('');
     setEmailError(null);
     setComments(prefillComments ?? '');
     setDone(false);
   };
+
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
