@@ -38,7 +38,8 @@ export type AnalyticsEvent =
   | "swipe_logged"
   | "monthly_total_set"
   | "cap_warning_shown"
-  | "milestone_unlocked";
+  | "milestone_unlocked"
+  | "advisor_question_asked";
 
 // Bucket a rupee amount into coarse ranges so we never log raw transaction values.
 export function amountBucket(amount: number): string {
