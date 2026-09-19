@@ -1,0 +1,95 @@
+import { describe, it, expect } from 'vitest';
+import { buildTransferQuotes, findTransferOption } from './transferMiles';
+import { getRedemptionForCard } from '@/data/redemptions';
+import type { RedemptionOption } from '@/data/redemptions';
+
+function transferOptionFor(cardId: string): RedemptionOption {
+  const mapping = getRedemptionForCard(cardId);
+  expect(mapping, `no redemption mapping for ${cardId}`).toBeTruthy();
+  const option = findTransferOption(mapping!.options);
+  expect(option, `no transfer option for ${cardId}`).toBeTruthy();
+  return option!;
+}
+
+describe('buildTransferQuotes', () => {
+  it('converts Axis Atlas EDGE Miles at 1 to 2 and Marriott at 2 to 1', () => {
+    const quotes = buildTransferQuotes(transferOptionFor('axis-atlas'), 85000);
+    const krisflyer = quotes.find(q => q.partner.program.includes('KrisFlyer'))!;
+    const marriott = quotes.find(q => q.partner.program.includes('Marriott'))!;
+    expect(krisflyer.units).toBe(170000);
+    expect(marriott.units).toBe(42500);
+  });
+
+  it('applies the 1,50,000 EDGE Mile annual transfer cap', () => {
+    const quotes = buildTransferQuotes(transferOptionFor('axis-atlas'), 200000);
+    const krisflyer = quotes.find(q => q.partner.program.includes('KrisFlyer'))!;
+    expect(krisflyer.pointsUsed).toBe(150000);
+    expect(krisflyer.units).toBe(300000);
+    expect(krisflyer.capped).toBe(true);
+  });
+
+  it('uses the documented rupee range rather than inferring one', () => {
+    const option = transferOptionFor('axis-atlas');
+    const krisflyer = buildTransferQuotes(option, 10000).find(q => q.partner.program.includes('KrisFlyer'))!;
+    expect(option.estValueRange).toEqual([1.0, 1.3]);
+    expect(krisflyer.valueLow).toBe(10000);
+    expect(krisflyer.valueHigh).toBe(13000);
+  });
+
+  it('converts Amex Membership Rewards at 2 to 1 for airlines and 1 to 2 for Hilton', () => {
+    const quotes = buildTransferQuotes(transferOptionFor('amex-platinum-charge'), 100000);
+    expect(quotes.find(q => q.partner.program.includes('KrisFlyer'))!.units).toBe(50000);
+    expect(quotes.find(q => q.partner.program.includes('Marriott'))!.units).toBe(100000);
+    expect(quotes.find(q => q.partner.program.includes('Hilton'))!.units).toBe(200000);
+  });
+
+  it('flags balances below the Kotak Solitaire 2,000 Air Mile minimum', () => {
+    const option = transferOptionFor('kotak-solitaire') ?? null;
+    if (!option) return;
+    const quotes = buildTransferQuotes(option, 1000);
+    expect(quotes.every(q => q.belowMinimum)).toBe(true);
+  });
+
+  it('never shows a conversion when the ratio is not verified data', () => {
+    const quotes = buildTransferQuotes(transferOptionFor('hsbc-travelone'), 50000);
+    expect(quotes.every(q => q.units === null)).toBe(true);
+    expect(quotes.every(q => q.valueLow === null)).toBe(true);
+  });
+
+  it('puts partners with a known conversion before unverified ones', () => {
+    const option: RedemptionOption = {
+      ...transferOptionFor('axis-atlas'),
+      transferPartners: [
+        { program: 'Unknown', type: 'airline', currency: 'miles', ratioLabel: 'unverified', ratioVerified: false },
+        { program: 'Known', type: 'airline', currency: 'miles', unitsPerPoint: 1, ratioLabel: '1:1', ratioVerified: true },
+      ],
+    };
+    expect(buildTransferQuotes(option, 1000).map(q => q.partner.program)).toEqual(['Known', 'Unknown']);
+  });
+
+  it('returns zero conversions for an empty balance without crashing', () => {
+    const quotes = buildTransferQuotes(transferOptionFor('axis-atlas'), 0);
+    expect(quotes.every(q => q.units === 0 || q.units === null)).toBe(true);
+  });
+});
+
+describe('transfer data integrity', () => {
+  it('keeps the verified Kotak Solitaire ratios intact where the card exists', () => {
+    const mapping = getRedemptionForCard('kotak-solitaire');
+    if (!mapping) return;
+    const option = findTransferOption(mapping.options)!;
+    const byName = (n: string) => option.transferPartners!.find(p => p.program.includes(n))!;
+    expect(byName('Air India').unitsPerPoint).toBe(1);
+    expect(byName('Etihad').unitsPerPoint).toBe(0.5);
+    expect(byName('Marriott').unitsPerPoint).toBeCloseTo(1 / 3, 5);
+    expect(byName('Etihad').minTransferPoints).toBe(2000);
+  });
+
+  it('retains source metadata on every transfer option', () => {
+    ['axis-atlas', 'amex-mrcc', 'hdfc-infinia', 'hsbc-travelone', 'icici-emeralde'].forEach(id => {
+      const option = transferOptionFor(id);
+      expect(option.sourceUrl).toBeTruthy();
+      expect(option.sourceLabel).toBeTruthy();
+    });
+  });
+});
