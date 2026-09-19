@@ -836,6 +836,16 @@ const amexMidOptions: RedemptionOption[] = [
     sourceLabel: 'Amex Membership Rewards',
     transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
     transferRatioNumeric: 0.5,
+    pointCurrency: 'Membership Rewards points',
+    estValueRange: [0.5, 1.5],
+    transferPartners: [
+      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 KrisFlyer mile', ratioVerified: true, note: 'Transfers go only to a loyalty account in your own name and cannot be reversed.' },
+      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Avios', ratioVerified: true, note: 'Avios is the shared currency of British Airways, Qatar and Iberia.' },
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Maharaja Point', ratioVerified: true },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Flying Blue Mile', ratioVerified: true },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1, ratioLabel: '1 MR : 1 Bonvoy point', ratioVerified: true },
+      { program: 'Hilton Honors', type: 'hotel', currency: 'Hilton Honors points', unitsPerPoint: 2, ratioLabel: '1 MR : 2 Hilton Honors points', ratioVerified: true, note: 'Hilton points are individually worth far less than an airline mile.' },
+    ],
     conditions: [
       'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
       'Active airline partners are Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
