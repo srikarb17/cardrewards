@@ -205,34 +205,46 @@ export type Database = {
       request_card_submissions: {
         Row: {
           card_name: string
+          card_variant: string | null
           comments: string | null
           created_at: string
           email: string | null
           id: string
           issuer: string | null
+          reviewed_at: string | null
+          reviewer_note: string | null
           source: string
+          source_url: string | null
           status: string
           user_agent: string | null
         }
         Insert: {
           card_name: string
+          card_variant?: string | null
           comments?: string | null
           created_at?: string
           email?: string | null
           id?: string
           issuer?: string | null
+          reviewed_at?: string | null
+          reviewer_note?: string | null
           source?: string
+          source_url?: string | null
           status?: string
           user_agent?: string | null
         }
         Update: {
           card_name?: string
+          card_variant?: string | null
           comments?: string | null
           created_at?: string
           email?: string | null
           id?: string
           issuer?: string | null
+          reviewed_at?: string | null
+          reviewer_note?: string | null
           source?: string
+          source_url?: string | null
           status?: string
           user_agent?: string | null
         }
