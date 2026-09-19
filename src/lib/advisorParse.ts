@@ -74,8 +74,10 @@ export function parseAmount(text: string): number | undefined {
 /** Point balance, e.g. "80,000 Axis Atlas points" or "1.5 lakh EDGE Miles". */
 export function parsePoints(text: string): number | undefined {
   const t = text.toLowerCase().replace(/,/g, '');
+  // Allows a card name between the number and the currency word,
+  // e.g. "80000 axis atlas points".
   const re =
-    /(\d+(?:\.\d+)?)\s*(k|lakhs?|lacs?|lac|l)?\s*(?:reward\s*)?(points?|pts|miles?|rp|edge miles?|neucoins?)\b/;
+    /(\d+(?:\.\d+)?)\s*(k|lakhs?|lacs?|lac|l\b)?\s*(?:[a-z.]+\s+){0,4}?(?:points?|pts|miles?|rp|neucoins?)\b/;
   const m = re.exec(t);
   if (!m) return undefined;
   const n = Number(m[1]);
