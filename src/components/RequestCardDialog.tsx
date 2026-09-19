@@ -190,17 +190,56 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="req-comments">Comments <span className="text-muted-foreground font-normal">(optional)</span></Label>
+              <Label htmlFor="req-variant">
+                Variant / network <span className="text-muted-foreground font-normal">(optional)</span>
+              </Label>
+              <Input
+                id="req-variant"
+                value={variant}
+                onChange={(e) => setVariant(e.target.value)}
+                placeholder="e.g. Metal, RuPay, Visa Infinite"
+                maxLength={MAX_VARIANT}
+                className="min-h-[44px]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="req-source">
+                Link to the bank's page <span className="text-muted-foreground font-normal">(optional, helps us verify faster)</span>
+              </Label>
+              <Input
+                id="req-source"
+                type="url"
+                inputMode="url"
+                value={sourceUrl}
+                onChange={(e) => {
+                  setSourceUrl(e.target.value);
+                  if (sourceError) setSourceError(null);
+                }}
+                placeholder="https://www.bank.in/credit-cards/..."
+                maxLength={MAX_SOURCE}
+                aria-invalid={sourceError ? true : undefined}
+                aria-describedby={sourceError ? 'req-source-error' : undefined}
+                className="min-h-[44px]"
+              />
+              {sourceError && (
+                <p id="req-source-error" className="text-[11px] text-destructive">{sourceError}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="req-comments">Anything else? <span className="text-muted-foreground font-normal">(optional)</span></Label>
               <Textarea
                 id="req-comments"
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
-                placeholder="Variant, reward structure, or a link to the issuer page…"
+                placeholder="Reward structure, recent changes, or where you saw the card…"
                 maxLength={MAX_COMMENTS}
                 rows={3}
               />
               <p className="text-[10px] text-muted-foreground text-right">{comments.length}/{MAX_COMMENTS}</p>
             </div>
+
 
             <DialogFooter className="gap-2 sm:gap-0">
               <Button
