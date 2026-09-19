@@ -45,8 +45,45 @@ export interface RedemptionOption {
   cashRedemptionCap?: string;
   /** Cap on points usable for flight/hotel redemption, as published. */
   travelRedemptionCap?: string;
+  /** Name of the card's own reward currency, e.g. 'EDGE Miles'. */
+  pointCurrency?: string;
+  /**
+   * Structured, per-partner transfer data. Present only on transfer options.
+   * A partner without `unitsPerPoint` has no verified ratio and must never be
+   * shown with a computed conversion.
+   */
+  transferPartners?: TransferPartner[];
+  /**
+   * Documented low/high rupee estimate per card point for the transfer route.
+   * Estimate only, never an official value.
+   */
+  estValueRange?: [number, number];
   /** Legacy field, retained for back-compat. Mirrors warningNote when set. */
   warning?: string;
+}
+
+/** A single airline or hotel programme a card's points can be moved to. */
+export interface TransferPartner {
+  /** Programme name, e.g. 'Singapore Airlines KrisFlyer'. */
+  program: string;
+  type: 'airline' | 'hotel';
+  /** The currency the user actually receives, e.g. 'Avios', 'Bonvoy points'. */
+  currency: string;
+  /** Partner units received per 1 card point. Omit when not verified. */
+  unitsPerPoint?: number;
+  /** Human-readable ratio, e.g. '1 EDGE Mile : 2 KrisFlyer miles'. */
+  ratioLabel: string;
+  /** True only when the ratio comes from a current official source. */
+  ratioVerified: boolean;
+  /** Minimum card points per transfer request, where published. */
+  minTransferPoints?: number;
+  /** Cap on card points transferable in the stated period, where published. */
+  capPoints?: number;
+  capPeriod?: 'monthly' | 'yearly';
+  /** Published transfer fee, where applicable. */
+  fee?: string;
+  /** Partner-specific condition shown in the expandable row. */
+  note?: string;
 }
 
 export interface CardRedemption {
