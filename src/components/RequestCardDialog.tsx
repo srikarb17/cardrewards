@@ -24,15 +24,22 @@ interface Props {
 
 const MAX_NAME = 160;
 const MAX_ISSUER = 120;
+const MAX_VARIANT = 120;
+const MAX_SOURCE = 500;
 const MAX_COMMENTS = 1000;
 const MAX_EMAIL = 254;
 // Pragmatic email regex. Full RFC validation is brittle; this catches obvious mistakes.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const URL_RE = /^https?:\/\/.+/i;
+
 
 const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillComments, source = 'card_picker' }: Props) => {
   const [open, setOpen] = useState(false);
   const [cardName, setCardName] = useState(prefillCardName ?? '');
   const [issuer, setIssuer] = useState(prefillIssuer ?? '');
+  const [variant, setVariant] = useState('');
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [sourceError, setSourceError] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
   const [comments, setComments] = useState(prefillComments ?? '');
@@ -42,11 +49,15 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
   const reset = () => {
     setCardName(prefillCardName ?? '');
     setIssuer(prefillIssuer ?? '');
+    setVariant('');
+    setSourceUrl('');
+    setSourceError(null);
     setEmail('');
     setEmailError(null);
     setComments(prefillComments ?? '');
     setDone(false);
   };
+
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next);
@@ -60,6 +71,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     e.preventDefault();
     const trimmedName = cardName.trim();
     const trimmedIssuer = issuer.trim();
+    const trimmedVariant = variant.trim();
+    const trimmedSource = sourceUrl.trim();
     const trimmedEmail = email.trim();
 
     if (!trimmedName) {
@@ -69,12 +82,19 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     if (
       trimmedName.length > MAX_NAME ||
       trimmedIssuer.length > MAX_ISSUER ||
+      trimmedVariant.length > MAX_VARIANT ||
+      trimmedSource.length > MAX_SOURCE ||
       comments.length > MAX_COMMENTS ||
       trimmedEmail.length > MAX_EMAIL
     ) {
       toast.error('One of the fields is too long.');
       return;
     }
+    if (trimmedSource && !URL_RE.test(trimmedSource)) {
+      setSourceError('Please paste a full link starting with https://');
+      return;
+    }
+    setSourceError(null);
     if (trimmedEmail && !EMAIL_RE.test(trimmedEmail)) {
       setEmailError('Please enter a valid email address.');
       return;
@@ -85,6 +105,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     const { error } = await supabase.from('request_card_submissions').insert({
       card_name: trimmedName,
       issuer: trimmedIssuer || null,
+      card_variant: trimmedVariant || null,
+      source_url: trimmedSource || null,
       comments: comments.trim() || null,
       email: trimmedEmail || null,
       source,
@@ -98,7 +120,8 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
     }
     track('card_request_submitted', { source });
     setDone(true);
-    toast.success('Thanks! We\'ll review your card request.');
+    toast.success('Request received. We will review this card.');
+
   };
 
 
@@ -122,8 +145,9 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             <DialogHeader>
               <DialogTitle className="text-center">Request received</DialogTitle>
               <DialogDescription className="text-center">
-                Thanks for the suggestion. We'll review it and add it to the database soon.
+                We have logged {cardName.trim() || 'your card'}. We check every request against the bank's own terms before adding it, so it may take a little while to appear.
               </DialogDescription>
+
             </DialogHeader>
             <Button onClick={() => handleOpenChange(false)} className="w-full sm:w-auto min-h-[44px]">Close</Button>
           </div>
@@ -190,17 +214,56 @@ const RequestCardDialog = ({ trigger, prefillCardName, prefillIssuer, prefillCom
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="req-comments">Comments <span className="text-muted-foreground font-normal">(optional)</span></Label>
+              <Label htmlFor="req-variant">
+                Variant / network <span className="text-muted-foreground font-normal">(optional)</span>
+              </Label>
+              <Input
+                id="req-variant"
+                value={variant}
+                onChange={(e) => setVariant(e.target.value)}
+                placeholder="e.g. Metal, RuPay, Visa Infinite"
+                maxLength={MAX_VARIANT}
+                className="min-h-[44px]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="req-source">
+                Link to the bank's page <span className="text-muted-foreground font-normal">(optional, helps us verify faster)</span>
+              </Label>
+              <Input
+                id="req-source"
+                type="url"
+                inputMode="url"
+                value={sourceUrl}
+                onChange={(e) => {
+                  setSourceUrl(e.target.value);
+                  if (sourceError) setSourceError(null);
+                }}
+                placeholder="https://www.bank.in/credit-cards/..."
+                maxLength={MAX_SOURCE}
+                aria-invalid={sourceError ? true : undefined}
+                aria-describedby={sourceError ? 'req-source-error' : undefined}
+                className="min-h-[44px]"
+              />
+              {sourceError && (
+                <p id="req-source-error" className="text-[11px] text-destructive">{sourceError}</p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="req-comments">Anything else? <span className="text-muted-foreground font-normal">(optional)</span></Label>
               <Textarea
                 id="req-comments"
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
-                placeholder="Variant, reward structure, or a link to the issuer page…"
+                placeholder="Reward structure, recent changes, or where you saw the card…"
                 maxLength={MAX_COMMENTS}
                 rows={3}
               />
               <p className="text-[10px] text-muted-foreground text-right">{comments.length}/{MAX_COMMENTS}</p>
             </div>
+
 
             <DialogFooter className="gap-2 sm:gap-0">
               <Button
