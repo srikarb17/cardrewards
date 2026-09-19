@@ -5,6 +5,7 @@ import { sortRedemptionOptions } from '@/lib/redemptionSort';
 import { Coins, ChevronDown, Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import RedeemResultPanel from '@/components/RedeemResultPanel';
+import TransferMilesPanel from '@/components/TransferMilesPanel';
 import RequestCardDialog from '@/components/RequestCardDialog';
 import FeedbackButton from '@/components/FeedbackButton';
 import { useMergedCards } from '@/hooks/useCardOverrides';
@@ -322,6 +323,7 @@ const RedeemFlow = () => {
                     notes={redemption?.notes}
                     warning={redemption?.warning}
                   />
+                  <TransferMilesPanel options={redemption?.options ?? []} points={pointsNum} />
                 </motion.div>
               ) : (
                 <motion.div

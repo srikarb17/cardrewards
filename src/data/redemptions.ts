@@ -45,8 +45,45 @@ export interface RedemptionOption {
   cashRedemptionCap?: string;
   /** Cap on points usable for flight/hotel redemption, as published. */
   travelRedemptionCap?: string;
+  /** Name of the card's own reward currency, e.g. 'EDGE Miles'. */
+  pointCurrency?: string;
+  /**
+   * Structured, per-partner transfer data. Present only on transfer options.
+   * A partner without `unitsPerPoint` has no verified ratio and must never be
+   * shown with a computed conversion.
+   */
+  transferPartners?: TransferPartner[];
+  /**
+   * Documented low/high rupee estimate per card point for the transfer route.
+   * Estimate only, never an official value.
+   */
+  estValueRange?: [number, number];
   /** Legacy field, retained for back-compat. Mirrors warningNote when set. */
   warning?: string;
+}
+
+/** A single airline or hotel programme a card's points can be moved to. */
+export interface TransferPartner {
+  /** Programme name, e.g. 'Singapore Airlines KrisFlyer'. */
+  program: string;
+  type: 'airline' | 'hotel';
+  /** The currency the user actually receives, e.g. 'Avios', 'Bonvoy points'. */
+  currency: string;
+  /** Partner units received per 1 card point. Omit when not verified. */
+  unitsPerPoint?: number;
+  /** Human-readable ratio, e.g. '1 EDGE Mile : 2 KrisFlyer miles'. */
+  ratioLabel: string;
+  /** True only when the ratio comes from a current official source. */
+  ratioVerified: boolean;
+  /** Minimum card points per transfer request, where published. */
+  minTransferPoints?: number;
+  /** Cap on card points transferable in the stated period, where published. */
+  capPoints?: number;
+  capPeriod?: 'monthly' | 'yearly';
+  /** Published transfer fee, where applicable. */
+  fee?: string;
+  /** Partner-specific condition shown in the expandable row. */
+  note?: string;
 }
 
 export interface CardRedemption {
@@ -127,6 +164,28 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.hdfcInfinia,
     sourceLabel: 'HDFC Infinia T&C',
+    pointCurrency: 'Reward Points',
+    estValueRange: [0.5, 1.0],
+    transferPartners: [
+      {
+        program: 'Singapore Airlines KrisFlyer',
+        type: 'airline',
+        currency: 'KrisFlyer miles',
+        unitsPerPoint: 1,
+        ratioLabel: '1 Reward Point : 1 KrisFlyer mile',
+        ratioVerified: false,
+        note: 'Ratio taken from HDFC card documentation. Confirm the live ratio in NetBanking before transferring.',
+      },
+      {
+        program: 'Marriott Bonvoy',
+        type: 'hotel',
+        currency: 'Bonvoy points',
+        unitsPerPoint: 0.5,
+        ratioLabel: '2 Reward Points : 1 Bonvoy point',
+        ratioVerified: false,
+        note: 'Ratio taken from HDFC card documentation. Confirm the live ratio in NetBanking before transferring.',
+      },
+    ],
     conditions: ['Transfer ratio published by HDFC', 'Realised rupee value depends on partner'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, hotel/date and partner devaluation.',
     icon: 'transfer',
@@ -361,6 +420,17 @@ const iciciPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.iciciRewards,
     sourceLabel: 'ICICI Rewards',
+    pointCurrency: 'Reward Points',
+    transferPartners: [
+      {
+        program: 'Air India Maharaja Club',
+        type: 'airline',
+        currency: 'Maharaja Points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'ICICI confirms the transfer route, but we have not verified the current ratio, so no conversion is shown.',
+      },
+    ],
     conditions: ['Transfer ratio published by ICICI', 'Realised value depends on award availability'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by route, taxes and partner devaluation.',
     icon: 'transfer',
@@ -460,6 +530,19 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
     transferRatioNumeric: 2,
     transferCapPoints: 150000,
     transferCapPeriod: 'yearly',
+    pointCurrency: 'EDGE Miles',
+    estValueRange: [1.0, 1.3],
+    transferPartners: [
+      { program: 'Qatar Privilege Club', type: 'airline', currency: 'Avios', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Avios', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 KrisFlyer miles', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Air Canada Aeroplan', type: 'airline', currency: 'Aeroplan points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Aeroplan points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Ethiopian ShebaMiles', type: 'airline', currency: 'ShebaMiles', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 ShebaMiles', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Maharaja Points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Flying Blue Miles', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'ITC', type: 'hotel', currency: 'Club ITC Green Points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Club ITC Green Points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'IHG One Rewards', type: 'hotel', currency: 'IHG One Rewards points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 IHG points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 0.5, ratioLabel: '2 EDGE Miles : 1 Bonvoy point', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly', note: 'The only partner that converts below 1 to 1.' },
+    ],
     conditions: [
       '1 EDGE Mile transfers to 2 partner points across listed airline and hotel partners',
       'Marriott Bonvoy is the exception at 2 EDGE Miles to 1 Bonvoy point',
@@ -486,6 +569,17 @@ const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeRewards,
     sourceLabel: 'Axis EDGE Rewards',
+    pointCurrency: 'EDGE Reward Points',
+    transferPartners: [
+      {
+        program: 'Axis EDGE Rewards airline and hotel partners',
+        type: 'airline',
+        currency: 'partner miles or points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'Ratios differ by card and were revised after 2024. Axis Reserve documentation mentions 5 points to 2 partner points for Group A, but this is not verified for every EDGE Rewards card, so no conversion is shown.',
+      },
+    ],
     conditions: ['Published transfer ratios (Reserve uses 5:2 for Group A, half of Atlas)', 'Magnus and several premium cards devalued post-2024'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption. 5:2 ratio halves per-point value vs Atlas.',
     icon: 'transfer',
@@ -702,6 +796,16 @@ const amexPremiumOptions: RedemptionOption[] = [
     sourceLabel: 'Amex Membership Rewards',
     transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
     transferRatioNumeric: 0.5,
+    pointCurrency: 'Membership Rewards points',
+    estValueRange: [0.5, 1.5],
+    transferPartners: [
+      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 KrisFlyer mile', ratioVerified: true, note: 'Transfers go only to a loyalty account in your own name and cannot be reversed.' },
+      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Avios', ratioVerified: true, note: 'Avios is the shared currency of British Airways, Qatar and Iberia.' },
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Maharaja Point', ratioVerified: true },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Flying Blue Mile', ratioVerified: true },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1, ratioLabel: '1 MR : 1 Bonvoy point', ratioVerified: true },
+      { program: 'Hilton Honors', type: 'hotel', currency: 'Hilton Honors points', unitsPerPoint: 2, ratioLabel: '1 MR : 2 Hilton Honors points', ratioVerified: true, note: 'Hilton points are individually worth far less than an airline mile.' },
+    ],
     conditions: [
       'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
       'Active airline partners include Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
@@ -799,6 +903,16 @@ const amexMidOptions: RedemptionOption[] = [
     sourceLabel: 'Amex Membership Rewards',
     transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
     transferRatioNumeric: 0.5,
+    pointCurrency: 'Membership Rewards points',
+    estValueRange: [0.5, 1.5],
+    transferPartners: [
+      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 KrisFlyer mile', ratioVerified: true, note: 'Transfers go only to a loyalty account in your own name and cannot be reversed.' },
+      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Avios', ratioVerified: true, note: 'Avios is the shared currency of British Airways, Qatar and Iberia.' },
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Maharaja Point', ratioVerified: true },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Flying Blue Mile', ratioVerified: true },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1, ratioLabel: '1 MR : 1 Bonvoy point', ratioVerified: true },
+      { program: 'Hilton Honors', type: 'hotel', currency: 'Hilton Honors points', unitsPerPoint: 2, ratioLabel: '1 MR : 2 Hilton Honors points', ratioVerified: true, note: 'Hilton points are individually worth far less than an airline mile.' },
+    ],
     conditions: [
       'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
       'Active airline partners are Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
@@ -1019,6 +1133,17 @@ const indusindPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
+    pointCurrency: 'Reward Points',
+    transferPartners: [
+      {
+        program: 'Singapore Airlines KrisFlyer',
+        type: 'airline',
+        currency: 'KrisFlyer miles',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'IndusInd confirms a KrisFlyer transfer route, but the current ratio is not verified here, so no conversion is shown.',
+      },
+    ],
     conditions: ['Issuer publishes transfer ratio'],
     warningNote: 'Official source confirms transfer ratio, but rupee value depends on KrisFlyer redemption.',
     icon: 'transfer',
@@ -1174,6 +1299,18 @@ export const kotakSolitaireOptions: RedemptionOption[] = stampVerified([
     transferRatio: 'Etihad, Qatar, British Airways, United, Cathay, Flying Blue 2:1. Marriott Bonvoy 3:1. Air India 1:1.',
     transferRatioNumeric: 0.5,
     minTransferPoints: 2000,
+    pointCurrency: 'Air Miles',
+    estValueRange: [0.5, 0.5],
+    transferPartners: [
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 1, ratioLabel: '1 Air Mile : 1 Maharaja Point', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Etihad Guest', type: 'airline', currency: 'Etihad Guest Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Etihad Guest Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Qatar Privilege Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Avios', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Avios', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'United MileagePlus', type: 'airline', currency: 'MileagePlus miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 MileagePlus mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Cathay', type: 'airline', currency: 'Asia Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Asia Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Flying Blue Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1 / 3, ratioLabel: '3 Air Miles : 1 Bonvoy point', ratioVerified: true, minTransferPoints: 2000 },
+    ],
     conditions: [
       'Airline partners Etihad Guest, Qatar Privilege Club, British Airways, United MileagePlus, Cathay and Flying Blue convert at 2 Air Miles to 1 partner mile',
       'Marriott Bonvoy converts at 3 Air Miles to 1 point, Air India Maharaja Club at 1 to 1',
@@ -1365,6 +1502,17 @@ const hsbcTravelOneOptions: RedemptionOption[] = [
     confidence: 'low',
     sourceUrl: 'https://www.hsbc.co.in/credit-cards/products/travel-one/',
     sourceLabel: 'HSBC TravelOne',
+    pointCurrency: 'TravelOne points',
+    transferPartners: [
+      {
+        program: 'HSBC airline and hotel partners',
+        type: 'airline',
+        currency: 'partner miles or points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'HSBC publishes the partner list and ratios inside the app. We do not show a conversion until we can verify it.',
+      },
+    ],
     conditions: [
       'Transfer ratios & partner list are subject to change, verify in HSBC app / TravelOne T&C',
       'Realised rupee value depends on partner, award availability, taxes and cabin',
