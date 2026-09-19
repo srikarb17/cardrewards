@@ -6,6 +6,7 @@ import { Loader2 } from "lucide-react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import TopNav from "@/components/TopNav";
+import AdvisorChat from "@/components/AdvisorChat";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
 import Home from "./pages/Home";
@@ -26,7 +27,6 @@ const CardDetail = lazy(() => import("./pages/CardDetail"));
 const ComparePicker = lazy(() => import("./pages/ComparePicker"));
 const CardCompare = lazy(() => import("./pages/CardCompare"));
 const Optimizer = lazy(() => import("./pages/Optimizer"));
-const Advisor = lazy(() => import("./pages/Advisor"));
 
 const queryClient = new QueryClient();
 
@@ -65,7 +65,6 @@ const AnimatedRoutes = () => {
           <Route path="/compare" element={<PageTransition><ComparePicker /></PageTransition>} />
           <Route path="/compare/:pair" element={<PageTransition><CardCompare /></PageTransition>} />
           <Route path="/optimizer" element={<PageTransition><Optimizer /></PageTransition>} />
-          <Route path="/advisor" element={<PageTransition><Advisor /></PageTransition>} />
           <Route path="/auth" element={<PageTransition><Auth /></PageTransition>} />
           <Route path="/admin" element={<PageTransition><Admin /></PageTransition>} />
           <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
@@ -103,6 +102,7 @@ const App = () => (
           </ErrorBoundary>
         </main>
         <SiteFooter />
+        <AdvisorChat />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
