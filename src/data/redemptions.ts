@@ -523,6 +523,17 @@ const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeRewards,
     sourceLabel: 'Axis EDGE Rewards',
+    pointCurrency: 'EDGE Reward Points',
+    transferPartners: [
+      {
+        program: 'Axis EDGE Rewards airline and hotel partners',
+        type: 'airline',
+        currency: 'partner miles or points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'Ratios differ by card and were revised after 2024. Axis Reserve documentation mentions 5 points to 2 partner points for Group A, but this is not verified for every EDGE Rewards card, so no conversion is shown.',
+      },
+    ],
     conditions: ['Published transfer ratios (Reserve uses 5:2 for Group A, half of Atlas)', 'Magnus and several premium cards devalued post-2024'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption. 5:2 ratio halves per-point value vs Atlas.',
     icon: 'transfer',
