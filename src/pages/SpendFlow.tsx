@@ -196,6 +196,16 @@ const SpendFlow = () => {
     }
   }, [searchParams, cards, setOwnedIds]);
 
+  // Deep link ?category=<id> from category landing pages pre-fills the
+  // category so results appear as soon as an amount is entered.
+  useEffect(() => {
+    const categoryParam = searchParams.get('category');
+    if (categoryParam && (categories as readonly string[]).includes(categoryParam)) {
+      setCategory(categoryParam as Category);
+      setSearchQuery((prev) => (prev.trim() === '' ? categoryLabels[categoryParam as Category] : prev));
+    }
+  }, [searchParams]);
+
   const handleClearAll = () => {
     clearAll();
   };
