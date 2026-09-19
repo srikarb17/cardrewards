@@ -398,6 +398,17 @@ const iciciPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.iciciRewards,
     sourceLabel: 'ICICI Rewards',
+    pointCurrency: 'Reward Points',
+    transferPartners: [
+      {
+        program: 'Air India Maharaja Club',
+        type: 'airline',
+        currency: 'Maharaja Points',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'ICICI confirms the transfer route, but we have not verified the current ratio, so no conversion is shown.',
+      },
+    ],
     conditions: ['Transfer ratio published by ICICI', 'Realised value depends on award availability'],
     warningNote: 'Issuer confirms transfer availability, but rupee value varies by route, taxes and partner devaluation.',
     icon: 'transfer',
