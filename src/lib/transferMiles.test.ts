@@ -74,10 +74,8 @@ describe('buildTransferQuotes', () => {
 });
 
 describe('transfer data integrity', () => {
-  it('keeps the verified Kotak Solitaire ratios intact where the card exists', () => {
-    const mapping = getRedemptionForCard('kotak-solitaire');
-    if (!mapping) return;
-    const option = findTransferOption(mapping.options)!;
+  it('keeps the verified Kotak Solitaire ratios intact', () => {
+    const option = findTransferOption(kotakSolitaireOptions)!;
     const byName = (n: string) => option.transferPartners!.find(p => p.program.includes(n))!;
     expect(byName('Air India').unitsPerPoint).toBe(1);
     expect(byName('Etihad').unitsPerPoint).toBe(0.5);
