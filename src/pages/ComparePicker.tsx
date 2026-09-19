@@ -95,7 +95,7 @@ export default function ComparePicker() {
   useSeo({
     title: "Compare credit cards side by side. SpendSmart",
     description:
-      "Pick any two Indian credit cards and see rewards, caps, fees and which one wins for every spend category. Free, unbiased, verified data.",
+      "Pick any two Indian credit cards and see rewards, caps, fees and category rates side by side. Free, unbiased, verified data.",
     canonicalPath: "/compare",
   });
 

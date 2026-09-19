@@ -42,7 +42,7 @@ export function describeVerification(
       freshness: 'discontinued',
       absolute: '',
       relative: '',
-      label: 'Card discontinued for new applicants — existing holders only',
+      label: 'Card discontinued for new applicants, existing holders only',
     };
   }
   if (flags.needsLiveMITCFetch) {
@@ -50,7 +50,7 @@ export function describeVerification(
       freshness: 'pending',
       absolute: '',
       relative: '',
-      label: 'Verification pending — confirm current rate with issuer',
+      label: 'Verification pending, confirm current rate with issuer',
     };
   }
 
