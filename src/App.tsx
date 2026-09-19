@@ -26,6 +26,7 @@ const CardDetail = lazy(() => import("./pages/CardDetail"));
 const ComparePicker = lazy(() => import("./pages/ComparePicker"));
 const CardCompare = lazy(() => import("./pages/CardCompare"));
 const Optimizer = lazy(() => import("./pages/Optimizer"));
+const Advisor = lazy(() => import("./pages/Advisor"));
 
 const queryClient = new QueryClient();
 
