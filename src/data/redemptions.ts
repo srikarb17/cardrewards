@@ -1056,6 +1056,17 @@ const indusindPremiumOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.indusindRewards,
     sourceLabel: 'IndusInd Rewards',
+    pointCurrency: 'Reward Points',
+    transferPartners: [
+      {
+        program: 'Singapore Airlines KrisFlyer',
+        type: 'airline',
+        currency: 'KrisFlyer miles',
+        ratioLabel: 'Ratio not confirmed from a current official source',
+        ratioVerified: false,
+        note: 'IndusInd confirms a KrisFlyer transfer route, but the current ratio is not verified here, so no conversion is shown.',
+      },
+    ],
     conditions: ['Issuer publishes transfer ratio'],
     warningNote: 'Official source confirms transfer ratio, but rupee value depends on KrisFlyer redemption.',
     icon: 'transfer',
