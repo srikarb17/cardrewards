@@ -1211,6 +1211,18 @@ export const kotakSolitaireOptions: RedemptionOption[] = stampVerified([
     transferRatio: 'Etihad, Qatar, British Airways, United, Cathay, Flying Blue 2:1. Marriott Bonvoy 3:1. Air India 1:1.',
     transferRatioNumeric: 0.5,
     minTransferPoints: 2000,
+    pointCurrency: 'Air Miles',
+    estValueRange: [0.5, 0.5],
+    transferPartners: [
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 1, ratioLabel: '1 Air Mile : 1 Maharaja Point', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Etihad Guest', type: 'airline', currency: 'Etihad Guest Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Etihad Guest Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Qatar Privilege Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Avios', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Avios', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'United MileagePlus', type: 'airline', currency: 'MileagePlus miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 MileagePlus mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Cathay', type: 'airline', currency: 'Asia Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Asia Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 Air Miles : 1 Flying Blue Mile', ratioVerified: true, minTransferPoints: 2000 },
+      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1 / 3, ratioLabel: '3 Air Miles : 1 Bonvoy point', ratioVerified: true, minTransferPoints: 2000 },
+    ],
     conditions: [
       'Airline partners Etihad Guest, Qatar Privilege Club, British Airways, United MileagePlus, Cathay and Flying Blue convert at 2 Air Miles to 1 partner mile',
       'Marriott Bonvoy converts at 3 Air Miles to 1 point, Air India Maharaja Club at 1 to 1',
