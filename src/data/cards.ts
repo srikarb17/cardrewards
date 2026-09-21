@@ -109,7 +109,7 @@ export const allCards: CreditCard[] = [
     name: 'HDFC Infinia',
     issuer: 'HDFC',
     type: 'rewards',
-    annualFee: 12500,
+    annualFee: 10000,
     categoryRates: {},
     defaultRate: 30,
     pointConversion: 0.50,
@@ -121,8 +121,10 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-05-21',
+    feeWaiver: { spendRequired: 800000, period: 'yearly' },
+    warningNote: 'Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee ₹10,000, reversed on ₹8 lakh annual spend. Points accrue in multiples of ₹150; residual amounts do not earn. Insurance capped at 10,000 RP/month, utilities, telecom and groceries at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. UPI-mode purchases earn a maximum of 500 points per calendar month. Maximum 2,00,000 RP per statement cycle; flight and hotel redemption capped at 1,50,000 RP per calendar month and points can cover at most 70% of a booking.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   {
     id: 'hdfc-infinia-metal',
@@ -141,8 +143,10 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    warningNote: 'Quarterly bonus milestone unverified in current MITC; base earn rate and category caps verified per HDFC official page. Redemption capped at 1,50,000 RP/month for travel and 2,00,000 RP per statement cycle overall (effective Feb 1, 2026). Effective April 1, 2026: card may be closed/downgraded if annual spend < ₹18L or relationship value < ₹50L.',
-    lastVerified: '2026-05-21',
+    feeWaiver: { spendRequired: 1000000, period: 'yearly' },
+    warningNote: 'Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee ₹12,500 for the Metal Edition, reversed on ₹10 lakh annual spend. Points accrue in multiples of ₹150; residual amounts do not earn. Insurance capped at 10,000 RP/month, utilities, telecom and groceries at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. UPI-mode purchases earn a maximum of 500 points per calendar month. Maximum 2,00,000 RP per statement cycle; flight and hotel redemption capped at 1,50,000 RP per calendar month and points can cover at most 70% of a booking.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Diners Black / Black Metal. Insurance cap 5k RP/mo per HDFC MITC.
   {
@@ -156,7 +160,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel'],
     categoryCaps: [
       { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
@@ -164,7 +168,10 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-05-21',
+    feeWaiver: { spendRequired: 500000, period: 'yearly' },
+    warningNote: 'Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee reversed on ₹5 lakh annual spend. Points accrue in multiples of ₹150; residual amounts do not earn. Insurance capped at 5,000 RP/month, utilities, telecom and groceries at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. Education spends do earn on this card. Maximum 75,000 RP per statement cycle; flight and hotel redemption capped at 75,000 RP per calendar month and points can cover at most 70% of a booking.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   {
     id: 'hdfc-diners-black-metal',
@@ -176,7 +183,7 @@ export const allCards: CreditCard[] = [
     defaultRate: 30,
     pointConversion: 0.50,
     travelConversion: 1.00,
-    excludedCategories: ['rent', 'upi', 'government', 'fuel', 'education'],
+    excludedCategories: ['rent', 'upi', 'government', 'fuel'],
     categoryCaps: [
       { category: 'insurance', cap: 5000, period: 'monthly', unit: 'points' },
       { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
@@ -184,7 +191,10 @@ export const allCards: CreditCard[] = [
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
     milestone: { spendRequired: 400000, benefit: 10000, period: 'quarterly' }, // v3 audit: corrected from ₹8L (HDFC current MITC: 10k RP @ ₹4L/quarter)
-    lastVerified: '2026-05-21',
+    feeWaiver: { spendRequired: 800000, period: 'yearly' },
+    warningNote: 'Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee reversed on ₹8 lakh annual spend. No fuel surcharge waiver on this variant. Points accrue in multiples of ₹150; residual amounts do not earn. Insurance capped at 5,000 RP/month, utilities, telecom and groceries at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. Education spends do earn on this card. Maximum 75,000 RP per statement cycle; flight and hotel redemption capped at 75,000 RP per calendar month and points can cover at most 70% of a booking.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Diners Privilege: 4 RP per ₹150 = 1 RP per ₹37.5. ~2.13% value-back.
   {
@@ -192,7 +202,7 @@ export const allCards: CreditCard[] = [
     name: 'HDFC Diners Club Privilege',
     issuer: 'HDFC',
     type: 'rewards',
-    annualFee: 2500,
+    annualFee: 1000,
     categoryRates: {},
     defaultRate: 50, // 4 RP/₹200 (revised May 15 2026)
     pointConversion: 0.30,
@@ -204,8 +214,10 @@ export const allCards: CreditCard[] = [
       { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
       { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
     ],
-    warningNote: 'Base rate revised May 15, 2026: 4 RP per ₹200 (was 4 RP per ₹150). Lounge access from July 2026: 3 visits/quarter (2 domestic + 1 international) only if ₹60,000+ spent in previous calendar quarter.',
-    lastVerified: '2026-05-26',
+    feeWaiver: { spendRequired: 300000, period: 'yearly' },
+    warningNote: 'Base rate revised May 15, 2026: 4 RP per ₹200 (was 4 RP per ₹150). Lounge access from July 2026: 3 visits/quarter (2 domestic + 1 international) only if ₹60,000+ spent in previous calendar quarter. Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee ₹1,000, reversed on ₹3 lakh annual spend, no fuel surcharge waiver. Utilities, telecom and groceries capped at 2,000 RP/month each. Rent, government, e-wallet loads and EasyEMI earn nothing. Maximum 50,000 RP per statement cycle; flight and hotel redemption capped at 50,000 RP per calendar month.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Regalia: 4 RP per ₹150. ChatGPT: pointConversion 0.30→0.20 per Nov-2025 cashback redemption update.
   // Multi-tier annual milestones (₹5L → 10k RP, ₹8L → 15k RP).
@@ -217,7 +229,7 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 37.5,
-    pointConversion: 0.20,
+    pointConversion: 0.15, // MITC v4.10: cashback redemption 15 paise per point for Regalia class from 1 Nov 2025
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // ChatGPT: insurance is capped, not blanket-excluded
     categoryCaps: [
@@ -230,7 +242,10 @@ export const allCards: CreditCard[] = [
       { spendRequired: 500000, benefit: 10000, period: 'yearly' },
       { spendRequired: 800000, benefit: 15000, period: 'yearly' },
     ],
-    lastVerified: '2026-04-30',
+    feeWaiver: { spendRequired: 300000, period: 'yearly' },
+    warningNote: 'Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee reversed on ₹3 lakh annual spend. Statement cashback is 15 paise per Reward Point from 1 November 2025. Insurance, utilities, telecom and groceries capped at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. Maximum 50,000 RP per statement cycle; flight and hotel redemption capped at 50,000 RP per calendar month.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Regalia Gold: 4 RP per ₹150. pointConversion 0.30→0.20 per HDFC Nov-2025 update.
   {
@@ -242,7 +257,7 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 40, // 5 RP/₹200 (revised May 15 2026)
-    pointConversion: 0.20,
+    pointConversion: 0.15, // MITC v4.10: cashback redemption 15 paise per point for Regalia class from 1 Nov 2025
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
     categoryCaps: [
@@ -255,8 +270,10 @@ export const allCards: CreditCard[] = [
       { spendRequired: 500000, benefit: 5000, period: 'yearly' },
       { spendRequired: 750000, benefit: 5000, period: 'yearly' },
     ],
-    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged.',
-    lastVerified: '2026-05-26',
+    feeWaiver: { spendRequired: 400000, period: 'yearly' },
+    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged. Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee ₹2,500, reversed on ₹4 lakh annual spend. Statement cashback is 15 paise per Reward Point from 1 November 2025. Insurance, utilities, telecom and groceries capped at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. Maximum 50,000 RP per statement cycle; flight and hotel redemption capped at 50,000 RP per calendar month.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Millennia. Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
@@ -384,10 +401,11 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: {}, // 10X moved to merchantRewardRules. Pick a partner merchant to see it
     defaultRate: 75, // 2 CP/₹150 base (~0.67%)
-    pointConversion: 0.25,
+    pointConversion: 0.20, // MITC v4.10: statement cashback 20 paise per CashPoint for Money Back Plus from 1 Nov 2025
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore, capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
-    lastVerified: '2026-07-12',
+    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore, capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month. Per HDFC MITC version 4.10 (updated 18 September 2026): statement cashback is 20 paise per CashPoint from 1 November 2025, minimum ₹500 for cashback redemption, and a maximum of 15,000 CashPoints per statement cycle.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
 
   {
@@ -447,9 +465,15 @@ export const allCards: CreditCard[] = [
     defaultRate: 75, // 2 Bonvoy pts per ₹150 base (was incorrectly 4 RP/₹150)
     pointConversion: 0.30,
     travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path.',
-    lastVerified: '2026-05-26',
+    excludedCategories: ['rent', 'upi', 'fuel', 'government'],
+    categoryCaps: [
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path. Per HDFC MITC version 4.10 (updated 18 September 2026): insurance spends earn Bonvoy points with no monthly cap on this card, groceries, utilities and telecom are capped at 2,000 points per month, and rent, government, e-wallet loads and EasyEMI earn nothing. Bonvoy points do not expire while the account has earning or redemption activity every 24 months.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
 
 
