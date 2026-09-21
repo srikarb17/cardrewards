@@ -257,7 +257,7 @@ export const allCards: CreditCard[] = [
     annualFee: 2500,
     categoryRates: {},
     defaultRate: 40, // 5 RP/₹200 (revised May 15 2026)
-    pointConversion: 0.20,
+    pointConversion: 0.15, // MITC v4.10: cashback redemption 15 paise per point for Regalia class from 1 Nov 2025
     travelConversion: 0.50,
     excludedCategories: ['rent', 'upi', 'fuel'], // insurance now capped via categoryCaps (Tier B)
     categoryCaps: [
@@ -270,8 +270,10 @@ export const allCards: CreditCard[] = [
       { spendRequired: 500000, benefit: 5000, period: 'yearly' },
       { spendRequired: 750000, benefit: 5000, period: 'yearly' },
     ],
-    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged.',
-    lastVerified: '2026-05-26',
+    feeWaiver: { spendRequired: 400000, period: 'yearly' },
+    warningNote: 'Base rate revised May 15, 2026: 5 RP per ₹200 (was 4 RP per ₹150). Quarterly milestone: ₹1,500 voucher (Myntra/Nykaa/M&S/Reliance Digital) on ₹1.5L quarterly net retail spend. Effective July 2026: domestic lounge access (3/quarter) requires ₹60,000+ previous-quarter spend; international lounge access (6/year via Priority Pass) unchanged. Per HDFC MITC version 4.10 (updated 18 September 2026): annual fee ₹2,500, reversed on ₹4 lakh annual spend. Statement cashback is 15 paise per Reward Point from 1 November 2025. Insurance, utilities, telecom and groceries capped at 2,000 RP/month each. Rent, government, e-wallet loads, EasyEMI and online skill-based gaming earn nothing. Maximum 50,000 RP per statement cycle; flight and hotel redemption capped at 50,000 RP per calendar month.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
   // HDFC Millennia. Source: hdfcbank.com Millennia FAQ (official)
   // 5% on 10 partners (Amazon, Flipkart, Myntra, Swiggy, Zomato, BookMyShow, Cult.fit, Sony LIV, Tata CLiQ, Uber)
