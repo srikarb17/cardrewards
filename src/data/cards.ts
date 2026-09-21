@@ -401,10 +401,11 @@ export const allCards: CreditCard[] = [
     annualFee: 500,
     categoryRates: {}, // 10X moved to merchantRewardRules. Pick a partner merchant to see it
     defaultRate: 75, // 2 CP/₹150 base (~0.67%)
-    pointConversion: 0.25,
+    pointConversion: 0.20, // MITC v4.10: statement cashback 20 paise per CashPoint for Money Back Plus from 1 Nov 2025
     excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'emi'],
-    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore, capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month.',
-    lastVerified: '2026-07-12',
+    warningNote: 'Base rate is 2 CP per ₹150 (~0.67%). 10X CashPoints (~3.33%) applies ONLY at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart SuperStore, capped 2,500 CP/month across the 10X bucket. Grocery txns separately capped at 1,000 CP/month. Per HDFC MITC version 4.10 (updated 18 September 2026): statement cashback is 20 paise per CashPoint from 1 November 2025, minimum ₹500 for cashback redemption, and a maximum of 15,000 CashPoints per statement cycle.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
 
   {
@@ -464,9 +465,15 @@ export const allCards: CreditCard[] = [
     defaultRate: 75, // 2 Bonvoy pts per ₹150 base (was incorrectly 4 RP/₹150)
     pointConversion: 0.30,
     travelConversion: 0.75,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path.',
-    lastVerified: '2026-05-26',
+    excludedCategories: ['rent', 'upi', 'fuel', 'government'],
+    categoryCaps: [
+      { category: 'groceries', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'utilities', cap: 2000, period: 'monthly', unit: 'points' },
+      { category: 'telecom', cap: 2000, period: 'monthly', unit: 'points' },
+    ],
+    warningNote: 'Reward structure: 8 Bonvoy points per ₹150 (~5.3%) ONLY on stays booked through DIRECT Marriott channels such as Marriott.com, the Marriott Bonvoy app, or paying at the front desk of a Marriott Bonvoy property. Marriott-brand stays booked via OTAs (Booking.com, MakeMyTrip, Goibibo, Expedia, Agoda, Cleartrip etc.) earn only the 4 pts per ₹150 travel rate, NOT the 8X bonus, and do NOT earn elite night credits. 4 Bonvoy points per ₹150 on travel, dining and entertainment; 2 Bonvoy points per ₹150 on all other spends. Bonvoy point value varies ₹0.30 to ₹0.75 depending on redemption path. Per HDFC MITC version 4.10 (updated 18 September 2026): insurance spends earn Bonvoy points with no monthly cap on this card, groceries, utilities and telecom are capped at 2,000 points per month, and rent, government, e-wallet loads and EasyEMI earn nothing. Bonvoy points do not expire while the account has earning or redemption activity every 24 months.',
+    sourceUrl: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf',
+    lastVerified: '2026-09-21',
   },
 
 
