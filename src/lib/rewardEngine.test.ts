@@ -422,16 +422,49 @@ describe('rewardEngine — cashback sub-caps', () => {
       type: 'cashback',
       defaultRate: 1,
       categoryRates: { online: 5 },
-      cashbackCap: 4000,
       cashbackSubCaps: [
         { bucket: 'online', cap: 2000, period: 'monthly' },
         { bucket: 'offline', cap: 2000, period: 'monthly' },
       ],
     });
     const r = evaluate(50000, 'online', new Set(['sbi-cashback']), [sbi]);
-    // 50000 × 5% = 2500 → online sub-cap 2000 (not 2500, not the 4000 overall cap)
+    // 50000 × 5% = 2500 → online sub-cap 2000
     expect(r.allOwned[0].rewardValue).toBe(2000);
     expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/online sub-cap/);
+  });
+
+  it('SBI Cashback has no overall cap: ₹3,00,000 offline clips only to the ₹2,000 offline sub-cap', () => {
+    const sbi = baseCard({
+      id: 'sbi-cashback',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 5 },
+      cashbackSubCaps: [
+        { bucket: 'online', cap: 2000, period: 'monthly' },
+        { bucket: 'offline', cap: 2000, period: 'monthly' },
+      ],
+    });
+    const r = evaluate(300000, 'dining', new Set(['sbi-cashback']), [sbi]);
+    // 300000 × 1% = 3000 → offline sub-cap 2000; no overall ₹4,000 cap exists
+    expect(r.allOwned[0].rewardValue).toBe(2000);
+    expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/offline sub-cap/);
+    expect(r.allOwned[0].breakdown.baseExplanation).not.toMatch(/4,000/);
+  });
+
+  it('SBI Cashback offline spend under the cap is not labelled uncapped', () => {
+    const sbi = baseCard({
+      id: 'sbi-cashback',
+      type: 'cashback',
+      defaultRate: 1,
+      categoryRates: { online: 5 },
+      cashbackSubCaps: [
+        { bucket: 'online', cap: 2000, period: 'monthly' },
+        { bucket: 'offline', cap: 2000, period: 'monthly' },
+      ],
+    });
+    const r = evaluate(10000, 'dining', new Set(['sbi-cashback']), [sbi]);
+    expect(r.allOwned[0].rewardValue).toBe(100); // ₹10,000 × 1%
+    expect(r.allOwned[0].breakdown.baseExplanation).not.toMatch(/uncapped/);
   });
 
   it('applies the offline sub-cap for non-online categories (accelerated/base buckets on Millennia)', () => {

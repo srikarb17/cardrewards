@@ -98,7 +98,8 @@ export function auditCardData(
       c.type === "cashback" &&
       !c.discontinued &&
       (c.cashbackCap == null || c.cashbackCap === 0) &&
-      (!c.categoryCaps || c.categoryCaps.length === 0),
+      (!c.categoryCaps || c.categoryCaps.length === 0) &&
+      (!c.cashbackSubCaps || c.cashbackSubCaps.length === 0),
   );
   for (const c of capLikelyMissing) {
     push(c, "cashbackCap", "info", "Cashback card with no cashbackCap and no categoryCaps — verify issuer terms.");
