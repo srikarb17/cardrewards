@@ -115,6 +115,12 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
             )}
           </div>
           <p className="text-[11px] text-muted-foreground mt-0.5">{card.issuer} · {card.type}</p>
+          {breakdown.indicative && (
+            <p className="text-[11px] text-muted-foreground mt-0.5">Estimate, not exact. Assumes no eligible spending yet this period.</p>
+          )}
+          {breakdown.conditionalUpTo !== undefined && (
+            <p className="text-[11px] text-muted-foreground mt-0.5">Conditional: up to ₹{breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.</p>
+          )}
           {reason && (
             <span
               className={`mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium ${reasonToneClass[reason.tone]}`}
