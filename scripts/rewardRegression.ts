@@ -5,7 +5,7 @@ import { REGRESSION_SCENARIOS } from '../src/lib/rewardRegressionScenarios';
 import { writeFileSync } from 'fs';
 const out = REGRESSION_SCENARIOS.map((s) => {
   const card = CREDIT_CARDS.find((c) => c.id === s.cardId)!;
-  const r = calculateReward(card, s.amount, s.category as any, s.merchantId, s.preferences as any, s.context);
+  const r = calculateReward(card, s.amount, s.category as never, s.merchantId, s.preferences, s.context);
   return { ...s, reward: Math.round(r.rewardValue * 100) / 100 };
 });
 writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
