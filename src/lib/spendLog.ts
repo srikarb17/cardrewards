@@ -187,28 +187,5 @@ async function persistRemoteDelete(_entryId: string) {
 
 // Remote hydrate disabled — returns local entries unchanged.
 export async function hydrateSpendLogFromRemote(): Promise<SpendLogEntry[]> {
-  const local = safeRead();
-  if (false) {
-    const data: any[] = [];
-    if (!Array.isArray(data)) return local;
-    const byId = new Map(local.map((e) => [e.id, e]));
-    let changed = false;
-    for (const row of data) {
-      if (!row?.entry_id || byId.has(row.entry_id)) continue;
-      byId.set(row.entry_id, {
-        id: row.entry_id,
-        cardId: row.card_id,
-        category: row.category as Category,
-        amount: Number(row.amount),
-        loggedAt: row.logged_at,
-        cycleKey: row.cycle_key,
-      });
-      changed = true;
-    }
-    const next = Array.from(byId.values());
-    if (changed) safeWrite(next);
-    return next;
-  } catch {
-    return local;
-  }
+  return safeRead();
 }
