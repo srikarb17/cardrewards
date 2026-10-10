@@ -101,16 +101,3 @@ describe('parseAdvisorQuestion', () => {
     expect(i.wantsAlternatives).toBe(true);
   });
 });
-
-describe('redeem phrasing variants', () => {
-  it('parses "50000 points in regalia gold, best ways to redeem"', () => {
-    const i = parseAdvisorQuestion(
-      'i have 50000 points in regalia gold whats the best ways to redeem?',
-      allCards,
-    );
-    expect(i.kind).toBe('redeem');
-    expect(i.points).toBe(50000);
-    expect(i.ownedCardIds).toEqual(['hdfc-regalia-gold']);
-    expect(i.missing).toHaveLength(0);
-  });
-});

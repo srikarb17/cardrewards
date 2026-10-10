@@ -112,26 +112,11 @@ export function matchOwnedCards(text: string, cards: CreditCard[]): string[] {
   }
 
   // Prefer the most specific name when one card name contains another
-  // (e.g. "Axis Atlas" vs a hypothetical "Atlas"), and drop a hit whose
-  // distinctive words are all part of a longer matched name
-  // (e.g. "Regalia Gold" beats a card whose only distinctive word is "gold").
-  const distinctiveOf = (id: string) => {
-    const words = normalizeToken(byId.get(id)!.name).split(' ').filter(Boolean);
-    return words.filter((w) => !generic.has(w) && w.length > 2);
-  };
-  const byId = new Map(cards.map((c) => [c.id, c]));
-  const filtered = hits.filter((hit) => {
-    const mine = distinctiveOf(hit.id);
-    return !hits.some(
-      (other) =>
-        other.id !== hit.id &&
-        other.score > hit.score &&
-        mine.every((w) => distinctiveOf(other.id).includes(w)),
-    );
-  });
-  filtered.sort((a, b) => b.score - a.score);
+  // (e.g. "Axis Atlas" vs a hypothetical "Atlas").
+  hits.sort((a, b) => b.score - a.score);
   const chosen: string[] = [];
-  for (const hit of filtered) {
+  const byId = new Map(cards.map((c) => [c.id, c]));
+  for (const hit of hits) {
     const name = normalizeToken(byId.get(hit.id)!.name);
     const subsumed = chosen.some((id) => normalizeToken(byId.get(id)!.name).includes(name));
     if (!subsumed) chosen.push(hit.id);

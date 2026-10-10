@@ -13,7 +13,6 @@ const EXAMPLES = [
   'I am spending ₹2,00,000 at DMart. Which card should I use?',
   'I have Axis Atlas and HDFC Infinia, spending ₹1 lakh on flights. Which should I use?',
   'I have 80,000 Axis Atlas points. What can I do with them?',
-  'I have 50,000 points on Regalia Gold. What is the best way to redeem?',
 ];
 
 interface Turn {
