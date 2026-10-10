@@ -43,7 +43,7 @@ export const landingPages: LandingConfig[] = [
     faqs: [
       { q: "Which is the best credit card for Amazon in India?", a: "Amazon Pay ICICI gives 5% back to Prime members on Amazon and 1% elsewhere. If you spend across multiple sites, a flat-rate card like SBI Cashback (5% on all online) or HDFC Millennia can beat it overall." },
       { q: "Do online rewards apply to wallet top-ups?", a: "Usually no. Most issuers exclude wallet loads, gift cards, fuel and rent from accelerated reward categories. Always check your card's MITC (Most Important Terms & Conditions)." },
-      { q: "Is there an online cashback cap?", a: "Yes — SBI Cashback caps at ₹5,000/month, HDFC Millennia at ₹1,000/month, Axis ACE at ₹500/month per category. Amazon Pay ICICI is uncapped on Amazon." },
+      { q: "Is there an online cashback cap?", a: "Yes. SBI Cashback caps online cashback at ₹2,000 per statement cycle (₹4,000 aggregate with offline), HDFC Millennia at ₹1,000/month, Axis ACE at ₹500/month per category. Amazon Pay ICICI is uncapped on Amazon." },
       { q: "Are EMI online purchases rewarded?", a: "Most cards exclude EMI conversions from the accelerated online rate. The transaction earns base rate (usually 1%) or nothing at all." },
       { q: "How does SpendSmart calculate the best card?", a: "It applies your card's real category rate, monthly cap, exclusions and point conversion to your transaction amount, then ranks every card you own by net rupee value." },
     ],
@@ -85,13 +85,13 @@ export const landingPages: LandingConfig[] = [
       {
         heading: "When the grocery accelerator stops paying",
         body:
-          "SBI Cashback caps total online cashback at ₹5,000/month — that's ₹1L of online grocery. HDFC Swiggy caps Instamart's 10% at ₹1,500 in cashback equivalent per month. Axis ACE's 4% Swiggy rate caps at ₹500. Once capped, the card reverts to 1% and the ranking flips. SpendSmart tracks the cap month-to-date and ranks accordingly.",
+          "SBI Cashback earns 5% on eligible online spending, capped at ₹2,000 per statement cycle for the online bucket. This corresponds to ₹40,000 of eligible online spending, subject to the ₹4,000 aggregate cashback cap and excluded MCCs. HDFC Swiggy caps Instamart's 10% at ₹1,500 in cashback equivalent per month. Axis ACE's 4% Swiggy rate caps at ₹500. Once capped, the card reverts to 1% and the ranking flips. SpendSmart applies the issuer's published cap to this estimate. It cannot know how much of your current statement-cycle or monthly cap you have already used unless you enter your cycle-to-date spending.",
       },
     ],
     faqs: [
       { q: "Which credit card gives the most rewards on groceries?", a: "It depends on whether you shop offline (DMart, Reliance Fresh) or via apps (Blinkit, BigBasket, Instamart). For online groceries, SBI Cashback or HDFC Swiggy lead. SpendSmart compares both paths against the cards you already own." },
       { q: "Are quick-commerce apps treated as groceries?", a: "Sometimes. Blinkit and Zepto often code as online merchants rather than supermarkets, which means a different reward rate may apply." },
-      { q: "Is there a monthly cap on grocery rewards?", a: "Most cards cap accelerated grocery rewards monthly — typically ₹500 to ₹5,000 in cashback. SpendSmart factors this in automatically when ranking your cards." },
+      { q: "Is there a monthly cap on grocery rewards?", a: "Most cards cap accelerated grocery rewards monthly — typically ₹500 to ₹5,000 in cashback. SpendSmart applies the issuer's published cap to this estimate. It cannot know how much of your current statement-cycle or monthly cap you have already used unless you enter your cycle-to-date spending." },
       { q: "Are DMart and Reliance Fresh rewarded?", a: "Both code as MCC 5411 (grocery) but most cards no longer offer an accelerated rate on offline groceries. You earn base rate (usually 1%)." },
       { q: "Do UPI grocery payments earn rewards?", a: "Only on a handful of RuPay credit cards on UPI (e.g., HDFC RuPay variants). Most Visa/Mastercard credit-card grocery spends via UPI earn nothing." },
     ],
@@ -224,7 +224,7 @@ export const landingPages: LandingConfig[] = [
       {
         heading: "Swiggy and Zomato co-brand math",
         body:
-          "HDFC Swiggy at 10% on Swiggy beats almost everything for delivery, but caps at roughly ₹1,500/month equivalent. Above the cap it reverts to 1%. For someone spending ₹20,000/month on Swiggy, the first ₹15,000 earns 10% and the rest earns 1% — the effective rate is closer to 7.5%. SpendSmart tracks the cap month-to-date and switches to a flat-rate card after it.",
+          "HDFC Swiggy at 10% on Swiggy beats almost everything for delivery, but caps at roughly ₹1,500/month equivalent. Above the cap it reverts to 1%. For someone spending ₹20,000/month on Swiggy, the first ₹15,000 earns 10% and the rest earns 1% — the effective rate is closer to 7.5%. SpendSmart applies the issuer's published cap to this estimate. It cannot know how much of your current statement-cycle or monthly cap you have already used unless you enter your cycle-to-date spending.",
       },
       {
         heading: "Stacking discounts: the often-overlooked tier",
@@ -235,7 +235,7 @@ export const landingPages: LandingConfig[] = [
     faqs: [
       { q: "Which credit card gives the best dining rewards?", a: "For Swiggy delivery: HDFC Swiggy at 10%. For weekend restaurant dining: HDFC Diners Black or Axis Magnus / Atlas. SpendSmart shows which one wins for the cards you actually hold." },
       { q: "Do food-delivery apps count as dining or online?", a: "Usually online. Swiggy and Zomato are coded as e-commerce by most acquirers, which means your dining accelerator may not apply." },
-      { q: "Is there a cap on dining rewards?", a: "Many premium cards cap dining accelerators (e.g., ₹5,000 cashback/month, or 10,000 RP). HDFC Swiggy caps at ~₹1,500 cashback/month. SpendSmart factors this in automatically." },
+      { q: "Is there a cap on dining rewards?", a: "Many premium cards cap dining accelerators (e.g., ₹5,000 cashback/month, or 10,000 RP). HDFC Swiggy caps at ~₹1,500 cashback/month. SpendSmart applies the issuer's published cap to this estimate. It cannot know how much of your current statement-cycle or monthly cap you have already used unless you enter your cycle-to-date spending." },
       { q: "Does EazyDiner Prime work with any card?", a: "The 25–50% discount applies regardless of card. The IndusInd EazyDiner co-brand simply makes Prime free and gives bonus rewards on top." },
       { q: "Are bar tabs and pubs treated as dining?", a: "Usually yes — MCC 5813 (drinking places) is grouped with restaurants on most card accelerators. Hotel-restaurant bills sometimes code as 'hotel' instead and earn the travel rate." },
     ],

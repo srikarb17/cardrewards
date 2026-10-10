@@ -357,14 +357,14 @@ export function calculateReward(
       p.replace('_', ' ');
     if (rule.cap && rule.cap.type === 'rupee_value' && baseReward > rule.cap.amount) {
       const periodWord = periodNoun(rule.cap.period);
-      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant - running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
+      capApplied = `₹${rule.cap.amount.toLocaleString('en-IN')} total per ${periodWord} for this merchant - not a per-transaction cap. Assumes cap is still available`;
       baseReward = rule.cap.amount;
       baseExplanation += ` · ${capApplied}`;
     } else if (rule.cap && rule.cap.type === 'reward_points' && rule.pointValue) {
       const capRupees = rule.cap.amount * rule.pointValue;
       if (baseReward > capRupees) {
         const periodWord = periodNoun(rule.cap.period);
-        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant - running ${periodWord} limit across all your transactions, not a per-transaction cap (assumes unused so far this ${periodWord})`;
+        capApplied = `${rule.cap.amount.toLocaleString('en-IN')} pts total per ${periodWord} (≈₹${Math.round(capRupees).toLocaleString('en-IN')}) for this merchant - not a per-transaction cap. Assumes cap is still available`;
         baseReward = capRupees;
         baseExplanation += ` · ${capApplied}`;
       }
