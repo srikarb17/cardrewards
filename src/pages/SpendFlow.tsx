@@ -614,7 +614,7 @@ const SpendFlow = () => {
             <AnimatePresence mode="wait">
               {result ? (
                 <motion.div
-                  key={`result-${amountNum}-${category}-${isWalletScope}`}
+                  key={`result-${amountNum}-${effectiveCategory}-${isWalletScope}`}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -623,7 +623,7 @@ const SpendFlow = () => {
                   <SpendResultPanel
                     result={result}
                     amount={amountNum}
-                    category={category || undefined}
+                    category={effectiveCategory || undefined}
                     scope={isWalletScope ? 'wallet' : 'catalog'}
                   />
                 </motion.div>
@@ -646,7 +646,7 @@ const SpendFlow = () => {
               suggestions.length > 0 ? (
                 <UpgradeSuggestionsPanel
                   suggestions={suggestions}
-                  category={category || undefined}
+                  category={effectiveCategory || undefined}
                   onOwn={handleToggleCard}
                 />
               ) : (
