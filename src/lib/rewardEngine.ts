@@ -1,4 +1,4 @@
-import { CreditCard, Category, categoryLabels } from '@/data/cards';
+import { CreditCard, Category, categoryLabels, type CapPeriodBasis } from '@/data/cards';
 import { resolveMerchantRule } from './merchantRuleResolver';
 import { getMerchant, merchants } from '@/data/merchants';
 import { getActiveRules } from '@/data/merchantRewardRules';
