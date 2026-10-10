@@ -385,9 +385,9 @@ export function calculateReward(
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
       if (subCapNote) {
         baseExplanation += ` · ${subCapNote}`;
-      } else if (!card.cashbackCap) {
+      } else if (!card.cashbackCap && !(card.cashbackSubCaps && card.cashbackSubCaps.length > 0)) {
         baseExplanation += ' (uncapped)';
-      } else if (rawCashback > card.cashbackCap * 0.5) {
+      } else if (card.cashbackCap && rawCashback > card.cashbackCap * 0.5) {
         baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap)`;
       }
     }

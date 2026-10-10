@@ -870,8 +870,10 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
-  // SBI Cashback (Official: sbicard.com). Effective April 2026: cap ₹4000/statement
-  // 5% on online spends, 1% offline. Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
+  // SBI Cashback (Official: sbicard.com). Flat 5% on online spends, flat 1% offline.
+  // Two INDEPENDENT monthly caps: ₹2,000 on online cashback and ₹2,000 on offline cashback.
+  // There is NO single overall monthly cap; the two buckets cap separately.
+  // Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
   {
     id: 'sbi-cashback',
     wholesaleVerified: true,
@@ -881,15 +883,14 @@ export const allCards: CreditCard[] = [
     annualFee: 999,
     categoryRates: { online: 5 },
     defaultRate: 1,
-    cashbackCap: 4000,
     cashbackSubCaps: [
       { bucket: 'online', cap: 2000, period: 'monthly' },
       { bucket: 'offline', cap: 2000, period: 'monthly' },
     ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
-    warningNote: 'SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
+    warningNote: 'Flat 5% cashback on online spends and 1% on offline spends, each capped at ₹2,000 per month independently. SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
-    lastVerified: '2026-05-03',
+    lastVerified: '2026-10-10',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
   // No broad airline transfer. Flat point value applies.
