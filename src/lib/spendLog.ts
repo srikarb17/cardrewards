@@ -3,7 +3,6 @@
 // and reuses the persistent session id from userPreferences.
 
 import type { Category } from '@/data/cards';
-import { getPrefSessionId } from './userPreferences';
 
 export interface SpendLogEntry {
   id: string;
