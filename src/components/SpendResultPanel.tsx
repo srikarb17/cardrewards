@@ -9,6 +9,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import CountUp from 'react-countup';
 import { describeVerification } from '@/lib/verification';
 import ReportRewardDialog from '@/components/ReportRewardDialog';
+import { ResultVerificationBadge } from '@/components/CardDataVerification';
 import ResultPreferenceDialog from '@/components/ResultPreferenceDialog';
 import { track } from '@/lib/analytics';
 
@@ -145,6 +146,9 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
 
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform duration-200 mt-1 flex-shrink-0 ${expanded ? 'rotate-180' : ''}`} />
       </button>
+      <div className="px-4 sm:px-5 -mt-2 pb-2 pl-[4.25rem] sm:pl-[4.5rem]">
+        <ResultVerificationBadge result={result} category={category ?? 'other'} />
+      </div>
 
       <AnimatePresence>
         {expanded && (
@@ -381,6 +385,9 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                   Conditional: up to ₹{bestOwned.breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.
                 </p>
               )}
+              <div className="mt-1 flex justify-end">
+                <ResultVerificationBadge result={bestOwned} category={category ?? 'other'} />
+              </div>
               <div className="mt-1.5 flex justify-end">
                 <ReportRewardDialog
                   cardId={bestOwned.card.id}
