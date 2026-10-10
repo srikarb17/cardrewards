@@ -1,4 +1,5 @@
 import { CreditCard, Category, categoryLabels, type CapPeriodBasis } from '@/data/cards';
+import { getResultVerification, STATUS_TRUST_RANK } from './resultVerification';
 import { resolveMerchantRule } from './merchantRuleResolver';
 import { getMerchant, merchants } from '@/data/merchants';
 import { getActiveRules } from '@/data/merchantRewardRules';
@@ -621,6 +622,16 @@ export function calculateReward(
 
 
 // ─── STEP 5–7: EVALUATE & RANK ──────────────────────────
+/**
+ * Exact reward ties only: prefer the result with better source evidence.
+ * Never overrides a higher reward.
+ */
+export function trustTieBreak(a: CardResult, b: CardResult, category: Category, merchantId?: string): number {
+  const rank = (r: CardResult) =>
+    STATUS_TRUST_RANK[getResultVerification({ card: r.card, category, merchant: merchantId, result: r }).status];
+  return rank(a) - rank(b);
+}
+
 export function evaluate(
   amount: number,
   category: Category,
@@ -648,14 +659,14 @@ export function evaluate(
   const allOwned = ownedCards.map(c =>
     calculateReward(c, amount, category, merchantId, preferences, priorMonthlySpendByCard?.[c.id]),
   );
-  allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
+  allOwned.sort((a, b) => b.rewardValue - a.rewardValue || trustTieBreak(a, b, category, merchantId));
 
   // Calculate for market cards - exclude discontinued cards from recommendations.
   const marketResults = marketCards
     .filter(c => !c.discontinued && !c.needsLiveMITCFetch)
     .map(c => calculateReward(c, amount, category, merchantId))
     .filter(r => !r.excluded);
-  marketResults.sort((a, b) => b.rewardValue - a.rewardValue);
+  marketResults.sort((a, b) => b.rewardValue - a.rewardValue || trustTieBreak(a, b, category, merchantId));
 
   const bestOwned = allOwned.find(r => !r.excluded) ?? null;
   let bestMarket: CardResult | null = null;
