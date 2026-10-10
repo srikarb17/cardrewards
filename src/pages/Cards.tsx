@@ -1,3 +1,4 @@
+import { CardVerificationLabel } from '@/components/CardDataVerification';
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { Search, X, ChevronRight, ShieldCheck, ArrowRight, AlertTriangle } from "lucide-react";
@@ -34,7 +35,7 @@ const FAQS = [
   },
   {
     q: "Why do last-verified dates matter?",
-    a: "Issuer terms change frequently. Fee waivers, capped categories, and exclusions are revised every few months. The 'Verified' badge on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
+    a: "Issuer terms change frequently. Fee waivers, capped categories, and exclusions are revised every few months. The data-status label on each card shows when our team last reconciled the card data with the issuer's MITC document. Older entries are still useful but should be re-checked before a large purchase.",
   },
   {
     q: "Should I still check the issuer's terms?",
@@ -248,10 +249,8 @@ export default function Cards() {
                       <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1 border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10">
                         <AlertTriangle aria-hidden className="h-3 w-3" /> Verification pending
                       </Badge>
-                    ) : c.lastVerified && (
-                      <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1">
-                        <ShieldCheck aria-hidden className="h-3 w-3" /> Verified
-                      </Badge>
+                    ) : (
+                      <CardVerificationLabel card={c} />
                     )}
                   </div>
                   <div className="space-y-1">

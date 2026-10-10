@@ -1,3 +1,4 @@
+import { CardVerificationBadge } from "@/components/CardDataVerification";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -73,10 +74,6 @@ function CardHead({ card }: { card: CreditCard }) {
           <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1 border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10">
             <AlertTriangle aria-hidden className="h-3 w-3" /> Discontinued
           </Badge>
-        ) : card.lastVerified ? (
-          <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1">
-            <ShieldCheck aria-hidden className="h-3 w-3" /> Verified
-          </Badge>
         ) : null}
       </div>
       <h2 className="font-display text-xl sm:text-2xl text-foreground tracking-tight leading-tight">
@@ -85,8 +82,9 @@ function CardHead({ card }: { card: CreditCard }) {
         </Link>
       </h2>
       <p className="text-[11px] text-muted-foreground mt-1">
-        {v.absolute ? `Verified ${v.absolute}` : "Verification pending"}
+        {v.absolute ? `Last checked ${v.absolute}` : "Not yet checked"}
       </p>
+      <CardVerificationBadge card={card} />
     </div>
   );
 }
@@ -166,7 +164,7 @@ export default function CardCompare() {
       ? `${cards.a.name} vs ${cards.b.name} (2026): Rewards, Fees & Which Wins. SpendSmart`
       : "Compare credit cards. SpendSmart",
     description: cards
-      ? `${cards.a.name} vs ${cards.b.name}: side-by-side rewards, caps, fees and category winners for Indian shoppers. Verified against issuer terms.`.slice(0, 158)
+      ? `${cards.a.name} vs ${cards.b.name}: side-by-side rewards, caps, fees and category winners for Indian shoppers. Data status and official sources shown per card from issuer terms.`.slice(0, 158)
       : "Pick two Indian credit cards to compare rewards, caps and fees.",
     canonicalPath: canonPath,
     noindex: !cards,

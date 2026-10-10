@@ -1,3 +1,7 @@
+import { useCommunityReports } from '@/hooks/useCommunityReports';
+import { getCardVerification, getResultVerification } from '@/lib/resultVerification';
+import { getCardProvenance } from '@/data/provenance';
+import { capPeriodLabel, type CardResult } from '@/lib/rewardEngine';
 import { useId, useState } from 'react';
 import { ShieldCheck, ShieldAlert, ShieldQuestion, Clock, MessageSquareWarning, ChevronDown, ExternalLink } from 'lucide-react';
 import type { CreditCard } from '@/data/cards';
@@ -119,5 +123,61 @@ function Row({ k, v }: { k: string; v: string }) {
       <span className="text-muted-foreground flex-shrink-0">{k}</span>
       <span className="text-foreground text-right">{v}</span>
     </div>
+  );
+}
+
+// ── Convenience wrappers ──────────────────────────────────────────────
+
+export function CardVerificationBadge({ card, className }: { card: CreditCard; className?: string }) {
+  const reports = useCommunityReports();
+  const verification = getCardVerification(card, { communityReports: reports });
+  return (
+    <CardDataVerification
+      card={card}
+      verification={verification}
+      rewardDestination={getCardProvenance(card.id)?.rewardDestination}
+      details={{
+        exclusions: card.excludedCategories?.length ? card.excludedCategories.join(', ').replace(/_/g, ' ') : undefined,
+        capPeriod: card.cashbackCap || card.cashbackSubCaps?.length ? capPeriodLabel(card.capPeriodBasis) : undefined,
+      }}
+      className={className}
+    />
+  );
+}
+
+/** Static, non-interactive status text for places inside links (card directory tiles). */
+export function CardVerificationLabel({ card }: { card: CreditCard }) {
+  const reports = useCommunityReports();
+  const v = getCardVerification(card, { communityReports: reports });
+  const Icon = ICONS[v.status];
+  return (
+    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground" aria-label={`Data status: ${STATUS_LABELS[v.status]}`}>
+      <Icon aria-hidden className="h-3 w-3" /> {STATUS_LABELS[v.status]}
+    </span>
+  );
+}
+
+export function ResultVerificationBadge({ result, category, merchant }: { result: CardResult; category: string; merchant?: string }) {
+  const reports = useCommunityReports();
+  const { card, breakdown } = result;
+  const verification = getResultVerification({ card, category, merchant, result, communityReports: reports });
+  const catCap = card.categoryCaps?.find((c) => c.category === category);
+  const usesCap = verification.fieldsUsed.includes('cap');
+  return (
+    <CardDataVerification
+      card={card}
+      verification={verification}
+      category={category}
+      merchant={merchant}
+      rewardDestination={getCardProvenance(card.id)?.rewardDestination}
+      details={{
+        rateUsed: result.excluded ? 'Not eligible (excluded category)' : undefined,
+        formula: breakdown.baseExplanation.split(' · ')[0],
+        capApplied: breakdown.capApplied ?? (usesCap && card.cashbackCap ? `₹${card.cashbackCap.toLocaleString('en-IN')} overall` : undefined),
+        capPeriod: usesCap ? (catCap ? capPeriodLabel(catCap.periodBasis, catCap.period) : capPeriodLabel(card.capPeriodBasis)) : undefined,
+        exclusions: card.excludedCategories?.length ? card.excludedCategories.join(', ').replace(/_/g, ' ') : undefined,
+        conditions: breakdown.merchantNote,
+      }}
+    />
   );
 }

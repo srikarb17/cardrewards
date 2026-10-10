@@ -85,9 +85,9 @@ export function describeVerification(
   else relative = `~${Math.round(diffDays / 365)} year${diffDays >= 730 ? 's' : ''} ago`;
 
   const label =
-    freshness === 'fresh' ? 'Recently verified' :
-    freshness === 'recent' ? 'Verified within months' :
-    'Re-verification due';
+    freshness === 'fresh' ? 'Checked recently' :
+    freshness === 'recent' ? 'Checked within months' :
+    'Recheck due';
 
   return { freshness, absolute, relative, label };
 }
