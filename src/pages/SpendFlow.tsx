@@ -68,6 +68,11 @@ const SpendFlow = () => {
   const [searchParams] = useSearchParams();
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category | ''>('');
+  // Cards like SBI Cashback pay a flat online rate regardless of purchase type,
+  // so once a category is picked we ask whether the spend is online. Default is
+  // in-store (the chosen category is used as-is); choosing Online evaluates the
+  // spend under the 'online' category instead.
+  const [spendOnline, setSpendOnline] = useState(false);
   const [merchantId, setMerchantId] = useState<string>('');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
@@ -222,19 +227,29 @@ const SpendFlow = () => {
     track('sample_cards_used', { count: sample.length });
   };
 
+  // Reset the online/in-store choice whenever the purchase type changes.
+  useEffect(() => {
+    setSpendOnline(false);
+  }, [category]);
+
+  // When the user says the spend is online, evaluate under the 'online'
+  // category so flat-online-rate cards (e.g. SBI Cashback 5%) rank correctly.
+  const effectiveCategory: Category | '' =
+    category !== '' && category !== 'online' && spendOnline ? 'online' : category;
+
   // The single evaluation: re-runs automatically whenever any input changes.
   const result = useMemo<EngineOutput | null>(() => {
-    if (category === '' || !canEvaluate(amountNum, category)) return null;
+    if (effectiveCategory === '' || !canEvaluate(amountNum, effectiveCategory)) return null;
     return evaluate(
       amountNum,
-      category,
+      effectiveCategory,
       scopeIds,
       cards,
       merchantId || undefined,
       preferences,
       monthlySpend,
     );
-  }, [amountNum, category, scopeIds, cards, merchantId, preferences, monthlySpend]);
+  }, [amountNum, effectiveCategory, scopeIds, cards, merchantId, preferences, monthlySpend]);
 
   // The Magnus-style note is only relevant when a tier card actually appears
   // in the current result.
@@ -256,10 +271,10 @@ const SpendFlow = () => {
   }, [result]);
 
   const suggestions = useMemo<UpgradeSuggestion[]>(() => {
-    if (!isWalletScope || !result || !category || amountNum <= 0) return [];
+    if (!isWalletScope || !result || !effectiveCategory || amountNum <= 0) return [];
     return computeUpgradeSuggestions(
       amountNum,
-      category,
+      effectiveCategory,
       ownedIds,
       cards,
       bestOwnedReward,
@@ -267,21 +282,21 @@ const SpendFlow = () => {
       preferences,
       3,
     );
-  }, [isWalletScope, result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
+  }, [isWalletScope, result, effectiveCategory, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
   useEffect(() => {
-    if (!result || suggestions.length === 0 || !category) return;
-    const key = `${category}|${amountNum}|${suggestions.map((s) => s.result.card.id).join(',')}`;
+    if (!result || suggestions.length === 0 || !effectiveCategory) return;
+    const key = `${effectiveCategory}|${amountNum}|${suggestions.map((s) => s.result.card.id).join(',')}`;
     if (lastSuggestionKeyRef.current === key) return;
     lastSuggestionKeyRef.current = key;
     track('upgrade_suggestion_shown', {
-      category,
+      category: effectiveCategory,
       count: suggestions.length,
       top_suggestion_id: suggestions[0].result.card.id,
     });
-  }, [suggestions, result, category, amountNum]);
+  }, [suggestions, result, effectiveCategory, amountNum]);
 
   const hasResult = !!result;
   const hasOwned = ownedIds.size > 0;
@@ -474,6 +489,34 @@ const SpendFlow = () => {
                 </div>
               )}
 
+              {/* Online or in-store? Flat-online-rate cards (e.g. SBI Cashback)
+                  only rank correctly when we know this. */}
+              {category && category !== 'online' && (
+                <div className="mb-4">
+                  <p className="section-label mb-2">Buying online or in-store?</p>
+                  <div className="inline-flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Online or in-store">
+                    {([
+                      { value: false, label: 'In-store' },
+                      { value: true, label: 'Online' },
+                    ] as const).map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => setSpendOnline(opt.value)}
+                        aria-pressed={spendOnline === opt.value}
+                        className={`px-4 py-2 text-xs font-medium transition-colors ${
+                          spendOnline === opt.value
+                            ? 'bg-foreground text-background'
+                            : 'bg-secondary/40 text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {category === 'wholesale' && (
                 <div className="mb-4 rounded-xl border border-[hsl(var(--reward-gold))]/30 bg-[hsl(var(--reward-gold))]/5 p-3.5 flex items-start gap-2.5">
                   <AlertTriangle aria-hidden className="w-4 h-4 mt-0.5 text-[hsl(var(--reward-gold))] flex-shrink-0" />
@@ -571,7 +614,7 @@ const SpendFlow = () => {
             <AnimatePresence mode="wait">
               {result ? (
                 <motion.div
-                  key={`result-${amountNum}-${category}-${isWalletScope}`}
+                  key={`result-${amountNum}-${effectiveCategory}-${isWalletScope}`}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
@@ -580,7 +623,7 @@ const SpendFlow = () => {
                   <SpendResultPanel
                     result={result}
                     amount={amountNum}
-                    category={category || undefined}
+                    category={effectiveCategory || undefined}
                     scope={isWalletScope ? 'wallet' : 'catalog'}
                   />
                 </motion.div>
@@ -603,7 +646,7 @@ const SpendFlow = () => {
               suggestions.length > 0 ? (
                 <UpgradeSuggestionsPanel
                   suggestions={suggestions}
-                  category={category || undefined}
+                  category={effectiveCategory || undefined}
                   onOwn={handleToggleCard}
                 />
               ) : (
