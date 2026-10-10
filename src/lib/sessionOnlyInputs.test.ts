@@ -24,7 +24,7 @@ describe('session-only optional financial inputs', () => {
     const ids = new Set(['axis-cashback']);
     const without = evaluate(10000, 'online', ids, allCards, undefined, undefined, parseMonthlyTotals({}));
     const withPrior = evaluate(10000, 'online', ids, allCards, undefined, undefined, parseMonthlyTotals({ 'axis-cashback': VALUE }));
-    expect(without.allOwned[0].rewardValue).toBe(420); // 5000@2% + 5000@5%
+    expect(without.allOwned[0].rewardValue).toBe(350); // 5000@2% + 5000@5%
     expect(withPrior.allOwned[0].rewardValue).toBe(600); // 5000@5% + 5000@7%
   });
 
