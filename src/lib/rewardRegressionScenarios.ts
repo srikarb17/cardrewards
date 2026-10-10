@@ -42,4 +42,9 @@ export const REGRESSION_SCENARIOS: RegressionScenario[] = [
   { cardId: 'hdfc-diners-black', label: 'online 10k', amount: 10000, category: 'online' },
   { cardId: 'sbi-bpcl', label: 'fuel 5k', amount: 5000, category: 'fuel' },
   { cardId: 'sbi-bpcl', label: 'groceries 10k', amount: 10000, category: 'groceries' },
+  { cardId: 'axis-airtel', label: 'education 10k', amount: 10000, category: 'education' },
+  { cardId: 'hdfc-swiggy', label: 'groceries 1L (1% bucket)', amount: 100000, category: 'groceries' },
+  { cardId: 'icici-amazon-pay', label: 'amazon travel 20k non-Prime', amount: 20000, category: 'travel', merchantId: 'amazon' },
+  { cardId: 'icici-amazon-pay', label: 'amazon travel 20k Prime', amount: 20000, category: 'travel', merchantId: 'amazon', preferences: { 'icici-amazon-pay': { amazon_prime_member: true } } },
+  { cardId: 'icici-amazon-pay', label: 'travel 20k no merchant', amount: 20000, category: 'travel' },
 ];
