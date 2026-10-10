@@ -271,10 +271,10 @@ const SpendFlow = () => {
   }, [result]);
 
   const suggestions = useMemo<UpgradeSuggestion[]>(() => {
-    if (!isWalletScope || !result || !category || amountNum <= 0) return [];
+    if (!isWalletScope || !result || !effectiveCategory || amountNum <= 0) return [];
     return computeUpgradeSuggestions(
       amountNum,
-      category,
+      effectiveCategory,
       ownedIds,
       cards,
       bestOwnedReward,
@@ -282,21 +282,21 @@ const SpendFlow = () => {
       preferences,
       3,
     );
-  }, [isWalletScope, result, category, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
+  }, [isWalletScope, result, effectiveCategory, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
   useEffect(() => {
-    if (!result || suggestions.length === 0 || !category) return;
-    const key = `${category}|${amountNum}|${suggestions.map((s) => s.result.card.id).join(',')}`;
+    if (!result || suggestions.length === 0 || !effectiveCategory) return;
+    const key = `${effectiveCategory}|${amountNum}|${suggestions.map((s) => s.result.card.id).join(',')}`;
     if (lastSuggestionKeyRef.current === key) return;
     lastSuggestionKeyRef.current = key;
     track('upgrade_suggestion_shown', {
-      category,
+      category: effectiveCategory,
       count: suggestions.length,
       top_suggestion_id: suggestions[0].result.card.id,
     });
-  }, [suggestions, result, category, amountNum]);
+  }, [suggestions, result, effectiveCategory, amountNum]);
 
   const hasResult = !!result;
   const hasOwned = ownedIds.size > 0;
@@ -486,6 +486,34 @@ const SpendFlow = () => {
                   >
                     <X className="w-3 h-3" />
                   </button>
+                </div>
+              )}
+
+              {/* Online or in-store? Flat-online-rate cards (e.g. SBI Cashback)
+                  only rank correctly when we know this. */}
+              {category && category !== 'online' && (
+                <div className="mb-4">
+                  <p className="section-label mb-2">Buying online or in-store?</p>
+                  <div className="inline-flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Online or in-store">
+                    {([
+                      { value: false, label: 'In-store' },
+                      { value: true, label: 'Online' },
+                    ] as const).map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => setSpendOnline(opt.value)}
+                        aria-pressed={spendOnline === opt.value}
+                        className={`px-4 py-2 text-xs font-medium transition-colors ${
+                          spendOnline === opt.value
+                            ? 'bg-foreground text-background'
+                            : 'bg-secondary/40 text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
 
