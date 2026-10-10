@@ -69,25 +69,54 @@ export const SOURCES: Record<string, SourceReference> = {
     checkedAt: '2026-10-10', pageOrSection: 'Features & Benefits',
   },
   'axis-airtel-tnc': {
-    id: 'axis-airtel-tnc', sourceType: 'issuer_pdf', issuer: 'Axis Bank',
-    title: 'Terms and conditions for cashback, Airtel Axis Bank Credit Card',
+    id: 'axis-airtel-tnc', sourceType: 'rewards_terms', issuer: 'Axis Bank',
+    title: 'Cashback and value back terms, Airtel Axis Bank Credit Card (effective 12 April 2026)',
     url: 'https://www.axisbank.com/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf',
-    checkedAt: '2026-07-15', effectiveFrom: '2026-04-12',
+    checkedAt: '2026-10-10', effectiveFrom: '2026-04-12',
   },
   'axis-airtel-page': {
     id: 'axis-airtel-page', sourceType: 'issuer_page', issuer: 'Axis Bank',
-    title: 'Airtel Axis Bank Credit Card product page', url: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
-    checkedAt: '2026-07-15',
+    title: 'Airtel Axis Bank Credit Card product page', url: 'https://www.axisbank.com/retail/cards/credit-card/airtel-axis-bank-credit-card',
+    checkedAt: '2026-10-10', pageOrSection: 'Cashback/Benefits; Fees & Charges; Fuel surcharge waiver',
+  },
+  'axis-cc-revision-2026-08': {
+    id: 'axis-cc-revision-2026-08', sourceType: 'issuer_pdf', issuer: 'Axis Bank',
+    title: 'Revision of Axis Bank Credit Card Terms and Conditions (effective 28 August 2026)',
+    url: 'https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf',
+    checkedAt: '2026-10-10', effectiveFrom: '2026-08-28',
   },
   'hdfc-swiggy-page': {
     id: 'hdfc-swiggy-page', sourceType: 'issuer_page', issuer: 'HDFC Bank',
     title: 'Swiggy HDFC Bank Credit Card product page', url: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
-    checkedAt: '2026-05-25',
+    checkedAt: '2026-10-10', pageOrSection: 'Fees and Charges; FAQs',
+  },
+  'hdfc-swiggy-tnc': {
+    id: 'hdfc-swiggy-tnc', sourceType: 'rewards_terms', issuer: 'HDFC Bank',
+    title: 'Terms and Conditions, Swiggy HDFC Bank Credit Card (document dated 18 September 2026)',
+    url: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/terms-and-conditions-swiggy-hdfc-bank-credit-card-18092026.pdf',
+    checkedAt: '2026-10-10', pageOrSection: 'Sections 2.1 to 2.4, 4.1, 4.2',
+  },
+  'hdfc-swiggy-migration-faq': {
+    id: 'hdfc-swiggy-migration-faq', sourceType: 'issuer_pdf', issuer: 'HDFC Bank',
+    title: 'Swiggy HDFC Bank Credit Card migration FAQs (29 September 2026)',
+    url: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/faq-swiggy-migration-29-09-2026.pdf',
+    checkedAt: '2026-10-10',
   },
   'icici-amazon-pay-page': {
     id: 'icici-amazon-pay-page', sourceType: 'issuer_page', issuer: 'ICICI Bank',
     title: 'Amazon Pay ICICI Bank Credit Card product page', url: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    checkedAt: '2026-07-12',
+    checkedAt: '2026-10-10', pageOrSection: 'Rewards; Fees & Charges',
+  },
+  'icici-amazon-pay-tnc': {
+    id: 'icici-amazon-pay-tnc', sourceType: 'rewards_terms', issuer: 'ICICI Bank',
+    title: 'Terms and Conditions, Amazon Pay ICICI Bank Credit Card (last updated 13 January 2026)',
+    url: 'https://www.icicibank.com/managed-assets/docs/personal/cards/tc-for-amazon-pay-credit-card.pdf',
+    checkedAt: '2026-10-10', effectiveFrom: '2026-01-13', pageOrSection: 'Amazon Pay Reward Scheme, clauses 5 to 27 and MCC table',
+  },
+  'icici-amazon-pay-faq': {
+    id: 'icici-amazon-pay-faq', sourceType: 'issuer_page', issuer: 'ICICI Bank',
+    title: 'Amazon Pay ICICI Bank Credit Card FAQs', url: 'https://www.icicibank.com/Personal-Banking/faq/card/amazon-pay-faq.page',
+    checkedAt: '2026-10-10',
   },
   'hdfc-mitc': {
     id: 'hdfc-mitc', sourceType: 'mitc', issuer: 'HDFC Bank',
@@ -111,6 +140,8 @@ export interface CardProvenance {
 
 const v = (field: string, sourceIds: string[], checkedAt: string, reviewerNote?: string, effectiveFrom?: string): FieldVerification =>
   ({ field, status: 'verified', sourceIds, checkedAt, reviewerNote, effectiveFrom });
+
+const T = '2026-10-10';
 
 export const CARD_PROVENANCE: Record<string, CardProvenance> = {
   'sbi-cashback': {
@@ -140,31 +171,48 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
   },
   'axis-airtel': {
     priority: 'high',
-    rewardDestination: 'Statement cashback',
+    rewardDestination: 'Statement cashback. Zomato, Blinkit and District value back goes to the partner wallet instead.',
     fields: [
-      v('rate:telecom', ['axis-airtel-tnc', 'axis-airtel-page'], '2026-07-15', '25% on Airtel via Airtel Thanks', '2026-04-12'),
-      v('rate:utilities', ['axis-airtel-tnc', 'axis-airtel-page'], '2026-07-15', '10% on utilities via Airtel Thanks', '2026-04-12'),
-      v('cap', ['axis-airtel-tnc'], '2026-07-15', 'Dynamic: 2× and 1× base cashback', '2026-04-12'),
-      v('channel', ['axis-airtel-tnc'], '2026-07-15', 'Airtel Thanks app required'),
-      v('base_rate', ['axis-airtel-page'], '2026-07-15'),
+      v('annual_fee', ['axis-airtel-page'], T, '₹500 joining fee; ₹500 annual fee from year 2'),
+      v('fee_waiver', ['axis-airtel-page', 'axis-cc-revision-2026-08'], T, '₹2 lakh annual spend; rent (MCC 6513) and wallet loads (MCC 6540) do not count; gift cards do not count from 28 Aug 2026', '2026-08-28'),
+      v('rate:telecom', ['axis-airtel-tnc', 'axis-airtel-page'], T, '25% on Airtel Mobile, Broadband, WiFi and DTH via Airtel Thanks app; active connections only', '2026-04-12'),
+      v('rate:utilities', ['axis-airtel-tnc', 'axis-airtel-page'], T, '10% on utility bills via Airtel Thanks app', '2026-04-12'),
+      v('base_rate', ['axis-airtel-tnc', 'axis-airtel-page'], T, '1% base cashback, no cap', '2026-04-12'),
+      v('cap', ['axis-airtel-tnc', 'axis-airtel-page'], T, '25% capped at 2× and 10% at 1× base cashback; partner value back ₹200 per partner per month', '2026-04-12'),
+      v('cap_period', ['axis-airtel-tnc'], T, 'Terms say statement cycle and statement month; product page says per month. Modelled as statement cycle.', '2026-04-12'),
+      v('channel', ['axis-airtel-tnc', 'axis-airtel-page'], T, 'Airtel Thanks app required for 25% and 10%; utility and telecom paid elsewhere earn nothing; value back needs online card payment, not UPI, ₹499 minimum on Zomato and Blinkit', '2026-04-12'),
+      v('reward_destination', ['axis-airtel-tnc', 'axis-airtel-page'], T, 'Credited next billing cycle, 3 days before statement date'),
+      {
+        field: 'exclusions', status: 'unverified', sourceIds: ['axis-airtel-tnc', 'axis-cc-revision-2026-08'], checkedAt: T,
+        reviewerNote: 'Issuer list (EMI, cash, fuel, rent, wallet, jewellery, insurance, education, government, gift cards, tolls) matches SpendSmart data, but SpendSmart also excludes UPI, which the current terms do not state. Kept pending review.',
+      },
     ],
   },
   'hdfc-swiggy': {
     priority: 'high',
-    rewardDestination: 'Statement cashback',
+    rewardDestination: 'Statement cashback, adjusted against your card outstanding',
     fields: [
-      v('base_rate', ['hdfc-swiggy-page'], '2026-05-25'),
-      v('cap', ['hdfc-swiggy-page'], '2026-05-25'),
-      v('reward_destination', ['hdfc-swiggy-page'], '2026-05-25'),
+      v('annual_fee', ['hdfc-swiggy-page'], T, '₹500 joining and renewal fee plus taxes'),
+      v('fee_waiver', ['hdfc-swiggy-page', 'hdfc-swiggy-tnc'], T, '₹2 lakh before renewal; cash on call, balance transfer and cash withdrawal do not count'),
+      v('base_rate', ['hdfc-swiggy-tnc'], T, '1% on other spends, minimum ₹100 per transaction'),
+      v('cap', ['hdfc-swiggy-tnc'], T, '10% bucket ₹1,500, 5% bucket ₹1,500, 1% bucket ₹500'),
+      v('cap_period', ['hdfc-swiggy-tnc'], T, 'Per billing cycle'),
+      v('exclusions', ['hdfc-swiggy-tnc', 'hdfc-swiggy-page'], T, 'Fuel, rent, jewellery, government, gift and prepaid cards, wallet, EMI, SmartPay, SmartBuy, cash advances, forex. Education and insurance are not excluded in the current terms.'),
+      v('reward_destination', ['hdfc-swiggy-tnc'], T, 'Posted day to day since 18 Apr 2026 and adjusted against outstanding', '2026-04-18'),
+      {
+        field: 'rate:online', status: 'unverified', sourceIds: ['hdfc-swiggy-tnc'], checkedAt: T,
+        reviewerNote: '5% applies only to select merchants within listed MCCs. Merchant-level eligibility is not published, so SpendSmart shows 1% for generic online spends.',
+      },
     ],
   },
   'icici-amazon-pay': {
     priority: 'high',
     rewardDestination: 'Amazon Pay balance',
     fields: [
-      v('base_rate', ['icici-amazon-pay-page'], '2026-07-12'),
-      v('exclusions', ['icici-amazon-pay-page'], '2026-07-12'),
-      v('annual_fee', ['icici-amazon-pay-page'], '2026-07-12'),
+      v('annual_fee', ['icici-amazon-pay-page', 'icici-amazon-pay-faq'], T, 'No joining fee and no annual fee'),
+      v('base_rate', ['icici-amazon-pay-tnc', 'icici-amazon-pay-page'], T, '1% on other spends, unlimited', '2026-01-13'),
+      v('exclusions', ['icici-amazon-pay-tnc'], T, 'Fuel, gold, silver, tax, rent (since 18 Jun 2024), education, international and utilities outside Amazon (since 11 Oct 2025), EMI, cash. Government and wallet load from the restricted MCC table.', '2026-01-13'),
+      v('reward_destination', ['icici-amazon-pay-tnc', 'icici-amazon-pay-faq'], T, 'Amazon Pay balance within 2 working days after each billing cycle; no expiry'),
     ],
   },
   'hdfc-infinia': {
