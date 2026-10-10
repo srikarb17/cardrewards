@@ -218,8 +218,8 @@ describe('13. Unverified wording', () => {
 
 describe('verification only breaks exact ties', () => {
   it('a higher reward always ranks first regardless of status', () => {
-    const res = evaluate(allCards, ['axis-airtel', 'hdfc-swiggy'], 5000, 'dining', 'swiggy');
-    expect(res.allOwned?.[0]?.card.id ?? res.bestOwned?.card.id).toBe('hdfc-swiggy');
+    const res = evaluate(5000, 'dining', new Set(['axis-magnus', 'hdfc-swiggy']), allCards, 'swiggy');
+    expect(res.allOwned[0].card.id).toBe('hdfc-swiggy');
   });
   it('on equal rewards the better-sourced card comes first', () => {
     const a = calculateReward(card('icici-amazon-pay'), 5000, 'dining');
