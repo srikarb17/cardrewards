@@ -68,6 +68,11 @@ const SpendFlow = () => {
   const [searchParams] = useSearchParams();
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category | ''>('');
+  // Cards like SBI Cashback pay a flat online rate regardless of purchase type,
+  // so once a category is picked we ask whether the spend is online. Default is
+  // in-store (the chosen category is used as-is); choosing Online evaluates the
+  // spend under the 'online' category instead.
+  const [spendOnline, setSpendOnline] = useState(false);
   const [merchantId, setMerchantId] = useState<string>('');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
