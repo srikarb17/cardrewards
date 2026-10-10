@@ -1,5 +1,5 @@
 // Fixed ten-card reward regression scenarios. Run: bun scripts/rewardRegression.ts <out.json>
-import { CREDIT_CARDS } from '../src/data/cards';
+import { allCards as CREDIT_CARDS } from '../src/data/cards';
 import { calculateReward } from '../src/lib/rewardEngine';
 import { REGRESSION_SCENARIOS } from '../src/lib/rewardRegressionScenarios';
 import { writeFileSync } from 'fs';
