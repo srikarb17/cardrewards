@@ -15,7 +15,19 @@ export interface CategoryCap {
   period: 'monthly' | 'quarterly' | 'yearly';
   unit: 'points' | 'rupees';
   note?: string;
+  // Issuer-defined reset period. Omitted = not yet verified; UI says so instead of guessing.
+  periodBasis?: CapPeriodBasis;
+  // Dynamic cap: cap = this multiple × base cashback earned in the same period
+  // (e.g. Airtel Axis since Apr 12 2026). When set, `cap` is ignored for exact math.
+  dynamicMultipleOfBaseCashback?: number;
 }
+
+export type CapPeriodBasis =
+  | 'statement_cycle'
+  | 'calendar_month'
+  | 'calendar_quarter'
+  | 'cardmember_year'
+  | 'calendar_year';
 
 export interface CreditCard {
   id: string;
@@ -45,6 +57,13 @@ export interface CreditCard {
   // Progressive (not retroactive) calendar-month spend tier for points cards: spend up to
   // thresholdSpend earns the normal rate, only the excess earns at spendPerPoint (₹ per point).
   monthlySpendTier?: { thresholdSpend: number; spendPerPoint: number; note?: string };
+  // Issuer-defined reset period for cashbackCap / cashbackSubCaps. Omitted = not verified.
+  capPeriodBasis?: CapPeriodBasis;
+  // Progressive online cashback slabs on eligible online spend in the period
+  // (upTo = cumulative spend ceiling for the slab, null = no ceiling).
+  onlineCashbackSlabs?: { upTo: number | null; rate: number }[];
+  // Optional, unsaved context the Spend page may ask for to make the result exact.
+  contextInput?: { kind: 'prior_spend' | 'base_cashback'; label: string; helper: string };
 }
 
 export const categories = [
@@ -830,10 +849,15 @@ export const allCards: CreditCard[] = [
     categoryRates: { telecom: 25, utilities: 10 },
     defaultRate: 1,
     categoryCaps: [
-      { category: 'telecom', cap: 250, period: 'monthly', unit: 'rupees', note: 'Dynamic cap since Apr 12 2026: max 2× your base 1% cashback that month (₹250 shown assumes ₹12,500/mo base spend). Airtel services via Airtel Thanks app only.' },
-      { category: 'utilities', cap: 250, period: 'monthly', unit: 'rupees', note: 'Dynamic cap since Apr 12 2026: max 1× your base 1% cashback that month (₹250 shown assumes ₹25,000/mo base spend). Utility bills via Airtel Thanks app only.' },
+      { category: 'telecom', cap: 0, period: 'monthly', unit: 'rupees', dynamicMultipleOfBaseCashback: 2, note: 'Dynamic cap since Apr 12 2026: 2× the base cashback earned that month. Airtel services via the Airtel Thanks app only.' },
+      { category: 'utilities', cap: 0, period: 'monthly', unit: 'rupees', dynamicMultipleOfBaseCashback: 1, note: 'Dynamic cap since Apr 12 2026: 1× the base cashback earned that month. Utility bills via the Airtel Thanks app only.' },
     ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government'],
+    contextInput: {
+      kind: 'base_cashback',
+      label: 'Base cashback earned this month',
+      helper: 'This determines the current dynamic Airtel and utility cashback caps. Leave blank if unknown.',
+    },
     warningNote: 'HEAVILY DEVALUED Apr 12 2026. 25% on Airtel bills (Airtel Thanks app) and 10% on other utility bills (Airtel Thanks app) remain, but caps are now DYNAMIC. 25% category capped at 2× and 10% category at 1× the base 1% cashback you earned that same month. If you don\'t use this card for everyday base spends, your Airtel/utility cashback is effectively ZERO. The old 10% statement cashback on Swiggy/Zomato/BigBasket is REMOVED. Replaced by 10% value-back on Zomato, Blinkit and District Movies credited to the partner\'s wallet (NOT your statement), capped ₹200/partner/month, min order ₹499 (Zomato/Blinkit), ecom payments only. 4 domestic lounge visits/year DISCONTINUED. ₹500 annual fee waived on ₹2L annual spend. 1% fuel surcharge waiver (₹400–₹4,000, max ₹500/statement); no cashback on fuel, rent, wallet loads, government or insurance.',
     sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
     feeWaiver: { spendRequired: 200000, period: 'yearly' },
@@ -860,11 +884,23 @@ export const allCards: CreditCard[] = [
     issuer: 'Axis',
     type: 'cashback',
     annualFee: 1000,
-    categoryRates: { online: 5, travel: 0.75, utilities: 0.5 },
+    // Online is modelled by onlineCashbackSlabs below; categoryRates.online is the
+    // entry-slab rate used only by surfaces that need a single headline number.
+    categoryRates: { online: 2, travel: 0.75, utilities: 0.5 },
     defaultRate: 0.75,
     cashbackCap: 4000,
+    onlineCashbackSlabs: [
+      { upTo: 5000, rate: 2 },
+      { upTo: 40000, rate: 5 },
+      { upTo: null, rate: 7 },
+    ],
+    contextInput: {
+      kind: 'prior_spend',
+      label: 'Eligible spending already made this cycle',
+      helper: 'Optional. Enter eligible spending already charged to this card in the current issuer-defined period.',
+    },
     excludedCategories: ['fuel', 'rent', 'upi', 'insurance', 'education', 'government'],
-    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% up to ₹5,000, 5% on ₹5,000–₹40,000, 7% above ₹40,000. Shown here as a representative 5% (the middle tier). Total online cashback capped ₹4,000/month. 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%). Keep invoices.',
+    warningNote: 'Online cashback is TIERED by net monthly online spend: 2% on the first ₹5,000, 5% on ₹5,001 to ₹40,000 and 7% above ₹40,000, applied progressively (Axis example: ₹70,000 earns 2% on 5,000, 5% on 35,000 and 7% on 30,000). Total online cashback capped at ₹4,000 per month (issuer period requires verification). 0.75% on offline & travel (online or offline), 0.5% on utilities (capped ₹100/mo). Excludes fuel, rent, wallet, insurance, education, jewellery, government, transport/tolls. ₹1,000 annual fee, waived at ₹4L annual spend. Note: some users report online txns being wrongly tagged offline (0.75%). Keep invoices.',
     feeWaiver: { spendRequired: 400000, period: 'yearly' },
     lastVerified: '2026-07-12',
   },
@@ -885,6 +921,7 @@ export const allCards: CreditCard[] = [
     categoryRates: { online: 5 },
     defaultRate: 1,
     cashbackCap: 4000,
+    capPeriodBasis: 'statement_cycle',
     cashbackSubCaps: [
       { bucket: 'online', cap: 2000, period: 'monthly' },
       { bucket: 'offline', cap: 2000, period: 'monthly' },
