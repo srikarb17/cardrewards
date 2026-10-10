@@ -173,47 +173,23 @@ export function entriesForCardInCycle(
   return entries.filter((e) => e.cardId === cardId && e.cycleKey === cycleKey);
 }
 
-// ── Remote mirror (fire-and-forget) ───────────────────────────────────────
-async function persistRemoteInsert(entry: SpendLogEntry) {
-  try {
-    const session_id = getPrefSessionId();
-    const db = sessionScopedSupabase(session_id);
-    await (db as any).from('user_spend_log').insert({
-      session_id,
-      entry_id: entry.id,
-      card_id: entry.cardId,
-      category: entry.category,
-      amount: entry.amount,
-      logged_at: entry.loggedAt,
-      cycle_key: entry.cycleKey,
-    });
-  } catch {
-    /* ignore */
-  }
+// ── Remote mirror ─────────────────────────────────────────────────────────
+// Remote sync is disabled: the old session-header policies were spoofable and
+// have been replaced with verified-identity-only access. localStorage stays
+// the authoritative store; these are kept as no-ops for API compatibility.
+async function persistRemoteInsert(_entry: SpendLogEntry) {
+  /* remote sync disabled */
 }
 
-async function persistRemoteDelete(entryId: string) {
-  try {
-    const session_id = getPrefSessionId();
-    await (sessionScopedSupabase(session_id) as any)
-      .from('user_spend_log')
-      .delete()
-      .eq('session_id', session_id)
-      .eq('entry_id', entryId);
-  } catch {
-    /* ignore */
-  }
+async function persistRemoteDelete(_entryId: string) {
+  /* remote sync disabled */
 }
 
-// Best-effort remote hydrate — never overwrites local entries.
+// Remote hydrate disabled — returns local entries unchanged.
 export async function hydrateSpendLogFromRemote(): Promise<SpendLogEntry[]> {
   const local = safeRead();
-  try {
-    const session_id = getPrefSessionId();
-    const { data } = await (sessionScopedSupabase(session_id) as any)
-      .from('user_spend_log')
-      .select('entry_id, card_id, category, amount, logged_at, cycle_key')
-      .eq('session_id', session_id);
+  if (false) {
+    const data: any[] = [];
     if (!Array.isArray(data)) return local;
     const byId = new Map(local.map((e) => [e.id, e]));
     let changed = false;
