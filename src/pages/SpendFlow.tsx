@@ -256,7 +256,7 @@ const SpendFlow = () => {
   const relevantTiers = useMemo(() => {
     if (!tierCards.length) return [] as typeof tierCards;
     const best = result?.allOwned.find((r) => !r.excluded);
-    if (best?.card.monthlySpendTier) return tierCards;
+    if (best?.card.monthlySpendTier || best?.card.contextInput) return tierCards;
     return isWalletScope ? tierCards : [];
   }, [tierCards, isWalletScope, result]);
 
@@ -666,7 +666,9 @@ const SpendFlow = () => {
                   <TrendingUp className="w-4 h-4 mt-0.5 text-foreground flex-shrink-0" />
                   <p className="text-xs text-foreground/80 leading-relaxed">
                     {relevantTiers.map((c) =>
-                      `${c.name} pays a higher rate after ₹${c.monthlySpendTier!.thresholdSpend.toLocaleString('en-IN')} of monthly spend.`,
+                      c.monthlySpendTier
+                        ? `${c.name} pays a higher rate after ₹${c.monthlySpendTier.thresholdSpend.toLocaleString('en-IN')} of monthly spend.`
+                        : `${c.name}'s reward depends on what you have already earned or spent this period.`,
                     ).join(' ')}{' '}
                     We cannot see your statement, so tell us only if you want it included.
                   </p>
@@ -677,7 +679,7 @@ const SpendFlow = () => {
                   className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:gap-1.5 transition-all"
                 >
                   <ChevronDown aria-hidden className={`w-3.5 h-3.5 transition-transform duration-200 ${tierOpen ? 'rotate-180' : ''}`} />
-                  Already spent this month on {relevantTiers.length === 1 ? relevantTiers[0].name : 'these cards'}? (optional)
+                  Add this period's context for {relevantTiers.length === 1 ? relevantTiers[0].name : 'these cards'} (optional)
                 </button>
                 {tierOpen && (
                   <div className="space-y-3 pt-1">
@@ -688,8 +690,11 @@ const SpendFlow = () => {
                       return (
                         <div key={card.id} className="space-y-1.5">
                           <label htmlFor={`spend-total-${card.id}`} className="text-xs text-muted-foreground">
-                            Already spent this month on {card.name} (optional)
+                            {card.contextInput ? `${card.contextInput.label} on ${card.name}` : `Already spent this month on ${card.name} (optional)`}
                           </label>
+                          {card.contextInput && (
+                            <p className="text-[11px] text-muted-foreground">{card.contextInput.helper}</p>
+                          )}
                           <input
                             id={`spend-total-${card.id}`}
                             type="number"

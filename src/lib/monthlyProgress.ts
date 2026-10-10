@@ -25,7 +25,7 @@ export function monthlySpendByCard(
 
 /** Owned cards whose reward changes once a monthly spend threshold is crossed. */
 export function cardsWithMonthlyTier(cards: CreditCard[], ownedIds: Set<string>): CreditCard[] {
-  return cards.filter((c) => ownedIds.has(c.id) && !!c.monthlySpendTier);
+  return cards.filter((c) => ownedIds.has(c.id) && (!!c.monthlySpendTier || !!c.contextInput));
 }
 
 export interface TierProgress {

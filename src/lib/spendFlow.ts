@@ -36,8 +36,9 @@ export function parseMonthlyTotals(
 ): Record<string, number> {
   const totals: Record<string, number> = {};
   for (const [cardId, raw] of Object.entries(drafts)) {
+    if (raw.trim() === '') continue; // blank = unknown, never zero
     const n = Number(raw);
-    if (Number.isFinite(n) && n > 0) totals[cardId] = n;
+    if (Number.isFinite(n) && n >= 0) totals[cardId] = n;
   }
   return totals;
 }

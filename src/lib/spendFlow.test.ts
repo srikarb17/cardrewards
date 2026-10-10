@@ -42,7 +42,7 @@ describe('parseMonthlyTotals', () => {
     expect(parseMonthlyTotals({ 'axis-magnus': '140000' })).toEqual({ 'axis-magnus': 140000 });
   });
 
-  it('drops empty, zero, negative and non-numeric drafts', () => {
+  it('drops empty, negative and non-numeric drafts but keeps an explicit zero (blank = unknown)', () => {
     expect(
       parseMonthlyTotals({
         'axis-magnus': '',
@@ -51,7 +51,7 @@ describe('parseMonthlyTotals', () => {
         c: 'abc',
         d: '2500',
       }),
-    ).toEqual({ d: 2500 });
+    ).toEqual({ a: 0, d: 2500 });
   });
 
   it('returns an empty record when nothing is typed', () => {
