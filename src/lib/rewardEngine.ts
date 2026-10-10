@@ -20,6 +20,8 @@ export interface RewardBreakdown {
   cardNote?: string;            // card-level informational note (e.g. on-app vs off-app earning rules)
   preferenceHint?: string;      // surfaced when user has NOT set a rate-elevating preference
   preferenceApplied?: string;   // surfaced when user HAS set a rate-elevating preference (quiet ack)
+  conditionalUpTo?: number;     // dynamic-cap reward that depends on context the user has not supplied
+  indicative?: boolean;         // result depends on unknown prior usage; shown with an uncertainty note
 }
 
 
@@ -219,14 +221,70 @@ function computeTieredPoints(
   return { points, tierNote };
 }
 
+export const CAP_UNKNOWN_USAGE_NOTE =
+  "SpendSmart applies the issuer's published cap to this estimate. It cannot know how much of your current statement-cycle or monthly cap you have already used unless you enter your cycle-to-date spending.";
+
+const PERIOD_BASIS_LABELS: Record<CapPeriodBasis, string> = {
+  statement_cycle: 'statement cycle',
+  calendar_month: 'calendar month',
+  calendar_quarter: 'calendar quarter',
+  cardmember_year: 'cardmember year',
+  calendar_year: 'calendar year',
+};
+
+/** Human-readable issuer period, e.g. "statement cycle" or "month (period requires verification)". */
+export function capPeriodLabel(
+  basis: CapPeriodBasis | undefined,
+  fallback: 'monthly' | 'quarterly' | 'yearly' = 'monthly',
+): string {
+  if (basis) return PERIOD_BASIS_LABELS[basis];
+  const f = fallback === 'quarterly' ? 'quarter' : fallback === 'yearly' ? 'year' : 'month';
+  return `${f} (period requires verification)`;
+}
+
+/** Progressive online slab cashback: each slice earns only its own slab rate. */
+export function computeSlabCashback(
+  slabs: { upTo: number | null; rate: number }[],
+  amount: number,
+  prior: number,
+): { cashback: number; parts: { amount: number; rate: number }[] } {
+  let start = Math.max(0, prior);
+  let remaining = amount;
+  let floor = 0;
+  let cashback = 0;
+  const parts: { amount: number; rate: number }[] = [];
+  for (const slab of slabs) {
+    if (remaining <= 0) break;
+    const ceil = slab.upTo ?? Infinity;
+    if (start < ceil) {
+      const slice = Math.min(remaining, ceil - Math.max(start, floor));
+      if (slice > 0) {
+        parts.push({ amount: slice, rate: slab.rate });
+        cashback += (slice * slab.rate) / 100;
+        remaining -= slice;
+        start += slice;
+      }
+    }
+    floor = ceil;
+  }
+  return { cashback, parts };
+}
+
 export function calculateReward(
   card: CreditCard,
   amount: number,
   category: Category,
   merchantId?: string,
   preferences?: PreferencesMap,
-  priorMonthlySpend: number = 0,
+  // Context the user supplied for this card: prior eligible spend this period, or
+  // base cashback earned this month (cards with contextInput.kind 'base_cashback').
+  // undefined = unknown.
+  priorMonthlySpend?: number,
 ): CardResult {
+  const knownContext = Number.isFinite(priorMonthlySpend) && (priorMonthlySpend as number) >= 0 ? (priorMonthlySpend as number) : undefined;
+  const priorSpendForTier = card.contextInput?.kind === 'base_cashback' ? 0 : (knownContext ?? 0);
+  let indicative = false;
+  let conditionalUpTo: number | undefined;
   // ── Guard: reject invalid amounts before any math ──
   if (!isValidAmount(amount)) {
     return buildInvalidAmountResult(card, amount);
@@ -355,9 +413,22 @@ export function calculateReward(
 
   if (card.type === 'cashback') {
     // ── A. Cashback Cards ──
-    const rate = hasSpecificRate ? categoryRate : card.defaultRate;
-    const rawCashback = amount * (rate / 100);
+    let rate = hasSpecificRate ? categoryRate : card.defaultRate;
+    let rawCashback = amount * (rate / 100);
+    let slabNote: string | undefined;
+    if (category === 'online' && card.onlineCashbackSlabs?.length && prefOverride?.rate === undefined) {
+      const prior = knownContext ?? 0;
+      const { cashback, parts } = computeSlabCashback(card.onlineCashbackSlabs, amount, prior);
+      rawCashback = cashback;
+      rate = amount > 0 ? Math.round((cashback / amount) * 10000) / 100 : rate;
+      const partsText = parts.map((p) => `₹${Math.round(p.amount).toLocaleString('en-IN')} at ${p.rate}%`).join(', ');
+      slabNote = knownContext !== undefined
+        ? `Estimated using ₹${prior.toLocaleString('en-IN')} of eligible online spending already made this month: ${partsText}, subject to the card's cashback cap`
+        : `Indicative: assumes no eligible online spending yet this month: ${partsText}, subject to the card's cashback cap. Enter spending already made this cycle for an exact figure`;
+      if (knownContext === undefined) indicative = true;
+    }
     baseReward = rawCashback;
+    const capPeriod = capPeriodLabel(card.capPeriodBasis);
 
     // STEP 4a: Apply cashback SUB-CAP (online/accelerated vs offline/base bucket) BEFORE overall cap.
     // Categories that resolve to 'online' fall into the online/accelerated bucket; everything
@@ -372,7 +443,7 @@ export function calculateReward(
       const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
       if (sub && baseReward > sub.cap) {
         baseReward = sub.cap;
-        subCapNote = `₹${sub.cap.toLocaleString('en-IN')} monthly total on the ${bucketLabel} sub-cap - running limit across all txns this month, not per-transaction (assumes unused so far)`;
+        subCapNote = `capped at ₹${sub.cap.toLocaleString('en-IN')} per ${capPeriod} for the ${bucketLabel} bucket. Assumes cap is still available`;
       }
     }
 
@@ -380,15 +451,17 @@ export function calculateReward(
     if (card.cashbackCap && baseReward > card.cashbackCap) {
       const uncappedRupees = Math.round(rawCashback);
       baseReward = card.cashbackCap;
-      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} - clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} monthly total cap (running limit across all txns this month, not per-transaction; assumes unused so far)`;
+      baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${uncappedRupees.toLocaleString('en-IN')} cashback on ${catLabel} - clipped to the ₹${card.cashbackCap.toLocaleString('en-IN')} per ${capPeriod} cap. Assumes cap is still available`;
+      if (slabNote) baseExplanation += ` · ${slabNote}`;
     } else {
       baseExplanation = `₹${amount.toLocaleString('en-IN')} × ${rate}% = ₹${Math.round(rawCashback).toLocaleString('en-IN')} cashback on ${catLabel}`;
+      if (slabNote) baseExplanation += ` · ${slabNote}`;
       if (subCapNote) {
         baseExplanation += ` · ${subCapNote}`;
       } else if (!card.cashbackCap && !(card.cashbackSubCaps && card.cashbackSubCaps.length > 0)) {
         baseExplanation += ' (uncapped)';
       } else if (card.cashbackCap && rawCashback > card.cashbackCap * 0.5) {
-        baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')}/month cap)`;
+        baseExplanation += ` (uses most of the ₹${card.cashbackCap.toLocaleString('en-IN')} per ${capPeriod} cap; assumes cap is still available)`;
       }
     }
 
@@ -399,7 +472,7 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorSpendForTier);
     const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
     const travelVal = points * (card.travelConversion ?? card.pointConversion ?? 0.25);
@@ -422,7 +495,7 @@ export function calculateReward(
       console.warn(`[rewardEngine] Card "${card.id}" (${card.type}) is missing pointConversion - falling back to ₹0.25/pt. Set an explicit conservative value in cards.ts.`);
     }
     const spendRatio = hasSpecificRate ? categoryRate : card.defaultRate;
-    const tiered = computeTieredPoints(card, amount, spendRatio, priorMonthlySpend);
+    const tiered = computeTieredPoints(card, amount, spendRatio, priorSpendForTier);
     const points = tiered.points;
     const cashbackVal = points * (card.pointConversion ?? 0.25);
 
@@ -450,14 +523,27 @@ export function calculateReward(
   // so we surface a note when the per-txn reward already exceeds the cap.
   let capApplied: string | undefined;
   const matchingCap = card.categoryCaps?.find(c => c.category === category);
-  if (matchingCap) {
+  if (matchingCap?.dynamicMultipleOfBaseCashback !== undefined) {
+    const mult = matchingCap.dynamicMultipleOfBaseCashback;
+    const uncapped = baseReward;
+    if (knownContext !== undefined) {
+      const dynCap = mult * knownContext;
+      if (baseReward > dynCap) baseReward = dynCap;
+      capApplied = `Dynamic cap: ${mult}× your ₹${knownContext.toLocaleString('en-IN')} base cashback this month = ₹${dynCap.toLocaleString('en-IN')}`;
+    } else {
+      conditionalUpTo = Math.round(uncapped);
+      baseReward = 0;
+      capApplied = `Conditional: up to ₹${Math.round(uncapped).toLocaleString('en-IN')} if your base cashback this month is at least ₹${Math.ceil(uncapped / mult).toLocaleString('en-IN')} (cap is ${mult}× base cashback). Enter base cashback earned this month to calculate it; counted as ₹0 until then`;
+    }
+    baseExplanation += ` · ${capApplied}`;
+  } else if (matchingCap) {
     // Convert cap to rupees for comparison.
     const pointVal = card.pointConversion ?? 0.25;
     const capInRupees = matchingCap.unit === 'points' ? matchingCap.cap * pointVal : matchingCap.cap;
     if (baseReward > capInRupees) {
-      const periodLabel = matchingCap.period === 'quarterly' ? 'quarter' : matchingCap.period === 'yearly' ? 'year' : 'month';
+      const periodLabel = capPeriodLabel(matchingCap.periodBasis, matchingCap.period);
       const capLabel = matchingCap.unit === 'points' ? `${matchingCap.cap.toLocaleString('en-IN')} pts` : `₹${matchingCap.cap.toLocaleString('en-IN')}`;
-      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} - this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap (assumes unused so far this ${periodLabel})`;
+      capApplied = `${capLabel} total per ${periodLabel} on ${catLabel} - this is a running ${periodLabel} limit across all your transactions in this category, not a per-transaction cap. Assumes cap is still available`;
       baseReward = capInRupees;
       baseExplanation += ` · ${capApplied}`;
     }
@@ -556,7 +642,7 @@ export function evaluate(
 
   // Calculate for all owned cards
   const allOwned = ownedCards.map(c =>
-    calculateReward(c, amount, category, merchantId, preferences, priorMonthlySpendByCard?.[c.id] ?? 0),
+    calculateReward(c, amount, category, merchantId, preferences, priorMonthlySpendByCard?.[c.id]),
   );
   allOwned.sort((a, b) => b.rewardValue - a.rewardValue);
 
