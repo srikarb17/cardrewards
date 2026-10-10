@@ -264,7 +264,7 @@ describe('rewardEngine — merchant-based rewards', () => {
     // ₹50,000 × 10% = ₹5,000 → capped at ₹1,500
     const r = evaluate(50000, 'dining', new Set(['hdfc-swiggy']), [card], 'swiggy');
     expect(r.allOwned[0].rewardValue).toBe(1500);
-    expect(r.allOwned[0].breakdown.capApplied).toMatch(/₹1,500 total per month/);
+    expect(r.allOwned[0].breakdown.capApplied).toMatch(/₹1,500 total per statement cycle/);
   });
 
   it('best card uses merchant rule when available', () => {
@@ -315,20 +315,17 @@ describe('rewardEngine — per-card preferences', () => {
     expect(r.allOwned[0].breakdown.baseExplanation).toMatch(/Amazon Prime member rate applied/);
   });
 
-  it('lifts ICICI Amazon Pay travel rate to 5% with Prime, 3% without', () => {
+  it('does not apply the Amazon 5% / 3% rate to travel (ICICI terms updated 13 Jan 2026)', () => {
     const card = baseCard({
       id: 'icici-amazon-pay', type: 'cashback', defaultRate: 1,
-      categoryRates: { online: 3, travel: 3 },
+      categoryRates: {},
     });
     const prime = evaluate(70000, 'travel', new Set(['icici-amazon-pay']), [card], undefined, {
       'icici-amazon-pay': { amazon_prime_member: true },
     });
-    expect(prime.allOwned[0].rewardValue).toBe(3500);
-    expect(prime.allOwned[0].breakdown.baseExplanation).toMatch(/Amazon Prime member rate applied/);
-
+    expect(prime.allOwned[0].rewardValue).toBe(700);
     const nonPrime = evaluate(70000, 'travel', new Set(['icici-amazon-pay']), [card]);
-    expect(nonPrime.allOwned[0].rewardValue).toBe(2100);
-    expect(nonPrime.allOwned[0].breakdown.preferenceHint).toMatch(/Prime member/);
+    expect(nonPrime.allOwned[0].rewardValue).toBe(700);
   });
 
   it('lifts HDFC Tata Neu Infinity UPI rate to 1.5% when tata_neu_upi_id = true', () => {

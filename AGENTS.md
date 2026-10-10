@@ -1,2 +1,4 @@
 - Card data status (Verified / Partially verified / Recheck due / Community report / Unverified) comes only from field-level official sources in src/data/provenance.ts via getResultVerification; never from sourceUrl, lastVerified or wholesaleVerified. Why: a card-level date or link cannot prove which rules were checked.
 - Community reports are read through the aggregate community_report_flags() function and never change calculations. Why: changes require official-source review first.
+- Community reports are resolved only through the resolve_reward_report() database function, which checks the admin role, writes a reward_report_events audit row and never touches card data. Why: resolution must be auditable and must not change calculations.
+- Reward changes from issuer-rule corrections must be reflected in src/lib/rewardRegressionScenarios.ts and verificationPass.test.ts expected values. Why: every changed reward must trace to a documented correction.

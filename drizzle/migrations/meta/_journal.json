@@ -15,6 +15,20 @@
       "when": 1791621343695,
       "tag": "0001_community_report_provenance",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791622511686,
+      "tag": "0002_reward_report_resolution",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791623060745,
+      "tag": "0003_reward_report_resolution_statuses",
+      "breakpoints": true
     }
   ]
 }

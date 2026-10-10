@@ -6,7 +6,7 @@ import { useId, useState } from 'react';
 import { ShieldCheck, ShieldAlert, ShieldQuestion, Clock, MessageSquareWarning, ChevronDown, ExternalLink } from 'lucide-react';
 import type { CreditCard } from '@/data/cards';
 import type { VerificationStatus } from '@/data/provenance';
-import { STATUS_LABELS, fieldLabel, type ResultVerification } from '@/lib/resultVerification';
+import { STATUS_LABELS, UNVERIFIED_ADVICE, fieldLabel, type ResultVerification } from '@/lib/resultVerification';
 import ReportRewardDialog from '@/components/ReportRewardDialog';
 
 const ICONS: Record<VerificationStatus, typeof ShieldCheck> = {
@@ -63,6 +63,9 @@ export default function CardDataVerification({ card, verification, category, mer
         <span>{label}</span>
         <ChevronDown aria-hidden className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
+      {verification.status === 'unverified' && (
+        <p className="text-[11px] text-muted-foreground -mt-2 mb-1">{UNVERIFIED_ADVICE}</p>
+      )}
       <div id={panelId} hidden={!open} className="mt-1 rounded-lg border border-border bg-secondary/30 p-3 text-[12px] space-y-1.5 text-left break-words [overflow-wrap:anywhere]">
         <Row k="Data status" v={label} />
         {details?.rateUsed && <Row k="Rate used" v={details.rateUsed} />}

@@ -337,15 +337,21 @@ export const allCards: CreditCard[] = [
     // get the headline rates. Verified rates surfaced via merchantRewardRules (Swiggy → 10%).
     categoryRates: {},
     defaultRate: 1,
-    cashbackCap: 1500,
+    // Per-bucket caps per billing cycle (T&C dated 18 Sep 2026): 10% Swiggy ₹1,500,
+    // 5% online ₹1,500, 1% other ₹500. Generic spends here earn 1%, so both buckets use ₹500.
+    capPeriodBasis: 'statement_cycle',
+    cashbackSubCaps: [
+      { bucket: 'online', cap: 500, period: 'monthly' },
+      { bucket: 'offline', cap: 500, period: 'monthly' },
+    ],
     excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'],
-    warningNote: '10% cashback applies ONLY to Swiggy app spends (Food, Instamart, Dineout, Genie), capped ₹1,500/cycle. Excludes Swiggy Money wallet, Swiggy Liquor, Swiggy Minis. 5% applies to 10 specific online MCCs (Apparels, Electronics, Dept Stores, Personal Care, Local Cabs, Home Décor, Pet Stores, Pharmacies, Discount Stores, Entertainment) capped ₹1,500/cycle. All other spends earn 1% capped ₹500/cycle (excludes Fuel, Rent, EMI, Wallet, Jewelry, Govt). Minimum ₹100/transaction for any cashback. HDFC is migrating Swiggy HDFC cardholders to the new Swiggy Ornge / BLCK variants.',
+    warningNote: '10% cashback only on Swiggy Food, Instamart and Dineout in the Swiggy app, minimum ₹249 per transaction since 21 Apr 2026, capped at ₹1,500 per billing cycle. Swiggy Money wallet, Swiggy Liquor and Swiggy Minis are excluded. 5% on select merchants in listed online categories (apparel, electronics, department stores, personal care, local cabs, home décor, pet supplies, pharmacies, discount stores, entertainment), capped at ₹1,500 per billing cycle. 1% on other spends, capped at ₹500 per billing cycle. Minimum ₹100 per transaction for 5% and 1%. No cashback on fuel, rent, jewellery, government, gift cards, prepaid cards, wallet loads, EMI, SmartPay or SmartBuy. Cashback is adjusted against your card outstanding. HDFC is moving existing holders to Swiggy Ornge or Swiggy BLCK in phases.',
     categoryCaps: [
-      { category: 'dining', cap: 1500, period: 'monthly', unit: 'rupees', note: 'Swiggy 10% (Swiggy app only)' },
-      { category: 'online', cap: 1500, period: 'monthly', unit: 'rupees', note: '5% on 10 specific MCCs only' },
+      { category: 'dining', cap: 1500, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', note: 'Swiggy 10% (Swiggy app only)' },
+      { category: 'online', cap: 1500, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', note: '5% on select merchants in listed MCCs only' },
     ],
     sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
-    lastVerified: '2026-05-25',
+    lastVerified: '2026-10-10',
   },
   // Swiggy BLCK HDFC. Successor to Swiggy HDFC.
   // 10% on Swiggy app ≥₹249 (cap ₹1,500/cycle); 5% on select online merchants + categories ≥₹100 (cap ₹1,500/cycle);
@@ -509,9 +515,9 @@ export const allCards: CreditCard[] = [
     categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules. Prime preference (5%) still handled by resolvePreferenceOverride
     defaultRate: 1,
     excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'],
-    warningNote: '5% Prime / 3% non-Prime on Amazon.in shopping AND travel bookings (flights/hotels) via Amazon Pay. Pick Amazon as the merchant to see the higher rate. 2% on other Amazon Pay transactions (utility bills, recharges). 1% on all other spends. Excludes fuel, rent, tax, education, direct utilities. Forex 1.99%.',
+    warningNote: '5% for Prime members and 3% for others on Amazon.in purchases. Flight and hotel bookings via Amazon Pay and gold coins do not get the 5% or 3% rate. 2% on digitally fulfilled categories, Login and Pay with Amazon Pay partner sites, and physical gift cards. 1% on other spends. Earnings are unlimited, do not expire and are credited as Amazon Pay balance within 2 working days after each billing cycle. No rewards on fuel, gold, silver, tax, rent, education, international, EMI or cash transactions, or on utilities outside Amazon. Forex markup 1.99%.',
     sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
-    lastVerified: '2026-07-12',
+    lastVerified: '2026-10-10',
   },
   {
     id: 'icici-emeralde',
@@ -849,10 +855,11 @@ export const allCards: CreditCard[] = [
     categoryRates: { telecom: 25, utilities: 10 },
     defaultRate: 1,
     categoryCaps: [
-      { category: 'telecom', cap: 0, period: 'monthly', unit: 'rupees', dynamicMultipleOfBaseCashback: 2, note: 'Dynamic cap since Apr 12 2026: 2× the base cashback earned that month. Airtel services via the Airtel Thanks app only.' },
-      { category: 'utilities', cap: 0, period: 'monthly', unit: 'rupees', dynamicMultipleOfBaseCashback: 1, note: 'Dynamic cap since Apr 12 2026: 1× the base cashback earned that month. Utility bills via the Airtel Thanks app only.' },
+      { category: 'telecom', cap: 0, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', dynamicMultipleOfBaseCashback: 2, note: 'Dynamic cap since 12 Apr 2026: 2× the base cashback earned in the same statement cycle. Airtel services via the Airtel Thanks app only.' },
+      { category: 'utilities', cap: 0, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', dynamicMultipleOfBaseCashback: 1, note: 'Dynamic cap since 12 Apr 2026: 1× the base cashback earned in the same statement cycle. Utility bills via the Airtel Thanks app only.' },
     ],
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government'],
+    // Current T&C (effective 12 Apr 2026) also excludes jewellery, education, gift cards and tolls.
+    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'education', 'jewellery'],
     contextInput: {
       kind: 'base_cashback',
       label: 'Base cashback earned this month',

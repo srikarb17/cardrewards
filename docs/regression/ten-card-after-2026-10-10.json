@@ -1,0 +1,268 @@
+[
+ {
+  "cardId": "sbi-cashback",
+  "label": "online 10k",
+  "amount": 10000,
+  "category": "online",
+  "reward": 500
+ },
+ {
+  "cardId": "sbi-cashback",
+  "label": "dining 10k",
+  "amount": 10000,
+  "category": "dining",
+  "reward": 100
+ },
+ {
+  "cardId": "sbi-cashback",
+  "label": "fuel 5k (excluded)",
+  "amount": 5000,
+  "category": "fuel",
+  "reward": 0
+ },
+ {
+  "cardId": "axis-cashback",
+  "label": "online 10k blank context",
+  "amount": 10000,
+  "category": "online",
+  "reward": 350
+ },
+ {
+  "cardId": "axis-cashback",
+  "label": "online 10k after 35k",
+  "amount": 10000,
+  "category": "online",
+  "context": 35000,
+  "reward": 600
+ },
+ {
+  "cardId": "axis-cashback",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 75
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "telecom 1k, base unknown",
+  "amount": 1000,
+  "category": "telecom",
+  "reward": 0
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "telecom 1k, base 300",
+  "amount": 1000,
+  "category": "telecom",
+  "context": 300,
+  "reward": 250
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "utilities 2k, base 300",
+  "amount": 2000,
+  "category": "utilities",
+  "context": 300,
+  "reward": 200
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 100
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "zomato 1k",
+  "amount": 1000,
+  "category": "dining",
+  "merchantId": "zomato",
+  "reward": 100
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "fuel 5k (excluded)",
+  "amount": 5000,
+  "category": "fuel",
+  "reward": 0
+ },
+ {
+  "cardId": "hdfc-swiggy",
+  "label": "swiggy 1k",
+  "amount": 1000,
+  "category": "dining",
+  "merchantId": "swiggy",
+  "reward": 100
+ },
+ {
+  "cardId": "hdfc-swiggy",
+  "label": "myntra 5k",
+  "amount": 5000,
+  "category": "online",
+  "merchantId": "myntra",
+  "reward": 50
+ },
+ {
+  "cardId": "hdfc-swiggy",
+  "label": "groceries 5k",
+  "amount": 5000,
+  "category": "groceries",
+  "reward": 50
+ },
+ {
+  "cardId": "hdfc-swiggy",
+  "label": "rent 20k (excluded)",
+  "amount": 20000,
+  "category": "rent",
+  "reward": 0
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "amazon 10k non-Prime",
+  "amount": 10000,
+  "category": "online",
+  "merchantId": "amazon",
+  "reward": 300
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "amazon 10k Prime",
+  "amount": 10000,
+  "category": "online",
+  "merchantId": "amazon",
+  "preferences": {
+   "icici-amazon-pay": {
+    "amazon_prime_member": true
+   }
+  },
+  "reward": 500
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "dining 5k",
+  "amount": 5000,
+  "category": "dining",
+  "reward": 50
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "fuel 5k (excluded)",
+  "amount": 5000,
+  "category": "fuel",
+  "reward": 0
+ },
+ {
+  "cardId": "hdfc-infinia",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 167
+ },
+ {
+  "cardId": "hdfc-infinia",
+  "label": "travel 50k",
+  "amount": 50000,
+  "category": "travel",
+  "reward": 833
+ },
+ {
+  "cardId": "axis-atlas",
+  "label": "travel 50k",
+  "amount": 50000,
+  "category": "travel",
+  "reward": 2500
+ },
+ {
+  "cardId": "axis-atlas",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 200
+ },
+ {
+  "cardId": "axis-magnus",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 120
+ },
+ {
+  "cardId": "axis-magnus",
+  "label": "groceries 10k after 1.5L",
+  "amount": 10000,
+  "category": "groceries",
+  "context": 150000,
+  "reward": 350
+ },
+ {
+  "cardId": "hdfc-diners-black",
+  "label": "dining 10k",
+  "amount": 10000,
+  "category": "dining",
+  "reward": 167
+ },
+ {
+  "cardId": "hdfc-diners-black",
+  "label": "online 10k",
+  "amount": 10000,
+  "category": "online",
+  "reward": 167
+ },
+ {
+  "cardId": "sbi-bpcl",
+  "label": "fuel 5k",
+  "amount": 5000,
+  "category": "fuel",
+  "reward": 156
+ },
+ {
+  "cardId": "sbi-bpcl",
+  "label": "groceries 10k",
+  "amount": 10000,
+  "category": "groceries",
+  "reward": 125
+ },
+ {
+  "cardId": "axis-airtel",
+  "label": "education 10k",
+  "amount": 10000,
+  "category": "education",
+  "reward": 0
+ },
+ {
+  "cardId": "hdfc-swiggy",
+  "label": "groceries 1L (1% bucket)",
+  "amount": 100000,
+  "category": "groceries",
+  "reward": 500
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "amazon travel 20k non-Prime",
+  "amount": 20000,
+  "category": "travel",
+  "merchantId": "amazon",
+  "reward": 200
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "amazon travel 20k Prime",
+  "amount": 20000,
+  "category": "travel",
+  "merchantId": "amazon",
+  "preferences": {
+   "icici-amazon-pay": {
+    "amazon_prime_member": true
+   }
+  },
+  "reward": 200
+ },
+ {
+  "cardId": "icici-amazon-pay",
+  "label": "travel 20k no merchant",
+  "amount": 20000,
+  "category": "travel",
+  "reward": 200
+ }
+]
