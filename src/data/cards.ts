@@ -870,10 +870,11 @@ export const allCards: CreditCard[] = [
   },
 
   // ────────────────────── SBI CARDS ──────────────────────
-  // SBI Cashback (Official: sbicard.com). Flat 5% on online spends, flat 1% offline.
-  // Two INDEPENDENT monthly caps: ₹2,000 on online cashback and ₹2,000 on offline cashback.
-  // There is NO single overall monthly cap; the two buckets cap separately.
-  // Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls
+  // SBI Cashback (Official: sbicard.com FAQ + revision letter effective 1 April 2026).
+  // Flat 5% on online spends, flat 1% offline. Per statement cycle: online cashback capped
+  // at ₹2,000, offline cashback capped at ₹2,000, and aggregate cashback capped at ₹4,000
+  // (the aggregate can never bind beyond the two sub-caps since 2,000 + 2,000 = 4,000).
+  // Excluded: utilities, rent, insurance, UPI, fuel, gaming, govt, tolls, jewellery, railway, education, wallet, EMI
   {
     id: 'sbi-cashback',
     wholesaleVerified: true,
@@ -883,13 +884,14 @@ export const allCards: CreditCard[] = [
     annualFee: 999,
     categoryRates: { online: 5 },
     defaultRate: 1,
+    cashbackCap: 4000,
     cashbackSubCaps: [
       { bucket: 'online', cap: 2000, period: 'monthly' },
       { bucket: 'offline', cap: 2000, period: 'monthly' },
     ],
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'government', 'education', 'wallet', 'jewellery', 'railway'],
-    warningNote: 'Flat 5% cashback on online spends and 1% on offline spends, each capped at ₹2,000 per month independently. SBI Cashback has expanded issuer-controlled no-cashback buckets over time (now including gift card / voucher purchases). Verify current excluded MCC list before high-value spends.',
-    sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/cashback-and-shopping/cashback-sbi-card.page',
+    warningNote: 'Flat 5% cashback on online spends and 1% on offline spends, each capped at ₹2,000 per statement cycle, with an aggregate maximum of ₹4,000 per statement cycle. Caps are per statement cycle, not calendar month. No cashback on utility, insurance, fuel, rent, wallet, education, jewellery, railways, digital gaming, tolls, government transactions or EMI. Verify the current excluded MCC list before high-value spends.',
+    sourceUrl: 'https://www.sbicard.com/en/faq/cashback-sbi-card-faq.page',
     lastVerified: '2026-10-10',
   },
   // SBI Elite: 2 RP/₹100 base, 5x on dining/groceries/dept stores; 1 RP = ₹0.25 (Shop & Smile).
