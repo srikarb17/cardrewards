@@ -385,9 +385,6 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                   Conditional: up to ₹{bestOwned.breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.
                 </p>
               )}
-              <div className="mt-1 flex justify-end">
-                <ResultVerificationBadge result={bestOwned} category={category ?? 'other'} />
-              </div>
               <div className="mt-1.5 flex justify-end">
                 <ReportRewardDialog
                   cardId={bestOwned.card.id}
@@ -401,6 +398,8 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
           </div>
 
           <p className="text-sm text-foreground/90 leading-relaxed">{primaryReason}</p>
+
+          <ResultVerificationBadge result={bestOwned} category={category ?? 'other'} />
 
           <div className="flex flex-wrap items-center gap-3">
             <button

@@ -50,7 +50,7 @@ export default function CardDataVerification({ card, verification, category, mer
   const label = STATUS_LABELS[verification.status];
 
   return (
-    <div className={className}>
+    <div className={`min-w-0 max-w-full ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -63,7 +63,7 @@ export default function CardDataVerification({ card, verification, category, mer
         <span>{label}</span>
         <ChevronDown aria-hidden className={`w-3 h-3 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
-      <div id={panelId} hidden={!open} className="mt-1 rounded-lg border border-border bg-secondary/30 p-3 text-[12px] space-y-1.5 text-left">
+      <div id={panelId} hidden={!open} className="mt-1 rounded-lg border border-border bg-secondary/30 p-3 text-[12px] space-y-1.5 text-left break-words [overflow-wrap:anywhere]">
         <Row k="Data status" v={label} />
         {details?.rateUsed && <Row k="Rate used" v={details.rateUsed} />}
         {details?.formula && <Row k="Formula" v={details.formula} />}
