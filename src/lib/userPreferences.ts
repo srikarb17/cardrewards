@@ -149,53 +149,14 @@ export function setPreference(
   return next;
 }
 
-async function persistRemote(cardId: string, key: PreferenceKey, value: unknown) {
-  try {
-    const session_id = getPrefSessionId();
-    // Cast to any: this table is not yet in the generated types.
-    await (sessionScopedSupabase(session_id) as any)
-      .from('user_card_preferences')
-      .upsert(
-        {
-          session_id,
-          card_id: cardId,
-          preference_key: key,
-          preference_value: value as any,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: 'session_id,card_id,preference_key' },
-      );
-  } catch {
-    /* fire-and-forget */
-  }
+// Remote sync is disabled: the old session-header policies were spoofable and
+// have been replaced with verified-identity-only access. localStorage stays
+// the authoritative store; kept as a no-op for API compatibility.
+async function persistRemote(_cardId: string, _key: PreferenceKey, _value: unknown) {
+  /* remote sync disabled */
 }
 
-// Hydrate localStorage from DB on app start — only fills gaps, never overwrites
-// a value the user has set on this device.
+// Remote hydrate disabled — returns local preferences unchanged.
 export async function hydratePreferencesFromRemote(): Promise<PreferencesMap> {
-  const local = loadPreferences();
-  try {
-    const session_id = getPrefSessionId();
-    const { data } = await (sessionScopedSupabase(session_id) as any)
-      .from('user_card_preferences')
-      .select('card_id, preference_key, preference_value')
-      .eq('session_id', session_id);
-    if (Array.isArray(data)) {
-      let changed = false;
-      const next: PreferencesMap = { ...local };
-      for (const row of data) {
-        const cid = row.card_id as string;
-        const k = row.preference_key as string;
-        if (next[cid]?.[k] === undefined) {
-          next[cid] = { ...(next[cid] ?? {}), [k]: row.preference_value };
-          changed = true;
-        }
-      }
-      if (changed) savePreferences(next);
-      return next;
-    }
-  } catch {
-    /* ignore */
-  }
-  return local;
+  return loadPreferences();
 }
