@@ -1,3 +1,4 @@
+import { CardVerificationBadge } from "@/components/CardDataVerification";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -559,8 +560,8 @@ const ComboSection = memo(function ComboSection({
         {combo.cardIds.map((id) => {
           const c = cardById.get(id);
           return (
+            <div key={id} className="flex flex-col">
             <Link
-              key={id}
               to={`/cards/${encodeURIComponent(id)}`}
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 hover:border-foreground/40 transition"
             >
@@ -570,6 +571,8 @@ const ComboSection = memo(function ComboSection({
               </div>
               <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
             </Link>
+            {c && <CardVerificationBadge card={c} className="px-1" />}
+            </div>
           );
         })}
       </div>
