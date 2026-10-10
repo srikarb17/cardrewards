@@ -443,7 +443,7 @@ export function calculateReward(
       const sub = card.cashbackSubCaps.find(s => wantedBuckets.has(s.bucket));
       if (sub && baseReward > sub.cap) {
         baseReward = sub.cap;
-        subCapNote = `capped at ₹${sub.cap.toLocaleString('en-IN')} per ${capPeriod} for the ${bucketLabel} bucket. Assumes cap is still available`;
+        subCapNote = `capped at ₹${sub.cap.toLocaleString('en-IN')} per ${capPeriod} on the ${bucketLabel} sub-cap. Assumes cap is still available`;
       }
     }
 
