@@ -611,6 +611,8 @@ export function calculateReward(
       cardNote,
       preferenceHint: prefOverride?.hint ?? buildMerchantHint(card.id, category, merchantId),
       preferenceApplied: prefOverride?.appliedNote,
+      conditionalUpTo,
+      indicative: indicative || undefined,
     },
   };
 }
