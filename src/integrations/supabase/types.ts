@@ -301,6 +301,47 @@ export type Database = {
         }
         Relationships: []
       }
+      reward_report_events: {
+        Row: {
+          actor: string
+          conflicting_source_url: string | null
+          created_at: string
+          from_status: string | null
+          id: string
+          report_id: string
+          reviewer_note: string | null
+          to_status: string
+        }
+        Insert: {
+          actor: string
+          conflicting_source_url?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          report_id: string
+          reviewer_note?: string | null
+          to_status: string
+        }
+        Update: {
+          actor?: string
+          conflicting_source_url?: string | null
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          report_id?: string
+          reviewer_note?: string | null
+          to_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_report_events_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reward_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reward_reports: {
         Row: {
           amount: number | null
@@ -309,6 +350,7 @@ export type Database = {
           card_name: string | null
           category: string | null
           comment: string | null
+          conflicting_source_url: string | null
           created_at: string
           displayed_status: string | null
           email: string | null
@@ -316,6 +358,9 @@ export type Database = {
           id: string
           merchant: string | null
           questioned_field: string | null
+          resolved_at: string | null
+          resolved_by: string | null
+          reviewer_note: string | null
           shown_reward: number | null
           source_url: string | null
           status: string
@@ -328,6 +373,7 @@ export type Database = {
           card_name?: string | null
           category?: string | null
           comment?: string | null
+          conflicting_source_url?: string | null
           created_at?: string
           displayed_status?: string | null
           email?: string | null
@@ -335,6 +381,9 @@ export type Database = {
           id?: string
           merchant?: string | null
           questioned_field?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          reviewer_note?: string | null
           shown_reward?: number | null
           source_url?: string | null
           status?: string
@@ -347,6 +396,7 @@ export type Database = {
           card_name?: string | null
           category?: string | null
           comment?: string | null
+          conflicting_source_url?: string | null
           created_at?: string
           displayed_status?: string | null
           email?: string | null
@@ -354,6 +404,9 @@ export type Database = {
           id?: string
           merchant?: string | null
           questioned_field?: string | null
+          resolved_at?: string | null
+          resolved_by?: string | null
+          reviewer_note?: string | null
           shown_reward?: number | null
           source_url?: string | null
           status?: string
@@ -476,6 +529,15 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: never; Returns: boolean }
+      resolve_reward_report: {
+        Args: {
+          p_conflicting_url: string
+          p_note: string
+          p_report_id: string
+          p_status: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "user"
