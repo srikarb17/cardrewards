@@ -22,7 +22,7 @@ import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { searchSpend, type SpendSearchMatch } from '@/lib/spendSearch';
 import { computeUpgradeSuggestions, type UpgradeSuggestion } from '@/lib/upgradeSuggestions';
 import { cardsWithMonthlyTier, tierProgress } from '@/lib/monthlyProgress';
-import { effectiveOwnedIds, canEvaluate, parseMonthlyTotals } from '@/lib/spendFlow';
+import { effectiveOwnedIds, canEvaluate, parseMonthlyTotals, pruneContextDrafts } from '@/lib/spendFlow';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Switch } from '@/components/ui/switch';
 
@@ -105,6 +105,11 @@ const SpendFlow = () => {
   const [tierDrafts, setTierDrafts] = useState<Record<string, string>>({});
   const [tierOpen, setTierOpen] = useState(false);
   const monthlySpend = useMemo(() => parseMonthlyTotals(tierDrafts), [tierDrafts]);
+  // Session-only: drop amounts for cards that left scope (removed / unrelated).
+  useEffect(() => {
+    const ids = new Set(tierCards.map((c) => c.id));
+    setTierDrafts((d) => pruneContextDrafts(d, ids));
+  }, [tierCards]);
 
 
   // Search box state: fuzzy match merchants + categories.
@@ -716,7 +721,10 @@ const SpendFlow = () => {
                       );
                     })}
                     <p className="text-[11px] text-muted-foreground leading-relaxed">
-                      Nothing you type here is saved or tracked. It only adjusts the result on this screen.
+                      Used only for this calculation. This amount is not saved or sent to SpendSmart.
+                    </p>
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                      Enter this only if you want a more precise estimate. Leaving it blank will show an estimate with the applicable assumption.
                     </p>
                   </div>
                 )}

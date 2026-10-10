@@ -54,3 +54,21 @@ export function relevantTierCards(
 ): CreditCard[] {
   return cards.filter((c) => !!c.monthlySpendTier && resultCardIds.has(c.id));
 }
+
+/**
+ * Session-only context drafts ("Eligible spending already made this cycle",
+ * "Base cashback earned this month"). Keeps only cards still in scope so a
+ * removed or unrelated card never carries its amount forward. Never persisted.
+ */
+export function pruneContextDrafts(
+  drafts: Record<string, string>,
+  inScopeCardIds: Set<string>,
+): Record<string, string> {
+  const next: Record<string, string> = {};
+  let changed = false;
+  for (const [id, v] of Object.entries(drafts)) {
+    if (inScopeCardIds.has(id)) next[id] = v;
+    else changed = true;
+  }
+  return changed ? next : drafts;
+}
