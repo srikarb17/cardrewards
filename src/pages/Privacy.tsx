@@ -42,6 +42,7 @@ export default function Privacy() {
             <li><strong>sessionStorage</strong>. A short-lived anonymous analytics session id.</li>
             <li><strong>Auth cookie</strong>. Only set when an admin signs in.</li>
           </ul>
+          <p>Optional cycle-to-date spending and base-cashback amounts are processed only in your browser for the current calculation. SpendSmart does not save these values or send them to its backend or analytics.</p>
 
           <h2>Changes</h2>
           <p>If we update this policy we will revise the "Last updated" date above. Material changes will be highlighted on the homepage.</p>
