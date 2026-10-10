@@ -112,7 +112,9 @@ function resolvePreferenceOverride(
     // the user picked Amazon as the merchant, or when no merchant is set and
     // the category is 'online' or 'travel' (legacy default behaviour).
     const isAmazonContext =
-      merchantId === 'amazon' || (!merchantId && (category === 'online' || category === 'travel'));
+      // Current ICICI terms (updated 13 Jan 2026) exclude flight and hotel bookings via
+      // Amazon Pay from the 5% / 3% rates, so travel never takes the Amazon rate.
+      category !== 'travel' && (merchantId === 'amazon' || (!merchantId && category === 'online'));
     if (isAmazonContext) {
       // Only add the "assumes Amazon" caveat on the legacy no-merchant path.
       // When the user explicitly picked Amazon, the caveat is redundant.
