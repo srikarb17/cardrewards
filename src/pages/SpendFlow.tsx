@@ -241,6 +241,10 @@ const SpendFlow = () => {
   // category so flat-online-rate cards (e.g. SBI Cashback 5%) rank correctly.
   const effectiveCategory: Category | '' =
     category !== '' && category !== 'online' && spendOnline ? 'online' : category;
+  // Starting a new calculation (different or cleared category) clears session-only amounts.
+  useEffect(() => {
+    setTierDrafts({});
+  }, [effectiveCategory]);
 
   // The single evaluation: re-runs automatically whenever any input changes.
   const result = useMemo<EngineOutput | null>(() => {
