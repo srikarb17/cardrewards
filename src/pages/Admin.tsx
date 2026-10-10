@@ -1,3 +1,4 @@
+import VerificationSummary from "@/components/admin/VerificationSummary";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -481,6 +482,7 @@ export default function Admin() {
         </TabsContent>
 
         <TabsContent value="health" className="space-y-4 mt-4">
+          <VerificationSummary />
           <div className="rounded-lg border border-border bg-secondary/30 p-3 text-xs text-muted-foreground flex items-start gap-2">
             <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
             <span>

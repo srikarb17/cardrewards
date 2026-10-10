@@ -1,3 +1,4 @@
+import { CardVerificationBadge } from "@/components/CardDataVerification";
 import { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -193,11 +194,6 @@ export default function CardDetail() {
                 <AlertTriangle aria-hidden className="h-3 w-3" />
                 Verification pending
               </Badge>
-            ) : card.lastVerified ? (
-              <Badge variant="outline" className="text-[10px] inline-flex items-center gap-1">
-                <ShieldCheck aria-hidden className="h-3 w-3" />
-                Verified
-              </Badge>
             ) : null}
           </div>
 
@@ -205,15 +201,17 @@ export default function CardDetail() {
             {card.name}
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-2xl">
-            {typeLabel(card.type)} card from {card.issuer}. See published reward rates by category, caps, exclusions, and the best way to redeem. All verified against issuer terms.
+            {typeLabel(card.type)} card from {card.issuer}. See published reward rates by category, caps, exclusions, and the best way to redeem. Each figure shows its data status and official source where recorded.
           </p>
+
+          <CardVerificationBadge card={card} className="mt-4" />
 
           {/* Trust strip */}
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Calendar aria-hidden className="h-3.5 w-3.5" />
               {verification.absolute
-                ? `Data verified ${verification.absolute} · ${verification.relative}`
+                ? `Last checked ${verification.absolute} · ${verification.relative}`
                 : "Verification pending"}
             </span>
             {card.sourceUrl && (

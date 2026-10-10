@@ -1,0 +1,2 @@
+- Card data status (Verified / Partially verified / Recheck due / Community report / Unverified) comes only from field-level official sources in src/data/provenance.ts via getResultVerification; never from sourceUrl, lastVerified or wholesaleVerified. Why: a card-level date or link cannot prove which rules were checked.
+- Community reports are read through the aggregate community_report_flags() function and never change calculations. Why: changes require official-source review first.

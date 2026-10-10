@@ -304,43 +304,58 @@ export type Database = {
       reward_reports: {
         Row: {
           amount: number | null
+          calculated_at: string | null
           card_id: string | null
           card_name: string | null
           category: string | null
           comment: string | null
           created_at: string
+          displayed_status: string | null
           email: string | null
           expected_reward: string | null
           id: string
+          merchant: string | null
+          questioned_field: string | null
           shown_reward: number | null
+          source_url: string | null
           status: string
           user_agent: string | null
         }
         Insert: {
           amount?: number | null
+          calculated_at?: string | null
           card_id?: string | null
           card_name?: string | null
           category?: string | null
           comment?: string | null
           created_at?: string
+          displayed_status?: string | null
           email?: string | null
           expected_reward?: string | null
           id?: string
+          merchant?: string | null
+          questioned_field?: string | null
           shown_reward?: number | null
+          source_url?: string | null
           status?: string
           user_agent?: string | null
         }
         Update: {
           amount?: number | null
+          calculated_at?: string | null
           card_id?: string | null
           card_name?: string | null
           category?: string | null
           comment?: string | null
           created_at?: string
+          displayed_status?: string | null
           email?: string | null
           expected_reward?: string | null
           id?: string
+          merchant?: string | null
+          questioned_field?: string | null
           shown_reward?: number | null
+          source_url?: string | null
           status?: string
           user_agent?: string | null
         }
@@ -443,6 +458,14 @@ export type Database = {
         Returns: {
           error_message: string
           success: boolean
+        }[]
+      }
+      community_report_flags: {
+        Args: never
+        Returns: {
+          card_id: string
+          category: string
+          report_count: number
         }[]
       }
       has_role: {

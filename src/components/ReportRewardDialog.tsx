@@ -15,8 +15,14 @@ interface Props {
   cardId: string;
   cardName: string;
   category?: string;
-  amount: number;
-  shownReward: number;
+  /** Accepted for call-site compatibility; never sent or shown. */
+  amount?: number;
+  /** Accepted for call-site compatibility; never sent or shown. */
+  shownReward?: number;
+  merchant?: string;
+  questionedField?: string;
+  displayedStatus?: string;
+  sourceUrl?: string;
   trigger?: React.ReactNode;
 }
 
@@ -25,7 +31,7 @@ const MAX_COMMENT = 1000;
 const MAX_EMAIL = 254;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, trigger }: Props) => {
+const ReportRewardDialog = ({ cardId, cardName, category, merchant, questionedField, displayedStatus, sourceUrl, trigger }: Props) => {
   const [open, setOpen] = useState(false);
   const [expected, setExpected] = useState('');
   const [comment, setComment] = useState('');
@@ -74,8 +80,11 @@ const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, t
       card_id: cardId,
       card_name: cardName,
       category: category ?? null,
-      amount,
-      shown_reward: shownReward,
+      merchant: merchant ?? null,
+      questioned_field: questionedField ?? null,
+      displayed_status: displayedStatus ?? null,
+      source_url: sourceUrl ?? null,
+      calculated_at: new Date().toISOString(),
       expected_reward: trimmedExpected || null,
       comment: trimmedComment || null,
       email: trimmedEmail || null,
@@ -132,8 +141,13 @@ const ReportRewardDialog = ({ cardId, cardName, category, amount, shownReward, t
               {category && (
                 <div className="flex justify-between gap-3"><span className="text-muted-foreground">Category</span><span className="font-medium text-foreground text-right">{category}</span></div>
               )}
-              <div className="flex justify-between gap-3"><span className="text-muted-foreground">Amount</span><span className="font-mono text-foreground">₹{amount.toLocaleString('en-IN')}</span></div>
-              <div className="flex justify-between gap-3"><span className="text-muted-foreground">Reward we showed</span><span className="font-mono text-foreground">₹{shownReward.toLocaleString('en-IN')}</span></div>
+              {merchant && (
+                <div className="flex justify-between gap-3"><span className="text-muted-foreground">Merchant</span><span className="font-medium text-foreground text-right">{merchant}</span></div>
+              )}
+              {displayedStatus && (
+                <div className="flex justify-between gap-3"><span className="text-muted-foreground">Data status shown</span><span className="font-medium text-foreground text-right">{displayedStatus}</span></div>
+              )}
+              <p className="text-[11px] text-muted-foreground pt-1">Your spend amount and saved cards are not included. Reports are reviewed against official issuer sources before any rule changes.</p>
             </div>
 
             <div className="space-y-2">
