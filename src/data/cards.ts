@@ -1530,6 +1530,23 @@ export const allCards: CreditCard[] = [
     warningNote: '20 RP per ₹100 (~5%) ONLY at grocery & departmental store MCCs (in-store or online supermarkets. BigBasket / Blinkit / Zepto / DMart Ready / supermarket POS). Grocery purchases on Amazon, Flipkart or Quick-commerce that classify under "online retail" MCC earn only the base 2 RP per ₹100. 1 RP = ₹0.25.',
     lastVerified: '2026-05-26',
   },
+  // IndianOil RBL XTRA: Fuel Points product. 15 FP/₹100 at IOCL (7.5% at ₹0.5/FP), 2 FP/₹100 elsewhere (1%).
+  {
+    id: 'rbl-indianoil-xtra',
+    name: 'IndianOil RBL XTRA',
+    issuer: 'RBL',
+    type: 'cashback',
+    annualFee: 1500,
+    categoryRates: { fuel: 7.5 },
+    defaultRate: 1,
+    categoryCaps: [{ category: 'fuel', cap: 1000, period: 'monthly', unit: 'rupees' }],
+    milestones: [{ spendRequired: 75000, benefit: 500, period: 'quarterly' }],
+    feeWaiver: { spendRequired: 275000, period: 'yearly' },
+    warningNote: '7.5% is earned as 15 Fuel Points per ₹100 ONLY at IndianOil (IOCL) fuel stations, capped at 2,000 Fuel Points per month (about ₹1,000). Fuel at HPCL, BPCL, Shell etc earns only the base rate. All other spends earn 2 Fuel Points per ₹100 (about 1%). 1 Fuel Point = ₹0.50, redeemable only as XTRA Reward Points for fuel at IndianOil stations, not statement credit. The 1% fuel surcharge waiver (up to ₹200/month) is extra and not modeled here. Quarterly milestone: 1,000 Fuel Points (about ₹500) on ₹75,000 spend per calendar quarter. The 3,000 Fuel Point welcome benefit on the first ₹500+ spend within 30 days is not modeled. Full exclusion list per RBL T&C is not yet verified.',
+    sourceUrl: 'https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card',
+    lastVerified: '2026-10-10',
+    rewardCurrencyNote: 'Earns Fuel Points redeemable only for fuel at IndianOil outlets, not statement credit.',
+  },
   {
     id: 'rbl-world-safari',
     name: 'RBL World Safari',
