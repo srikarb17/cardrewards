@@ -31,3 +31,9 @@ export function useCommunityReports(): CommunityReportFlag[] {
   }, []);
   return flags;
 }
+
+/** Drop the cached flags so the next mount reloads them (used after admin resolution). */
+export function invalidateCommunityReports() {
+  cache = null;
+  inflight = null;
+}
