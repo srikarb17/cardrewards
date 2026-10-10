@@ -243,27 +243,19 @@ function main() {
     loc: `${SITE}/best-credit-card-for-${l.slug}`,
     priority: "0.8",
   }));
-  const today = new Date().toISOString().slice(0, 10);
+  // No <lastmod>: we have no page-specific change timestamp, and stamping the
+  // build date on every URL teaches Google to ignore the field entirely.
   const cardSitemapEntries = allCards
     .filter((c) => !c.discontinued)
     .map((c) => ({ loc: `${SITE}/cards/${c.id}`, priority: "0.7" }));
-  const compareSitemapEntries = compareRoutes.map((r) => ({
-    loc: `${SITE}${r.path}`,
-    priority: "0.7",
-  }));
-  const allEntries = [
-    ...staticSitemapUrls,
-    ...landingSitemapEntries,
-    ...cardSitemapEntries,
-    ...compareSitemapEntries,
-  ];
+...
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     allEntries
       .map(
         (e) =>
-          `  <url><loc>${e.loc}</loc><lastmod>${today}</lastmod><priority>${e.priority}</priority></url>`,
+          `  <url><loc>${e.loc}</loc><priority>${e.priority}</priority></url>`,
       )
       .join("\n") +
     `\n</urlset>\n`;
