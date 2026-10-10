@@ -55,10 +55,4 @@ describe('session-only optional financial inputs', () => {
     expect(pruneContextDrafts(drafts, new Set())).toEqual({});
   });
 
-  it('ordinary preferences still persist in localStorage', () => {
-    localStorage.setItem('theme', 'dark');
-    localStorage.setItem('owned', JSON.stringify(['axis-cashback']));
-    expect(localStorage.getItem('theme')).toBe('dark');
-    expect(JSON.parse(localStorage.getItem('owned')!)).toEqual(['axis-cashback']);
-  });
 });

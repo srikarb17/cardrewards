@@ -264,10 +264,21 @@ const SpendFlow = () => {
   // in the current result.
   const relevantTiers = useMemo(() => {
     if (!tierCards.length) return [] as typeof tierCards;
+    // Only cards whose answer for this category actually depends on the input.
+    const dependsOnContext = (c: (typeof tierCards)[number]) => {
+      if (c.monthlySpendTier) return true;
+      if (c.onlineCashbackSlabs?.length) return effectiveCategory === 'online';
+      if (c.contextInput?.kind === 'base_cashback') {
+        return !!c.categoryCaps?.some((cc) => cc.dynamicMultipleOfBaseCashback !== undefined && cc.category === effectiveCategory);
+      }
+      return false;
+    };
+    const relevant = tierCards.filter(dependsOnContext);
+    if (!relevant.length) return [] as typeof tierCards;
     const best = result?.allOwned.find((r) => !r.excluded);
-    if (best?.card.monthlySpendTier || best?.card.contextInput) return tierCards;
-    return isWalletScope ? tierCards : [];
-  }, [tierCards, isWalletScope, result]);
+    if (best && relevant.some((c) => c.id === best.card.id)) return relevant;
+    return isWalletScope ? relevant : [];
+  }, [tierCards, isWalletScope, result, effectiveCategory]);
 
 
   // Compute upgrade suggestions only in wallet scope: unowned cards that beat
