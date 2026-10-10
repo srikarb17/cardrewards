@@ -67,7 +67,12 @@ export function fieldsUsedFor(
 ): string[] {
   const fields: string[] = ['exclusions'];
   if (result?.excluded) return fields;
-  if (merchantId && result?.breakdown.merchantApplied) {
+  // A preference override (e.g. Amazon Prime) can skip the merchant rule in the
+  // engine, but the result still rests on that merchant rule's evidence.
+  const hasMerchantRule = !!merchantId && getActiveRules().some(
+    (r) => r.cardId === card.id && r.merchantId === merchantId && r.category === category,
+  );
+  if (merchantId && (result?.breakdown.merchantApplied || hasMerchantRule)) {
     fields.push(`merchant:${merchantId}`);
   } else if (card.categoryRates[category] !== undefined) {
     fields.push(`rate:${category}`);
