@@ -506,30 +506,17 @@ export const allCards: CreditCard[] = [
   // ICICI Amazon Pay. ChatGPT: merchant-specific, not generic categories.
   // 5% Amazon Prime, 3% Amazon non-Prime, 2% Amazon Pay partners, 1% other. 2% excludes rent/tax/edu (2025).
   {
-    id: 'hdfc-swiggy',
+    id: 'icici-amazon-pay',
     wholesaleVerified: true,
-    name: 'HDFC Swiggy',
-    issuer: 'HDFC',
+    name: 'Amazon Pay ICICI',
+    issuer: 'ICICI',
     type: 'cashback',
-    annualFee: 500,
-    // categoryRates left empty so non-Swiggy dining / arbitrary online merchants don't
-    // get the headline rates. Verified rates surfaced via merchantRewardRules (Swiggy → 10%).
-    categoryRates: {},
+    annualFee: 0,
+    categoryRates: {}, // Amazon-specific rates moved to merchantRewardRules. Prime preference (5%) still handled by resolvePreferenceOverride
     defaultRate: 1,
-    // Per-bucket caps per billing cycle (T&C dated 18 Sep 2026): 10% Swiggy ₹1,500,
-    // 5% online ₹1,500, 1% other ₹500. Generic spends here earn 1%, so both buckets use ₹500.
-    capPeriodBasis: 'statement_cycle',
-    cashbackSubCaps: [
-      { bucket: 'online', cap: 500, period: 'monthly' },
-      { bucket: 'offline', cap: 500, period: 'monthly' },
-    ],
-    excludedCategories: ['rent', 'fuel', 'government', 'wallet', 'emi', 'jewellery'],
-    warningNote: '10% cashback only on Swiggy Food, Instamart and Dineout in the Swiggy app, minimum ₹249 per transaction since 21 Apr 2026, capped at ₹1,500 per billing cycle. Swiggy Money wallet, Swiggy Liquor and Swiggy Minis are excluded. 5% on select merchants in listed online categories (apparel, electronics, department stores, personal care, local cabs, home décor, pet supplies, pharmacies, discount stores, entertainment), capped at ₹1,500 per billing cycle. 1% on other spends, capped at ₹500 per billing cycle. Minimum ₹100 per transaction for 5% and 1%. No cashback on fuel, rent, jewellery, government, gift cards, prepaid cards, wallet loads, EMI, SmartPay or SmartBuy. Cashback is adjusted against your card outstanding. HDFC is moving existing holders to Swiggy Ornge or Swiggy BLCK in phases.',
-    categoryCaps: [
-      { category: 'dining', cap: 1500, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', note: 'Swiggy 10% (Swiggy app only)' },
-      { category: 'online', cap: 1500, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', note: '5% on select merchants in listed MCCs only' },
-    ],
-    sourceUrl: 'https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card',
+    excludedCategories: ['rent', 'education', 'government', 'fuel', 'utilities', 'international', 'wallet'],
+    warningNote: '5% for Prime members and 3% for others on Amazon.in purchases. Flight and hotel bookings via Amazon Pay and gold coins do not get the 5% or 3% rate. 2% on digitally fulfilled categories, Login and Pay with Amazon Pay partner sites, and physical gift cards. 1% on other spends. Earnings are unlimited, do not expire and are credited as Amazon Pay balance within 2 working days after each billing cycle. No rewards on fuel, gold, silver, tax, rent, education, international, EMI or cash transactions, or on utilities outside Amazon. Forex markup 1.99%.',
+    sourceUrl: 'https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card',
     lastVerified: '2026-10-10',
   },
   {
