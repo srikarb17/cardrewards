@@ -227,19 +227,29 @@ const SpendFlow = () => {
     track('sample_cards_used', { count: sample.length });
   };
 
+  // Reset the online/in-store choice whenever the purchase type changes.
+  useEffect(() => {
+    setSpendOnline(false);
+  }, [category]);
+
+  // When the user says the spend is online, evaluate under the 'online'
+  // category so flat-online-rate cards (e.g. SBI Cashback 5%) rank correctly.
+  const effectiveCategory: Category | '' =
+    category !== '' && category !== 'online' && spendOnline ? 'online' : category;
+
   // The single evaluation: re-runs automatically whenever any input changes.
   const result = useMemo<EngineOutput | null>(() => {
-    if (category === '' || !canEvaluate(amountNum, category)) return null;
+    if (effectiveCategory === '' || !canEvaluate(amountNum, effectiveCategory)) return null;
     return evaluate(
       amountNum,
-      category,
+      effectiveCategory,
       scopeIds,
       cards,
       merchantId || undefined,
       preferences,
       monthlySpend,
     );
-  }, [amountNum, category, scopeIds, cards, merchantId, preferences, monthlySpend]);
+  }, [amountNum, effectiveCategory, scopeIds, cards, merchantId, preferences, monthlySpend]);
 
   // The Magnus-style note is only relevant when a tier card actually appears
   // in the current result.
