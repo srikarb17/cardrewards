@@ -248,7 +248,16 @@ function main() {
   const cardSitemapEntries = allCards
     .filter((c) => !c.discontinued)
     .map((c) => ({ loc: `${SITE}/cards/${c.id}`, priority: "0.7" }));
-...
+  const compareSitemapEntries = compareRoutes.map((r) => ({
+    loc: `${SITE}${r.path}`,
+    priority: "0.7",
+  }));
+  const allEntries = [
+    ...staticSitemapUrls,
+    ...landingSitemapEntries,
+    ...cardSitemapEntries,
+    ...compareSitemapEntries,
+  ];
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
