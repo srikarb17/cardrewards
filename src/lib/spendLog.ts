@@ -4,7 +4,6 @@
 
 import type { Category } from '@/data/cards';
 import { getPrefSessionId } from './userPreferences';
-import { sessionScopedSupabase } from './sessionClient';
 
 export interface SpendLogEntry {
   id: string;

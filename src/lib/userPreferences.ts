@@ -4,7 +4,6 @@
 // and so preferences can survive across browser-session-id rotations on the
 // same device (best-effort hydrate by session_id).
 
-import { sessionScopedSupabase } from './sessionClient';
 
 export type PreferenceKey =
   | 'amazon_prime_member'
