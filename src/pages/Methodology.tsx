@@ -24,7 +24,7 @@ export default function Methodology() {
         </p>
         <ul>
           <li><strong>Earn rate</strong>. The published cashback percentage or points-per-rupee for that merchant category.</li>
-          <li><strong>Caps</strong>. Monthly or quarterly limits set by the issuer. We flag when a cap is hit.</li>
+          <li><strong>Caps</strong>. Limits set by the issuer, shown with their period (for example per statement cycle or per calendar month).</li>
           <li><strong>Exclusions</strong>. Categories where a card explicitly earns nothing (wallet loads, insurance, fuel, etc.).</li>
           <li><strong>Redemption value</strong>, for points cards, we show both statement-credit value and travel-redemption value where available.</li>
         </ul>
@@ -34,17 +34,10 @@ export default function Methodology() {
 
         <h2>Where our data comes from</h2>
         <p>
-          Card data is compiled from official issuer documents. Most Important Terms &amp; Conditions (MITC), product pages, and reward-program terms, and cross-checked against established Indian credit-card sources.
+          SpendSmart uses official issuer pages, MITC documents and rewards-program terms wherever available. Source coverage varies by card and rule. Each result displays its available source and verification status. A Partially verified or Recheck due label means one or more material fields should be confirmed with the issuer.
         </p>
         <p>
-          Each card in our database stores:
-        </p>
-        <ul>
-          <li>a source link to the official document we used;</li>
-          <li>a last-verified date so you know how fresh the data is.</li>
-        </ul>
-        <p>
-          We review and update rates regularly, but issuers change terms without notice. Always confirm the current rate on your card issuer's portal before a large transaction.
+          Issuers change terms without notice. Always confirm the current rate on your card issuer's portal before a large transaction.
         </p>
 
         <h2>What &ldquo;estimated&rdquo; means</h2>
@@ -66,8 +59,8 @@ export default function Methodology() {
 
         <h2>Limitations</h2>
         <ul>
-          <li><strong>Reward caps are monthly or quarterly.</strong> Our per-transaction estimate assumes you have not yet used the cap in the current cycle. If you have, the actual reward will be lower.</li>
-          <li><strong>Merchant category codes (MCC) matter.</strong> A merchant may be classified differently than you expect. We use standard category mappings, but the actual MCC at checkout can vary.</li>
+          <li><strong>We cannot see how much of a cap you have used.</strong> SpendSmart cannot automatically know how much of a monthly, quarterly or statement-cycle reward cap you have already used. Unless you provide cycle-to-date usage, calculations assume the displayed transaction remains eligible and clearly disclose that assumption.</li>
+          <li><strong>Merchant codes and payment channels matter.</strong> Merchant category codes, payment channels and issuer classification can cause actual rewards to differ from estimates.</li>
           <li><strong>Some cards and redemption guides are still being added.</strong> If a card is missing, you can request it. If a redemption mapping is incomplete, we will say so.</li>
           <li><strong>We do not model issuer-specific promotions.</strong> Limited-time offers, regional spend challenges, and partner discounts are not included in our base rates.</li>
         </ul>
