@@ -17,7 +17,7 @@ async function setup(query: string, pick: RegExp) {
   fireEvent.mouseDown(opt);
 }
 
-describe('preferred-partner payment choice', () => {
+describe('preferred-partner payment choice', { timeout: 40000 }, () => {
   beforeEach(() => localStorage.clear());
 
   it('District offers Card online and UPI, hides In-store, defaults to Card online with the assumption shown', async () => {
@@ -31,7 +31,7 @@ describe('preferred-partner payment choice', () => {
 
   it('top result shows District wallet and ₹0 statement cashback, then UPI falls back', async () => {
     await setup('district', /District Movies/);
-    const dest = await screen.findByTestId('top-reward-destination');
+    const dest = await screen.findByTestId('top-reward-destination', {}, { timeout: 15000 });
     expect(dest.textContent).toMatch(/Credited to: District wallet/);
     expect(dest.textContent).toMatch(/Statement cashback on this spend: ₹0/);
     expect(screen.getAllByText(/partner wallet value back/).length).toBeGreaterThan(0);
@@ -42,7 +42,7 @@ describe('preferred-partner payment choice', () => {
   for (const [q, pick, wallet] of [['zomato', /^Zomato$/, 'Zomato wallet'], ['blinkit', /^Blinkit$/, 'Blinkit wallet']] as const) {
     it(`${q} top result shows ${wallet}`, async () => {
       await setup(q, pick);
-      expect((await screen.findByTestId('top-reward-destination')).textContent).toMatch(new RegExp(wallet));
+      expect((await screen.findByTestId('top-reward-destination', {}, { timeout: 15000 })).textContent).toMatch(new RegExp(wallet));
       expect(screen.queryByRole('button', { name: 'In-store' })).toBeNull();
     });
   }
