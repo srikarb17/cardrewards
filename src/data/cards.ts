@@ -319,11 +319,11 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-05-26',
   },
   // HDFC Swiggy (Official: hdfcbank.com)
-  // 10% on Swiggy (Food/Instamart/Dineout/Genie), 5% on online spends, 1% others.
+  // 10% on Swiggy (Food/Instamart/Dineout; not Genie), 5% on online spends, 1% others.
   // Excluded: fuel, rent, EMI, wallet, jewellery, govt.
   // HDFC Swiggy. ChatGPT: 10% Swiggy/Instamart capped ₹1,500/cycle; 5% online capped ₹1,500/cycle;
   // HDFC Swiggy. Per official HDFC product page (verified 2026-05-25):
-  // 10% on Swiggy app (Food/Instamart/Dineout/Genie) capped ₹1,500/cycle;
+  // 10% on Swiggy app (Food/Instamart/Dineout; not Genie) capped ₹1,500/cycle;
   // 5% on 10 specific online MCCs capped ₹1,500/cycle; 1% other capped ₹500/cycle.
   // Minimum ₹100/txn for any cashback. Note: HDFC is migrating holders to Swiggy Ornge / BLCK.
   {
@@ -859,7 +859,7 @@ export const allCards: CreditCard[] = [
       { category: 'utilities', cap: 0, period: 'monthly', periodBasis: 'statement_cycle', unit: 'rupees', dynamicMultipleOfBaseCashback: 1, note: 'Dynamic cap since 12 Apr 2026: 1× the base cashback earned in the same statement cycle. Utility bills via the Airtel Thanks app only.' },
     ],
     // Current T&C (effective 12 Apr 2026) also excludes jewellery, education, gift cards and tolls.
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'wallet', 'government', 'education', 'jewellery'],
+    excludedCategories: ['rent', 'insurance', 'fuel', 'wallet', 'government', 'education', 'jewellery'],
     contextInput: {
       kind: 'base_cashback',
       label: 'Base cashback earned this month',

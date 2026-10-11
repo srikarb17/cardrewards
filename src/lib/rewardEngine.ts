@@ -22,6 +22,8 @@ export interface RewardBreakdown {
   preferenceHint?: string;      // surfaced when user has NOT set a rate-elevating preference
   preferenceApplied?: string;   // surfaced when user HAS set a rate-elevating preference (quiet ack)
   conditionalUpTo?: number;     // dynamic-cap reward that depends on context the user has not supplied
+  conditionalOptions?: { label: string; value: number }[]; // result depends on how/where the spend was made
+  unresolvedFields?: string[];  // result-specific rules not confirmed by an official source (lowers verification)
   indicative?: boolean;         // result depends on unknown prior usage; shown with an uncertainty note
 }
 
@@ -112,10 +114,11 @@ function resolvePreferenceOverride(
     // AND travel bookings (flights/hotels) made via Amazon Pay. Fire whenever
     // the user picked Amazon as the merchant, or when no merchant is set and
     // the category is 'online' or 'travel' (legacy default behaviour).
+    // ICICI announcement (effective 11 Oct 2025): flights and hotels booked through
+    // Amazon Pay earn 5% (Prime) / 3% (non-Prime). Travel with no merchant is NOT
+    // assumed to be Amazon; it is shown as a conditional result instead.
     const isAmazonContext =
-      // Current ICICI terms (updated 13 Jan 2026) exclude flight and hotel bookings via
-      // Amazon Pay from the 5% / 3% rates, so travel never takes the Amazon rate.
-      category !== 'travel' && (merchantId === 'amazon' || (!merchantId && category === 'online'));
+      merchantId === 'amazon' || (!merchantId && category === 'online');
     if (isAmazonContext) {
       // Only add the "assumes Amazon" caveat on the legacy no-merchant path.
       // When the user explicitly picked Amazon, the caveat is redundant.
@@ -279,6 +282,91 @@ export function calculateReward(
   category: Category,
   merchantId?: string,
   preferences?: PreferencesMap,
+  priorMonthlySpend?: number,
+): CardResult {
+  const r = calculateRewardCore(card, amount, category, merchantId, preferences, priorMonthlySpend);
+  return applyChannelContext(r, amount, category, merchantId, preferences);
+}
+
+function paymentChannelPref(cardId: string, preferences?: PreferencesMap) {
+  const ch = preferences?.[cardId]?.payment_channel;
+  return typeof ch === 'string' ? (ch as 'online' | 'pos' | 'in_app' | 'upi') : undefined;
+}
+
+function addNote(existing: string | undefined, note: string) {
+  return existing ? `${existing} ${note}` : note;
+}
+
+// Result-specific channel/service context that the base calculation cannot know.
+function applyChannelContext(
+  r: CardResult,
+  amount: number,
+  category: Category,
+  merchantId: string | undefined,
+  preferences: PreferencesMap | undefined,
+): CardResult {
+  if (r.excluded || !isValidAmount(amount)) return r;
+  const id = r.card.id;
+  const prefs = preferences?.[id] ?? {};
+  const b = { ...r.breakdown };
+  const unresolved = new Set(b.unresolvedFields ?? []);
+  let rewardValue = r.rewardValue;
+
+  if (id === 'icici-amazon-pay' && category === 'travel' && !merchantId) {
+    // Booking channel unknown: show every outcome instead of assuming Amazon Pay.
+    b.conditionalOptions = [
+      { label: 'Booked through Amazon Pay, Prime member', value: Math.round(amount * 0.05) },
+      { label: 'Booked through Amazon Pay, not Prime', value: Math.round(amount * 0.03) },
+      { label: 'Eligible domestic booking outside Amazon', value: rewardValue },
+    ];
+    b.merchantNote = addNote(b.merchantNote, 'Booking channel not selected. Shown at the outside-Amazon rate; flights and hotels booked through Amazon Pay earn 5% (Prime) or 3%. Pick Amazon to see that rate.');
+    unresolved.add('booking_channel');
+  }
+
+  if (id === 'hdfc-swiggy') {
+    if (merchantId === 'swiggy-genie') {
+      b.merchantNote = addNote(b.merchantNote, 'Swiggy Genie is not one of the 10% services (Food, Instamart, Dineout) in the current terms. Shown at the 1% other-spend rate; the exact bucket for Genie is not stated.');
+      unresolved.add('swiggy_service');
+    } else if (merchantId === 'swiggy' && r.breakdown.merchantApplied) {
+      b.merchantNote = addNote(b.merchantNote, 'Assumes Swiggy Food, Instamart or Dineout. Swiggy Genie does not get 10%.');
+    }
+  }
+
+  if (id === 'axis-airtel') {
+    const channel = paymentChannelPref(id, preferences);
+    const isAirtelBucket = category === 'telecom' || category === 'utilities';
+    if (isAirtelBucket && prefs.airtel_thanks_channel === false) {
+      rewardValue = 0;
+      b.baseReward = 0;
+      b.totalValue = 0;
+      b.conditionalUpTo = undefined;
+      b.capApplied = undefined;
+      b.baseExplanation = 'Paid outside the Airtel Thanks app, so the Airtel and utility cashback does not apply.';
+    } else if (isAirtelBucket && channel === 'upi') {
+      if (prefs.vpa_mid_recognised === true) {
+        b.merchantNote = addNote(b.merchantNote, 'UPI through Airtel Thanks counts when Axis recognises the merchant ID or VPA.');
+      } else {
+        b.merchantNote = addNote(b.merchantNote, 'Paid by UPI: eligibility depends on Axis recognising the Airtel Thanks merchant ID or VPA. Not confirmed for this payment.');
+        unresolved.add('vpa_classification');
+      }
+    } else if (isAirtelBucket) {
+      b.merchantNote = addNote(b.merchantNote, 'Assumes payment through the Airtel Thanks app; eligibility depends on Axis recognising the merchant ID or VPA.');
+    } else if (channel === 'upi' || category === 'upi') {
+      unresolved.add('upi_treatment');
+      b.merchantNote = addNote(b.merchantNote, 'UPI treatment for this spend is not stated in the current Axis terms. Shown at the underlying rate.');
+    }
+  }
+
+  if (unresolved.size) b.unresolvedFields = Array.from(unresolved);
+  return { ...r, rewardValue, breakdown: b };
+}
+
+function calculateRewardCore(
+  card: CreditCard,
+  amount: number,
+  category: Category,
+  merchantId?: string,
+  preferences?: PreferencesMap,
   // Context the user supplied for this card: prior eligible spend this period, or
   // base cashback earned this month (cards with contextInput.kind 'base_cashback').
   // undefined = unknown.
@@ -299,9 +387,16 @@ export function calculateReward(
   // ── Merchant-specific rule resolution (optional, conservative) ──
   // If merchantId is not provided, this returns { kind: 'fallback' } and the
   // existing category/default logic runs unchanged.
-  const merchantResolution = merchantId
-    ? resolveMerchantRule({ cardId: card.id, category, merchantId })
+  let merchantResolution: ReturnType<typeof resolveMerchantRule> = merchantId
+    ? resolveMerchantRule({ cardId: card.id, category, merchantId, paymentChannel: paymentChannelPref(card.id, preferences) })
     : { kind: 'fallback' as const };
+  // A payment-channel exclusion removes only the merchant benefit (e.g. Airtel Axis
+  // partner value back on UPI); the card's own category/base rule still applies.
+  let channelNote: string | undefined;
+  if (merchantResolution.kind === 'exclude' && merchantResolution.channelOnly) {
+    channelNote = merchantResolution.reason;
+    merchantResolution = { kind: 'fallback' };
+  }
   const merchantDisplay = merchantId ? getMerchant(merchantId)?.displayName : undefined;
 
   // STEP 2a: Check exclusions (card-level OR merchant-level)
@@ -312,7 +407,9 @@ export function calculateReward(
       excluded: true,
       breakdown: {
         baseReward: 0,
-        baseExplanation: `This card does not earn rewards on ${catLabel} transactions.`,
+        baseExplanation: card.type === 'cashback'
+          ? `${catLabel} is excluded from cashback.`
+          : `This card does not earn rewards on ${catLabel} transactions.`,
         totalValue: 0,
         cardNote,
       },
@@ -580,6 +677,8 @@ export function calculateReward(
   if (merchantId) {
     if (merchantResolution.kind === 'do_not_apply') {
       merchantNote = `${merchantResolution.reason} Using category/default reward.`;
+    } else if (channelNote) {
+      merchantNote = `${channelNote} Using the card's category/base rate instead.`;
     } else if (merchantResolution.kind === 'fallback') {
       merchantNote = 'No verified merchant-specific rule found; using category/default reward.';
     }

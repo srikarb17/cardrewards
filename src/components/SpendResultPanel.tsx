@@ -122,6 +122,14 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
           {breakdown.conditionalUpTo !== undefined && (
             <p className="text-[11px] text-muted-foreground mt-0.5">Conditional: up to ₹{breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.</p>
           )}
+          {breakdown.conditionalOptions && (
+            <ul className="text-[11px] text-muted-foreground mt-0.5 space-y-0.5">
+              <li>Conditional, depends on where you book:</li>
+              {breakdown.conditionalOptions.map((o) => (
+                <li key={o.label}>₹{o.value.toLocaleString('en-IN')} if {o.label.charAt(0).toLowerCase() + o.label.slice(1)}</li>
+              ))}
+            </ul>
+          )}
           {reason && (
             <span
               className={`mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium ${reasonToneClass[reason.tone]}`}
@@ -384,6 +392,14 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                 <p className="text-[11px] text-muted-foreground mt-0.5 max-w-[14rem] ml-auto">
                   Conditional: up to ₹{bestOwned.breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.
                 </p>
+              )}
+              {bestOwned.breakdown.conditionalOptions && (
+                <ul className="text-[11px] text-muted-foreground mt-0.5 max-w-[16rem] ml-auto space-y-0.5">
+                  <li>Conditional, depends on where you book:</li>
+                  {bestOwned.breakdown.conditionalOptions.map((o) => (
+                    <li key={o.label}>₹{o.value.toLocaleString('en-IN')} if {o.label.charAt(0).toLowerCase() + o.label.slice(1)}</li>
+                  ))}
+                </ul>
               )}
               <div className="mt-1.5 flex justify-end">
                 <ReportRewardDialog

@@ -65,10 +65,16 @@ describe('2. effective dates', () => {
 });
 
 describe('3. current terms win over older documents', () => {
-  it('Amazon Pay flight and hotel bookings no longer get 3% or 5% (terms updated 13 Jan 2026)', () => {
-    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon').r.rewardValue).toBe(200);
-    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon', { 'icici-amazon-pay': { amazon_prime_member: true } }).r.rewardValue).toBe(200);
-    expect(scenario('icici-amazon-pay', 20000, 'travel').r.rewardValue).toBe(200);
+  it('Amazon Pay flights and hotels earn 3% non-Prime and 5% Prime (ICICI announcement, effective 11 Oct 2025)', () => {
+    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon').r.rewardValue).toBe(600);
+    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon', { 'icici-amazon-pay': { amazon_prime_member: true } }).r.rewardValue).toBe(1000);
+  });
+  it('travel with no booking channel is conditional, not assumed to be Amazon Pay', () => {
+    const { r, v } = scenario('icici-amazon-pay', 20000, 'travel');
+    expect(r.rewardValue).toBe(200);
+    expect(r.breakdown.conditionalOptions?.map((o) => o.value)).toEqual([1000, 600, 200]);
+    expect(v.status).toBe('partially_verified');
+    expect(v.missingFields).toEqual(['booking_channel']);
   });
   it('Swiggy HDFC 1% bucket is capped at ₹500 per billing cycle', () => {
     expect(scenario('hdfc-swiggy', 100000, 'groceries').r.rewardValue).toBe(500);
@@ -81,11 +87,12 @@ describe('3. current terms win over older documents', () => {
   it('conflicts are recorded in reviewer notes', () => {
     expect(field('axis-airtel', 'cap_period')?.reviewerNote).toMatch(/statement/i);
     expect(field('axis-airtel', 'exclusions')?.reviewerNote).toMatch(/UPI/);
+    expect(field('axis-airtel', 'exclusions')?.status).toBe('verified');
   });
 });
 
 describe('4. scenario-level status', () => {
-  it('Airtel Axis: every scenario is at most Partially verified because the UPI exclusion is unsourced', () => {
+  it('Airtel Axis: sourced results are Verified now that the blanket UPI exclusion is removed', () => {
     const cases = [
       scenario('axis-airtel', 1000, 'telecom', undefined, undefined, 300),
       scenario('axis-airtel', 2000, 'utilities', undefined, undefined, 300),
@@ -94,16 +101,34 @@ describe('4. scenario-level status', () => {
     ];
     expect(cases.map((c) => c.r.rewardValue)).toEqual([250, 200, 100, 100]);
     for (const c of cases) {
-      expect(c.v.status).toBe('partially_verified');
-      expect(c.v.missingFields).toEqual(['exclusions']);
+      expect(c.v.status).toBe('verified');
+      expect(c.v.missingFields).toEqual([]);
     }
     expect(cases[0].v.fieldsUsed).toContain('channel');
     expect(cases[3].v.fieldsUsed).toContain('merchant:zomato');
   });
-  it('Airtel Axis excluded fuel earns 0 and is not shown as Verified', () => {
+  it('Airtel Axis fuel earns 0, is Verified from the official exclusion and says so', () => {
     const { r, v } = scenario('axis-airtel', 5000, 'fuel');
     expect(r.rewardValue).toBe(0);
-    expect(v.status).not.toBe('verified');
+    expect(r.breakdown.baseExplanation).toBe('Fuel is excluded from cashback.');
+    expect(v.status).toBe('verified');
+    expect(v.sources.map((s) => s.id)).toContain('axis-airtel-tnc');
+  });
+  it('Airtel Axis eligible category with an unresolved UPI/VPA rule is Partially verified', () => {
+    const { r, v } = scenario('axis-airtel', 1000, 'telecom', undefined, { 'axis-airtel': { payment_channel: 'upi' } }, 300);
+    expect(r.rewardValue).toBe(250);
+    expect(v.status).toBe('partially_verified');
+    expect(v.missingFields).toEqual(['vpa_classification']);
+  });
+  it('an unresolved field on one result does not lower a fully sourced zero-reward result', () => {
+    scenario('axis-airtel', 1000, 'telecom', undefined, { 'axis-airtel': { payment_channel: 'upi' } }, 300);
+    expect(scenario('axis-airtel', 5000, 'fuel', undefined, { 'axis-airtel': { payment_channel: 'upi' } }).v.status).toBe('verified');
+  });
+  it('card-level Partially verified does not force every result to Partially verified', () => {
+    const c = card('hdfc-swiggy');
+    expect(scenario('hdfc-swiggy', 5000, 'online', 'myntra').v.status).toBe('partially_verified');
+    expect(scenario('hdfc-swiggy', 20000, 'rent').v.status).toBe('verified');
+    expect(c.id).toBe('hdfc-swiggy');
   });
   it('Swiggy HDFC: Swiggy food, other spend and excluded rent are Verified; generic online is Partially verified', () => {
     const food = scenario('hdfc-swiggy', 1000, 'dining', 'swiggy');
@@ -144,7 +169,9 @@ describe('5. ten-card reward regression', () => {
     'sbi-bpcl|fuel 5k': 156, 'sbi-bpcl|groceries 10k': 125,
     // Intentional corrections (before -> after): 100 -> 0, 1000 -> 500, 600 -> 200, 1000 -> 200, 600 -> 200.
     'axis-airtel|education 10k': 0, 'hdfc-swiggy|groceries 1L (1% bucket)': 500,
-    'icici-amazon-pay|amazon travel 20k non-Prime': 200, 'icici-amazon-pay|amazon travel 20k Prime': 200,
+    // Amazon Pay flights/hotels restored per ICICI announcement (11 Oct 2025): 600 and 1000.
+    // No-channel travel stays 200 but is now shown as a conditional result.
+    'icici-amazon-pay|amazon travel 20k non-Prime': 600, 'icici-amazon-pay|amazon travel 20k Prime': 1000,
     'icici-amazon-pay|travel 20k no merchant': 200,
   };
   for (const s of REGRESSION_SCENARIOS) {
