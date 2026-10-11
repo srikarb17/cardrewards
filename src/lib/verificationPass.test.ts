@@ -173,6 +173,13 @@ describe('5. ten-card reward regression', () => {
     // No-channel travel stays 200 but is now shown as a conditional result.
     'icici-amazon-pay|amazon travel 20k non-Prime': 600, 'icici-amazon-pay|amazon travel 20k Prime': 1000,
     'icici-amazon-pay|travel 20k no merchant': 200,
+    // Flipkart Axis SuperElite corrections, 11 Oct 2026 (before -> after): the Flipkart bonus
+    // was applied to all online spend and had no per-order cap. amazon 1200 -> 200,
+    // online no merchant 1200 -> 200, flipkart 1k Plus 120 -> 120, unknown status 120 -> 60
+    // (conditional), flipkart 50k Plus 6002 -> 300, groceries unchanged at 200.
+    'axis-flipkart-super-elite|amazon 10k': 200, 'axis-flipkart-super-elite|online 10k no merchant': 200,
+    'axis-flipkart-super-elite|flipkart 1k Plus': 120, 'axis-flipkart-super-elite|flipkart 1k status unknown': 60,
+    'axis-flipkart-super-elite|flipkart 50k Plus (order cap)': 300, 'axis-flipkart-super-elite|groceries 10k': 200,
   };
   for (const s of REGRESSION_SCENARIOS) {
     it(`${s.cardId}: ${s.label}`, () => {
