@@ -36,7 +36,7 @@ function getRowReason(result: CardResult, isBest: boolean): RowReason | null {
   if (excluded) {
     return { label: 'Category excluded', tone: 'block', Icon: Ban };
   }
-  if (breakdown.merchantApplied && breakdown.merchantNote && breakdown.baseReward > 0 && !breakdown.merchantNote.startsWith('No verified')) {
+  if (breakdown.merchantApplied && breakdown.merchantNote && breakdown.baseReward > 0 && !breakdown.merchantNote.startsWith('No verified') && !/Using |normal reward/.test(breakdown.merchantNote)) {
     return { label: `Merchant rule: ${breakdown.merchantApplied}`, tone: 'win', Icon: Sparkles };
   }
   if (breakdown.warning) {
@@ -194,7 +194,7 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
                 <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-secondary/40 text-foreground/90">
                   <Info className="w-3 h-3 mt-0.5 flex-shrink-0" />
                   <span>
-                    Credited to: {breakdown.rewardDestination}. Statement cashback on this spend: ₹0.
+                    Partner wallet value back, credited to: {breakdown.rewardDestination}. Statement cashback on this spend: ₹{(breakdown.statementCashback ?? 0).toLocaleString('en-IN')}. These amounts are not combined.
                   </span>
                 </div>
               )}
@@ -390,7 +390,16 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                   <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
                 )}
               </span>
-              <p className="text-xs text-muted-foreground mt-0.5">estimated reward</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {bestOwned.breakdown.rewardDestination ? 'partner wallet value back' : 'estimated reward'}
+              </p>
+              {bestOwned.breakdown.rewardDestination && (
+                <div className="text-[11px] text-muted-foreground mt-1 max-w-[10rem] sm:max-w-[16rem] ml-auto space-y-0.5" data-testid="top-reward-destination">
+                  <p className="text-foreground/90">Credited to: {bestOwned.breakdown.rewardDestination}</p>
+                  <p>Statement cashback on this spend: ₹{(bestOwned.breakdown.statementCashback ?? 0).toLocaleString('en-IN')}</p>
+                  <p>These two amounts are not combined.</p>
+                </div>
+              )}
               {bestOwned.breakdown.indicative && (
                 <p className="text-[11px] text-muted-foreground mt-0.5 max-w-[14rem] ml-auto">
                   Estimate, not exact. Assumes no eligible spending yet this period.

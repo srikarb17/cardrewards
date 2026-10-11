@@ -25,7 +25,8 @@ export interface RewardBreakdown {
   conditionalOptions?: { label: string; value: number }[]; // result depends on how/where the spend was made
   unresolvedFields?: string[];  // result-specific rules not confirmed by an official source (lowers verification)
   indicative?: boolean;
-  rewardDestination?: string;   // set when the reward is NOT statement cashback (e.g. partner wallet)         // result depends on unknown prior usage; shown with an uncertainty note
+  rewardDestination?: string;   // partner wallet name when the reward is NOT statement cashback
+  statementCashback?: number;   // statement cashback on this spend, kept separate from partner-wallet value back         // result depends on unknown prior usage; shown with an uncertainty note
 }
 
 
@@ -475,7 +476,9 @@ function calculateRewardCore(
     if (card.discontinued) warning = card.warningNote ?? 'Discontinued - no longer issued';
     else if (card.needsLiveMITCFetch) warning = card.warningNote ?? 'Pending issuer T&C verification - values may be stale';
 
-    const merchantNote = merchantResolution.warning
+    const merchantNote = rule.rewardDestination
+      ? `This benefit is credited to your partner wallet, not as statement cashback. Offer applies only on eligible app/website card payments.${merchantResolution.warning ? ` ${merchantResolution.warning}` : ''}`
+      : merchantResolution.warning
       ? `Merchant-specific reward applied for ${merchantDisplay ?? 'merchant'}. ${merchantResolution.warning}`
       : `Merchant-specific reward applied for ${merchantDisplay ?? 'merchant'}.`;
 
@@ -493,6 +496,7 @@ function calculateRewardCore(
         merchantNote,
         cardNote,
         rewardDestination: rule.rewardDestination,
+        statementCashback: rule.rewardDestination ? 0 : undefined,
       },
     };
   }
@@ -677,7 +681,12 @@ function calculateRewardCore(
   // Merchant fallback note (only when user picked a merchant but no rule matched)
   let merchantNote: string | undefined;
   if (merchantId) {
-    if (merchantResolution.kind === 'do_not_apply') {
+    const isPartnerOffer = getActiveRules().some((r) => r.cardId === card.id && r.merchantId === merchantId && !!r.rewardDestination);
+    if (isPartnerOffer && channelNote && paymentChannelPref(card.id, preferences) === 'upi') {
+      merchantNote = 'UPI payments are not eligible for the preferred-partner value-back offer, so only the card\'s normal reward is shown.';
+    } else if (isPartnerOffer && (merchantResolution.kind === 'do_not_apply' || channelNote)) {
+      merchantNote = 'This spend does not qualify for the preferred-partner offer, so only the card\'s normal reward is shown.';
+    } else if (merchantResolution.kind === 'do_not_apply') {
       merchantNote = `${merchantResolution.reason} Using category/default reward.`;
     } else if (channelNote) {
       merchantNote = `${channelNote} Using the card's category/base rate instead.`;

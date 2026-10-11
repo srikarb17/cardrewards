@@ -372,6 +372,11 @@ export const merchants: Merchant[] = [
 ];
 
 
+/** Airtel Axis preferred partners: app/website only, value back needs an online card payment. */
+export const PREFERRED_PARTNER_MERCHANTS = ['district', 'zomato', 'blinkit'] as const;
+export const isPreferredPartnerMerchant = (id?: string) =>
+  !!id && (PREFERRED_PARTNER_MERCHANTS as readonly string[]).includes(id);
+
 export function getMerchant(id: string): Merchant | undefined {
   return merchants.find((m) => m.merchantId === id && m.active);
 }

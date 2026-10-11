@@ -83,8 +83,9 @@ describe('Airtel Axis District Movies partner value back', () => {
   it('online card payment earns 10% partner-wallet value back', () => {
     const { r, v } = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'online' });
     expect(r.rewardValue).toBe(100);
-    expect(r.breakdown.rewardDestination).toMatch(/District wallet/);
-    expect(r.breakdown.rewardDestination).toMatch(/not statement cashback/);
+    expect(r.breakdown.rewardDestination).toBe('District wallet');
+    expect(r.breakdown.statementCashback).toBe(0);
+    expect(r.breakdown.merchantNote).toMatch(/partner wallet, not as statement cashback/);
     expect(v.fieldsUsed).toContain('merchant:district');
     expect(v.sources.some((s) => s.id === 'rule:axis-airtel__district')).toBe(true);
   });
@@ -92,8 +93,21 @@ describe('Airtel Axis District Movies partner value back', () => {
     const { r } = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'upi' });
     expect(r.rewardValue).toBe(10);
     expect(r.breakdown.rewardDestination).toBeUndefined();
-    expect(r.breakdown.merchantNote).toMatch(/UPI payments are not eligible/);
+    expect(r.breakdown.merchantNote).toMatch(/UPI payments are not eligible for the preferred-partner/);
+    expect(r.breakdown.statementCashback).toBeUndefined();
   });
+  it('outside the partner app falls back with the not-qualify note', () => {
+    const { r } = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'pos' });
+    expect(r.rewardValue).toBe(10);
+    expect(r.breakdown.merchantNote).toMatch(/does not qualify for the preferred-partner offer/);
+  });
+  for (const [m, cat, w] of [['zomato', 'dining', 'Zomato wallet'], ['blinkit', 'groceries', 'Blinkit wallet']]) {
+    it(`${m} online card payment reports ${w}`, () => {
+      const { r } = run('axis-airtel', 1000, cat, m, { payment_channel: 'online' });
+      expect(r.rewardValue).toBe(100);
+      expect(r.breakdown.rewardDestination).toBe(w);
+    });
+  }
   it('verification matches the Zomato treatment', () => {
     const d = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'online' }).v;
     const z = run('axis-airtel', 1000, 'dining', 'zomato', { payment_channel: 'online' }).v;
