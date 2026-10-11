@@ -65,10 +65,16 @@ describe('2. effective dates', () => {
 });
 
 describe('3. current terms win over older documents', () => {
-  it('Amazon Pay flight and hotel bookings no longer get 3% or 5% (terms updated 13 Jan 2026)', () => {
-    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon').r.rewardValue).toBe(200);
-    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon', { 'icici-amazon-pay': { amazon_prime_member: true } }).r.rewardValue).toBe(200);
-    expect(scenario('icici-amazon-pay', 20000, 'travel').r.rewardValue).toBe(200);
+  it('Amazon Pay flights and hotels earn 3% non-Prime and 5% Prime (ICICI announcement, effective 11 Oct 2025)', () => {
+    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon').r.rewardValue).toBe(600);
+    expect(scenario('icici-amazon-pay', 20000, 'travel', 'amazon', { 'icici-amazon-pay': { amazon_prime_member: true } }).r.rewardValue).toBe(1000);
+  });
+  it('travel with no booking channel is conditional, not assumed to be Amazon Pay', () => {
+    const { r, v } = scenario('icici-amazon-pay', 20000, 'travel');
+    expect(r.rewardValue).toBe(200);
+    expect(r.breakdown.conditionalOptions?.map((o) => o.value)).toEqual([1000, 600, 200]);
+    expect(v.status).toBe('partially_verified');
+    expect(v.missingFields).toEqual(['booking_channel']);
   });
   it('Swiggy HDFC 1% bucket is capped at ₹500 per billing cycle', () => {
     expect(scenario('hdfc-swiggy', 100000, 'groceries').r.rewardValue).toBe(500);
@@ -81,6 +87,7 @@ describe('3. current terms win over older documents', () => {
   it('conflicts are recorded in reviewer notes', () => {
     expect(field('axis-airtel', 'cap_period')?.reviewerNote).toMatch(/statement/i);
     expect(field('axis-airtel', 'exclusions')?.reviewerNote).toMatch(/UPI/);
+    expect(field('axis-airtel', 'exclusions')?.status).toBe('verified');
   });
 });
 

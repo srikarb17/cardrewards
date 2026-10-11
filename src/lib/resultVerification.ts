@@ -58,6 +58,10 @@ export const FIELD_LABELS: Record<string, string> = {
   transfer_ratio: 'Transfer ratio',
   milestone: 'Milestone value',
   tier: 'Spend slabs',
+  booking_channel: 'Booking channel (Amazon Pay or elsewhere)',
+  swiggy_service: 'Swiggy service bucket',
+  vpa_classification: 'UPI merchant ID / VPA recognition',
+  upi_treatment: 'UPI treatment for this spend',
 };
 
 export function fieldLabel(field: string): string {
@@ -96,6 +100,9 @@ export function fieldsUsedFor(
   if ((category === 'online' && card.onlineCashbackSlabs?.length) || card.monthlySpendTier) fields.push('tier');
   if (card.type !== 'cashback') fields.push('point_value');
   fields.push('reward_destination');
+  // Result-specific gaps reported by the engine (booking channel, Swiggy service,
+  // UPI/VPA treatment). They have no field-level evidence, so they lower only this result.
+  for (const f of result?.breakdown.unresolvedFields ?? []) fields.push(f);
   return Array.from(new Set(fields));
 }
 
@@ -160,7 +167,8 @@ export function getResultVerification(input: ResultVerificationInput): ResultVer
   for (const field of fieldsUsed) {
     if (field.startsWith('merchant:')) {
       const mId = field.slice(9);
-      const rule = getActiveRules().find((r) => r.cardId === card.id && r.merchantId === mId);
+      const rules = getActiveRules().filter((r) => r.cardId === card.id && r.merchantId === mId);
+      const rule = rules.find((r) => r.category === category) ?? rules[0];
       if (rule && rule.confidence === 'official' && isOfficialIssuerUrl(rule.sourceUrl)) {
         extraSources.push({
           id: `rule:${rule.ruleId}`, sourceType: 'issuer_page', title: `${card.issuer} merchant terms`,
