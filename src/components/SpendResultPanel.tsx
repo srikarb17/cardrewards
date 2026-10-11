@@ -394,7 +394,7 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                 {bestOwned.breakdown.rewardDestination ? 'partner wallet value back' : 'estimated reward'}
               </p>
               {bestOwned.breakdown.rewardDestination && (
-                <div className="text-[11px] text-muted-foreground mt-1 max-w-[16rem] ml-auto space-y-0.5" data-testid="top-reward-destination">
+                <div className="text-[11px] text-muted-foreground mt-1 max-w-[10rem] sm:max-w-[16rem] ml-auto space-y-0.5" data-testid="top-reward-destination">
                   <p className="text-foreground/90">Credited to: {bestOwned.breakdown.rewardDestination}</p>
                   <p>Statement cashback on this spend: ₹{(bestOwned.breakdown.statementCashback ?? 0).toLocaleString('en-IN')}</p>
                   <p>These two amounts are not combined.</p>
