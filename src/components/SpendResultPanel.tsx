@@ -36,7 +36,7 @@ function getRowReason(result: CardResult, isBest: boolean): RowReason | null {
   if (excluded) {
     return { label: 'Category excluded', tone: 'block', Icon: Ban };
   }
-  if (breakdown.merchantApplied && breakdown.merchantNote && breakdown.baseReward > 0 && !breakdown.merchantNote.startsWith('No verified')) {
+  if (breakdown.merchantApplied && breakdown.merchantNote && breakdown.baseReward > 0 && !breakdown.merchantNote.startsWith('No verified') && !/Using |normal reward/.test(breakdown.merchantNote)) {
     return { label: `Merchant rule: ${breakdown.merchantApplied}`, tone: 'win', Icon: Sparkles };
   }
   if (breakdown.warning) {
