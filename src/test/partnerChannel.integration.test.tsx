@@ -13,7 +13,8 @@ async function setup(query: string, pick: RegExp) {
   );
   fireEvent.change(screen.getByLabelText('Spend amount in rupees'), { target: { value: '1000' } });
   fireEvent.change(screen.getByPlaceholderText(/Try Swiggy/), { target: { value: query } });
-  fireEvent.click((await screen.findAllByText(pick, {}, { timeout: 3000 }))[0]);
+  const opt = (await screen.findAllByRole("option", {}, { timeout: 3000 })).find((o) => pick.test(o.querySelector("span")?.textContent ?? ""))!;
+  fireEvent.mouseDown(opt);
 }
 
 describe('preferred-partner payment choice', () => {
