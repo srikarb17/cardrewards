@@ -41,8 +41,16 @@ export const merchants: Merchant[] = [
     merchantId: 'swiggy',
     displayName: 'Swiggy',
     defaultCategory: 'dining',
-    aliases: ['swiggy food', 'swiggy instamart', 'instamart', 'dineout', 'genie'],
-    warningNote: 'Behavior can vary across Swiggy Food, Instamart, Dineout, and Genie. Verify card-specific caps.',
+    aliases: ['swiggy food', 'swiggy instamart', 'instamart', 'dineout', 'swiggy dineout'],
+    warningNote: 'Covers Swiggy Food, Instamart and Dineout. Swiggy Genie is listed separately because card offers can treat it differently.',
+    active: true,
+  },
+  {
+    merchantId: 'swiggy-genie',
+    displayName: 'Swiggy Genie',
+    defaultCategory: 'other',
+    aliases: ['genie', 'swiggy genie', 'pick up and drop'],
+    warningNote: 'Swiggy Genie is a pick-up and drop service. It is not part of Swiggy Food, Instamart or Dineout offers.',
     active: true,
   },
   {

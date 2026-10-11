@@ -29,7 +29,7 @@ export type ResolveContext = {
 
 export type ResolverResult =
   | { kind: 'apply'; rule: MerchantRewardRule; warning?: string }
-  | { kind: 'exclude'; rule: MerchantRewardRule; reason: string }
+  | { kind: 'exclude'; rule: MerchantRewardRule; reason: string; channelOnly?: boolean }
   | { kind: 'fallback'; reason?: string }
   | { kind: 'do_not_apply'; reason: string };
 
@@ -79,7 +79,8 @@ export function resolveMerchantRule(ctx: ResolveContext): ResolverResult {
     return {
       kind: 'exclude',
       rule,
-      reason: `Excluded for ${ctx.paymentChannel} payments on this merchant.`,
+      reason: `${ctx.paymentChannel === 'upi' ? 'UPI' : ctx.paymentChannel} payments are not eligible for this merchant benefit.`,
+      channelOnly: true,
     };
   }
 

@@ -677,6 +677,8 @@ function calculateRewardCore(
   if (merchantId) {
     if (merchantResolution.kind === 'do_not_apply') {
       merchantNote = `${merchantResolution.reason} Using category/default reward.`;
+    } else if (channelNote) {
+      merchantNote = `${channelNote} Using the card's category/base rate instead.`;
     } else if (merchantResolution.kind === 'fallback') {
       merchantNote = 'No verified merchant-specific rule found; using category/default reward.';
     }

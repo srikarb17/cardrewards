@@ -180,12 +180,9 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
       v('base_rate', ['axis-airtel-tnc', 'axis-airtel-page'], T, '1% base cashback, no cap', '2026-04-12'),
       v('cap', ['axis-airtel-tnc', 'axis-airtel-page'], T, '25% capped at 2× and 10% at 1× base cashback; partner value back ₹200 per partner per month', '2026-04-12'),
       v('cap_period', ['axis-airtel-tnc'], T, 'Terms say statement cycle and statement month; product page says per month. Modelled as statement cycle.', '2026-04-12'),
-      v('channel', ['axis-airtel-tnc', 'axis-airtel-page'], T, 'Airtel Thanks app required for 25% and 10%; utility and telecom paid elsewhere earn nothing; value back needs online card payment, not UPI, ₹499 minimum on Zomato and Blinkit', '2026-04-12'),
+      v('channel', ['axis-airtel-tnc', 'axis-airtel-page'], T, 'Airtel Thanks app required for 25% and 10%; Axis may identify these spends by merchant ID and, for UPI, by VPA ID; utility and telecom paid elsewhere earn nothing. Partner value back (Zomato, Blinkit, District) needs an online card payment, not UPI, ₹499 minimum on Zomato and Blinkit', '2026-04-12'),
       v('reward_destination', ['axis-airtel-tnc', 'axis-airtel-page'], T, 'Credited next billing cycle, 3 days before statement date'),
-      {
-        field: 'exclusions', status: 'unverified', sourceIds: ['axis-airtel-tnc', 'axis-cc-revision-2026-08'], checkedAt: T,
-        reviewerNote: 'Issuer list (EMI, cash, fuel, rent, wallet, jewellery, insurance, education, government, gift cards, tolls) matches SpendSmart data, but SpendSmart also excludes UPI, which the current terms do not state. Kept pending review.',
-      },
+      v('exclusions', ['axis-airtel-tnc', 'axis-cc-revision-2026-08'], T, 'EMI, cash, fuel, rent, wallet, jewellery, insurance, education, government, gift cards, tolls. No blanket UPI exclusion: the "UPI not eligible" line applies only to partner value back. Generic UPI treatment per category is not stated (kept as a result-level gap).', '2026-04-12'),
     ],
   },
   'hdfc-swiggy': {
