@@ -73,6 +73,7 @@ const SpendFlow = () => {
   // in-store (the chosen category is used as-is); choosing Online evaluates the
   // spend under the 'online' category instead.
   const [spendOnline, setSpendOnline] = useState(false);
+  const [partnerChannel, setPartnerChannel] = useState<'card_online' | 'upi' | 'other'>('card_online');
   const [merchantId, setMerchantId] = useState<string>('');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
@@ -239,8 +240,17 @@ const SpendFlow = () => {
 
   // When the user says the spend is online, evaluate under the 'online'
   // category so flat-online-rate cards (e.g. SBI Cashback 5%) rank correctly.
+  // Preferred-partner merchants (District, Zomato, Blinkit) are app/website only:
+  // the choice that matters is card vs UPI, not online vs in-store.
+  const isPartner = isPreferredPartnerMerchant(merchantId);
   const effectiveCategory: Category | '' =
-    category !== '' && category !== 'online' && spendOnline ? 'online' : category;
+    category !== '' && category !== 'online' && spendOnline && !isPartner ? 'online' : category;
+  // Session-only, never saved: feeds the payment channel for this calculation.
+  const evalPreferences = useMemo<PreferencesMap>(() => {
+    if (!isPartner) return preferences;
+    const channel = partnerChannel === 'card_online' ? 'online' : partnerChannel === 'upi' ? 'upi' : 'pos';
+    return { ...preferences, 'axis-airtel': { ...(preferences['axis-airtel'] ?? {}), payment_channel: channel } };
+  }, [isPartner, partnerChannel, preferences]);
   // Starting a new calculation (different or cleared category) clears session-only amounts.
   useEffect(() => {
     setTierDrafts({});
@@ -255,10 +265,11 @@ const SpendFlow = () => {
       scopeIds,
       cards,
       merchantId || undefined,
-      preferences,
+      evalPreferences,
       monthlySpend,
     );
-  }, [amountNum, effectiveCategory, scopeIds, cards, merchantId, preferences, monthlySpend]);
+  }, [amountNum, effectiveCategory, scopeIds, cards, merchantId, evalPreferences, monthlySpend]);
+  useEffect(() => { setPartnerChannel('card_online'); }, [merchantId]);
 
   // The Magnus-style note is only relevant when a tier card actually appears
   // in the current result.
@@ -511,7 +522,39 @@ const SpendFlow = () => {
 
               {/* Online or in-store? Flat-online-rate cards (e.g. SBI Cashback)
                   only rank correctly when we know this. */}
-              {category && category !== 'online' && (
+              {isPartner && (
+                <div className="mb-4">
+                  <p className="section-label mb-2">How are you paying?</p>
+                  <div className="inline-flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Payment method">
+                    {([
+                      { value: 'card_online', label: 'Card online' },
+                      { value: 'upi', label: 'UPI' },
+                      { value: 'other', label: 'Outside the app' },
+                    ] as const).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setPartnerChannel(opt.value)}
+                        aria-pressed={partnerChannel === opt.value}
+                        className={`px-4 py-2 text-xs font-medium transition-colors ${
+                          partnerChannel === opt.value
+                            ? 'bg-foreground text-background'
+                            : 'bg-secondary/40 text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  {partnerChannel === 'card_online' && (
+                    <p className="text-[11px] text-muted-foreground mt-1.5">
+                      Assumed: card payment in the app or website. Change this if you are paying by UPI.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {category && category !== 'online' && !isPartner && (
                 <div className="mb-4">
                   <p className="section-label mb-2">Buying online or in-store?</p>
                   <div className="inline-flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Online or in-store">
