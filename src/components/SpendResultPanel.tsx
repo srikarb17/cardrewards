@@ -190,6 +190,14 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
                   <span>{breakdown.merchantNote}</span>
                 </div>
               )}
+              {breakdown.rewardDestination && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-secondary/40 text-foreground/90">
+                  <Info className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>
+                    Credited to: {breakdown.rewardDestination}. Statement cashback on this spend: ₹0.
+                  </span>
+                </div>
+              )}
               {breakdown.cardNote && (
                 <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-reward/5 border border-reward/20 text-foreground/90">
                   <Info className="w-3 h-3 mt-0.5 flex-shrink-0 text-reward" />
@@ -198,7 +206,7 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
               )}
               <div className="bg-secondary/30 rounded-xl p-3.5">
                 <p className="text-xs font-medium text-foreground mb-0.5">
-                  {card.type === 'cashback' ? 'Cashback' : 'Reward Points'}
+                  {breakdown.rewardDestination ? 'Partner wallet value back' : card.type === 'cashback' ? 'Cashback' : 'Reward Points'}
                   {!excluded && <span className="ml-2 font-mono text-muted-foreground">₹{breakdown.baseReward.toLocaleString('en-IN')}</span>}
                 </p>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.baseExplanation}</p>

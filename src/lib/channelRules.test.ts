@@ -78,3 +78,31 @@ describe('Amazon Pay travel reward destination', () => {
     expect(CARD_PROVENANCE['icici-amazon-pay'].rewardDestination).toBe('Amazon Pay balance');
   });
 });
+
+describe('Airtel Axis District Movies partner value back', () => {
+  it('online card payment earns 10% partner-wallet value back', () => {
+    const { r, v } = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'online' });
+    expect(r.rewardValue).toBe(100);
+    expect(r.breakdown.rewardDestination).toMatch(/District wallet/);
+    expect(r.breakdown.rewardDestination).toMatch(/not statement cashback/);
+    expect(v.fieldsUsed).toContain('merchant:district');
+    expect(v.sources.some((s) => s.id === 'rule:axis-airtel__district')).toBe(true);
+  });
+  it('UPI gets no value back and falls back to the 1% base, statement cashback', () => {
+    const { r } = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'upi' });
+    expect(r.rewardValue).toBe(10);
+    expect(r.breakdown.rewardDestination).toBeUndefined();
+    expect(r.breakdown.merchantNote).toMatch(/UPI payments are not eligible/);
+  });
+  it('verification matches the Zomato treatment', () => {
+    const d = run('axis-airtel', 1000, 'entertainment', 'district', { payment_channel: 'online' }).v;
+    const z = run('axis-airtel', 1000, 'dining', 'zomato', { payment_channel: 'online' }).v;
+    expect(d.status).toBe(z.status);
+  });
+  it('appears in merchant search', () => {
+    for (const q of ['district', 'district movies']) {
+      const top = searchSpend(q)[0] as { kind: string; merchant?: { merchantId: string } };
+      expect(top.merchant?.merchantId).toBe('district');
+    }
+  });
+});
