@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import SpendFlow from '@/pages/SpendFlow';
 
-function setup(query: string, pick: RegExp) {
+async function setup(query: string, pick: RegExp) {
   render(
     <QueryClientProvider client={new QueryClient()}>
       <MemoryRouter initialEntries={['/spend']}><SpendFlow /></MemoryRouter>
@@ -13,14 +13,14 @@ function setup(query: string, pick: RegExp) {
   );
   fireEvent.change(screen.getByLabelText('Spend amount in rupees'), { target: { value: '1000' } });
   fireEvent.change(screen.getByPlaceholderText(/Try Swiggy/), { target: { value: query } });
-  fireEvent.click(screen.getAllByText(pick)[0]);
+  fireEvent.click((await screen.findAllByText(pick, {}, { timeout: 3000 }))[0]);
 }
 
 describe('preferred-partner payment choice', () => {
   beforeEach(() => localStorage.clear());
 
   it('District offers Card online and UPI, hides In-store, defaults to Card online with the assumption shown', async () => {
-    setup('district', /District Movies/);
+    await setup('district', /District Movies/);
     const group = await screen.findByRole('group', { name: 'Payment method' });
     expect(within(group).getByRole('button', { name: 'Card online' }).getAttribute('aria-pressed')).toBe('true');
     expect(within(group).getByRole('button', { name: 'UPI' })).toBeTruthy();
@@ -29,7 +29,7 @@ describe('preferred-partner payment choice', () => {
   });
 
   it('top result shows District wallet and ₹0 statement cashback, then UPI falls back', async () => {
-    setup('district', /District Movies/);
+    await setup('district', /District Movies/);
     const dest = await screen.findByTestId('top-reward-destination');
     expect(dest.textContent).toMatch(/Credited to: District wallet/);
     expect(dest.textContent).toMatch(/Statement cashback on this spend: ₹0/);
@@ -40,7 +40,7 @@ describe('preferred-partner payment choice', () => {
 
   for (const [q, pick, wallet] of [['zomato', /^Zomato$/, 'Zomato wallet'], ['blinkit', /^Blinkit$/, 'Blinkit wallet']] as const) {
     it(`${q} top result shows ${wallet}`, async () => {
-      setup(q, pick);
+      await setup(q, pick);
       expect((await screen.findByTestId('top-reward-destination')).textContent).toMatch(new RegExp(wallet));
       expect(screen.queryByRole('button', { name: 'In-store' })).toBeNull();
     });
