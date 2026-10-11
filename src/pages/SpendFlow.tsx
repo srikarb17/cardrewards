@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { categories, categoryLabels, Category } from '@/data/cards';
-import { merchants, merchantsForCategory } from '@/data/merchants';
+import { merchants, merchantsForCategory, isPreferredPartnerMerchant } from '@/data/merchants';
 import { evaluate, EngineOutput } from '@/lib/rewardEngine';
 import SpendResultPanel from '@/components/SpendResultPanel';
 import SpendCardSelector from '@/components/SpendCardSelector';
