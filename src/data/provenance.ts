@@ -53,6 +53,26 @@ export const FRESHNESS_DAYS: Record<DataPriority, number> = {
  *  transfer_ratio, milestone, tier
  */
 export const SOURCES: Record<string, SourceReference> = {
+  'axis-se-page': {
+    id: 'axis-se-page', sourceType: 'issuer_page', issuer: 'Axis Bank',
+    title: 'Flipkart Axis Bank SuperElite Credit Card product page', url: 'https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card',
+    checkedAt: '2026-10-11', pageOrSection: 'Benefits; Fees & Charges',
+  },
+  'flipkart-se-benefits': {
+    id: 'flipkart-se-benefits', sourceType: 'rewards_terms', issuer: 'Flipkart (co-brand partner)',
+    title: 'Flipkart SuperElite card benefits page', url: 'https://www.flipkart.com/pages/superelite-card-benefits',
+    checkedAt: '2026-10-11', pageOrSection: 'SuperCoin earning table',
+  },
+  'flipkart-se-faq': {
+    id: 'flipkart-se-faq', sourceType: 'rewards_terms', issuer: 'Flipkart (co-brand partner)',
+    title: 'Flipkart SuperElite card FAQ', url: 'https://www.flipkart.com/pages/superelite-cbc-faq',
+    checkedAt: '2026-10-11', pageOrSection: 'Earning; exclusions; redemption',
+  },
+  'axis-mitc': {
+    id: 'axis-mitc', sourceType: 'mitc', issuer: 'Axis Bank',
+    title: 'Axis Bank credit cards MITC', url: 'https://www.axisbank.com/docs/default-source/default-document-library/mitc-credit-cards.pdf',
+    checkedAt: '2026-10-11', pageOrSection: 'Joining and annual fee table',
+  },
   'sbi-cashback-faq': {
     id: 'sbi-cashback-faq', sourceType: 'issuer_page', issuer: 'SBI Card',
     title: 'Cashback SBI Card FAQ', url: 'https://www.sbicard.com/en/faq/cashback-sbi-card-faq.page',
@@ -234,6 +254,18 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
     rewardDestination: 'EDGE Miles',
     fields: [
       v('transfer_ratio', ['axis-atlas-page'], '2026-07-13'),
+    ],
+  },
+  'axis-flipkart-super-elite': {
+    priority: 'high',
+    rewardDestination: 'Flipkart SuperCoins, credited in the Flipkart app',
+    fields: [
+      v('annual_fee', ['axis-mitc', 'axis-se-page'], '2026-10-11', 'Joining fee ₹500; annual fee ₹500 from year two'),
+      v('fee_waiver', ['axis-se-page'], '2026-10-11', '₹2,00,000 annual spend; rent and wallet loads do not count towards the waiver'),
+      v('base_rate', ['axis-se-page', 'flipkart-se-benefits'], '2026-10-11', '2 SuperCoins per ₹100 outside Flipkart, uncapped'),
+      v('exclusions', ['flipkart-se-faq'], '2026-10-11', 'Fuel, EMI and post-facto EMI, wallet loads, Flipkart/Myntra gift cards, gold, cash advances, outstanding-balance and fee payments. Rent, insurance, utilities, education and government not listed.'),
+      v('reward_destination', ['axis-se-page', 'flipkart-se-faq'], '2026-10-11', 'SuperCoins balance in the Flipkart app'),
+      // point_value deliberately has no entry: no source publishes a general cash value per SuperCoin.
     ],
   },
   // No official source URL stored yet: every field stays missing (Unverified).

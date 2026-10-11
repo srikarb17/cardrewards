@@ -119,12 +119,15 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
           {breakdown.indicative && (
             <p className="text-[11px] text-muted-foreground mt-0.5">Estimate, not exact. Assumes no eligible spending yet this period.</p>
           )}
+          {breakdown.rewardCurrency && (
+            <p className="text-[11px] text-muted-foreground mt-0.5">{breakdown.rewardCurrency.units.toLocaleString('en-IN')} {breakdown.rewardCurrency.name}, estimated at ₹{breakdown.rewardCurrency.estimatedRupeesPerUnit} each.</p>
+          )}
           {breakdown.conditionalUpTo !== undefined && (
             <p className="text-[11px] text-muted-foreground mt-0.5">Conditional: up to ₹{breakdown.conditionalUpTo.toLocaleString('en-IN')} depending on base cashback earned this month.</p>
           )}
           {breakdown.conditionalOptions && (
             <ul className="text-[11px] text-muted-foreground mt-0.5 space-y-0.5">
-              <li>Conditional, depends on where you book:</li>
+              <li>{breakdown.conditionalHeading ?? 'Conditional, depends on where you book:'}</li>
               {breakdown.conditionalOptions.map((o) => (
                 <li key={o.label}>₹{o.value.toLocaleString('en-IN')} if {o.label.charAt(0).toLowerCase() + o.label.slice(1)}</li>
               ))}
@@ -400,6 +403,11 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                   <p>These two amounts are not combined.</p>
                 </div>
               )}
+              {bestOwned.breakdown.rewardCurrency && (
+                <p className="text-[11px] text-muted-foreground mt-1 max-w-[16rem] ml-auto" data-testid="top-reward-currency">
+                  {bestOwned.breakdown.rewardCurrency.units.toLocaleString('en-IN')} {bestOwned.breakdown.rewardCurrency.name}. Rupee value is an estimate at ₹{bestOwned.breakdown.rewardCurrency.estimatedRupeesPerUnit} per coin, and the ranking depends on it.
+                </p>
+              )}
               {bestOwned.breakdown.indicative && (
                 <p className="text-[11px] text-muted-foreground mt-0.5 max-w-[14rem] ml-auto">
                   Estimate, not exact. Assumes no eligible spending yet this period.
@@ -412,7 +420,7 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
               )}
               {bestOwned.breakdown.conditionalOptions && (
                 <ul className="text-[11px] text-muted-foreground mt-0.5 max-w-[16rem] ml-auto space-y-0.5">
-                  <li>Conditional, depends on where you book:</li>
+                  <li>{bestOwned.breakdown.conditionalHeading ?? 'Conditional, depends on where you book:'}</li>
                   {bestOwned.breakdown.conditionalOptions.map((o) => (
                     <li key={o.label}>₹{o.value.toLocaleString('en-IN')} if {o.label.charAt(0).toLowerCase() + o.label.slice(1)}</li>
                   ))}

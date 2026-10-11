@@ -62,6 +62,7 @@ export const FIELD_LABELS: Record<string, string> = {
   swiggy_service: 'Swiggy service bucket',
   vpa_classification: 'UPI merchant ID / VPA recognition',
   upi_treatment: 'UPI treatment for this spend',
+  flipkart_plus_status: 'Flipkart Plus status',
 };
 
 export function fieldLabel(field: string): string {

@@ -23,6 +23,9 @@ export interface RewardBreakdown {
   preferenceApplied?: string;   // surfaced when user HAS set a rate-elevating preference (quiet ack)
   conditionalUpTo?: number;     // dynamic-cap reward that depends on context the user has not supplied
   conditionalOptions?: { label: string; value: number }[]; // result depends on how/where the spend was made
+  conditionalHeading?: string;  // overrides the default "depends on where you book" heading
+  /** Non-rupee reward currency (e.g. SuperCoins) with the estimated rupee value per unit used for ranking. */
+  rewardCurrency?: { name: string; units: number; estimatedRupeesPerUnit: number };
   unresolvedFields?: string[];  // result-specific rules not confirmed by an official source (lowers verification)
   indicative?: boolean;
   rewardDestination?: string;   // partner wallet name when the reward is NOT statement cashback
@@ -359,8 +362,78 @@ function applyChannelContext(
     }
   }
 
+  if (id === SUPER_ELITE_ID) {
+    const perCoin = r.card.pointConversion || 1;
+    b.rewardCurrency = {
+      name: 'Flipkart SuperCoins',
+      units: Math.round(rewardValue / perCoin),
+      estimatedRupeesPerUnit: perCoin,
+    };
+  }
+
   if (unresolved.size) b.unresolvedFields = Array.from(unresolved);
   return { ...r, rewardValue, breakdown: b };
+}
+
+// ─── Flipkart Axis Bank SuperElite ───────────────────────
+// Sources (checked 11 Oct 2026): Axis product page, Flipkart card benefits page and
+// SuperElite FAQ. Card-earned coins on Flipkart are "additional" coins with a
+// per-transaction cap; Flipkart's own coins are issued separately and are not a
+// card benefit, so they are shown but never counted in the card's reward value.
+export const SUPER_ELITE_ID = 'axis-flipkart-super-elite';
+export const SUPER_ELITE_FLIPKART = {
+  plus: { cardPer100: 12, cardCap: 300, flipkartPer100: 4, flipkartCap: 100, totalCap: 400 },
+  nonPlus: { cardPer100: 6, cardCap: 150, flipkartPer100: 2, flipkartCap: 50, totalCap: 200 },
+} as const;
+
+export function superEliteFlipkartCoins(amount: number, tier: 'plus' | 'nonPlus') {
+  const t = SUPER_ELITE_FLIPKART[tier];
+  const rawCard = (amount / 100) * t.cardPer100;
+  const cardCoins = Math.min(rawCard, t.cardCap);
+  const flipkartCoins = Math.min((amount / 100) * t.flipkartPer100, t.flipkartCap);
+  const total = Math.min(cardCoins + flipkartCoins, t.totalCap);
+  return { cardCoins: Math.round(cardCoins), flipkartCoins: Math.round(flipkartCoins), total: Math.round(total), capped: rawCard > t.cardCap };
+}
+
+function superEliteFlipkartResult(
+  card: CreditCard,
+  amount: number,
+  preferences: PreferencesMap | undefined,
+  cardNote: string | undefined,
+  merchantDisplay: string | undefined,
+): CardResult {
+  const pref = preferences?.[card.id]?.flipkart_plus_member;
+  const perCoin = card.pointConversion || 1;
+  const plus = superEliteFlipkartCoins(amount, 'plus');
+  const nonPlus = superEliteFlipkartCoins(amount, 'nonPlus');
+  const describe = (c: ReturnType<typeof superEliteFlipkartCoins>, tier: 'plus' | 'nonPlus') => {
+    const t = SUPER_ELITE_FLIPKART[tier];
+    const who = tier === 'plus' ? 'Flipkart Plus' : 'Non-Plus';
+    return `${who}: ${t.cardPer100} card-earned SuperCoins per ₹100 = ${c.cardCoins.toLocaleString('en-IN')} card-earned coins` +
+      (c.capped ? ` (capped at ${t.cardCap} per order)` : ` (cap ${t.cardCap} per order)`) +
+      `. Flipkart also issues ${c.flipkartCoins.toLocaleString('en-IN')} of its own coins (cap ${t.flipkartCap}), ${c.total.toLocaleString('en-IN')} in total (max ${t.totalCap}). Only card-earned coins count here. Value assumes ₹${perCoin} per coin, an estimate.`;
+  };
+  const known = pref === true ? 'plus' : pref === false ? 'nonPlus' : undefined;
+  const chosen = known === 'plus' ? plus : nonPlus;
+  const value = Math.round(chosen.cardCoins * perCoin);
+  const breakdown: RewardBreakdown = {
+    baseReward: value,
+    baseExplanation: known ? describe(chosen, known) : `${describe(nonPlus, 'nonPlus')} Flipkart Plus status not selected, so the lower Non-Plus rate is shown.`,
+    totalValue: value,
+    capApplied: chosen.capped ? `${SUPER_ELITE_FLIPKART[known ?? 'nonPlus'].cardCap} card-earned SuperCoins per Flipkart order` : undefined,
+    merchantApplied: merchantDisplay,
+    merchantNote: 'SuperCoins are credited in the Flipkart app, not as statement cashback.',
+    cardNote,
+  };
+  if (!known) {
+    breakdown.conditionalHeading = 'Conditional, depends on Flipkart Plus status:';
+    breakdown.conditionalOptions = [
+      { label: 'You are a Flipkart Plus member', value: Math.round(plus.cardCoins * perCoin) },
+      { label: 'You are not a Plus member', value },
+    ];
+    breakdown.unresolvedFields = ['flipkart_plus_status'];
+  }
+  return { card, rewardValue: value, excluded: false, breakdown };
 }
 
 function calculateRewardCore(
@@ -431,6 +504,11 @@ function calculateRewardCore(
         cardNote,
       },
     };
+  }
+
+  // Flipkart Axis SuperElite on Flipkart: Plus-dependent bonus with a per-order cap.
+  if (card.id === SUPER_ELITE_ID && merchantId === 'flipkart') {
+    return superEliteFlipkartResult(card, amount, preferences, cardNote, merchantDisplay);
   }
 
   // ── Apply merchant rule directly when verified ──

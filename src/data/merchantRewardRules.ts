@@ -111,6 +111,28 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     warningNote: 'Cashback excludes wallet loads, gift cards, EMI, fuel, rent, utilities, insurance and a few other MCCs.',
     active: true,
   },
+  // Flipkart Axis Bank SuperElite on Flipkart: extra SuperCoins (12/₹100 Plus, max 300
+  // per order; 6/₹100 Non-Plus, max 150 per order). The engine computes this in
+  // superEliteFlipkartResult because it depends on Plus status and a per-order cap;
+  // this record documents the rule and anchors its source evidence. Flipkart only:
+  // Myntra and Cleartrip are not treated as Flipkart.
+  {
+    ruleId: 'axis-flipkart-super-elite__flipkart',
+    cardId: 'axis-flipkart-super-elite',
+    merchantId: 'flipkart',
+    category: 'online',
+    rewardType: 'reward_points',
+    pointsPerSpend: { points: 6, spendAmount: 100 },
+    pointValue: 1,
+    mccBasis: 'merchant_specific',
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card',
+    lastVerified: '2026-10-11',
+    confidence: 'official',
+    warningNote: 'Plus members earn 12 extra SuperCoins per ₹100 on Flipkart (max 300 per order); Non-Plus earn 6 (max 150 per order). SuperCoin rupee value is an estimate.',
+    active: true,
+  },
   // ICICI MakeMyTrip card on MMT app — 6% myCash on hotels, 3% on flights.
   // Split across two merchant entries so the resolver can return the correct
   // rate per booking type. myCash is redeemable only on MakeMyTrip.

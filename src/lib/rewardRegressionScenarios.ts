@@ -47,4 +47,10 @@ export const REGRESSION_SCENARIOS: RegressionScenario[] = [
   { cardId: 'icici-amazon-pay', label: 'amazon travel 20k non-Prime', amount: 20000, category: 'travel', merchantId: 'amazon' },
   { cardId: 'icici-amazon-pay', label: 'amazon travel 20k Prime', amount: 20000, category: 'travel', merchantId: 'amazon', preferences: { 'icici-amazon-pay': { amazon_prime_member: true } } },
   { cardId: 'icici-amazon-pay', label: 'travel 20k no merchant', amount: 20000, category: 'travel' },
+  { cardId: 'axis-flipkart-super-elite', label: 'amazon 10k', amount: 10000, category: 'online', merchantId: 'amazon' },
+  { cardId: 'axis-flipkart-super-elite', label: 'online 10k no merchant', amount: 10000, category: 'online' },
+  { cardId: 'axis-flipkart-super-elite', label: 'flipkart 1k Plus', amount: 1000, category: 'online', merchantId: 'flipkart', preferences: { 'axis-flipkart-super-elite': { flipkart_plus_member: true } } },
+  { cardId: 'axis-flipkart-super-elite', label: 'flipkart 1k status unknown', amount: 1000, category: 'online', merchantId: 'flipkart' },
+  { cardId: 'axis-flipkart-super-elite', label: 'flipkart 50k Plus (order cap)', amount: 50000, category: 'online', merchantId: 'flipkart', preferences: { 'axis-flipkart-super-elite': { flipkart_plus_member: true } } },
+  { cardId: 'axis-flipkart-super-elite', label: 'groceries 10k', amount: 10000, category: 'groceries' },
 ];
