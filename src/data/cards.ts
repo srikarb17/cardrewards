@@ -2622,21 +2622,28 @@ export const allCards: CreditCard[] = [
   },
 
 
-  // Flipkart Axis Super Elite. ChatGPT: actually a SuperCoins card, not flat cashback.
-  // Modeled here as 2 SuperCoins/₹100 (defaultRate=50). pointConversion=1 is a placeholder for SuperCoin redemption value.
+  // Flipkart Axis Bank SuperElite: a SuperCoins card, not cashback. Checked 11 Oct 2026
+  // against the Axis product page and the Flipkart benefits page and FAQ.
+  // The Flipkart-only bonus (Plus / Non-Plus, per-order caps) lives in the reward
+  // engine, so no category rate is set: all other spend earns 2 SuperCoins per ₹100.
+  // pointConversion is an ESTIMATE of ₹1 per SuperCoin; no source publishes a general cash value.
   {
     id: 'axis-flipkart-super-elite',
     name: 'Flipkart Axis Bank Super Elite',
     issuer: 'Axis',
     type: 'rewards',
-    annualFee: 3000,
-    categoryRates: { online: 8.33 }, // 12 SC/₹100 Flipkart Plus baseline
-    defaultRate: 50, // 2 SC/₹100 base
-    pointConversion: 1.0,
-    excludedCategories: ['rent', 'fuel'],
-    warningNote: '12 SuperCoins per ₹100 on Flipkart for Flipkart Plus members (~12% at 1 SC = ₹1), 6 SC per ₹100 for non-Plus, capped 300 SC/transaction (Plus) or 150 SC/transaction (non-Plus). 2 SuperCoins per ₹100 (~2%) on all other spends, uncapped. Model shows the Plus-member Flipkart rate. SuperCoins redeemable ONLY on Flipkart / Myntra / Cleartrip (1 SC = ₹1 baseline; value can be higher on select deals). No SC on fuel, EMI, wallet, rent, jewellery, gift cards, cash advances, Flipkart Health. Annual fee ₹500 waived on ₹2L annual spend.',
-    rewardCurrencyNote: 'Earns Flipkart SuperCoins. Redeemable only on Flipkart / Myntra / Cleartrip, not as statement credit.',
-    lastVerified: '2026-07-12',
+    annualFee: 500,
+    feeWaiver: { spendRequired: 200000, period: 'yearly' },
+    categoryRates: {},
+    defaultRate: 50, // 2 SuperCoins per ₹100, uncapped
+    pointConversion: 1.0, // estimate only
+    // Reward exclusions from the Flipkart SuperElite FAQ. Only fuel maps to a spend
+    // category; the rest are recorded for documentation.
+    excludedCategories: ['fuel', 'emi', 'wallet', 'gift_cards', 'gold', 'cash_advance', 'bill_payment', 'card_fees'],
+    warningNote: 'Earns Flipkart SuperCoins, credited in the Flipkart app. 2 SuperCoins per ₹100 on eligible spends outside Flipkart. On Flipkart the card adds 12 SuperCoins per ₹100 for Plus members (max 300 per order) or 6 per ₹100 for Non-Plus (max 150 per order), on top of Flipkart\'s own coins. Flipkart Plus status changes the reward a lot. The rupee value assumes ₹1 per SuperCoin, which is an estimate, not a confirmed cash value. No SuperCoins on fuel, EMI (including purchases converted later), wallet loads, Flipkart or Myntra gift cards, gold, cash withdrawals, bill payments or card fees. The requirement for your Flipkart mobile number to match the card is not yet confirmed from the sources checked. Results can depend on how a merchant is classified. Joining and annual fee ₹500, waived on ₹2,00,000 annual spend (rent and wallet loads do not count towards the waiver).',
+    rewardCurrencyNote: 'Earns Flipkart SuperCoins in the Flipkart app, not statement cashback. Rupee value is an estimate.',
+    sourceUrl: 'https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card',
+    lastVerified: '2026-10-11',
   },
 
   // ICICI Emeralde Private Metal: Super premium 4% on all
