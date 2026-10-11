@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { allCards } from '@/data/cards';
 import { calculateReward } from '@/lib/rewardEngine';
 import { getResultVerification } from '@/lib/resultVerification';
-import { findMerchant } from '@/lib/spendSearch';
+import { searchSpend } from '@/lib/spendSearch';
 
 const NOW = new Date('2026-10-11T12:00:00Z');
 const card = (id: string) => allCards.find((c) => c.id === id)!;
@@ -53,7 +53,9 @@ describe('Airtel Axis: no global UPI = zero rule', () => {
 
 describe('Swiggy Genie never gets the 10% Food/Instamart/Dineout rate', () => {
   it('Genie maps to its own merchant', () => {
-    expect(findMerchant('genie')?.merchantId).toBe('swiggy-genie');
+    const top = searchSpend('genie')[0] as { kind: string; merchant?: { merchantId: string } };
+    expect(top.kind).toBe('merchant');
+    expect(top.merchant?.merchantId).toBe('swiggy-genie');
   });
   for (const cat of ['dining', 'other', 'groceries']) {
     it(`Genie in ${cat} earns below 10% and is Partially verified`, () => {
