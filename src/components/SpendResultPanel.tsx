@@ -206,7 +206,7 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
               )}
               <div className="bg-secondary/30 rounded-xl p-3.5">
                 <p className="text-xs font-medium text-foreground mb-0.5">
-                  {card.type === 'cashback' ? 'Cashback' : 'Reward Points'}
+                  {breakdown.rewardDestination ? 'Partner wallet value back' : card.type === 'cashback' ? 'Cashback' : 'Reward Points'}
                   {!excluded && <span className="ml-2 font-mono text-muted-foreground">₹{breakdown.baseReward.toLocaleString('en-IN')}</span>}
                 </p>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">{breakdown.baseExplanation}</p>
