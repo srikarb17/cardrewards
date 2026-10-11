@@ -61,6 +61,14 @@ export const merchants: Merchant[] = [
     active: true,
   },
   {
+    merchantId: 'district',
+    displayName: 'District Movies (app / website)',
+    defaultCategory: 'entertainment',
+    aliases: ['district', 'district movies', 'district app', 'district by zomato', 'district tickets'],
+    warningNote: 'Movie tickets booked in the District app or website. Partner value back offers usually need an online card payment, not UPI.',
+    active: true,
+  },
+  {
     merchantId: 'bigbasket',
     displayName: 'BigBasket',
     defaultCategory: 'groceries',

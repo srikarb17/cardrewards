@@ -49,6 +49,8 @@ export type MerchantRewardRule = {
   lastVerified: string;
   confidence: 'official' | 'cross_checked' | 'needs_verification';
   warningNote?: string;
+  /** Where the reward lands when it is not the card statement (e.g. a partner wallet). */
+  rewardDestination?: string;
   active: boolean;
 };
 
@@ -764,6 +766,7 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
     lastVerified: '2026-10-10',
     confidence: 'official',
+    rewardDestination: 'Zomato wallet (partner value back, not statement cashback)',
     warningNote: '10% value-back credited to your ZOMATO WALLET (not the card statement), capped ₹200/month, minimum order ₹499, ecom payment mode only. Not valid on wallet loads or gift cards.',
     active: true,
   },
@@ -783,7 +786,28 @@ export const merchantRewardRules: MerchantRewardRule[] = [
     sourceUrl: 'https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card',
     lastVerified: '2026-10-10',
     confidence: 'official',
+    rewardDestination: 'Blinkit wallet (partner value back, not statement cashback)',
     warningNote: '10% value-back credited to your BLINKIT WALLET (not the card statement), capped ₹200/month, minimum order ₹499, ecom payment mode only. Not valid on wallet loads or gift cards.',
+    active: true,
+  },
+  {
+    ruleId: 'axis-airtel__district',
+    cardId: 'axis-airtel',
+    merchantId: 'district',
+    category: 'entertainment',
+    rewardType: 'cashback',
+    cashbackPercent: 10,
+    mccBasis: 'merchant_specific',
+    cap: { amount: 200, period: 'monthly', type: 'rupee_value' },
+    paymentChannels: ['online', 'in_app'],
+    excludedPaymentChannels: ['upi'],
+    requiresKnownMcc: false,
+    unknownMccPolicy: 'apply_with_warning',
+    sourceUrl: 'https://www.axisbank.com/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf',
+    lastVerified: '2026-10-10',
+    confidence: 'official',
+    rewardDestination: 'District wallet (partner value back, not statement cashback)',
+    warningNote: '10% value-back on District Movies bookings in the District app or website, credited to your DISTRICT WALLET (not the card statement), capped ₹200/month, online card payment only. UPI is not eligible.',
     active: true,
   },
   // Apollo SBI Card SELECT on Apollo 24|7 / Apollo Pharmacy. The 10X rate is

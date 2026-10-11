@@ -24,7 +24,8 @@ export interface RewardBreakdown {
   conditionalUpTo?: number;     // dynamic-cap reward that depends on context the user has not supplied
   conditionalOptions?: { label: string; value: number }[]; // result depends on how/where the spend was made
   unresolvedFields?: string[];  // result-specific rules not confirmed by an official source (lowers verification)
-  indicative?: boolean;         // result depends on unknown prior usage; shown with an uncertainty note
+  indicative?: boolean;
+  rewardDestination?: string;   // set when the reward is NOT statement cashback (e.g. partner wallet)         // result depends on unknown prior usage; shown with an uncertainty note
 }
 
 
@@ -491,6 +492,7 @@ function calculateRewardCore(
         merchantApplied: merchantDisplay,
         merchantNote,
         cardNote,
+        rewardDestination: rule.rewardDestination,
       },
     };
   }
