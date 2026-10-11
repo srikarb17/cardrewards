@@ -74,6 +74,8 @@ const SpendFlow = () => {
   // spend under the 'online' category instead.
   const [spendOnline, setSpendOnline] = useState(false);
   const [partnerChannel, setPartnerChannel] = useState<'card_online' | 'upi' | 'other'>('card_online');
+  // Session-only Flipkart Plus status for Flipkart Axis SuperElite. Never saved.
+  const [flipkartPlus, setFlipkartPlus] = useState<'unknown' | 'plus' | 'non_plus'>('unknown');
   const [merchantId, setMerchantId] = useState<string>('');
   const [preferences, setPreferences] = useState<PreferencesMap>(() => loadPreferences());
   const { cards, loading: cardsLoading } = useMergedCards();
@@ -246,11 +248,19 @@ const SpendFlow = () => {
   const effectiveCategory: Category | '' =
     category !== '' && category !== 'online' && spendOnline && !isPartner ? 'online' : category;
   // Session-only, never saved: feeds the payment channel for this calculation.
+  const isFlipkart = merchantId === 'flipkart';
   const evalPreferences = useMemo<PreferencesMap>(() => {
-    if (!isPartner) return preferences;
-    const channel = partnerChannel === 'card_online' ? 'online' : partnerChannel === 'upi' ? 'upi' : 'pos';
-    return { ...preferences, 'axis-airtel': { ...(preferences['axis-airtel'] ?? {}), payment_channel: channel } };
-  }, [isPartner, partnerChannel, preferences]);
+    let out = preferences;
+    if (isPartner) {
+      const channel = partnerChannel === 'card_online' ? 'online' : partnerChannel === 'upi' ? 'upi' : 'pos';
+      out = { ...out, 'axis-airtel': { ...(out['axis-airtel'] ?? {}), payment_channel: channel } };
+    }
+    if (isFlipkart && flipkartPlus !== 'unknown') {
+      const id = 'axis-flipkart-super-elite';
+      out = { ...out, [id]: { ...(out[id] ?? {}), flipkart_plus_member: flipkartPlus === 'plus' } };
+    }
+    return out;
+  }, [isPartner, partnerChannel, isFlipkart, flipkartPlus, preferences]);
   // Starting a new calculation (different or cleared category) clears session-only amounts.
   useEffect(() => {
     setTierDrafts({});
@@ -269,7 +279,7 @@ const SpendFlow = () => {
       monthlySpend,
     );
   }, [amountNum, effectiveCategory, scopeIds, cards, merchantId, evalPreferences, monthlySpend]);
-  useEffect(() => { setPartnerChannel('card_online'); }, [merchantId]);
+  useEffect(() => { setPartnerChannel('card_online'); setFlipkartPlus('unknown'); }, [merchantId]);
 
   // The Magnus-style note is only relevant when a tier card actually appears
   // in the current result.
@@ -551,6 +561,36 @@ const SpendFlow = () => {
                       Assumed: card payment in the app or website. Change this if you are paying by UPI.
                     </p>
                   )}
+                </div>
+              )}
+
+              {isFlipkart && (
+                <div className="mb-4">
+                  <p className="section-label mb-2">Flipkart Plus member?</p>
+                  <div className="inline-flex rounded-lg border border-border overflow-hidden" role="group" aria-label="Flipkart Plus status">
+                    {([
+                      { value: 'plus', label: 'Plus' },
+                      { value: 'non_plus', label: 'Non-Plus' },
+                      { value: 'unknown', label: 'Not sure' },
+                    ] as const).map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setFlipkartPlus(opt.value)}
+                        aria-pressed={flipkartPlus === opt.value}
+                        className={`px-4 py-2 text-xs font-medium transition-colors ${
+                          flipkartPlus === opt.value
+                            ? 'bg-foreground text-background'
+                            : 'bg-secondary/40 text-muted-foreground hover:text-foreground'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground mt-1.5">
+                    Changes the Flipkart SuperElite reward. Not saved.
+                  </p>
                 </div>
               )}
 
