@@ -61,7 +61,7 @@ describe('Swiggy Genie never gets the 10% Food/Instamart/Dineout rate', () => {
     it(`Genie in ${cat} earns below 10% and is Partially verified`, () => {
       const { r, v } = run('hdfc-swiggy', 1000, cat, 'swiggy-genie');
       expect(r.rewardValue).toBeLessThan(100);
-      expect(r.breakdown.merchantApplied).toBeUndefined();
+      expect(v.fieldsUsed).not.toContain('merchant:swiggy');
       expect(v.status).toBe('partially_verified');
     });
   }
