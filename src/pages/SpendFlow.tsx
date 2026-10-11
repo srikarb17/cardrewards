@@ -310,10 +310,10 @@ const SpendFlow = () => {
       cards,
       bestOwnedReward,
       merchantId || undefined,
-      preferences,
+      evalPreferences,
       3,
     );
-  }, [isWalletScope, result, effectiveCategory, amountNum, ownedIds, cards, bestOwnedReward, merchantId, preferences]);
+  }, [isWalletScope, result, effectiveCategory, amountNum, ownedIds, cards, bestOwnedReward, merchantId, evalPreferences]);
 
   // Fire analytics once per suggestion set render.
   const lastSuggestionKeyRef = useRef<string>('');
