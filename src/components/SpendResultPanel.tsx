@@ -190,6 +190,14 @@ const CardBreakdown = ({ result, rank, isBest, idx = 0, prefersReducedMotion = f
                   <span>{breakdown.merchantNote}</span>
                 </div>
               )}
+              {breakdown.rewardDestination && (
+                <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-secondary/40 text-foreground/90">
+                  <Info className="w-3 h-3 mt-0.5 flex-shrink-0" />
+                  <span>
+                    Credited to: {breakdown.rewardDestination}. Statement cashback on this spend: ₹0.
+                  </span>
+                </div>
+              )}
               {breakdown.cardNote && (
                 <div className="rounded-xl p-3 text-[11px] leading-relaxed flex items-start gap-2 bg-reward/5 border border-reward/20 text-foreground/90">
                   <Info className="w-3 h-3 mt-0.5 flex-shrink-0 text-reward" />
