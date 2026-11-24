@@ -202,9 +202,9 @@ const Home = () => {
           {popularCards(allCards, 6).map((c) => (
             <li key={c.id}>
               <Link
-                to="/cards"
+                to={`/cards/${c.id}`}
                 className="block premium-card-interactive p-4 sm:p-5 h-full"
-                aria-label={`Browse ${c.name}`}
+                aria-label={`View ${c.name} details`}
               >
                 <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{c.issuer}</p>
                 <p className="font-display text-base sm:text-lg text-foreground tracking-tight truncate">{c.name}</p>
