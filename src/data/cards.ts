@@ -1335,7 +1335,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 0.25,
     travelConversion: 0.4,
     excludedCategories: ['emi'],
-    warningNote: 'Tiered earn: 5 RP/₹150 base, 10 RP/₹150 on incremental spends above ₹20,000/cycle & birthday spends (engine models the base tier. Heavy spenders yield more). Slab categories at 3 RP/₹150: Rent, Government, Wallet load, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities. International spends earn 5X and count toward the 10X milestone. UPI (via linked Digital RuPay): 3 RP/₹150 for txns ≥ ₹2,000. Accelerated 30X on hotel and 15X on flight bookings via IDFC FIRST Bank Mobile App. Redemption: 1 RP = ₹0.25 (₹0.4 on hotels/flights booked via Travel & Shop app). Fuel earns base rewards + 1% surcharge waiver up to ₹300/cycle (1% fuel fee applies if cycle fuel spends exceed ₹30,000). Excluded from reward accrual: cash withdrawal, fees, charges, GST, EMI, Loan-on-Card, Balance Transfer, reversals. Note: fuel, instalments, fees, GST and cash advances do NOT count toward the ₹20k/cycle milestone or the ₹8L annual fee waiver (MITC net-spends rule).',
+    warningNote: 'Tiered earn: 5 RP/₹150 base, 10 RP/₹150 on incremental spends above ₹20,000/cycle & birthday spends (engine models the base tier. Heavy spenders yield more). Slab categories at 3 RP/₹150: Rent, Government, Wallet load, Education. 1 RP/₹150 on Fastag, Railways, Insurance, Utilities. International spends earn 2X from 26 Oct 2026 (earlier 5X), with 0% forex markup. Reward points earned from July 2026 expire after 24 months. Lounge and movie benefits need ₹20,000 spend in the month. UPI (via linked Digital RuPay): 3 RP/₹150 for txns ≥ ₹2,000. Accelerated 30X on hotel and 15X on flight bookings via IDFC FIRST Bank Mobile App. Redemption: 1 RP = ₹0.25 (₹0.4 on hotels/flights booked via Travel & Shop app). Fuel earns base rewards + 1% surcharge waiver up to ₹300/cycle (1% fuel fee applies if cycle fuel spends exceed ₹30,000). Excluded from reward accrual: cash withdrawal, fees, charges, GST, EMI, Loan-on-Card, Balance Transfer, reversals. Note: fuel, instalments, fees, GST and cash advances do NOT count toward the ₹20k/cycle milestone or the ₹8L annual fee waiver (MITC net-spends rule).',
     lastVerified: '2026-07-11',
     sourceUrl: 'https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Ashva/docs/pdoc.pdf',
   },
@@ -2334,6 +2334,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.0,
     excludedCategories: ['rent', 'upi', 'fuel'],
     milestone: { spendRequired: 500000, benefit: 10000, period: 'yearly' },
+    warningNote: 'Upcoming changes reported for 21 Dec 2026: Tax and GST payments earn 4 RP per ₹200 (earlier 5 RP per ₹150), 5X accelerated rewards need ₹50,000 of non-tax spends in the cycle, and the milestone voucher moves to ₹4,00,000 spend per quarter with Tax and GST excluded. Current calculations use today\'s rules until the change takes effect. Check HDFC\'s notice before relying on them.',
     lastVerified: '2026-04-01',
   },
 
