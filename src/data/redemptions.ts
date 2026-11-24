@@ -519,7 +519,7 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Transfer EDGE Miles to airline and hotel partners. The current Axis T&C ratio is 1 EDGE Mile to 2 partner points, with Marriott Bonvoy the exception at 2 EDGE Miles to 1 Bonvoy point. Listed Group A and Group B partners include Qatar Privilege Club, Singapore Airlines KrisFlyer, Air Canada Aeroplan, Ethiopian ShebaMiles, Air India Maharaja Club, Flying Blue, ITC, IHG and Marriott Bonvoy.',
+    description: 'Transfer EDGE Miles to airline and hotel partners. The current Axis T&C ratio is 1 EDGE Mile to 2 partner points, with Marriott Bonvoy the exception at 2 EDGE Miles to 1 Bonvoy point. Around 22 September 2026 Axis reportedly reshuffled its partner list (Accor back at a worse ratio, Club ITC removed, Air India, Flying Blue and Qantas moved into the smaller Group A). The Axis terms we could open still show the older list, so check the current partner and ratio in Axis Mobile before transferring.',
     valuePerPoint: 1.30,
     officialVpp: null,
     estimatedVpp: 1.30,
@@ -1955,7 +1955,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
 
   // Axis EDGE Miles
-  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner transfers run at 1 EDGE Mile to 2 partner points, Marriott Bonvoy at 2 to 1, with a total cap of 1,50,000 EDGE Miles per year.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner transfers run at 1 EDGE Mile to 2 partner points, Marriott Bonvoy at 2 to 1, with a total cap of 1,50,000 EDGE Miles per year. Reported September 2026 partner changes are not yet confirmed in Axis terms, so verify before transferring.', warning: 'Axis reportedly changed its transfer partners around 22 September 2026 (Club ITC removed, Accor back at a lower ratio, Air India moved to the capped Group A). Not yet confirmed in the Axis terms we could open.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // Axis EDGE Rewards (premium)
   { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024, verify ratios in Axis Mobile.' },
