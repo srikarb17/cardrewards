@@ -1091,6 +1091,28 @@ export const allCards: CreditCard[] = [
     sourceUrl: 'https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html',
     lastVerified: '2026-05-26',
   },
+  // Eternal SBI Card (co-brand with Eternal Ltd: Zomato, Blinkit, District, Bistro).
+  // Launched 15 Oct 2026; applications opened 22 Oct 2026 in phases via Zomato/Blinkit/District apps.
+  // Verified 24 Nov 2026 against sbicard.com: official preferred-partners PDF, T&C booklet and
+  // the SEBI-filed launch press release (all hosted on sbicard.com). Requested via the
+  // card-request form (2026-11-14) and added 2026-11-24.
+  // Earn model: 1% base cashback on other eligible retail spends; the 5% preferred-partner
+  // cashback (Uber, Urban Company, Apollo) and ixigo 1% live in merchantRewardRules.
+  // The 10%/5% Eternal-app benefits are INSTANT DISCOUNTS, not cashback, so they are noted
+  // below but not modeled as earn rates.
+  {
+    id: 'sbi-eternal',
+    name: 'Eternal SBI Card',
+    issuer: 'SBI',
+    type: 'cashback',
+    annualFee: 499,
+    categoryRates: {},
+    defaultRate: 1,
+    feeWaiver: { spendRequired: 200000, period: 'yearly' },
+    warningNote: 'Cashback card: 1% on other eligible retail spends, capped ₹500 per month (base-bucket cap not modeled by the engine, so heavy base spend may be overstated). 5% cashback on Uber, Urban Company and Apollo, up to ₹1,000 per statement cycle shared across partners. ixigo: 4% instant discount on flights and hotels with code IXIGOSBI plus 1% cashback. No cashback on transactions under ₹100. Cashback is auto-credited as a statement credit when the statement is generated. Eternal-app benefits are instant discounts, NOT cashback: 10% on Zomato, District, Bistro and Blinkit electronics/beauty, 5% on other Blinkit categories, combined cap ₹2,000 per month across the four platforms, plus a 1+1 District movie ticket once a month (second ticket discount capped ₹200). Joining fee ₹499 + GST with 6 months Zomato Gold; annual fee ₹499 + GST from year two, waived on ₹2,00,000 annual spend per secondary sources (rent and wallet loads reportedly not counted) pending MITC confirmation. Issued on Mastercard and RuPay. The full exclusion list (fuel, rent, utilities, wallet loads, EMI and similar) is NOT yet verified against the T&C booklet and remains needs_verification, so no exclusions are modeled.',
+    sourceUrl: 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-Card-Cashback-Preferred-Partners.pdf',
+    lastVerified: '2026-11-24',
+  },
 
 
 
@@ -1381,6 +1403,30 @@ export const allCards: CreditCard[] = [
     excludedCategories: ['rent', 'insurance', 'fuel', 'upi', 'utilities'],
     milestone: { spendRequired: 75000, benefit: 200, period: 'monthly' }, // 1000 RP × ₹0.20
     lastVerified: '2026-04-30',
+  },
+  // ixigo AU Credit Card (co-brand AU Small Finance Bank x ixigo). Lifetime free, Visa and RuPay.
+  // Verified 24 Nov 2026 against ixigo.com/travel-credit-card (official rewards, compare and
+  // application pages) and au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card.
+  // Requested via the card-request form (2026-11-09) and added 2026-11-24.
+  // Earn: 5 RP per ₹200 on online, offline POS and UPI (RuPay variant linked to UPI).
+  // Point value is an unresolved conflict: AU Bank's page advertises "2.5% rewards on every ₹200"
+  // (implies ₹1/RP) while redemption references indicate ₹0.50/RP as ixigo money and ₹0.25 via
+  // the standard catalogue. Modeled at ₹0.50 (best-corroborated ixigo money value); the conflict
+  // remains needs_verification.
+  {
+    id: 'au-ixigo',
+    name: 'ixigo AU Credit Card',
+    issuer: 'AU Bank',
+    type: 'rewards',
+    annualFee: 0,
+    categoryRates: {},
+    defaultRate: 40, // 5 RP per ₹200 → ₹40 per point
+    pointConversion: 0.50, // needs_verification: ₹1 vs ₹0.50 vs ₹0.25 conflict, see warningNote
+    excludedCategories: ['fuel', 'government'],
+    milestone: { spendRequired: 75000, benefit: 2500, period: 'quarterly', note: '5,000 bonus RP on ₹75,000 spend per calendar quarter (valued at ₹0.50/RP)' },
+    warningNote: '5 reward points per ₹200 on online, offline POS and UPI spends (UPI requires the RuPay variant linked to a UPI app). Excluded from points: government/tax payments, fuel (1% surcharge waiver up to ₹250/month on ₹400 to ₹5,000 transactions applies) and EMI. Point value is NOT confirmed: AU Bank advertises "2.5% rewards on every ₹200" (implies ₹1 per point) while redemption references indicate ₹0.50 per point as ixigo money and ₹0.25 via the standard catalogue; modeled at ₹0.50 and marked needs_verification. Redemption: points convert to ixigo money (flights, hotels, trains, buses on ixigo), minimum 200 points, ₹99 + GST fee per redemption, points valid 2 years. ixigo booking discounts are instant discounts, NOT rewards: 10% off flights and hotels (up to ₹3,000/month each) and buses (up to ₹300/month), plus payment-gateway fee waiver on train bookings. Zero forex markup. Lounges: 16 domestic airport/railway visits plus 1 international per year; domestic access requires ₹50,000 preceding-quarter spend per secondary sources (not confirmed on the official page). Welcome: 1,000 RP + ₹1,000 ixigo money on the first transaction within 30 days. Lifetime free (no joining or annual fee).',
+    sourceUrl: 'https://www.ixigo.com/travel-credit-card/rewards-and-benefits',
+    lastVerified: '2026-11-24',
   },
 
   // ────────────────────── KOTAK MAHINDRA ──────────────────────

@@ -155,6 +155,13 @@ export const merchants: Merchant[] = [
     active: true,
   },
   {
+    merchantId: 'urban-company',
+    displayName: 'Urban Company',
+    defaultCategory: 'other',
+    aliases: ['urban company', 'urbancompany', 'urban clap'],
+    active: true,
+  },
+  {
     merchantId: 'tata-neu',
     displayName: 'Tata Neu (app/website)',
     defaultCategory: 'online',

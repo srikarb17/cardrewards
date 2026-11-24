@@ -1837,7 +1837,80 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
   hsbcTravelOneOptions, aviosOptions, apolloHealthOptions,
   phonepeSbiSelectBlackOptions, hdfcIrctcOptions, adaniOneOptions,
   sbiIrctcOptions, bobIrctcOptions,
+].forEach(group => {
+  group.forEach(o => { if (!o.warning && o.warningNote) o.warning = o.warningNote; });
+});
+
+// Eternal SBI Card: cashback auto-credited as statement credit (official T&C booklet /
+// preferred-partners PDF on sbicard.com, verified 24 Nov 2026).
+const sbiEternalOptions: RedemptionOption[] = [
+  {
+    method: 'Automatic Statement Credit',
+    description: 'Cashback is automatically credited to the SBI Card account as a statement credit when the statement is generated. No manual redemption needed.',
+    valuePerPoint: 1,
+    officialVpp: 1,
+    estimatedVpp: 1,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-Card-Cashback-Preferred-Partners.pdf',
+    sourceLabel: 'SBI Card Eternal T&C',
+    conditions: [
+      'Cashback auto-credits at statement generation',
+      'No cashback on transactions under ₹100',
+      '5% preferred-partner cashback capped ₹1,000 per statement cycle',
+      '1% base cashback capped ₹500 per month',
+    ],
+    icon: 'credit-card',
+    isBest: true,
+    lastVerified: '2026-11-24',
+  },
+];
+
+// ixigo AU Credit Card: points convert to ixigo money. Value conflict across sources
+// (₹1 vs ₹0.50 vs ₹0.25 per point) keeps this needs_verification (verified 24 Nov 2026).
+const auIxigoOptions: RedemptionOption[] = [
+  {
+    method: 'ixigo money (flights, hotels, trains, buses)',
+    description: 'Convert reward points to ixigo money in the ixigo or AU 0101 app and use it on ixigo flight, hotel, train and bus bookings.',
+    valuePerPoint: 0.50,
+    officialVpp: null,
+    estimatedVpp: 0.50,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://www.ixigo.com/travel-credit-card/rewards-and-benefits',
+    sourceLabel: 'ixigo AU rewards page',
+    conditions: [
+      'Minimum 200 reward points per redemption',
+      '₹99 + GST fee per successful redemption',
+      'Points valid 2 years from the statement month earned',
+      'Usable only on the ixigo platform',
+    ],
+    warningNote: 'Point value is an unresolved conflict: AU Bank advertises "2.5% rewards on every ₹200" (implies ₹1/point) while redemption references indicate ₹0.50/point as ixigo money and ₹0.25 via the standard catalogue. Verify in the app before redeeming.',
+    icon: 'plane',
+    isBest: true,
+    steps: ['Open the ixigo or AU 0101 app', 'Convert points to ixigo money (min 200 points)', 'Pay with ixigo money on a booking'],
+    lastVerified: '2026-11-24',
+  },
+  {
+    method: 'Standard rewards catalogue',
+    description: 'Redeem via the AU Rewardz catalogue at a lower reported value.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://www.ixigo.com/travel-credit-card/rewards-and-benefits',
+    sourceLabel: 'ixigo AU rewards page',
+    conditions: ['Reported ₹0.25 per point via the standard catalogue', 'Not confirmed on a current official page'],
+    warningNote: 'Catalogue value is from secondary sources only and remains needs_verification.',
+    icon: 'gift',
+    lastVerified: '2026-11-24',
+  },
+];
+
+[
   bobEasyOptions, hsbcSmartValueOptions, kotakSolitaireOptions,
+  sbiEternalOptions, auIxigoOptions,
 ].forEach(group => {
   group.forEach(o => { if (!o.warning && o.warningNote) o.warning = o.warningNote; });
 });
@@ -2063,6 +2136,10 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'bob-easy', options: bobEasyOptions, notes: 'BOB Easy reward points redeem at ₹0.20 each as cash credit or vouchers. No transfer partners are published for this card.', lastVerified: REDEMPTION_VERIFIED_ON },
   { cardId: 'hsbc-smart-value', options: hsbcSmartValueOptions, notes: 'Modelled at ₹0.25 per point. HSBC does not publish a current rupee per point value for this card, so the option stays flagged for verification.', lastVerified: REDEMPTION_VERIFIED_ON },
   { cardId: 'indusind-nexxt', options: indusindNexxtOptions, notes: 'Nexxt reward points redeem as cash credit or via Points+Pay at a modelled ₹0.40/pt. IndusInd does not publish a fixed public rupee-per-point value, so verify the current rate before redeeming.', warning: 'IndusInd does not publish a fixed public rupee-per-point value. Confirm the current cash and Points+Pay rate before redeeming.' },
+
+  // Card-request additions (24 Nov 2026).
+  { cardId: 'sbi-eternal', options: sbiEternalOptions, notes: 'Cashback is automatically credited to the SBI Card account as a statement credit when the statement is generated. There is no points catalogue or transfer path.', lastVerified: '2026-11-24' },
+  { cardId: 'au-ixigo', options: auIxigoOptions, notes: 'Points convert to ixigo money for flights, hotels, trains and buses on ixigo. Point value is an unresolved conflict (₹1 vs ₹0.50 vs ₹0.25 per point across sources) and stays needs_verification.', warning: 'Point value is not confirmed by a current official source. Verify the ixigo money conversion rate in the ixigo or AU 0101 app before redeeming.', lastVerified: '2026-11-24' },
 ];
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {

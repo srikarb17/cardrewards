@@ -85,8 +85,12 @@ describe('Flipkart Axis SuperElite', () => {
   });
 
   it('verification stays below Verified', () => {
-    expect(getCardVerification(card).status).toBe('partially_verified');
+    // Freshness is time-based: evidence older than the 30-day high-priority window
+    // drops from partially_verified to recheck_due. Both are correctly below Verified
+    // while the SuperCoin rupee value stays unsourced.
+    const belowVerified = ['partially_verified', 'recheck_due'];
+    expect(belowVerified).toContain(getCardVerification(card).status);
     const r = calculateReward(card, 1000, 'online', 'flipkart', plus);
-    expect(getResultVerification({ card, category: 'online', merchant: 'flipkart', result: r }).status).toBe('partially_verified');
+    expect(belowVerified).toContain(getResultVerification({ card, category: 'online', merchant: 'flipkart', result: r }).status);
   });
 });
