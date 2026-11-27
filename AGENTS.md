@@ -4,3 +4,5 @@
 - Reward changes from issuer-rule corrections must be reflected in src/lib/rewardRegressionScenarios.ts and verificationPass.test.ts expected values. Why: every changed reward must trace to a documented correction.
 - Result-specific gaps (booking channel, merchant service, UPI/VPA) are reported by the engine as breakdown.unresolvedFields and lower only that result's verification. Why: card-level gaps must not override a better-sourced result.
 - Flipkart Axis SuperElite's Flipkart bonus is computed in rewardEngine (superEliteFlipkartResult), not via categoryRates; Flipkart Plus status is a session-only input and unknown status yields a conditional result. Why: the bonus is Flipkart-only, Plus-dependent and capped per order.
+- Card overrides require an exact ID and cannot replace a catalogue record with an older dated snapshot. Why: stale overrides otherwise corrupt every consumer of merged card data.
+- Axis transfer schedules are card-specific, with shared partner-group caps and explicitly conditional introductory ratios. Why: Atlas, Horizon and premium EDGE RP ratios are not interchangeable.

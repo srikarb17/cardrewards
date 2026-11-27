@@ -12,20 +12,22 @@ function transferOptionFor(cardId: string): RedemptionOption {
 }
 
 describe('buildTransferQuotes', () => {
-  it('converts Axis Atlas EDGE Miles at 1 to 2 and Marriott at 2 to 1', () => {
+  it('converts Atlas at 1:2 for KrisFlyer and 2:1 for Accor within the shared Group A cap', () => {
     const quotes = buildTransferQuotes(transferOptionFor('axis-atlas'), 85000);
     const krisflyer = quotes.find(q => q.partner.program.includes('KrisFlyer'))!;
-    const marriott = quotes.find(q => q.partner.program.includes('Marriott'))!;
-    expect(krisflyer.units).toBe(170000);
-    expect(marriott.units).toBe(42500);
+    const accor = quotes.find(q => q.partner.program.includes('Accor'));
+    expect(krisflyer.units).toBe(60000);
+    expect(accor?.units).toBe(15000);
   });
 
-  it('applies the 1,50,000 EDGE Mile annual transfer cap', () => {
+  it('applies the Atlas 30,000 Group A cap and 1,20,000 Group B cap', () => {
     const quotes = buildTransferQuotes(transferOptionFor('axis-atlas'), 200000);
     const krisflyer = quotes.find(q => q.partner.program.includes('KrisFlyer'))!;
-    expect(krisflyer.pointsUsed).toBe(150000);
-    expect(krisflyer.units).toBe(300000);
+    expect(krisflyer.pointsUsed).toBe(30000);
+    expect(krisflyer.units).toBe(60000);
     expect(krisflyer.capped).toBe(true);
+    expect(quotes.find(q => q.partner.program === 'IHG One Rewards')?.pointsUsed).toBe(120000);
+    expect(transferOptionFor('axis-atlas').transferCapPoints).toBe(150000);
   });
 
   it('uses the documented rupee range rather than inferring one', () => {

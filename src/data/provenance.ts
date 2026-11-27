@@ -53,6 +53,18 @@ export const FRESHNESS_DAYS: Record<DataPriority, number> = {
  *  transfer_ratio, milestone, tier
  */
 export const SOURCES: Record<string, SourceReference> = {
+  'amex-platinum-travel-faq': {
+    id: 'amex-platinum-travel-faq', sourceType: 'issuer_pdf', issuer: 'American Express India',
+    title: 'Platinum Travel Credit Card FAQs',
+    url: 'https://www.americanexpress.com/content/dam/amex/in/benefits/PlatTravel_FAQs.pdf',
+    checkedAt: '2026-11-27', effectiveFrom: '2026-09-10', pageOrSection: 'Spend milestones',
+  },
+  'axis-travel-edge-transfer-terms': {
+    id: 'axis-travel-edge-transfer-terms', sourceType: 'rewards_terms', issuer: 'Axis Bank',
+    title: 'Axis Travel EDGE Terms and Conditions',
+    url: 'https://traveledge.axis.bank.in/travel/common/termsandcondition',
+    checkedAt: '2026-11-27', pageOrSection: 'Axis Points/Miles Transfer',
+  },
   'axis-se-page': {
     id: 'axis-se-page', sourceType: 'issuer_page', issuer: 'Axis Bank',
     title: 'Flipkart Axis Bank SuperElite Credit Card product page', url: 'https://www.axis.bank.in/cards/credit-card/flipkart-axis-bank-super-elite-credit-card',
@@ -164,6 +176,14 @@ const v = (field: string, sourceIds: string[], checkedAt: string, reviewerNote?:
 const T = '2026-10-10';
 
 export const CARD_PROVENANCE: Record<string, CardProvenance> = {
+  'amex-platinum-travel': {
+    priority: 'high',
+    fields: [v('milestone', ['amex-platinum-travel-faq'], '2026-11-27', '₹1.9 lakh bonus removed; ₹4 lakh 10,000 bonus MR unchanged; ₹7 lakh voucher-only ₹20,000 Taj e-Gift Card capped per Card Membership year. Earlier milestones retain the old structure.', '2026-09-10')],
+  },
+  'axis-horizon': {
+    priority: 'high',
+    fields: [v('transfer_ratio', ['axis-travel-edge-transfer-terms'], '2026-11-27', 'Card-specific partner ratios and annual customer-ID group allowances checked; IndiGo introductory offer is conditional.')],
+  },
   'sbi-cashback': {
     priority: 'high',
     rewardDestination: 'Statement cashback',
@@ -253,7 +273,7 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
     priority: 'high',
     rewardDestination: 'EDGE Miles',
     fields: [
-      v('transfer_ratio', ['axis-atlas-page'], '2026-07-13'),
+      v('transfer_ratio', ['axis-travel-edge-transfer-terms'], '2026-11-27', 'Atlas partner ratios and annual customer-ID group allowances checked; IndiGo introductory offer is conditional.'),
     ],
   },
   'axis-flipkart-super-elite': {
@@ -268,8 +288,8 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
       // point_value deliberately has no entry: no source publishes a general cash value per SuperCoin.
     ],
   },
+  'axis-magnus': { priority: 'high', rewardDestination: 'EDGE Reward Points', fields: [v('transfer_ratio', ['axis-travel-edge-transfer-terms'], '2026-11-27', 'Magnus partner ratios and annual customer-ID group allowances checked; IndiGo introductory offer is conditional.')] },
   // No official source URL stored yet: every field stays missing (Unverified).
-  'axis-magnus': { priority: 'high', rewardDestination: 'EDGE Reward Points', fields: [] },
   'sbi-bpcl': { priority: 'high', rewardDestination: 'Reward points', fields: [] },
 };
 

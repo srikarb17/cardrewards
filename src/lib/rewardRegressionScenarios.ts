@@ -12,6 +12,7 @@ export interface RegressionScenario {
 }
 
 export const REGRESSION_SCENARIOS: RegressionScenario[] = [
+  { cardId: 'amex-platinum-travel', label: 'dining 10k, current milestones', amount: 10000, category: 'dining' },
   { cardId: 'sbi-cashback', label: 'online 10k', amount: 10000, category: 'online' },
   { cardId: 'sbi-cashback', label: 'dining 10k', amount: 10000, category: 'dining' },
   { cardId: 'sbi-cashback', label: 'fuel 5k (excluded)', amount: 5000, category: 'fuel' },

@@ -6,6 +6,8 @@
 // always estimates because actual rupee value depends on award availability,
 // taxes, route, hotel, dates, and partner devaluations.
 
+import { axisTransferOption, AXIS_PARTNER_GROUPS } from './axisTransfers';
+
 export type ValueType = 'verified' | 'estimated' | 'partial' | 'unavailable' | 'needs_verification';
 export type Confidence = 'high' | 'medium' | 'low';
 
@@ -64,6 +66,7 @@ export interface RedemptionOption {
 
 /** A single airline or hotel programme a card's points can be moved to. */
 export interface TransferPartner {
+  group?: 'A' | 'B';
   /** Programme name, e.g. 'Singapore Airlines KrisFlyer'. */
   program: string;
   type: 'airline' | 'hotel';
@@ -519,7 +522,7 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
   },
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Transfer EDGE Miles to airline and hotel partners. The current Axis T&C ratio is 1 EDGE Mile to 2 partner points, with Marriott Bonvoy the exception at 2 EDGE Miles to 1 Bonvoy point. Around 22 September 2026 Axis reportedly reshuffled its partner list (Accor back at a worse ratio, Club ITC removed, Air India, Flying Blue and Qantas moved into the smaller Group A). The Axis terms we could open still show the older list, so check the current partner and ratio in Axis Mobile before transferring.',
+    description: 'Transfer EDGE Miles to current Axis airline and hotel partners. Ratios and annual allowances depend on the card and partner.',
     valuePerPoint: 1.30,
     officialVpp: null,
     estimatedVpp: 1.30,
@@ -527,7 +530,7 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
     confidence: 'medium',
     sourceUrl: SRC.axisEdgeMiles,
     sourceLabel: 'Axis Atlas T&C',
-    transferRatio: '1 EDGE Mile : 2 partner points (Marriott Bonvoy 2 EDGE Miles : 1 point)',
+    transferRatio: 'Card-specific partner ratios',
     transferRatioNumeric: 2,
     transferCapPoints: 150000,
     transferCapPeriod: 'yearly',
@@ -538,31 +541,41 @@ const axisEdgeMilesOptions: RedemptionOption[] = [
       { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 KrisFlyer miles', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
       { program: 'Air Canada Aeroplan', type: 'airline', currency: 'Aeroplan points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 Aeroplan points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
       { program: 'Ethiopian ShebaMiles', type: 'airline', currency: 'ShebaMiles', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 ShebaMiles', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
-      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', ratioLabel: '1 EDGE Mile : 2 Maharaja Points', ratioVerified: false, capPoints: 150000, capPeriod: 'yearly', note: 'Reported changed around 22 Sep 2026; not yet confirmed in Axis terms, so no conversion is shown.' },
-      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', ratioLabel: '1 EDGE Mile : 2 Flying Blue Miles', ratioVerified: false, capPoints: 150000, capPeriod: 'yearly', note: 'Reported changed around 22 Sep 2026; not yet confirmed in Axis terms, so no conversion is shown.' },
-      { program: 'ITC', type: 'hotel', currency: 'Club ITC Green Points', ratioLabel: '1 EDGE Mile : 2 Club ITC Green Points', ratioVerified: false, capPoints: 150000, capPeriod: 'yearly', note: 'Reported changed around 22 Sep 2026; not yet confirmed in Axis terms, so no conversion is shown.' },
+      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', ratioLabel: '1 EDGE Mile : 2 Maharaja Points', ratioVerified: false, capPoints: 150000, capPeriod: 'yearly', note: 'Confirm the current Olympus-specific ratio before transferring.' },
+      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', ratioLabel: '1 EDGE Mile : 2 Flying Blue Miles', ratioVerified: false, capPoints: 150000, capPeriod: 'yearly', note: 'Confirm the current Olympus-specific ratio before transferring.' },
       { program: 'IHG One Rewards', type: 'hotel', currency: 'IHG One Rewards points', unitsPerPoint: 2, ratioLabel: '1 EDGE Mile : 2 IHG points', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly' },
-      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 0.5, ratioLabel: '2 EDGE Miles : 1 Bonvoy point', ratioVerified: true, capPoints: 150000, capPeriod: 'yearly', note: 'The only partner that converts below 1 to 1.' },
+      { program: 'ALL Accor', type: 'hotel', currency: 'ALL Reward points', ratioLabel: 'Confirm card-specific ratio', ratioVerified: false },
     ],
     conditions: [
-      '1 EDGE Mile transfers to 2 partner points across listed airline and hotel partners',
-      'Marriott Bonvoy is the exception at 2 EDGE Miles to 1 Bonvoy point',
-      'Total transfer cap is 1,50,000 EDGE Miles per year across all partners',
-      'Older Axis terms list Qatar Privilege Club, KrisFlyer, Aeroplan, ShebaMiles, Air India, Flying Blue, ITC and IHG; check the current list in Axis Mobile',
+      'Transfer ratios and annual group allowances depend on the card',
+      'Club ITC and Marriott are not current partners',
     ],
     warningNote: 'Rupee value of a transfer depends on route, cabin, taxes, award availability and partner devaluations. Partner lists and ratios can change, so confirm in Axis Mobile before a large transfer.',
     icon: 'transfer',
-    tip: 'At 1 to 2, airline partners are the strongest route. Marriott at 2 to 1 is the weakest and is best avoided.',
+    tip: 'Compare partner currencies and award requirements before transferring.',
     steps: ['Axis Mobile → Cards → EDGE Miles → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer'],
   },
 ];
 stampVerified(axisEdgeMilesOptions);
 
+// Keep unrelated Olympus ratios separate from the newly checked card schedules.
+const axisOlympusOptions = axisEdgeMilesOptions.map(option => option.icon !== 'transfer' ? option : ({
+  ...option,
+  description: 'Transfer EDGE Miles to current Axis partners. Olympus-specific ratios need a current official-source review.',
+  transferRatio: 'Confirm Olympus-specific ratios in Axis Mobile',
+  transferRatioNumeric: undefined,
+  transferPartners: option.transferPartners?.filter(partner => !['ITC', 'Marriott Bonvoy'].includes(partner.program)),
+  conditions: [`Group A: ${AXIS_PARTNER_GROUPS.A.join(', ')}.`, `Group B: ${AXIS_PARTNER_GROUPS.B.join(', ')}.`, 'Confirm Olympus-specific transfer ratios and allowances before transferring.'],
+  tip: 'Check the current Olympus-specific ratio before transferring.',
+}));
+const axisAtlasOptions = axisEdgeMilesOptions.map(option => option.icon === 'transfer' ? axisTransferOption(option, 'atlas') : option);
+const axisHorizonOptions = axisEdgeMilesOptions.map(option => option.icon === 'transfer' ? axisTransferOption(option, 'horizon') : option);
+
 // Axis EDGE Rewards cards (Magnus, Reserve, Privilege, Select)
 const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
   {
     method: 'Transfer to Airline/Hotel Partners',
-    description: 'Reserve transfers at 5:2 to KrisFlyer/Aeroplan/JAL, significantly weaker than Atlas\'s 1:2. Best legacy partner gets you ~₹0.40-0.60/pt.',
+    description: 'Transfer EDGE Reward Points to airline and hotel partners. Ratios depend on the card and partner; rupee values are estimates.',
     valuePerPoint: 0.50,
     officialVpp: null,
     estimatedVpp: 0.50,
@@ -578,11 +591,11 @@ const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
         currency: 'partner miles or points',
         ratioLabel: 'Ratio not confirmed from a current official source',
         ratioVerified: false,
-        note: 'Ratios differ by card and were revised after 2024. Axis Reserve documentation mentions 5 points to 2 partner points for Group A, but this is not verified for every EDGE Rewards card, so no conversion is shown.',
+        note: 'Current ratios are checked separately for Magnus and Reserve. They are not verified for every EDGE Rewards card, so no conversion is shown here.',
       },
     ],
-    conditions: ['Published transfer ratios (Reserve uses 5:2 for Group A, half of Atlas)', 'Magnus and several premium cards devalued post-2024'],
-    warningNote: 'Issuer confirms transfer availability, but rupee value varies by partner and redemption. 5:2 ratio halves per-point value vs Atlas.',
+    conditions: ['Ratios and shared annual transfer allowances depend on the card and partner', 'Confirm this card\'s current transfer schedule before redeeming'],
+    warningNote: 'Issuer confirms transfer availability, but the ratio and rupee value depend on the card, partner and redemption.',
     icon: 'transfer',
     isBest: true,
     steps: ['Axis Mobile → EDGE Rewards → Transfer to Partner', 'Pick airline/hotel', 'Transfer'],
@@ -632,6 +645,8 @@ const axisEdgeRewardsPremiumOptions: RedemptionOption[] = [
     steps: ['Axis Mobile → EDGE Rewards → Statement Credit', 'Confirm'],
   },
 ];
+
+const axisMagnusReserveOptions = axisEdgeRewardsPremiumOptions.map(option => option.icon === 'transfer' ? axisTransferOption(option, 'premium') : option);
 
 const axisMidOptions: RedemptionOption[] = [
   {
@@ -1826,7 +1841,7 @@ function withLegacyWarning(opts: RedemptionOption[]): RedemptionOption[] {
 [
   hdfcPremiumOptions, hdfcMidOptions, hdfcBasicOptions, hdfcMillenniaOptions, hdfcMarriottOptions,
   iciciPremiumOptions, iciciPremiumNoTransferOptions, iciciMidOptions, iciciTimesBlackOptions,
-  axisEdgeMilesOptions, axisEdgeRewardsPremiumOptions, axisMidOptions,
+  axisEdgeMilesOptions, axisAtlasOptions, axisHorizonOptions, axisOlympusOptions, axisMagnusReserveOptions, axisEdgeRewardsPremiumOptions, axisMidOptions,
   sbiStandardOptions, sbiMilesOptions, sbiAurumOptions,
   amexPremiumOptions, amexMidOptions,
   idfcOptions,
@@ -1955,11 +1970,11 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'icici-manchester-united', options: iciciMidOptions },
 
   // Axis EDGE Miles
-  { cardId: 'axis-atlas', options: axisEdgeMilesOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner transfers run at 1 EDGE Mile to 2 partner points, Marriott Bonvoy at 2 to 1, with a total cap of 1,50,000 EDGE Miles per year. Reported September 2026 partner changes are not yet confirmed in Axis terms, so verify before transferring.', warning: 'Axis reportedly changed its transfer partners around 22 September 2026 (Club ITC removed, Accor back at a lower ratio, Air India moved to the capped Group A). Not yet confirmed in the Axis terms we could open.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'axis-atlas', options: axisAtlasOptions, notes: 'EDGE Miles are worth ₹1 each on TRAVEL EDGE. Partner ratios and shared annual caps are listed by partner from Axis Travel EDGE terms checked 27 November 2026.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // Axis EDGE Rewards (premium)
-  { cardId: 'axis-magnus', options: axisEdgeRewardsPremiumOptions, notes: 'EDGE Reward Points. Magnus was devalued post-2024, verify ratios in Axis Mobile.' },
-  { cardId: 'axis-reserve', options: axisEdgeRewardsPremiumOptions },
+  { cardId: 'axis-magnus', options: axisMagnusReserveOptions, notes: 'EDGE Reward Points. Current partner ratios and shared annual caps are listed from Axis Travel EDGE terms checked 27 November 2026.' },
+  { cardId: 'axis-reserve', options: axisMagnusReserveOptions },
   { cardId: 'axis-citi-prestige', options: axisEdgeRewardsPremiumOptions, notes: 'Post Citi-Axis migration.' },
   { cardId: 'axis-privilege', options: axisEdgeRewardsPremiumOptions },
   { cardId: 'axis-select', options: axisEdgeRewardsPremiumOptions },
@@ -2113,12 +2128,12 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'au-zenith', options: genericRewardOptions, notes: 'AU rewards catalog redemption ≈ ₹0.20/pt; verify partner transfer paths before relying on higher values.' },
   { cardId: 'rbl-insignia', options: rblOptions, notes: 'RBL Insignia catalog redemption ≈ ₹0.25/pt; international transfer value varies, verify partner ratios.' },
   { cardId: 'equitas-selfe', options: genericRewardOptions, notes: 'Blue tier: 1 RP ≈ ₹0.35 vouchers / ₹0.15 cashback. Verify tier and current redemption rates.' },
-  { cardId: 'axis-horizon', options: axisEdgeMilesOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Partner transfers are estimates, verify ratios.' },
+  { cardId: 'axis-horizon', options: axisHorizonOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Current partner ratios and shared annual caps are listed from Axis Travel EDGE terms checked 27 November 2026. Rupee transfer values remain estimates.' },
   { cardId: 'sbi-bpcl-octane', options: sbiStandardOptions, notes: 'BPCL fuel earn caps at 2,500 RP per statement cycle. Verify current RP value and surcharge waiver.' },
   { cardId: 'idfc-wow', options: idfcBasicOptions, notes: 'Secured card; verify redemption fee and per-point value with IDFC FIRST.' },
 
   // Newly mapped rewards/travel cards (previously fell through to "coming soon")
-  { cardId: 'axis-olympus', options: axisEdgeMilesOptions, notes: 'Olympus earns EDGE Miles. April 2, 2026 devaluation: transfer ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). Realised value has dropped ~50%, verify current ratios in Axis Mobile before large transfers.', warning: 'Axis Olympus transfer partners devalued 1:4 → 1:2 on April 2, 2026 for legacy Group A airlines/hotels.' },
+  { cardId: 'axis-olympus', options: axisOlympusOptions, notes: 'Olympus earns EDGE Miles. The current Axis partner groups exclude Club ITC and Marriott and include Accor and Qatar. Olympus-specific ratios require a separate official-source review.', warning: 'Axis Olympus transfer partners devalued 1:4 → 1:2 on April 2, 2026 for legacy Group A airlines/hotels.' },
   { cardId: 'indusind-avios', options: aviosOptions, notes: 'Card earns Avios directly. Redeem on Qatar Privilege Club / British Airways Executive Club or Oneworld partners. Sweet spots: Qatar Qsuite, JAL, Cathay premium cabins.', warning: 'Avios value varies significantly by route and cabin, estimate only.' },
   { cardId: 'sbi-apollo', options: apolloHealthOptions, notes: 'RPs redeem ONLY as Apollo Health Credits (₹1 each) within the Apollo ecosystem.', warning: 'NOT redeemable as statement credit, vouchers or cash.' },
   { cardId: 'scapia-federal-rupay', options: scapiaOptions, notes: 'RuPay variant, coins still redeem only via the Scapia app for travel.', warning: 'No official statement-credit redemption path found.' },

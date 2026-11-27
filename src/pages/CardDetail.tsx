@@ -403,9 +403,9 @@ export default function CardDetail() {
               {[...(card.milestones ?? []), ...(card.milestone ? [card.milestone] : [])].map((m, i) => (
                 <li key={`ms-${i}`}>
                   <Gift aria-hidden className="inline h-3.5 w-3.5 mr-1.5 -mt-0.5" />
-                  Milestone: spend ₹{m.spendRequired.toLocaleString("en-IN")} / {m.period} → benefit worth ₹
-                  {m.benefit.toLocaleString("en-IN")}
-                  {m.note ? ` (${m.note})` : ""}
+                  Milestone: spend ₹{m.spendRequired.toLocaleString("en-IN")} / {m.period} → {m.benefit > 0 ? (
+                    <>benefit worth ₹{m.benefit.toLocaleString("en-IN")}{m.note ? ` (${m.note})` : ""}</>
+                  ) : (m.note ?? "Voucher")}
                 </li>
               ))}
             </ul>

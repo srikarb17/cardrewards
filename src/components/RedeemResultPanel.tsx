@@ -6,6 +6,11 @@ import { Gift, Plane, ShoppingBag, CreditCard, Building2, ArrowRightLeft, Coins 
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import CountUp from 'react-countup';
 
+// The preview's CommonJS loader can expose this package as a default wrapper.
+const AnimatedCountUp = typeof CountUp === 'function'
+  ? CountUp
+  : (CountUp as unknown as { default: typeof CountUp }).default;
+
 const valueTypeBadge: Record<ValueType, { label: string; cls: string; Icon: React.ComponentType<{ className?: string }> }> = {
   verified:           { label: 'Bank-confirmed value',      cls: 'bg-emerald/10 text-emerald border-emerald/30',     Icon: ShieldCheck },
   estimated:          { label: 'Estimated',                  cls: 'bg-reward/10 text-reward border-reward/30',        Icon: AlertTriangle },
@@ -96,7 +101,7 @@ const RedeemResultPanel = ({ sortedOptions, points, bestValue, worstValue, notes
               {prefersReducedMotion ? (
                 <>₹{Math.round(bestValue).toLocaleString('en-IN')}</>
               ) : (
-                <CountUp end={Math.round(bestValue)} duration={0.7} separator="," prefix="₹" preserveValue />
+                <AnimatedCountUp end={Math.round(bestValue)} duration={0.7} separator="," prefix="₹" preserveValue />
               )}
             </span>
             <p className="text-xs text-muted-foreground mt-0.5">estimated value</p>

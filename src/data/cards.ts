@@ -44,7 +44,7 @@ export interface CreditCard {
   spendRatio?: number;
   excludedCategories?: string[];
   milestone?: Milestone;
-  milestones?: Milestone[];          // multi-tier milestones (e.g. Amex Platinum Travel: 7.5k @ ₹1.9L, 10k @ ₹4L, voucher @ ₹7L)
+  milestones?: Milestone[];          // multi-tier milestones; voucher-only benefits use 0 and a note
   categoryCaps?: CategoryCap[];      // per-category monthly/quarterly caps (e.g. HDFC insurance 10k RP/mo)
   needsLiveMITCFetch?: boolean;      // dataset flagged as stale; do not show as market recommendation
   discontinued?: boolean;            // card has been withdrawn / migrated; exclude from recommendations
@@ -671,7 +671,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel', 'utilities', 'telecom'],
     needsLiveMITCFetch: false,
-    warningNote: 'DISCONTINUED FOR NEW APPLICANTS (early 2026, no public announcement). Existing cardholders keep all benefits, EDGE Miles balances, and lounge access. Atlas-tier replacement for new customers is Axis Olympus (₹20,000 fee). April 2, 2026: Accor ALL, Marriott Bonvoy and Qatar Privilege Club REMOVED from EDGE Miles transfer partners; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) remain at 1:2. Annual caps: Group A 30k EM/yr; Group B 1.2L EM/yr. Realistic point value dropped from ~₹2 to ~₹1-1.3.',
+    warningNote: 'DISCONTINUED FOR NEW APPLICANTS (early 2026, no public announcement). Existing cardholders keep all benefits, EDGE Miles balances, and lounge access. Atlas-tier replacement for new customers is Axis Olympus (₹20,000 fee). Transfers: 1:2 most partners; 2:1 Accor, BA, Cathay, Finnair, IndiGo, Qatar and Lotusmiles; 1:1 Miles & More, Orchid Rewards and Radisson. IndiGo lists a conditional 1:2 introductory offer. Annual cap per customer ID: 1,50,000 EDGE Miles total, 30,000 Group A and 1,20,000 Group B. Group A: ALL Accor, Aeroplan, Flying Blue, Air India Maharaja Club, British Airways Club, Cathay, Ethiopian, Etihad Guest, Finnair Plus, JAL, Qantas, Qatar Privilege Club, Singapore KrisFlyer, Royal Orchid Plus, Turkish, United MileagePlus, Lotusmiles, Wyndham. Group B: Air Asia, Hilton Honors, IHG One Rewards, IndiGo BluChip, Miles & More, Orchid Rewards, Postcard Sunshine Club, Radisson Rewards, SpiceJet. Club ITC and Marriott are not current partners. Realistic point value dropped from ~₹2 to ~₹1-1.3.',
     lastVerified: '2026-07-13',
   },
   {
@@ -687,7 +687,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 0.30,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
     needsLiveMITCFetch: false,
-    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L. The engine models both tiers progressively within a calendar month. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via 5:2 transfer to legacy Group A miles partners (Burgundy variant up to 5:4 improves this). Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
+    warningNote: 'Held back from market recommendations. Verified against axis.bank.in Magnus T&C updated 20 June 2025. Base earn: 12 EDGE RP per ₹200 on monthly spend ≤₹1.5L (~₹16.67/pt); 35 RP per ₹200 on incremental monthly spend >₹1.5L, capped at credit limit + ₹1.5L. The engine models both tiers progressively within a calendar month. Travel EDGE portal: 5X (60 RP per ₹200). Point values reflect post-devaluation reality: ~₹0.20/RP via Travel EDGE portal or general redemption; ~₹0.30/RP realized value via eligible 5:2 partner transfers (Burgundy variant up to 5:4 improves this). Transfers: 5:2 most partners; 5:1 Accor, BA, Cathay, Finnair, IndiGo, Qatar and Lotusmiles. IndiGo lists a conditional 5:2 introductory offer. Annual cap per customer ID: 5,00,000 EDGE RP total, 1,00,000 Group A and 4,00,000 Group B. Group A: ALL Accor, Aeroplan, Flying Blue, Air India Maharaja Club, British Airways Club, Cathay, Ethiopian, Etihad Guest, Finnair Plus, JAL, Qantas, Qatar Privilege Club, Singapore KrisFlyer, Royal Orchid Plus, Turkish, United MileagePlus, Lotusmiles, Wyndham. Group B: Air Asia, Hilton Honors, IHG One Rewards, IndiGo BluChip, Miles & More, Orchid Rewards, Postcard Sunshine Club, Radisson Rewards, SpiceJet. Club ITC and Marriott are not current partners. Priority Pass unlimited international lounge + 4 guest visits/yr (revised 20 Apr 2024). Fuel surcharge waiver 1% on ₹400-4000 (capped ₹400/mo). Forex markup 2%. Welcome voucher ₹12,500 (Luxe/Postcard/Yatra). Annual fee ₹12,500 + taxes; waived at ₹25L annual spend.',
     monthlySpendTier: {
       thresholdSpend: 150000,
       spendPerPoint: 200 / 35,
@@ -709,7 +709,7 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'government', 'fuel', 'utilities', 'telecom', 'wallet'],
     needsLiveMITCFetch: false,
-    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfer 5:2 to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 5:1. Annual cap 5L RP/Customer ID (1L Group A + 4L Group B). Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data, verify with issuer).',
+    warningNote: 'Base 15 EDGE RP per ₹200 (~₹200/15 = ₹13.33 per RP). International spends earn 2X: 30 EDGE RP per ₹200 up to credit limit per calendar month (base 15 credited within T+7 days; accelerated 15 credited ~45 days after month-end). Excluded: Utility & Telecom, Rent (capped ₹1L/mo for earn), Wallet, Government, Insurance, Gold & Jewellery, Fuel, Cash advances. Transfers: 5:2 most partners; 5:1 Accor, BA, Cathay, Finnair, IndiGo, Qatar and Lotusmiles. IndiGo lists a conditional 5:2 introductory offer. Annual cap per customer ID: 5,00,000 EDGE RP total, 1,00,000 Group A and 4,00,000 Group B. Group A: ALL Accor, Aeroplan, Flying Blue, Air India Maharaja Club, British Airways Club, Cathay, Ethiopian, Etihad Guest, Finnair Plus, JAL, Qantas, Qatar Privilege Club, Singapore KrisFlyer, Royal Orchid Plus, Turkish, United MileagePlus, Lotusmiles, Wyndham. Group B: Air Asia, Hilton Honors, IHG One Rewards, IndiGo BluChip, Miles & More, Orchid Rewards, Postcard Sunshine Club, Radisson Rewards, SpiceJet. Club ITC and Marriott are not current partners. Annual fee ₹50,000; waived at ₹35L annual spend (aggregator data, verify with issuer).',
     lastVerified: '2026-07-13',
   },
   // Axis Ace (Official: axisbank.com)
@@ -1131,11 +1131,10 @@ export const allCards: CreditCard[] = [
     travelConversion: 1.00,
     excludedCategories: ['rent', 'insurance', 'upi', 'fuel', 'utilities', 'emi'],
     milestones: [
-      { spendRequired: 190000, benefit: 7500, period: 'yearly' },
       { spendRequired: 400000, benefit: 10000, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
-      { spendRequired: 700000, benefit: 22500, period: 'yearly', note: '+ ₹10,000 Taj voucher' },
+      { spendRequired: 700000, benefit: 0, period: 'yearly', note: '₹20,000 Taj Experiences e-Gift Card, capped at ₹20,000 per Card Membership year; no bonus MR' },
     ],
-    warningNote: 'Base earn is 1 MR per ₹50, or roughly 2 percent with MR valued at ₹0.50 baseline and up to ₹1 via the Platinum Travel Collection 18,000 MR travel voucher path. No MR is earned on fuel, insurance, utilities, cash advances or POS EMI. Travel With Points has been paused since 27 Jan 2026, so travel value now comes via the Travel Collection voucher and airline or hotel transfer partners. New applications for this card are currently paused by Amex India; existing cards are unaffected. Renewal fee is ₹5,000 plus GST and is often waived for the first year via referral.',
+    warningNote: 'Base earn is 1 MR per ₹50, or roughly 2 percent with MR valued at ₹0.50 baseline and up to ₹1 via the Platinum Travel Collection 18,000 MR travel voucher path. No MR is earned on fuel, insurance, utilities, cash advances or POS EMI. Travel With Points has been paused since 27 Jan 2026, so travel value now comes via the Travel Collection voucher and airline or hotel transfer partners. New applications for this card are currently paused by Amex India; existing cards are unaffected. Renewal fee is ₹5,000 plus GST and is often waived for the first year via referral. Milestones reached on or before 9 September 2026 retain the old structure. From 10 September 2026 the ₹1.9 lakh bonus is removed, ₹4 lakh gives 10,000 bonus MR unchanged, and ₹7 lakh gives a ₹20,000 Taj Experiences e-Gift Card instead of bonus MR, capped at ₹20,000 per Card Membership year. From 1 October 2026 domestic lounge access requires ₹1 lakh net eligible spend posted in the previous calendar quarter; the threshold is relaxed to ₹70,000 for October to December 2026.',
     lastVerified: '2026-07-16',
   },
   {
@@ -2968,7 +2967,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1,
     travelConversion: 1,
     excludedCategories: ['rent', 'insurance', 'upi', 'government', 'fuel'],
-    warningNote: 'Citi PremierMiles successor. 5 EDGE Miles/₹100 on Travel EDGE portal + direct airline bookings; 2 EDGE Miles/₹100 on other eligible spends. 1:1 transfer to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG). Post April 2, 2026: Accor/Marriott/Qatar REMOVED; new BA/Finnair/Vietnam partners at WORSE 2:1 ratio. Annual cap 5L EM/year (1L Group A + 4L Group B). Lounge 32 domestic + 8 international (Visa variant). 3.5% forex markup. Excluded: rent, wallet, fuel, insurance, utilities, government, education, transit.',
+    warningNote: 'Citi PremierMiles successor. 5 EDGE Miles/₹100 on Travel EDGE portal + direct airline bookings; 2 EDGE Miles/₹100 on other eligible spends. Transfers: 1:1 most partners; 2:1 Accor, BA, Cathay, Finnair, IndiGo, Qatar and Lotusmiles. IndiGo lists a conditional 1:1 introductory offer. Annual cap per customer ID: 5,00,000 EDGE Miles total, 1,00,000 Group A and 4,00,000 Group B. Group A: ALL Accor, Aeroplan, Flying Blue, Air India Maharaja Club, British Airways Club, Cathay, Ethiopian, Etihad Guest, Finnair Plus, JAL, Qantas, Qatar Privilege Club, Singapore KrisFlyer, Royal Orchid Plus, Turkish, United MileagePlus, Lotusmiles, Wyndham. Group B: Air Asia, Hilton Honors, IHG One Rewards, IndiGo BluChip, Miles & More, Orchid Rewards, Postcard Sunshine Club, Radisson Rewards, SpiceJet. Club ITC and Marriott are not current partners. Lounge 32 domestic + 8 international (Visa variant). 3.5% forex markup. Excluded: rent, wallet, fuel, insurance, utilities, government, education, transit.',
     sourceUrl: 'https://www.axisbank.com/retail/cards/credit-card/axis-bank-horizon-credit-card',
     lastVerified: '2026-05-26',
   },
@@ -2987,7 +2986,7 @@ export const allCards: CreditCard[] = [
     pointConversion: 1.00,
     travelConversion: 1.30,
     excludedCategories: ['rent', 'fuel', 'wallet', 'insurance', 'utilities', 'government', 'education'],
-    warningNote: 'Premium travel card. Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. April 2, 2026 devaluation: ratio to legacy Group A partners (KrisFlyer/Aeroplan/JAL/Air India/ITC/IHG) reduced from 1:4 to 1:2 (50% cut). New BA/Finnair/Vietnam partners at 1:2. Annual capping per Customer ID applies.',
+    warningNote: 'Premium travel card. Atlas-tier replacement for new applicants (Atlas discontinued early 2026 for new customers). 5 EDGE Miles/₹100 on Travel EDGE + direct airline bookings; 2 EM/₹100 base. Group A: ALL Accor, Aeroplan, Flying Blue, Air India Maharaja Club, British Airways Club, Cathay, Ethiopian, Etihad Guest, Finnair Plus, JAL, Qantas, Qatar Privilege Club, Singapore KrisFlyer, Royal Orchid Plus, Turkish, United MileagePlus, Lotusmiles, Wyndham. Group B: Air Asia, Hilton Honors, IHG One Rewards, IndiGo BluChip, Miles & More, Orchid Rewards, Postcard Sunshine Club, Radisson Rewards, SpiceJet. Club ITC and Marriott are not current partners. Olympus-specific ratios require a separate official-source review. Annual capping per Customer ID applies.',
     lastVerified: '2026-07-13',
   },
 

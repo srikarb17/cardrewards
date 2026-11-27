@@ -157,6 +157,8 @@ describe('4. scenario-level status', () => {
 
 describe('5. ten-card reward regression', () => {
   const EXPECTED: Record<string, number> = {
+    // Amex FAQ effective 10 Sep 2026: milestones remain separate from transaction earn.
+    'amex-platinum-travel|dining 10k, current milestones': 100,
     'sbi-cashback|online 10k': 500, 'sbi-cashback|dining 10k': 100, 'sbi-cashback|fuel 5k (excluded)': 0,
     'axis-cashback|online 10k blank context': 350, 'axis-cashback|online 10k after 35k': 600, 'axis-cashback|groceries 10k': 75,
     'axis-airtel|telecom 1k, base unknown': 0, 'axis-airtel|telecom 1k, base 300': 250, 'axis-airtel|utilities 2k, base 300': 200,
@@ -243,7 +245,7 @@ describe('11 and 12. audit trail and no financial inputs', () => {
 
 describe('13. Unverified wording', () => {
   it('explains Unverified without claiming the data is wrong', () => {
-    const v = getCardVerification(card('axis-magnus'), { calculationDate: NOW });
+    const v = getCardVerification(card('sbi-bpcl'), { calculationDate: NOW });
     expect(v.status).toBe('unverified');
     expect(v.confidenceExplanation).toBe('SpendSmart has not yet completed field-by-field source verification for this card.');
     expect(UNVERIFIED_EXPLANATION).not.toMatch(/incorrect|wrong/i);
