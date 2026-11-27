@@ -308,6 +308,12 @@ const hdfcMidOptions: RedemptionOption[] = [
 stampVerified(hdfcPremiumOptions);
 stampVerified(hdfcMidOptions);
 
+// Mid-tier HDFC cards outside the Regalia family. The MITC publishes no
+// statement cashback rate for them, so the Regalia cashback option is left out.
+const hdfcMidOtherOptions: RedemptionOption[] = hdfcMidOptions.filter(
+  o => o.method !== 'Statement Credit (cashback)',
+);
+
 
 const hdfcBasicOptions: RedemptionOption[] = [
   {
@@ -1941,11 +1947,11 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'hdfc-diners-bizblack', options: hdfcPremiumOptions, notes: 'BizBlack Metal: SmartBuy travel at ₹1 per point within the 50,000 points per month flight and hotel redemption cap that applies to cards outside Infinia and Diners Black.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // HDFC Mid
-  { cardId: 'hdfc-diners-privilege', options: hdfcMidOptions, notes: 'Diners Club Privilege: flight and hotel redemption capped at 50,000 points per calendar month. The MITC does not publish a statement cashback rate for this variant, so treat the cashback figure shown as the Regalia class rate and confirm in NetBanking.', lastVerified: '2026-09-21' },
+  { cardId: 'hdfc-diners-privilege', options: hdfcMidOtherOptions, notes: 'Diners Club Privilege: flight and hotel redemption capped at 50,000 points per calendar month. The MITC does not publish a statement cashback rate for this variant, so check the cashback value in NetBanking.', lastVerified: '2026-09-21' },
   { cardId: 'hdfc-regalia', options: hdfcMidOptions, notes: 'Regalia: SmartBuy at ₹0.50 per point. Statement cashback is 15 paise per point from 1 November 2025 per HDFC MITC version 4.10. Flight and hotel redemption capped at 50,000 points per calendar month and cashback redemption at 50,000 points per calendar month.', lastVerified: '2026-09-21' },
   { cardId: 'hdfc-regalia-gold', options: hdfcMidOptions, notes: 'Regalia Gold: SmartBuy at ₹0.50 per point. Statement cashback is 15 paise per point from 1 November 2025 per HDFC MITC version 4.10. Flight and hotel redemption capped at 50,000 points per calendar month.', lastVerified: '2026-09-21' },
-  { cardId: 'hdfc-bizpower', options: hdfcMidOptions },
-  { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOptions, notes: '6E Rewards best used for IndiGo bookings.' },
+  { cardId: 'hdfc-bizpower', options: hdfcMidOtherOptions },
+  { cardId: 'hdfc-6e-rewards-xl', options: hdfcMidOtherOptions, notes: '6E Rewards best used for IndiGo bookings.' },
 
   // HDFC Millennia
   { cardId: 'hdfc-millennia', options: hdfcMillenniaOptions, notes: 'Statement Credit gives full ₹1/CashPoint, always preferred.' },
@@ -2122,7 +2128,7 @@ export const cardRedemptions: CardRedemption[] = [
       },
     ],
   },
-  { cardId: 'hdfc-moneyback-plus', options: hdfcBasicOptions, notes: 'MoneyBack+ uses CashPoints. Statement cashback is 20 paise per CashPoint from 1 November 2025 per HDFC MITC version 4.10, with a ₹500 minimum redemption and a 50,000 point per calendar month cashback cap.', lastVerified: '2026-09-21' },
+  { cardId: 'hdfc-moneyback-plus', options: hdfcBasicOptions, notes: 'MoneyBack+ uses CashPoints. Statement cashback is 20 paise per CashPoint from 1 November 2025 per HDFC MITC version 4.10, with a ₹500 minimum redemption and a maximum of 15,000 CashPoints per statement cycle.', lastVerified: '2026-09-21' },
 
   // AU Zenith+ / RBL Insignia / Equitas Selfe / Axis Horizon / SBI BPCL Octane / IDFC WOW
   { cardId: 'au-zenith', options: genericRewardOptions, notes: 'AU rewards catalog redemption ≈ ₹0.20/pt; verify partner transfer paths before relying on higher values.' },

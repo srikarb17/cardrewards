@@ -131,9 +131,16 @@ function buildSpendAnswer(
     };
   }
 
-  const best = ranked[0];
-  const others = ranked.slice(1);
   const label = intent.merchantLabel ?? categoryLabels[intent.category];
+  const best = ranked.find((r) => !r.excluded && r.rewardValue > 0);
+  if (!best) {
+    return {
+      kind: 'empty',
+      message: `None of these cards earns rewards on ${label}. Try a different card for this spend.`,
+      intent,
+    };
+  }
+  const others = ranked.filter((r) => r !== best);
 
   return {
     kind: 'spend',

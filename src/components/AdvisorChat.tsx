@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Loader2, MessageCircle, X } from 'lucide-react';
 import { useMergedCards } from '@/hooks/useCardOverrides';
@@ -19,6 +19,16 @@ interface Turn {
   id: number;
   question: string;
   answer: AdvisorAnswer;
+  priorSpend: Record<string, string>;
+}
+
+function toPrior(raw: Record<string, string>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, v] of Object.entries(raw)) {
+    const n = Number(v.replace(/[^\d.]/g, ''));
+    if (Number.isFinite(n) && n > 0) out[id] = n;
+  }
+  return out;
 }
 
 const AdvisorChat = () => {
@@ -26,54 +36,39 @@ const AdvisorChat = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [priorSpend, setPriorSpend] = useState<Record<string, string>>({});
   const nextId = useRef(1);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  const priorMonthlySpend = useMemo(() => {
-    const out: Record<string, number> = {};
-    for (const [id, raw] of Object.entries(priorSpend)) {
-      const n = Number(raw.replace(/[^\d.]/g, ''));
-      if (Number.isFinite(n) && n > 0) out[id] = n;
-    }
-    return out;
-  }, [priorSpend]);
 
   const askQuestion = (text: string) => {
     const question = text.trim();
     if (!question || loading) return;
     const intent = parseAdvisorQuestion(question, cards);
-    const answer = buildAdvisorAnswer(intent, cards, { priorMonthlySpend });
+    const answer = buildAdvisorAnswer(intent, cards, { priorMonthlySpend: {} });
     track('advisor_question_asked', {
       kind: intent.kind,
       answer: answer.kind,
       owned_cards: intent.ownedCardIds.length,
     });
-    setTurns((prev) => [...prev, { id: nextId.current++, question, answer }]);
+    setTurns((prev) => [...prev, { id: nextId.current++, question, answer, priorSpend: {} }]);
     setInput('');
   };
 
-  // Recomputes the latest answer when an ephemeral monthly figure is given.
+  // Recomputes only the answer whose monthly figure was edited.
   // The figure is never saved anywhere.
-  const rebuildLast = (cardId: string, value: string) => {
-    const next = { ...priorSpend, [cardId]: value };
-    setPriorSpend(next);
-    setTurns((prev) => {
-      if (prev.length === 0) return prev;
-      const last = prev[prev.length - 1];
-      const prior: Record<string, number> = {};
-      for (const [id, raw] of Object.entries(next)) {
-        const n = Number(raw.replace(/[^\d.]/g, ''));
-        if (Number.isFinite(n) && n > 0) prior[id] = n;
-      }
-      const answer = buildAdvisorAnswer(
-        parseAdvisorQuestion(last.question, cards),
-        cards,
-        { priorMonthlySpend: prior },
-      );
-      return [...prev.slice(0, -1), { ...last, answer }];
-    });
+  const rebuildTurn = (turnId: number, cardId: string, value: string) => {
+    setTurns((prev) =>
+      prev.map((t) => {
+        if (t.id !== turnId) return t;
+        const priorSpend = { ...t.priorSpend, [cardId]: value };
+        const answer = buildAdvisorAnswer(
+          parseAdvisorQuestion(t.question, cards),
+          cards,
+          { priorMonthlySpend: toPrior(priorSpend) },
+        );
+        return { ...t, priorSpend, answer };
+      }),
+    );
   };
 
   useEffect(() => {
@@ -138,8 +133,8 @@ const AdvisorChat = () => {
                   </p>
                   <AnswerCard
                     answer={turn.answer}
-                    priorSpend={priorSpend}
-                    onPriorSpend={rebuildLast}
+                    priorSpend={turn.priorSpend}
+                    onPriorSpend={(cardId, value) => rebuildTurn(turn.id, cardId, value)}
                   />
                 </div>
               ))}

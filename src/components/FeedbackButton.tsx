@@ -174,7 +174,7 @@ export default function FeedbackButton({ cardId, cardName, category, surface, va
             aria-label="Send feedback about SpendSmart"
             aria-hidden={footerVisible || undefined}
             tabIndex={footerVisible ? -1 : 0}
-            className={`fixed right-4 bottom-20 sm:bottom-4 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-all duration-200 ${
+            className={`fixed right-4 bottom-20 sm:bottom-24 z-40 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-foreground text-background text-xs font-medium shadow-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 transition-all duration-200 ${
               footerVisible ? "opacity-0 pointer-events-none translate-y-2" : "opacity-100"
             }`}
           >
