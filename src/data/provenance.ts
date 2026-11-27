@@ -150,24 +150,6 @@ export const SOURCES: Record<string, SourceReference> = {
     title: 'Amazon Pay ICICI Bank Credit Card FAQs', url: 'https://www.icicibank.com/Personal-Banking/faq/card/amazon-pay-faq.page',
     checkedAt: '2026-10-10',
   },
-  'hdfc-bizgrow-tnc': {
-    id: 'hdfc-bizgrow-tnc', sourceType: 'rewards_terms', issuer: 'HDFC Bank',
-    title: 'BizGrow Credit Card Cash Points Program terms',
-    url: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-grow/pdfs/biz-grow-tnc-final.pdf',
-    checkedAt: '2026-11-27', pageOrSection: 'CashPoints eligibility, exclusions and category caps',
-  },
-  'hdfc-bizgrow-page': {
-    id: 'hdfc-bizgrow-page', sourceType: 'issuer_page', issuer: 'HDFC Bank',
-    title: 'BizGrow Business Credit Card product page',
-    url: 'https://www.hdfcbank.com/personal/pay/cards/business-credit-cards/biz-grow/eligibility',
-    checkedAt: '2026-11-27', pageOrSection: 'Business Savings; Card Benefits; CashPoint/Cashback Redemption & Validity',
-  },
-  'hdfc-reward-revision-2026-05': {
-    id: 'hdfc-reward-revision-2026-05', sourceType: 'issuer_pdf', issuer: 'HDFC Bank',
-    title: 'Updates on HDFC credit card rewards, fees and charges',
-    url: 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf',
-    checkedAt: '2026-11-27', effectiveFrom: '2026-05-15', pageOrSection: 'Reward Points Accrual, Biz Grow row',
-  },
   'hdfc-mitc': {
     id: 'hdfc-mitc', sourceType: 'mitc', issuer: 'HDFC Bank',
     title: 'HDFC Bank credit cards MITC (v4.10)',
@@ -268,19 +250,6 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
       v('base_rate', ['icici-amazon-pay-tnc', 'icici-amazon-pay-page'], T, '1% on other spends, unlimited', '2026-01-13'),
       v('exclusions', ['icici-amazon-pay-tnc'], T, 'Fuel, gold, silver, tax, rent (since 18 Jun 2024), education, international and utilities outside Amazon (since 11 Oct 2025), EMI, cash. Government and wallet load from the restricted MCC table.', '2026-01-13'),
       v('reward_destination', ['icici-amazon-pay-tnc', 'icici-amazon-pay-faq'], T, 'Amazon Pay balance within 2 working days after each billing cycle; no expiry'),
-    ],
-  },
-  'hdfc-bizgrow': {
-    priority: 'medium',
-    rewardDestination: 'HDFC CashPoints redeemable for statement credit, SmartBuy or catalogues',
-    fields: [
-      v('base_rate', ['hdfc-bizgrow-page', 'hdfc-reward-revision-2026-05'], '2026-11-27', '2 CashPoints per ₹200 on ordinary eligible spends', '2026-05-15'),
-      v('rate:online', ['hdfc-bizgrow-page', 'hdfc-reward-revision-2026-05'], '2026-11-27', 'Ordinary online spends use the base rate. The 10X rate is restricted to listed business merchants and channels and is not modelled generically.', '2026-05-15'),
-      v('cap', ['hdfc-bizgrow-page', 'hdfc-bizgrow-tnc'], '2026-11-27', 'Overall 15,000 CashPoints per statement cycle. The separate 10X business-spend cap is 1,500 CashPoints. UPI 500 CP/calendar month; grocery, utility and telecom/cable 2,000 CP/month; insurance 2,000 CP/day (daily cap not modelled).'),
-      v('cap_period', ['hdfc-bizgrow-page', 'hdfc-bizgrow-tnc'], '2026-11-27', 'Overall cap per statement cycle; UPI, utility and telecom/cable caps per calendar month'),
-      v('exclusions', ['hdfc-bizgrow-tnc'], '2026-11-27', 'Other-spend exclusions are petrol, wallet, rent, education and EMI. Insurance and UPI are not excluded.'),
-      v('point_value', ['hdfc-bizgrow-page'], '2026-11-27', '₹0.20 per CashPoint against statement balance; up to ₹0.25 on SmartBuy and up to ₹0.30 through the business catalogue'),
-      v('reward_destination', ['hdfc-bizgrow-page'], '2026-11-27', 'CashPoints require redemption; statement credit has a 2,500-CashPoint minimum'),
     ],
   },
   'hdfc-infinia': {

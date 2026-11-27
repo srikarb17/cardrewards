@@ -54,9 +54,4 @@ export const REGRESSION_SCENARIOS: RegressionScenario[] = [
   { cardId: 'axis-flipkart-super-elite', label: 'flipkart 1k status unknown', amount: 1000, category: 'online', merchantId: 'flipkart' },
   { cardId: 'axis-flipkart-super-elite', label: 'flipkart 50k Plus (order cap)', amount: 50000, category: 'online', merchantId: 'flipkart', preferences: { 'axis-flipkart-super-elite': { flipkart_plus_member: true } } },
   { cardId: 'axis-flipkart-super-elite', label: 'groceries 10k', amount: 10000, category: 'groceries' },
-  { cardId: 'hdfc-bizgrow', label: 'online 2k ordinary spend', amount: 2000, category: 'online' },
-  { cardId: 'hdfc-bizgrow', label: 'other 20L overall CP cap', amount: 2000000, category: 'other' },
-  { cardId: 'hdfc-bizgrow', label: 'insurance 2k eligible base', amount: 2000, category: 'insurance' },
-  { cardId: 'hdfc-bizgrow', label: 'upi 20k eligible base', amount: 20000, category: 'upi' },
-  { cardId: 'hdfc-bizgrow', label: 'upi 2L monthly CP cap', amount: 200000, category: 'upi' },
 ];

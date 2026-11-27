@@ -13,10 +13,6 @@ import { ResultVerificationBadge } from '@/components/CardDataVerification';
 import ResultPreferenceDialog from '@/components/ResultPreferenceDialog';
 import { track } from '@/lib/analytics';
 
-// Match Redeem's interop guard: the sandbox may expose CountUp as a default-export object.
-const AnimatedCountUp = typeof CountUp === 'function'
-  ? CountUp
-  : (CountUp as unknown as { default: typeof CountUp }).default;
 
 interface Props {
   result: EngineOutput;
@@ -394,7 +390,7 @@ const SpendResultPanel = ({ result, amount, category, scope = 'wallet' }: Props)
                 {prefersReducedMotion ? (
                   <>₹{bestOwned.rewardValue.toLocaleString('en-IN')}</>
                 ) : (
-                  <AnimatedCountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
+                  <CountUp end={bestOwned.rewardValue} duration={0.7} separator="," prefix="₹" preserveValue />
                 )}
               </span>
               <p className="text-xs text-muted-foreground mt-0.5">
