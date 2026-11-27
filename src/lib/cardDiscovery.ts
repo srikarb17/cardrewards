@@ -1,3 +1,4 @@
+import { cardMatchesSearch } from "./cardSearch";
 // Display-only helpers for the Cards discovery page.
 // Pure functions over allCards — does NOT modify rewardEngine logic.
 
@@ -70,8 +71,7 @@ export function filterCards(cards: CreditCard[], filters: CardFilters): CreditCa
       if (!top.includes(filters.category)) return false;
     }
     if (q) {
-      const hay = `${c.name} ${c.issuer}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!cardMatchesSearch(c, q)) return false;
     }
     return true;
   });

@@ -1,3 +1,4 @@
+import { cardMatchesSearch } from "@/lib/cardSearch";
 import { useState, useMemo, useEffect } from 'react';
 import { Check, Plus, Search, X, Trash2, ShieldCheck, Loader2, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -49,9 +50,7 @@ const SpendCardSelector = ({ selectedIds, onToggle, onClearAll }: Props) => {
 
   const filtered = useMemo(() => {
     return cards.filter(card => {
-      const matchesSearch = !search ||
-        card.name.toLowerCase().includes(search.toLowerCase()) ||
-        card.issuer.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch = cardMatchesSearch(card, search);
       const matchesIssuer = !issuerFilter || card.issuer === issuerFilter;
       return matchesSearch && matchesIssuer;
     });
