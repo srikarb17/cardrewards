@@ -2889,18 +2889,30 @@ export const allCards: CreditCard[] = [
     lastVerified: '2026-07-12',
   },
 
-  // HDFC BizGrow: 2.5% on business categories
+  // HDFC BizGrow: 2 CashPoints per ₹200 on ordinary eligible spends from 15 May 2026.
+  // The 10X rate is limited to listed business merchants/channels and is not a generic
+  // online, utility or telecom rate. Headline value uses ₹0.20/CP as statement credit.
   {
     id: 'hdfc-bizgrow',
     name: 'HDFC BizGrow',
     issuer: 'HDFC',
     type: 'cashback',
     annualFee: 750,
-    categoryRates: { online: 2.5, utilities: 2.5, telecom: 2.5 },
-    defaultRate: 1,
-    cashbackCap: 1500,
-    excludedCategories: ['rent', 'insurance', 'upi', 'fuel'],
-    lastVerified: '2026-04-01',
+    categoryRates: {},
+    defaultRate: 0.20,
+    cashbackCap: 3000,
+    capPeriodBasis: 'statement_cycle',
+    excludedCategories: ['rent', 'fuel', 'wallet', 'education', 'emi'],
+    categoryCaps: [
+      { category: 'upi', cap: 100, period: 'monthly', periodBasis: 'calendar_month', unit: 'rupees', note: '500 CashPoints per calendar month on UPI' },
+      { category: 'groceries', cap: 400, period: 'monthly', periodBasis: 'calendar_month', unit: 'rupees', note: '2,000 CashPoints per month on grocery' },
+      { category: 'utilities', cap: 400, period: 'monthly', periodBasis: 'calendar_month', unit: 'rupees', note: '2,000 CashPoints per calendar month on utility' },
+      { category: 'telecom', cap: 400, period: 'monthly', periodBasis: 'calendar_month', unit: 'rupees', note: '2,000 CashPoints per calendar month on telecom and cable' },
+    ],
+    warningNote: 'Ordinary eligible spends earn 2 CashPoints per ₹200. The 10X rate applies only to listed business spends through PayZapp/SmartPay, the income-tax and GST portals, MMT MyBiz, SmartBuy BizDeals, DMart and ClearTax. It needs at least ₹10,000 of eligible spend in the statement cycle and is capped at 1,500 CashPoints; these channel-specific bonuses are not modelled as generic online, utility or telecom rewards. Overall earnings are capped at 15,000 CashPoints per statement cycle. The ₹3,000 cap shown here is the statement-credit equivalent at ₹0.20 per CashPoint. Petrol, wallet loads, rent, education and EMI are excluded from ordinary earnings. Insurance earns CashPoints but its 2,000-point daily cap is not modelled.',
+    rewardCurrencyNote: 'Earns HDFC CashPoints, not automatic cashback. Results use ₹0.20 per CashPoint against your statement balance, with a 2,500-CashPoint minimum. SmartBuy offers up to ₹0.25 and the business catalogue up to ₹0.30 per CashPoint.',
+    sourceUrl: 'https://www.hdfcbank.com/personal/pay/cards/business-credit-cards/biz-grow/eligibility',
+    lastVerified: '2026-11-27',
   },
 
   // Yes Bank Ace: 2% on all categories, capped at ₹2000/month

@@ -4,3 +4,9 @@
 - [x] Update Amex Platinum Travel milestones and milestone provenance
 - [x] Update verified Axis transfer partners, ratios, caps and provenance
 - [x] Run regression tests and verify affected pages
+- [x] Review open visitor reward feedback; skip the former Citi Axis Cashback request
+- [x] Verify reported HDFC Swiggy, Amazon Pay ICICI, HDFC BizGrow, HSBC Cashback and ICICI Emeralde Private rules against official sources
+- [x] Correct only confirmed reward issues and add regression coverage
+- [x] Record audited feedback outcomes; keep unclear Amazon Pay and Emeralde reports awaiting evidence
+- [x] Fix the Spend result rendering crash found during browser verification
+- [x] Re-run tests and browser verification after the rendering fix; confirm the preview build without publishing

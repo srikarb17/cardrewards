@@ -182,6 +182,12 @@ describe('5. ten-card reward regression', () => {
     'axis-flipkart-super-elite|amazon 10k': 200, 'axis-flipkart-super-elite|online 10k no merchant': 200,
     'axis-flipkart-super-elite|flipkart 1k Plus': 120, 'axis-flipkart-super-elite|flipkart 1k status unknown': 60,
     'axis-flipkart-super-elite|flipkart 50k Plus (order cap)': 300, 'axis-flipkart-super-elite|groceries 10k': 200,
+    // BizGrow correction, checked 27 Nov 2026: ordinary online spends use 2 CP per ₹200
+    // at ₹0.20/CP as statement credit (₹2000: 50 -> 4). Overall 15,000-CP cycle cap = ₹3,000.
+    'hdfc-bizgrow|online 2k ordinary spend': 4, 'hdfc-bizgrow|other 20L overall CP cap': 3000,
+    // Insurance and UPI are not excluded; UPI is capped at 500 CP/calendar month (₹100 statement value).
+    'hdfc-bizgrow|insurance 2k eligible base': 4, 'hdfc-bizgrow|upi 20k eligible base': 40,
+    'hdfc-bizgrow|upi 2L monthly CP cap': 100,
   };
   for (const s of REGRESSION_SCENARIOS) {
     it(`${s.cardId}: ${s.label}`, () => {
