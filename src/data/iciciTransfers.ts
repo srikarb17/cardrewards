@@ -3,7 +3,7 @@ import { transferSource, verifiedPartner, transferOption, TRANSFER_ESTIMATE_NOTE
 
 export const ICICI_TRANSFER_SOURCES = {
   'icici-air-india': transferSource('icici-air-india','ICICI Bank / Air India','Air India ICICI transfer ratios','https://airindia.com/in/en/maharaja-club/partner-offers/icici.html'),
-  'icici-air-india-times-black': transferSource('icici-air-india-times-black','ICICI Bank / Air India','Air India ICICI Times Black ratio (Japanese locale)','https://www.airindia.com/ja/en/maharaja-club/partner-offers/icici.html'),
+  'icici-air-india-times-black': transferSource('icici-air-india-times-black','ICICI Bank / Air India','Air India ICICI Times Black ratio (Japanese locale)','https://www.airindia.com/jp/ja/maharaja-club/partner-offers/icici.html'),
 };
 export const ICICI_TRANSFER_CARDS = ['icici-emeralde-private','icici-times-black','icici-emeralde','icici-sapphiro','icici-rubyx','icici-coral','icici-platinum','icici-makemytrip','icici-manchester-united','icici-diamant'];
 export function iciciTransferPartners(cardId: string): TransferPartner[] {
