@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Plane, Hotel, ChevronDown, ExternalLink } from 'lucide-react';
 import type { RedemptionOption } from '@/data/redemptions';
 import { buildTransferQuotes, findTransferOption } from '@/lib/transferMiles';
+import { SOURCES } from '@/data/provenance';
+import { Button } from '@/components/ui/button';
 
 interface TransferMilesPanelProps {
   options: RedemptionOption[];
@@ -30,8 +32,8 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
         </span>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-        {fmt(points)} {currency} moved into an airline or hotel programme. Transfer ratios come from the issuer.
-        Rupee figures are estimates and depend on what you finally book.
+        Compare {fmt(points)} {currency} in airline and hotel programmes. Only officially verified ratios show conversions.
+        Reported ratios need confirmation. Rupee figures are estimates and depend on what you book.
       </p>
 
       <ul className="divide-y divide-border">
@@ -46,11 +48,12 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
 
           return (
             <li key={id} className="py-3 first:pt-0">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => setOpenRow(isOpen ? null : id)}
                 aria-expanded={isOpen}
-                className="w-full text-left flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
+                className="w-full h-auto p-0 whitespace-normal text-left flex items-start gap-3 hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 rounded-lg"
               >
                 <Icon aria-hidden className="w-4 h-4 mt-0.5 flex-shrink-0 text-muted-foreground" />
                 <div className="flex-1 min-w-0">
@@ -74,7 +77,7 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                     </p>
                   ) : (
                     <p className="text-xs text-muted-foreground mt-1">
-                      Transfer route exists, but we have not verified the current ratio, so no conversion is shown.
+                      Reported route or ratio needs confirmation, so no conversion is shown.
                     </p>
                   )}
 
@@ -90,7 +93,7 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                   {q.capped && (
                     <p className="text-[11px] text-reward mt-1">
                       Capped at {fmt(q.partner.capPoints ?? option.transferCapPoints ?? 0)} {currency} per{' '}
-                      {q.partner.capPeriod ?? option.transferCapPeriod ?? 'year'}.
+                      {(q.partner.capPeriod ?? option.transferCapPeriod) === 'monthly' ? 'month' : 'year'}.
                     </p>
                   )}
                   {q.requestLimited && (
@@ -116,7 +119,7 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                     className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                   />
                 )}
-              </button>
+              </Button>
 
               {isOpen && hasDetail && (
                 <div className="mt-2 ml-7 space-y-1 text-[11px] text-muted-foreground leading-relaxed">
@@ -124,7 +127,7 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                     <p>Minimum transfer: {fmt(q.partner.minTransferPoints)} {currency}.</p>
                   )}
                   {q.partner.transferMultiple != null && (
-                    <p>Transfer increment: multiples of {fmt(q.partner.transferMultiple)} {currency}. No separate minimum applies.</p>
+                    <p>Transfer increment: multiples of {fmt(q.partner.transferMultiple)} {currency}.{q.partner.minTransferPoints == null && option.minTransferPoints == null ? ' No separate minimum applies.' : ''}</p>
                   )}
                   {q.partner.maxTransferPointsPerRequest != null && (
                     <p>Per-request limit: {fmt(q.partner.maxTransferPointsPerRequest)} {currency}.</p>
@@ -134,11 +137,20 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                   )}
                   {q.partner.capPoints != null && (
                     <p>
-                      Cap: {fmt(q.partner.capPoints)} {currency} per {q.partner.capPeriod ?? 'year'}.
+                      Cap: {fmt(q.partner.capPoints)} {currency} per {q.partner.capPeriod === 'monthly' ? 'month' : 'year'}.
                     </p>
                   )}
                   {q.partner.fee && <p>Fee: {q.partner.fee}</p>}
                   {q.partner.note && <p>{q.partner.note}</p>}
+                  {q.partner.ratioVerified && q.partner.sourceIds?.map(sourceId => {
+                    const source = SOURCES[sourceId];
+                    if (!source) return null;
+                    return (
+                      <a key={sourceId} href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-foreground hover:underline">
+                        {source.title}, checked {source.checkedAt} <ExternalLink aria-hidden className="w-3 h-3 flex-shrink-0" />
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </li>
@@ -148,8 +160,10 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
 
       <div className="mt-4 flex items-center justify-between gap-3 flex-wrap text-[11px] text-muted-foreground">
         <span>
-          Ratios from {option.sourceLabel}
-          {option.lastVerified ? `, checked ${option.lastVerified}` : ''}.
+          {quotes.some(q => q.partner.ratioVerified) ? 'Verified ratios: ' : 'Ratios need confirmation: '}{option.sourceLabel}
+          {quotes.find(q => q.partner.checkedAt)?.partner.checkedAt
+            ? `, checked ${quotes.find(q => q.partner.checkedAt)?.partner.checkedAt}`
+            : option.lastVerified ? `, checked ${option.lastVerified}` : ''}.
         </span>
         {option.sourceUrl && (
           <a

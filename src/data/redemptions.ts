@@ -8,6 +8,17 @@
 
 import { axisTransferOption, AXIS_PARTNER_GROUPS } from './axisTransfers';
 import { rblTransferOption } from './rblTransfers';
+import { hdfcTransferOption } from './hdfcTransfers';
+import { sbiTransferOption } from './sbiTransfers';
+import { hsbcTransferOption } from './hsbcTransfers';
+import { indusindTransferOption } from './indusindTransfers';
+import { iciciTransferOption } from './iciciTransfers';
+import { amexTransferOption } from './amexTransfers';
+import { kotakTransferOption } from './kotakTransfers';
+import { auTransferOption } from './auTransfers';
+import { yesTransferOption } from './yesTransfers';
+import { replaceTransferOptions, transferBase } from './transferSupport';
+
 
 export type ValueType = 'verified' | 'estimated' | 'partial' | 'unavailable' | 'needs_verification';
 export type Confidence = 'high' | 'medium' | 'low';
@@ -98,6 +109,15 @@ export interface TransferPartner {
   capPeriod?: 'monthly' | 'yearly';
   /** Published transfer fee, where applicable. */
   fee?: string;
+  /** Official field-level evidence for this ratio only; absent on reported rows. */
+  sourceIds?: string[];
+  checkedAt?: string;
+  /** Published processing deadline; working days only when explicitly stated. */
+  processingDays?: number;
+  processingDayType?: 'working' | 'calendar';
+  irreversible?: boolean;
+  /** Minimum applies only to the first conversion, not every transfer. */
+  firstTransferMinPoints?: number;
   /** Partner-specific condition shown in the expandable row. */
   note?: string;
 }
@@ -169,44 +189,6 @@ const hdfcPremiumOptions: RedemptionOption[] = [
     isBest: true,
     tip: 'Use SmartBuy flights for the verified ₹1/pt value.',
     steps: ['Log in to HDFC SmartBuy (smartbuy.hdfcbank.com)', 'Go to Flights or Hotels', 'Select booking', 'At checkout choose "Pay with Reward Points"', 'Points deducted at ₹1/pt within monthly cap'],
-  },
-  {
-    method: 'Transfer to Airlines / Marriott Bonvoy',
-    description: 'Transfer to airline programs (KrisFlyer 1:1 is the sweet spot, 1 RP ≈ ₹1) or Marriott Bonvoy at 2:1 (worth ~₹0.50/RP, weaker route).',
-    valuePerPoint: 1.00,
-    officialVpp: null,
-    estimatedVpp: 1.00,
-    valueType: 'estimated',
-    confidence: 'medium',
-    sourceUrl: SRC.hdfcInfinia,
-    sourceLabel: 'HDFC Infinia T&C',
-    pointCurrency: 'Reward Points',
-    estValueRange: [0.5, 1.0],
-    transferPartners: [
-      {
-        program: 'Singapore Airlines KrisFlyer',
-        type: 'airline',
-        currency: 'KrisFlyer miles',
-        unitsPerPoint: 1,
-        ratioLabel: '1 Reward Point : 1 KrisFlyer mile',
-        ratioVerified: false,
-        note: 'Ratio taken from HDFC card documentation. Confirm the live ratio in NetBanking before transferring.',
-      },
-      {
-        program: 'Marriott Bonvoy',
-        type: 'hotel',
-        currency: 'Bonvoy points',
-        unitsPerPoint: 0.5,
-        ratioLabel: '2 Reward Points : 1 Bonvoy point',
-        ratioVerified: false,
-        note: 'Ratio taken from HDFC card documentation. Confirm the live ratio in NetBanking before transferring.',
-      },
-    ],
-    conditions: ['Transfer ratio published by HDFC', 'Realised rupee value depends on partner'],
-    warningNote: 'Issuer confirms transfer availability, but rupee value varies by award availability, taxes, route, hotel/date and partner devaluation.',
-    icon: 'transfer',
-    tip: 'KrisFlyer 1:1 is the most reliable route, Singapore Airlines, Star Alliance partners. Marriott direct at 2:1 is significantly weaker per point.',
-    steps: ['HDFC NetBanking → Cards → Reward Points → Transfer', 'Pick airline/Marriott', 'Enter loyalty ID', 'Transfer (1:1 or published ratio)', 'Book award on partner site'],
   },
   {
     method: 'Amazon/Flipkart Vouchers',
@@ -433,33 +415,6 @@ const hdfcMarriottOptions: RedemptionOption[] = [
 ];
 
 const iciciPremiumOptions: RedemptionOption[] = [
-  {
-    method: 'Transfer to Air India Maharaja Club',
-    description: 'Transfer ICICI points to Air India Maharaja Club at published ratio.',
-    valuePerPoint: 0.50,
-    officialVpp: null,
-    estimatedVpp: 0.50,
-    valueType: 'estimated',
-    confidence: 'medium',
-    sourceUrl: SRC.iciciRewards,
-    sourceLabel: 'ICICI Rewards',
-    pointCurrency: 'Reward Points',
-    transferPartners: [
-      {
-        program: 'Air India Maharaja Club',
-        type: 'airline',
-        currency: 'Maharaja Points',
-        ratioLabel: 'Ratio not confirmed from a current official source',
-        ratioVerified: false,
-        note: 'ICICI confirms the transfer route, but we have not verified the current ratio, so no conversion is shown.',
-      },
-    ],
-    conditions: ['Transfer ratio published by ICICI', 'Realised value depends on award availability'],
-    warningNote: 'Issuer confirms transfer availability, but rupee value varies by route, taxes and partner devaluation.',
-    icon: 'transfer',
-    isBest: true,
-    steps: ['ICICI Internet Banking → Cards → Rewards → Transfer Points', 'Select Air India Maharaja Club', 'Enter FF number', 'Transfer'],
-  },
   {
     method: 'iShop Travel/Vouchers',
     description: 'Redeem via ICICI iShop portal at ₹0.25/pt across categories.',
@@ -755,15 +710,15 @@ const sbiStandardOptions: RedemptionOption[] = [
 const sbiMilesOptions: RedemptionOption[] = [
   {
     method: 'Travel Credit Adjustment',
-    description: 'Travel Credits offset eligible flight/hotel transactions on the SBI Card travel portal at ₹1 per credit.',
-    valuePerPoint: 1.00,
-    officialVpp: 1.00,
-    estimatedVpp: 1.00,
+    description: 'Use Travel Credits for eligible travel bookings at ₹0.50 per credit. The programme lists ₹1 for air miles or hotel points, not a fixed travel-booking adjustment value.',
+    valuePerPoint: 0.50,
+    officialVpp: 0.50,
+    estimatedVpp: 0.50,
     valueType: 'verified',
     confidence: 'high',
     sourceUrl: SRC.sbiMiles,
     sourceLabel: 'SBI Miles T&C',
-    conditions: ['1 Travel Credit = ₹1 against eligible travel transaction', 'Only on SBI Card travel portal'],
+    conditions: ['Travel booking value: ₹0.50 per Travel Credit', 'Only on SBI Card travel portal'],
     warningNote: 'SBI Miles cards use Travel Credits, not regular SBI Reward Points.',
     icon: 'plane',
     isBest: true,
@@ -803,59 +758,22 @@ const sbiAurumOptions: RedemptionOption[] = [
     steps: ['sbicard.com → Rewards → Travel', 'Search & book with points (₹1/pt)'],
   },
   {
-    method: 'Statement Credit / Vouchers',
-    description: 'Standard SBI Rewardz route.',
-    valuePerPoint: 0.50,
-    officialVpp: 0.50,
-    estimatedVpp: 0.50,
+    method: 'Aurum Catalogue',
+    description: '1 Aurum point = ₹0.25 in the catalogue. A 5:1 partner transfer usually returns less.',
+    valuePerPoint: 0.25,
+    officialVpp: 0.25,
+    estimatedVpp: 0.25,
     valueType: 'verified',
     confidence: 'medium',
     sourceUrl: SRC.sbiRewards,
     sourceLabel: 'SBI Card Rewardz',
-    conditions: ['Aurum-tier rate'],
+    conditions: ['1 Aurum point = ₹0.25 in the catalogue'],
     icon: 'credit-card',
     steps: ['sbicard.com → Rewards → Statement Credit / Gift Cards', 'Redeem'],
   },
 ];
 
 const amexPremiumOptions: RedemptionOption[] = [
-  {
-    method: 'Transfer to Airlines / Hotel Partners',
-    description: 'Transfer Indian MR to airline and hotel partners. On Amex India the airline ratio is roughly 2 MR to 1 partner mile, which is less generous than the 1 to 1 ratio Amex offers in the US. Premium cabin awards on KrisFlyer or Avios are the sweet spot at roughly ₹1.00 to ₹1.50 per MR after the 2:1 conversion; economy and hotel transfers typically land at ₹0.50 to ₹0.80 per MR.',
-    valuePerPoint: 0.80,
-    officialVpp: null,
-    estimatedVpp: 0.80,
-    valueType: 'estimated',
-    confidence: 'medium',
-    sourceUrl: SRC.amexMR,
-    sourceLabel: 'Amex Membership Rewards',
-    transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
-    transferRatioNumeric: 0.5,
-    pointCurrency: 'Membership Rewards points',
-    estValueRange: [0.5, 1.5],
-    transferPartners: [
-      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 KrisFlyer mile', ratioVerified: true, note: 'Transfers go only to a loyalty account in your own name and cannot be reversed.' },
-      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Avios', ratioVerified: true, note: 'Avios is the shared currency of British Airways, Qatar and Iberia.' },
-      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Maharaja Point', ratioVerified: true },
-      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Flying Blue Mile', ratioVerified: true },
-      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1, ratioLabel: '1 MR : 1 Bonvoy point', ratioVerified: true },
-      { program: 'Hilton Honors', type: 'hotel', currency: 'Hilton Honors points', unitsPerPoint: 2, ratioLabel: '1 MR : 2 Hilton Honors points', ratioVerified: true, note: 'Hilton points are individually worth far less than an airline mile.' },
-    ],
-    conditions: [
-      'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
-      'Active airline partners include Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
-      'Hotel partners are Marriott Bonvoy at 1 to 1 and Hilton Honors at 1 to 2',
-      'Points can only be transferred to a loyalty account held in your own name',
-      'Transfers are irreversible once submitted',
-      'Realistic ₹0.50 to ₹0.80 per MR for economy and hotels. KrisFlyer or Avios premium cabin sweet spots can reach ₹1.00 to ₹1.50 per MR.',
-      'Watch for periodic 20 to 30 percent transfer bonuses which lift effective value further',
-    ],
-    warningNote: 'Transfer value varies by partner, route, taxes, award availability and devaluations. Transfers go only to your own loyalty account and cannot be reversed, so confirm award space before transferring.',
-    icon: 'transfer',
-    isBest: true,
-    tip: 'Best value is KrisFlyer for premium cabin Singapore Airlines or Star Alliance awards, or Avios for short haul.',
-    steps: ['americanexpress.com/india → Membership Rewards → Transfer', 'Pick partner', 'Enter loyalty ID', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
-  },
   {
     method: 'Amex Travel (book with points)',
     description: 'Book flights and hotels through Amex Travel in India and pay with Membership Rewards points.',
@@ -926,42 +844,6 @@ const amexPremiumOptions: RedemptionOption[] = [
 ];
 
 const amexMidOptions: RedemptionOption[] = [
-  {
-    method: 'Transfer to Airlines / Hotel Partners',
-    description: 'Transfer Indian MR to airline and hotel partners. On Amex India the airline ratio is roughly 2 MR to 1 partner mile, less generous than the 1 to 1 offered in the US. Realistic ₹0.50 to ₹0.80 per MR for economy and hotels; premium cabin sweet spots reach ₹1.00 to ₹1.50 per MR after the 2:1 conversion.',
-    valuePerPoint: 0.80,
-    officialVpp: null,
-    estimatedVpp: 0.80,
-    valueType: 'estimated',
-    confidence: 'medium',
-    sourceUrl: SRC.amexMR,
-    sourceLabel: 'Amex Membership Rewards',
-    transferRatio: 'Roughly 2 MR : 1 airline mile in India. Marriott Bonvoy 1:1, Hilton Honors 1:2.',
-    transferRatioNumeric: 0.5,
-    pointCurrency: 'Membership Rewards points',
-    estValueRange: [0.5, 1.5],
-    transferPartners: [
-      { program: 'Singapore Airlines KrisFlyer', type: 'airline', currency: 'KrisFlyer miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 KrisFlyer mile', ratioVerified: true, note: 'Transfers go only to a loyalty account in your own name and cannot be reversed.' },
-      { program: 'British Airways Executive Club', type: 'airline', currency: 'Avios', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Avios', ratioVerified: true, note: 'Avios is the shared currency of British Airways, Qatar and Iberia.' },
-      { program: 'Air India Maharaja Club', type: 'airline', currency: 'Maharaja Points', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Maharaja Point', ratioVerified: true },
-      { program: 'Flying Blue', type: 'airline', currency: 'Flying Blue Miles', unitsPerPoint: 0.5, ratioLabel: '2 MR : 1 Flying Blue Mile', ratioVerified: true },
-      { program: 'Marriott Bonvoy', type: 'hotel', currency: 'Bonvoy points', unitsPerPoint: 1, ratioLabel: '1 MR : 1 Bonvoy point', ratioVerified: true },
-      { program: 'Hilton Honors', type: 'hotel', currency: 'Hilton Honors points', unitsPerPoint: 2, ratioLabel: '1 MR : 2 Hilton Honors points', ratioVerified: true, note: 'Hilton points are individually worth far less than an airline mile.' },
-    ],
-    conditions: [
-      'Amex India airline transfer ratio is roughly 2 MR to 1 partner mile, not 1 to 1 as in the US',
-      'Active airline partners are Singapore Airlines KrisFlyer, British Airways Avios, Air India Maharaja Club and Flying Blue',
-      'Hotel partners are Marriott Bonvoy at 1 to 1 and Hilton Honors at 1 to 2',
-      'Points can only be transferred to a loyalty account held in your own name',
-      'Transfers are irreversible once submitted',
-      'Periodic 20 to 30 percent transfer bonuses can lift effective value further',
-    ],
-    warningNote: 'Transfer value varies by partner, route, taxes, availability and devaluations. Transfers go only to your own loyalty account and cannot be reversed.',
-    icon: 'transfer',
-    isBest: true,
-    tip: 'KrisFlyer for premium cabin SQ awards, Avios for short haul, Marriott for hotels.',
-    steps: ['MR → Transfer Points', 'Pick partner', 'Transfer at published ratio (roughly 2 MR to 1 airline mile in India)'],
-  },
   {
     method: 'Amex Travel (book with points)',
     description: 'Book flights and hotels through Amex Travel in India and pay with Membership Rewards points.',
@@ -1158,33 +1040,6 @@ const indusindNexxtOptions: RedemptionOption[] = [
 stampVerified(indusindNexxtOptions);
 
 const indusindPremiumOptions: RedemptionOption[] = [
-  {
-    method: 'Transfer to KrisFlyer',
-    description: 'Transfer to Singapore Airlines KrisFlyer at published ratio.',
-    valuePerPoint: 0.50,
-    officialVpp: null,
-    estimatedVpp: 0.50,
-    valueType: 'estimated',
-    confidence: 'medium',
-    sourceUrl: SRC.indusindRewards,
-    sourceLabel: 'IndusInd Rewards',
-    pointCurrency: 'Reward Points',
-    transferPartners: [
-      {
-        program: 'Singapore Airlines KrisFlyer',
-        type: 'airline',
-        currency: 'KrisFlyer miles',
-        ratioLabel: 'Ratio not confirmed from a current official source',
-        ratioVerified: false,
-        note: 'IndusInd confirms a KrisFlyer transfer route, but the current ratio is not verified here, so no conversion is shown.',
-      },
-    ],
-    conditions: ['Issuer publishes transfer ratio'],
-    warningNote: 'Official source confirms transfer ratio, but rupee value depends on KrisFlyer redemption.',
-    icon: 'transfer',
-    isBest: true,
-    steps: ['IndusInd → Cards → Rewards → Transfer Points', 'Pick KrisFlyer', 'Enter ID', 'Transfer'],
-  },
   {
     method: 'Travel Redemption',
     description: 'Travel via IndusInd portal.',
@@ -1690,37 +1545,6 @@ function makeIrctcOptions(vpp: number): RedemptionOption[] {
 // HSBC TravelOne: transfer-led travel card. No public rupee VPP for transfers.
 const hsbcTravelOneOptions: RedemptionOption[] = [
   {
-    method: 'Transfer to Airline / Hotel Partners',
-    description: 'Transfer TravelOne points to HSBC-published airline & hotel partners for award bookings.',
-    valuePerPoint: 0.75,
-    officialVpp: null,
-    estimatedVpp: 0.75,
-    valueType: 'needs_verification',
-    confidence: 'low',
-    sourceUrl: 'https://www.hsbc.co.in/credit-cards/products/travel-one/',
-    sourceLabel: 'HSBC TravelOne',
-    pointCurrency: 'TravelOne points',
-    transferPartners: [
-      {
-        program: 'HSBC airline and hotel partners',
-        type: 'airline',
-        currency: 'partner miles or points',
-        ratioLabel: 'Ratio not confirmed from a current official source',
-        ratioVerified: false,
-        note: 'HSBC publishes the partner list and ratios inside the app. We do not show a conversion until we can verify it.',
-      },
-    ],
-    conditions: [
-      'Transfer ratios & partner list are subject to change, verify in HSBC app / TravelOne T&C',
-      'Realised rupee value depends on partner, award availability, taxes and cabin',
-    ],
-    warningNote: 'No verified public rupee-per-point value. Estimated ~₹0.50-1.00/pt across partners depending on route/cabin, confirm current HSBC transfer ratios and award pricing before relying on this value.',
-    icon: 'transfer',
-    isBest: true,
-    tip: 'TravelOne is designed for partner transfers, statement credit is a distant second.',
-    steps: ['HSBC India app → Cards → Rewards → Transfer', 'Pick airline/hotel partner', 'Enter loyalty ID', 'Transfer at published ratio', 'Book award on partner site'],
-  },
-  {
     method: 'Statement Credit / Catalogue',
     description: 'Fallback: statement credit or the HSBC rewards catalogue.',
     valuePerPoint: 0.25,
@@ -1884,7 +1708,7 @@ const iciciPremiumNoTransferOptions: RedemptionOption[] = [
     sourceUrl: SRC.iciciRewards,
     sourceLabel: 'ICICI iShop',
     conditions: ['All categories valued at ₹0.25/pt on iShop'],
-    warningNote: 'No confirmed broad partner-transfer path for this card, only Emeralde Private Metal has confirmed 1:1 Air India transfer.',
+    warningNote: 'Compare this catalogue value with the separate card-specific Air India transfer route.',
     icon: 'shopping',
     isBest: true,
     steps: ['ICICI iMobile / Net Banking → Rewards → iShop', 'Browse flights / products / vouchers', 'Redeem (₹0.25/pt)'],
@@ -2111,9 +1935,25 @@ const auIxigoOptions: RedemptionOption[] = [
   group.forEach(o => { if (!o.warning && o.warningNote) o.warning = o.warningNote; });
 });
 
+/** Apply only the eligible card's bank schedule, preserving non-transfer choices. */
+function applyBankTransfers(mapping: CardRedemption): CardRedemption {
+  const { cardId, options } = mapping;
+  let replacement: RedemptionOption | undefined;
+  if (cardId.startsWith('hdfc-')) replacement = hdfcTransferOption(transferBase(options, ['hdfc-infinia', 'hdfc-infinia-metal', 'hdfc-diners-black', 'hdfc-diners-black-metal', 'hdfc-diners-bizblack'].includes(cardId) ? 1 : 0.5), cardId);
+  else if (cardId.startsWith('sbi-')) replacement = sbiTransferOption(transferBase(options), cardId);
+  else if (cardId.startsWith('hsbc-')) replacement = hsbcTransferOption(transferBase(options, 0.75), cardId);
+  else if (cardId.startsWith('indusind-')) replacement = indusindTransferOption(transferBase(options, 0.5), cardId);
+  else if (cardId.startsWith('icici-')) replacement = iciciTransferOption(transferBase(options), cardId);
+  else if (cardId.startsWith('amex-')) replacement = amexTransferOption(transferBase(options, 0.8), cardId);
+  else if (cardId.startsWith('kotak-')) replacement = kotakTransferOption(transferBase(options), cardId);
+  else if (cardId.startsWith('au-')) replacement = auTransferOption(transferBase(options), cardId);
+  else if (cardId.startsWith('yes-')) replacement = yesTransferOption(transferBase(options), cardId);
+  return { ...mapping, options: replaceTransferOptions(options, replacement) };
+}
+
 // ── Master mapping ──────────────────────────────────────────
 
-export const cardRedemptions: CardRedemption[] = [
+const baseCardRedemptions: CardRedemption[] = [
   // HDFC Premium
   { cardId: 'hdfc-infinia', options: hdfcPremiumOptions, notes: 'Infinia: ₹1 per point verified on SmartBuy travel, within the 1,50,000 points per month flight and hotel redemption cap.', lastVerified: REDEMPTION_VERIFIED_ON },
   { cardId: 'hdfc-infinia-metal', options: hdfcPremiumOptions, notes: 'Same as Infinia, with a 1,50,000 points per month flight and hotel redemption cap.', lastVerified: REDEMPTION_VERIFIED_ON },
@@ -2140,8 +1980,8 @@ export const cardRedemptions: CardRedemption[] = [
   // ICICI Premium
   { cardId: 'icici-emeralde', options: iciciPremiumOptions, notes: 'Emeralde: iShop is verified ₹0.25/pt; partner transfers are estimates.' },
   { cardId: 'icici-emeralde-private', options: iciciPremiumOptions },
-  { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'No confirmed broad partner-transfer path for Sapphiro, iShop / statement credit only at ₹0.25/pt.' },
-  { cardId: 'icici-times-black', options: iciciTimesBlackOptions, notes: 'Statement redemption is ₹0.40 per reward point. The official up to ₹1 headline is not tied to a named route, so it stays flagged for verification. No confirmed broad partner transfer path.', lastVerified: REDEMPTION_VERIFIED_ON },
+  { cardId: 'icici-sapphiro', options: iciciPremiumNoTransferOptions, notes: 'Air India transfer is 6:1 with a 2,000-point minimum. Usually poor value versus ₹0.25/pt iShop or catalogue redemption.' },
+  { cardId: 'icici-times-black', options: iciciTimesBlackOptions, notes: 'Statement redemption is ₹0.40 per reward point. The official up to ₹1 headline is not tied to a named route, so it stays flagged for verification. Air India transfer is verified at 1:1; rupee award values remain estimates.', lastVerified: REDEMPTION_VERIFIED_ON },
 
   // ICICI Mid
   { cardId: 'icici-rubyx', options: iciciMidOptions },
@@ -2240,7 +2080,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'indigo-idfc', options: idfcOptions, notes: 'Best used for IndiGo flight bookings.' },
 
   // IndusInd
-  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'KrisFlyer transfer is the verified route; cash/voucher VPPs need card-specific verification.' },
+  { cardId: 'indusind-pinnacle', options: indusindPremiumOptions, notes: 'Air India transfer is verified at 2:1; KrisFlyer 2:1 is reported only. Cash/voucher values need card-specific verification.' },
   { cardId: 'indusind-legend', options: indusindPremiumOptions, notes: 'Legend devalued, verify current ratios.' },
   { cardId: 'indusind-pioneer-heritage', options: indusindPremiumOptions },
   { cardId: 'indusind-platinum-aura', options: indusindMidOptions },
@@ -2282,7 +2122,7 @@ export const cardRedemptions: CardRedemption[] = [
   { cardId: 'union-regalia', options: genericRewardOptions },
   { cardId: 'pnb-rupay-select', options: genericRewardOptions },
   { cardId: 'indian-bank-signature', options: genericRewardOptions },
-  { cardId: 'hsbc-travelone', options: hsbcTravelOneOptions, notes: 'TravelOne is transfer-led, airline/hotel partner transfers give the best value. No verified public rupee-per-point value.', warning: 'No verified public rupee-per-point value for TravelOne transfers, confirm current HSBC transfer ratios.' },
+  { cardId: 'hsbc-travelone', options: hsbcTravelOneOptions, notes: 'Air India and Accor transfers are verified at 1:1. Other ratios remain reported; rupee values are estimates.', warning: 'Air India and Accor ratios have official sources. Other ratios need confirmation; rupee values remain estimates.' },
   { cardId: 'hsbc-premier', options: genericRewardOptions },
   { cardId: 'bob-irctc', options: bobIrctcOptions, notes: 'BOB IRCTC RPs (1 RP = ₹0.25) redeem only against AC-class train tickets on IRCTC.', warning: 'Points redeemable solely against IRCTC train ticket bookings.' },
 
@@ -2340,7 +2180,18 @@ export const cardRedemptions: CardRedemption[] = [
   // Card-request additions (24 Nov 2026).
   { cardId: 'sbi-eternal', options: sbiEternalOptions, notes: 'Cashback is automatically credited to the SBI Card account as a statement credit when the statement is generated. There is no points catalogue or transfer path.', lastVerified: '2026-11-24' },
   { cardId: 'au-ixigo', options: auIxigoOptions, notes: 'Points convert to ixigo money for flights, hotels, trains and buses on ixigo. Point value is an unresolved conflict (₹1 vs ₹0.50 vs ₹0.25 per point across sources) and stays needs_verification.', warning: 'Point value is not confirmed by a current official source. Verify the ixigo money conversion rate in the ixigo or AU 0101 app before redeeming.', lastVerified: '2026-11-24' },
+  // Transfer-only additions to previously unmapped eligible variants.
+  { cardId: 'kotak-zen', options: [] },
+  { cardId: 'au-altura-plus', options: [] },
+  { cardId: 'au-vetta', options: [] },
+  { cardId: 'au-lit', options: [] },
+  { cardId: 'au-xcite-ace', options: [] },
+  { cardId: 'yes-prosperity-edge', options: [] },
+  { cardId: 'yes-ace', options: [] },
+
 ];
+
+export const cardRedemptions: CardRedemption[] = baseCardRedemptions.map(applyBankTransfers);
 
 export function getRedemptionForCard(cardId: string): CardRedemption | null {
   return cardRedemptions.find(r => r.cardId === cardId) ?? null;

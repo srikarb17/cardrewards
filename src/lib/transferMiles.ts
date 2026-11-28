@@ -56,7 +56,7 @@ export function buildTransferQuotes(option: RedemptionOption, points: number): T
       : afterCaps;
     const min = partner.minTransferPoints ?? option.minTransferPoints;
     const belowMinimum = min != null && balance < min;
-    const hasRatio = typeof partner.unitsPerPoint === 'number' && partner.unitsPerPoint > 0;
+    const hasRatio = partner.ratioVerified && typeof partner.unitsPerPoint === 'number' && partner.unitsPerPoint > 0;
 
     return {
       partner,

@@ -38,11 +38,10 @@ describe('buildTransferQuotes', () => {
     expect(krisflyer.valueHigh).toBe(13000);
   });
 
-  it('converts Amex Membership Rewards at 2 to 1 for airlines and 1 to 2 for Hilton', () => {
+  it('does not convert reported Amex ratios, including the revised Hilton ratio', () => {
     const quotes = buildTransferQuotes(transferOptionFor('amex-platinum-charge'), 100000);
-    expect(quotes.find(q => q.partner.program.includes('KrisFlyer'))!.units).toBe(50000);
-    expect(quotes.find(q => q.partner.program.includes('Marriott'))!.units).toBe(100000);
-    expect(quotes.find(q => q.partner.program.includes('Hilton'))!.units).toBe(200000);
+    expect(quotes.every(q => q.units === null && q.valueLow === null)).toBe(true);
+    expect(quotes.find(q => q.partner.program.includes('Hilton'))?.partner.ratioLabel).toContain('1,000 MR = 1,500 points');
   });
 
   it('flags balances below the Kotak Solitaire 2,000 Air Mile minimum', () => {
@@ -53,7 +52,8 @@ describe('buildTransferQuotes', () => {
   });
 
   it('never shows a conversion when the ratio is not verified data', () => {
-    const quotes = buildTransferQuotes(transferOptionFor('hsbc-travelone'), 50000);
+    const quotes = buildTransferQuotes(transferOptionFor('hsbc-travelone'), 50000).filter(q => !q.partner.ratioVerified);
+    expect(quotes.length).toBeGreaterThan(0);
     expect(quotes.every(q => q.units === null)).toBe(true);
     expect(quotes.every(q => q.valueLow === null)).toBe(true);
   });
@@ -67,6 +67,17 @@ describe('buildTransferQuotes', () => {
       ],
     };
     expect(buildTransferQuotes(option, 1000).map(q => q.partner.program)).toEqual(['Known', 'Unknown']);
+  });
+
+  it('rejects a numeric ratio when its verification flag is false', () => {
+    const option: RedemptionOption = {
+      ...transferOptionFor('axis-atlas'),
+      transferPartners: [{ program: 'Reported', type: 'airline', currency: 'miles', unitsPerPoint: 0.5, ratioLabel: 'Reported 2:1', ratioVerified: false }],
+    };
+    const quote = buildTransferQuotes(option, 10000)[0];
+    expect(quote.units).toBeNull();
+    expect(quote.valueLow).toBeNull();
+    expect(quote.valueHigh).toBeNull();
   });
 
   it('returns zero conversions for an empty balance without crashing', () => {

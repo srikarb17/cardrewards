@@ -1,3 +1,12 @@
+import { HDFC_TRANSFER_SOURCES, hdfcTransferPartners } from './hdfcTransfers';
+import { SBI_TRANSFER_SOURCES, sbiTransferPartners } from './sbiTransfers';
+import { HSBC_TRANSFER_SOURCES, hsbcTransferPartners } from './hsbcTransfers';
+import { INDUSIND_TRANSFER_SOURCES, indusindTransferPartners } from './indusindTransfers';
+import { ICICI_TRANSFER_SOURCES, iciciTransferPartners } from './iciciTransfers';
+import { KOTAK_TRANSFER_SOURCES, kotakTransferPartners } from './kotakTransfers';
+import { AU_TRANSFER_SOURCES, auTransferPartners } from './auTransfers';
+import { YES_TRANSFER_SOURCES, yesTransferPartners } from './yesTransfers';
+
 // Structured provenance for ranking-critical card fields.
 //
 // Rules (do not relax):
@@ -14,7 +23,7 @@ export type VerificationStatus =
   | 'community_reported'
   | 'unverified';
 
-export type SourceType = 'issuer_page' | 'issuer_pdf' | 'mitc' | 'rewards_terms';
+export type SourceType = 'issuer_page' | 'issuer_pdf' | 'mitc' | 'rewards_terms' | 'partner_programme';
 
 export interface SourceReference {
   id: string;
@@ -53,6 +62,15 @@ export const FRESHNESS_DAYS: Record<DataPriority, number> = {
  *  transfer_ratio, milestone, tier
  */
 export const SOURCES: Record<string, SourceReference> = {
+  ...HDFC_TRANSFER_SOURCES,
+  ...SBI_TRANSFER_SOURCES,
+  ...HSBC_TRANSFER_SOURCES,
+  ...INDUSIND_TRANSFER_SOURCES,
+  ...ICICI_TRANSFER_SOURCES,
+  ...KOTAK_TRANSFER_SOURCES,
+  ...AU_TRANSFER_SOURCES,
+  ...YES_TRANSFER_SOURCES,
+
   'amex-platinum-travel-faq': {
     id: 'amex-platinum-travel-faq', sourceType: 'issuer_pdf', issuer: 'American Express India',
     title: 'Platinum Travel Credit Card FAQs',
@@ -389,6 +407,40 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
   // No official source URL stored yet: every field stays missing (Unverified).
   'sbi-bpcl': { priority: 'high', rewardDestination: 'Reward points', fields: [] },
 };
+
+
+// The generic field describes only the explicitly named verified partners.
+// Scoped fields support partner-specific evidence without upgrading reported rows.
+const TRANSFER_PROVENANCE_GROUPS = [
+  { cards: ['hdfc-infinia', 'hdfc-infinia-metal', 'hdfc-diners-black', 'hdfc-diners-black-metal', 'hdfc-regalia-gold', 'hdfc-regalia'], partners: hdfcTransferPartners },
+  { cards: ['sbi-miles-elite', 'sbi-aurum'], partners: sbiTransferPartners },
+  { cards: ['hsbc-premier', 'hsbc-travelone', 'hsbc-visa-platinum'], partners: hsbcTransferPartners },
+  { cards: ['indusind-pinnacle', 'indusind-pioneer-heritage', 'indusind-legend'], partners: indusindTransferPartners },
+  { cards: ['icici-emeralde-private', 'icici-times-black', 'icici-emeralde', 'icici-sapphiro', 'icici-rubyx', 'icici-coral', 'icici-platinum', 'icici-makemytrip', 'icici-manchester-united', 'icici-diamant'], partners: iciciTransferPartners },
+  { cards: ['kotak-white-reserve', 'kotak-zen'], partners: kotakTransferPartners },
+  { cards: ['au-zenith', 'au-altura-plus', 'au-vetta', 'au-lit'], partners: auTransferPartners },
+  { cards: ['yes-marquee', 'yes-first-exclusive', 'yes-premia', 'yes-prosperity-edge', 'yes-ace', 'yes-first-preferred'], partners: yesTransferPartners },
+];
+for (const group of TRANSFER_PROVENANCE_GROUPS) {
+  for (const cardId of group.cards) {
+    const verified = group.partners(cardId).filter(p => p.ratioVerified && p.sourceIds?.length);
+    if (!verified.length) continue;
+    const old = CARD_PROVENANCE[cardId] ?? { priority: 'standard' as const, fields: [] };
+    const sourceIds = [...new Set(verified.flatMap(p => p.sourceIds ?? []))];
+    const scoped = verified.map(p => v(`transfer_ratio:${p.program}`, p.sourceIds ?? [], '2026-11-28', p.ratioLabel));
+    const ruleSource = cardId === 'hdfc-infinia' || cardId === 'hdfc-infinia-metal' ? 'hdfc-infinia-transfer-terms'
+      : cardId === 'hdfc-regalia-gold' ? 'hdfc-regalia-gold-transfer-terms' : undefined;
+    if (ruleSource) sourceIds.push(ruleSource);
+    CARD_PROVENANCE[cardId] = {
+      ...old,
+      fields: [
+        ...old.fields.filter(f => f.field !== 'transfer_ratio' && !f.field.startsWith('transfer_ratio:')),
+        v('transfer_ratio', sourceIds, '2026-11-28', `Verified only for: ${verified.map(p => `${p.program} ${p.ratioLabel}`).join('; ')}. Other listed ratios remain reported and are not used for conversions.`),
+        ...scoped,
+      ],
+    };
+  }
+}
 
 export function getCardProvenance(cardId: string): CardProvenance | undefined {
   return CARD_PROVENANCE[cardId];
