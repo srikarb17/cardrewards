@@ -7,6 +7,7 @@
 // taxes, route, hotel, dates, and partner devaluations.
 
 import { axisTransferOption, AXIS_PARTNER_GROUPS } from './axisTransfers';
+import { rblTransferOption } from './rblTransfers';
 
 export type ValueType = 'verified' | 'estimated' | 'partial' | 'unavailable' | 'needs_verification';
 export type Confidence = 'high' | 'medium' | 'low';
@@ -38,6 +39,12 @@ export interface RedemptionOption {
   transferRatioNumeric?: number;
   /** Minimum card points per transfer request. */
   minTransferPoints?: number;
+  /** Required card-point increment. This is not a minimum transfer. */
+  transferMultiple?: number;
+  /** Maximum card points in one transfer request. */
+  maxTransferPointsPerRequest?: number;
+  /** Maximum number of transfer requests each calendar month. */
+  maxTransferRequestsPerMonth?: number;
   /** Cap on points transferable to partners in the stated period. */
   transferCapPoints?: number;
   transferCapPeriod?: 'monthly' | 'yearly';
@@ -80,6 +87,12 @@ export interface TransferPartner {
   ratioVerified: boolean;
   /** Minimum card points per transfer request, where published. */
   minTransferPoints?: number;
+  /** Required card-point increment. This is not a minimum transfer. */
+  transferMultiple?: number;
+  /** Maximum card points in one transfer request. */
+  maxTransferPointsPerRequest?: number;
+  /** Maximum number of transfer requests each calendar month. */
+  maxTransferRequestsPerMonth?: number;
   /** Cap on card points transferable in the stated period, where published. */
   capPoints?: number;
   capPeriod?: 'monthly' | 'yearly';
@@ -1422,6 +1435,168 @@ const rblOptions: RedemptionOption[] = [
 
 const rblBasicOptions = rblOptions;
 
+const rblInsigniaOptions: RedemptionOption[] = [
+  ...rblOptions,
+  rblTransferOption({
+    method: 'Transfer to airline and hotel partners',
+    description: 'Transfer RBL Reward Points to airline and hotel partners.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'estimated',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: '',
+    conditions: [],
+    icon: 'transfer',
+  }, 'rbl-insignia'),
+];
+
+const rblLumiereOptions: RedemptionOption[] = [
+  {
+    method: 'RBL Rewards redemption',
+    description: 'Redeem Lumière Reward Points through RBL Rewards at 1 RP = ₹1.',
+    valuePerPoint: 1,
+    officialVpp: 1,
+    estimatedVpp: 1,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://webassets.rbl.bank.in/document/credit-cards/tnc-lumiere-credit-card.pdf',
+    sourceLabel: 'RBL Lumière terms',
+    conditions: ['1 Reward Point = ₹1'],
+    icon: 'gift',
+    isBest: true,
+    lastVerified: '2026-11-28',
+    steps: ['Open rblrewards.rbl.bank.in', 'Choose a redemption', 'Confirm the value before redeeming'],
+  },
+  rblTransferOption({
+    method: 'Transfer to airline and hotel partners',
+    description: 'Transfer RBL Reward Points to airline and hotel partners.',
+    valuePerPoint: 1,
+    officialVpp: null,
+    estimatedVpp: 1,
+    valueType: 'estimated',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: '',
+    conditions: [],
+    icon: 'transfer',
+  }, 'rbl-lumiere'),
+];
+
+const rblNovaOptions: RedemptionOption[] = [
+  {
+    method: 'RBL Rewards redemption',
+    description: 'Redeem Nova Reward Points through RBL Rewards at 1 RP = ₹1.',
+    valuePerPoint: 1,
+    officialVpp: 1,
+    estimatedVpp: 1,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://webassets.rbl.bank.in/document/credit-cards/tnc-nova-credit-card.pdf',
+    sourceLabel: 'RBL Nova terms',
+    conditions: ['1 Reward Point = ₹1', 'Points expire after 36 months'],
+    icon: 'gift',
+    isBest: true,
+    lastVerified: '2026-11-28',
+    steps: ['Open rblrewards.rbl.bank.in', 'Choose a redemption', 'Confirm the value before redeeming'],
+  },
+  rblTransferOption({
+    method: 'Transfer to airline and hotel partners',
+    description: 'Transfer RBL Reward Points to airline and hotel partners.',
+    valuePerPoint: 1,
+    officialVpp: null,
+    estimatedVpp: 1,
+    valueType: 'estimated',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: '',
+    conditions: [],
+    icon: 'transfer',
+  }, 'rbl-nova'),
+];
+
+const rblWorldSafariPlusOptions: RedemptionOption[] = [
+  {
+    method: 'Flight and hotel bookings',
+    description: 'Book flights and hotels through RBL Rewards at 1 RP = ₹1.',
+    valuePerPoint: 1,
+    officialVpp: 1,
+    estimatedVpp: 1,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card',
+    sourceLabel: 'RBL World Safari Plus product page',
+    conditions: ['1 Reward Point = ₹1 on flight and hotel bookings'],
+    icon: 'plane',
+    isBest: true,
+    lastVerified: '2026-11-28',
+    steps: ['Open rblrewards.rbl.bank.in', 'Search flights or hotels', 'Apply Reward Points'],
+  },
+  {
+    method: 'Other RBL Rewards redemptions',
+    description: 'Other RBL Rewards redemptions use 1 RP = ₹0.10.',
+    valuePerPoint: 0.10,
+    officialVpp: 0.10,
+    estimatedVpp: 0.10,
+    valueType: 'verified',
+    confidence: 'high',
+    sourceUrl: 'https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card',
+    sourceLabel: 'RBL World Safari Plus product page',
+    conditions: ['1 Reward Point = ₹0.10 on redemptions other than flights and hotels'],
+    icon: 'gift',
+    lastVerified: '2026-11-28',
+    steps: ['Open rblrewards.rbl.bank.in', 'Choose a redemption', 'Confirm the value before redeeming'],
+  },
+  rblTransferOption({
+    method: 'Transfer to airline and hotel partners',
+    description: 'Transfer RBL Reward Points to airline and hotel partners.',
+    valuePerPoint: 0.10,
+    officialVpp: null,
+    estimatedVpp: 0.10,
+    valueType: 'estimated',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: '',
+    conditions: [],
+    icon: 'transfer',
+  }, 'rbl-world-safari-plus'),
+];
+
+const rblIglobeOptions: RedemptionOption[] = [
+  {
+    method: 'RBL Rewards redemption',
+    description: 'Redeem iGlobe Reward Points through RBL Rewards. The ₹0.25 catalogue value is an estimate.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: 'https://webassets.rbl.bank.in/document/credit-cards/terms-conditions-iglobe-credit-card.pdf',
+    sourceLabel: 'RBL iGlobe terms',
+    conditions: ['RBL does not publish a fixed rupee value per point', 'Reward redemption fee ₹99 + GST'],
+    warningNote: '₹0.25 per Reward Point is a catalogue estimate, not an official RBL value. Confirm the value at redemption.',
+    redemptionFee: '₹99 + GST per reward redemption',
+    icon: 'gift',
+    isBest: true,
+    lastVerified: '2026-11-28',
+    steps: ['Open rblrewards.rbl.bank.in', 'Choose a redemption', 'Check the value and fee before confirming'],
+  },
+  rblTransferOption({
+    method: 'Transfer to airline and hotel partners',
+    description: 'Transfer RBL Reward Points to airline and hotel partners.',
+    valuePerPoint: 0.25,
+    officialVpp: null,
+    estimatedVpp: 0.25,
+    valueType: 'needs_verification',
+    confidence: 'low',
+    sourceUrl: '',
+    sourceLabel: '',
+    conditions: [],
+    icon: 'transfer',
+  }, 'rbl-iglobe'),
+];
+
 // Scapia, only Scapia App travel; no statement-credit route.
 const scapiaOptions: RedemptionOption[] = [
   {
@@ -2089,6 +2264,11 @@ export const cardRedemptions: CardRedemption[] = [
   // RBL
   { cardId: 'rbl-world-safari', options: rblOptions },
   { cardId: 'rbl-icon', options: rblOptions },
+  { cardId: 'rbl-insignia', options: rblInsigniaOptions, notes: 'RBL Insignia catalogue redemption is up to ₹0.25 per point. Partner transfers use the official 3:1 ratio across 12 partners; rupee transfer values are estimates. The ₹99 + GST reward redemption fee does not apply to Insignia.', lastVerified: '2026-11-28' },
+  { cardId: 'rbl-lumiere', options: rblLumiereOptions, notes: 'Lumière Reward Points have an official ₹1 value. The 1:1 partner ratio is official; transfer rupee values remain estimates.', lastVerified: '2026-11-28' },
+  { cardId: 'rbl-nova', options: rblNovaOptions, notes: 'Nova Reward Points have an official ₹1 value and expire after 36 months. The 2:1 partner ratio is official; transfer rupee values remain estimates.', lastVerified: '2026-11-28' },
+  { cardId: 'rbl-world-safari-plus', options: rblWorldSafariPlusOptions, notes: 'Flights and hotels redeem at ₹1 per point; other redemptions at ₹0.10. Transfers use the official 3:1 ratio and cost ₹99 + taxes per request. Transfer rupee values remain estimates.', lastVerified: '2026-11-28' },
+  { cardId: 'rbl-iglobe', options: rblIglobeOptions, notes: 'The ₹0.25 point value is a catalogue estimate and needs verification. The 4:1 transfer ratio is official, but transfer rupee values are estimates only. Reward redemption fee ₹99 + GST.', lastVerified: '2026-11-28' },
 
   // Scapia
   { cardId: 'scapia-federal', options: scapiaOptions, notes: 'Only Scapia App travel is verified.', warning: 'No official statement-credit redemption path found.' },
@@ -2130,9 +2310,8 @@ export const cardRedemptions: CardRedemption[] = [
   },
   { cardId: 'hdfc-moneyback-plus', options: hdfcBasicOptions, notes: 'MoneyBack+ uses CashPoints. Statement cashback is 20 paise per CashPoint from 1 November 2025 per HDFC MITC version 4.10, with a ₹500 minimum redemption and a maximum of 15,000 CashPoints per statement cycle.', lastVerified: '2026-09-21' },
 
-  // AU Zenith+ / RBL Insignia / Equitas Selfe / Axis Horizon / SBI BPCL Octane / IDFC WOW
+  // AU Zenith+ / Equitas Selfe / Axis Horizon / SBI BPCL Octane / IDFC WOW
   { cardId: 'au-zenith', options: genericRewardOptions, notes: 'AU rewards catalog redemption ≈ ₹0.20/pt; verify partner transfer paths before relying on higher values.' },
-  { cardId: 'rbl-insignia', options: rblOptions, notes: 'RBL Insignia catalog redemption ≈ ₹0.25/pt; international transfer value varies, verify partner ratios.' },
   { cardId: 'equitas-selfe', options: genericRewardOptions, notes: 'Blue tier: 1 RP ≈ ₹0.35 vouchers / ₹0.15 cashback. Verify tier and current redemption rates.' },
   { cardId: 'axis-horizon', options: axisHorizonOptions, notes: 'Horizon earns EDGE Miles; TRAVEL EDGE redemption is ₹1/Mile. Current partner ratios and shared annual caps are listed from Axis Travel EDGE terms checked 27 November 2026. Rupee transfer values remain estimates.' },
   { cardId: 'sbi-bpcl-octane', options: sbiStandardOptions, notes: 'BPCL fuel earn caps at 2,500 RP per statement cycle. Verify current RP value and surcharge waiver.' },

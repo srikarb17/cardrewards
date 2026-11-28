@@ -161,6 +161,46 @@ export const SOURCES: Record<string, SourceReference> = {
     title: 'Axis Bank Atlas Credit Card product page', url: 'https://www.axisbank.com/retail/cards/credit-card/atlas-credit-card',
     checkedAt: '2026-07-13',
   },
+  'rbl-miles-transfer-programme': {
+    id: 'rbl-miles-transfer-programme', sourceType: 'rewards_terms', issuer: 'RBL Bank',
+    title: 'RBL Miles Transfer Programme', url: 'https://webassets.rbl.bank.in/document/credit-cards/rbl-miles-transfer-programme.pdf',
+    checkedAt: '2026-11-28', pageOrSection: 'Eligible cards, partner ratios and transfer rules',
+  },
+  'rbl-mitc': {
+    id: 'rbl-mitc', sourceType: 'mitc', issuer: 'RBL Bank',
+    title: 'RBL Bank credit cards MITC', url: 'https://webassets.rbl.bank.in/document/html/credit-card/mitc.html',
+    checkedAt: '2026-11-28', pageOrSection: 'Reward redemption fee and forex markup',
+  },
+  'rbl-lumiere-tnc': {
+    id: 'rbl-lumiere-tnc', sourceType: 'issuer_pdf', issuer: 'RBL Bank',
+    title: 'Lumière Credit Card terms', url: 'https://webassets.rbl.bank.in/document/credit-cards/tnc-lumiere-credit-card.pdf',
+    checkedAt: '2026-11-28', pageOrSection: 'Rewards, benefits and fees',
+  },
+  'rbl-nova-tnc': {
+    id: 'rbl-nova-tnc', sourceType: 'issuer_pdf', issuer: 'RBL Bank',
+    title: 'Nova Credit Card terms', url: 'https://webassets.rbl.bank.in/document/credit-cards/tnc-nova-credit-card.pdf',
+    checkedAt: '2026-11-28', pageOrSection: 'Rewards, exclusions, milestones and fees',
+  },
+  'rbl-world-safari-plus-tnc': {
+    id: 'rbl-world-safari-plus-tnc', sourceType: 'issuer_pdf', issuer: 'RBL Bank',
+    title: 'World Safari Plus Credit Card terms', url: 'https://webassets.rbl.bank.in/document/credit-cards/tnc-world-safari-plus.pdf',
+    checkedAt: '2026-11-28', pageOrSection: 'Rewards, exclusions and milestones',
+  },
+  'rbl-world-safari-plus-page': {
+    id: 'rbl-world-safari-plus-page', sourceType: 'issuer_page', issuer: 'RBL Bank',
+    title: 'World Safari Plus Credit Card product page', url: 'https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-plus-credit-card',
+    checkedAt: '2026-11-28', pageOrSection: 'Reward Point redemption values',
+  },
+  'rbl-iglobe-tnc': {
+    id: 'rbl-iglobe-tnc', sourceType: 'issuer_pdf', issuer: 'RBL Bank',
+    title: 'iGlobe Credit Card terms', url: 'https://webassets.rbl.bank.in/document/credit-cards/terms-conditions-iglobe-credit-card.pdf',
+    checkedAt: '2026-11-28', pageOrSection: 'Rewards, exclusions, milestones and NRI payment rule',
+  },
+  'rbl-iglobe-page': {
+    id: 'rbl-iglobe-page', sourceType: 'issuer_page', issuer: 'RBL Bank',
+    title: 'iGlobe Credit Card product page', url: 'https://www.rbl.bank.in/personal-banking/cards/credit-cards/iglobe-credit-card',
+    checkedAt: '2026-11-28', pageOrSection: 'Fees and charges',
+  },
 };
 
 export interface CardProvenance {
@@ -289,6 +329,63 @@ export const CARD_PROVENANCE: Record<string, CardProvenance> = {
     ],
   },
   'axis-magnus': { priority: 'high', rewardDestination: 'EDGE Reward Points', fields: [v('transfer_ratio', ['axis-travel-edge-transfer-terms'], '2026-11-27', 'Magnus partner ratios and annual customer-ID group allowances checked; IndiGo introductory offer is conditional.')] },
+  'rbl-insignia': {
+    priority: 'high', rewardDestination: 'Reward Points',
+    fields: [v('transfer_ratio', ['rbl-miles-transfer-programme'], '2026-11-28', '3 Reward Points per partner mile or point across all 12 partners; Insignia redemption-fee exemption checked against MITC.')],
+  },
+  'rbl-lumiere': {
+    priority: 'high', rewardDestination: 'Reward Points',
+    fields: [
+      v('annual_fee', ['rbl-lumiere-tnc'], '2026-11-28', '₹50,000 plus GST; no numeric waiver terms published.'),
+      v('base_rate', ['rbl-lumiere-tnc'], '2026-11-28', '4 RP per ₹200.'),
+      v('channel', ['rbl-lumiere-tnc'], '2026-11-28', '20 RP per ₹200 only on purchases through the Lumière portal.'),
+      v('point_value', ['rbl-lumiere-tnc'], '2026-11-28', '1 RP = ₹1.'),
+      v('exclusions', ['rbl-lumiere-tnc', 'rbl-mitc'], '2026-11-28', 'Product terms do not itemise exclusions; bank-wide MITC rules apply.'),
+      v('transfer_ratio', ['rbl-miles-transfer-programme'], '2026-11-28', '1:1 across all 12 partners.'),
+    ],
+  },
+  'rbl-nova': {
+    priority: 'high', rewardDestination: 'Reward Points',
+    fields: [
+      v('annual_fee', ['rbl-nova-tnc'], '2026-11-28', '₹12,500 plus GST.'),
+      v('fee_waiver', ['rbl-nova-tnc'], '2026-11-28', '₹10 lakh in a card anniversary year.'),
+      v('base_rate', ['rbl-nova-tnc'], '2026-11-28', '4 RP per ₹200.'),
+      v('channel', ['rbl-nova-tnc'], '2026-11-28', '12 RP per ₹200 only on eligible Nova portal purchases.'),
+      v('cap', ['rbl-nova-tnc'], '2026-11-28', '30,000 accelerated RP per calendar month.'),
+      v('cap_period', ['rbl-nova-tnc'], '2026-11-28', 'Calendar month.'),
+      v('exclusions', ['rbl-nova-tnc'], '2026-11-28'),
+      v('point_value', ['rbl-nova-tnc'], '2026-11-28', '1 RP = ₹1; points expire after 36 months.'),
+      v('milestone', ['rbl-nova-tnc'], '2026-11-28', '₹10,000 e-gift card at ₹3 lakh per calendar quarter.'),
+      v('transfer_ratio', ['rbl-miles-transfer-programme'], '2026-11-28', '2:1 across all 12 partners.'),
+    ],
+  },
+  'rbl-world-safari-plus': {
+    priority: 'high', rewardDestination: 'Reward Points',
+    fields: [
+      v('annual_fee', ['rbl-mitc'], '2026-11-28', '₹6,000 plus GST.'),
+      v('base_rate', ['rbl-world-safari-plus-tnc'], '2026-11-28', '1 RP per ₹100 on other spends.'),
+      v('rate:travel', ['rbl-world-safari-plus-tnc'], '2026-11-28', '2 RP per ₹100 on other domestic travel.'),
+      v('channel', ['rbl-world-safari-plus-tnc'], '2026-11-28', '5 RP per ₹100 only on eligible RBL Rewards travel bookings.'),
+      v('exclusions', ['rbl-world-safari-plus-tnc'], '2026-11-28'),
+      v('point_value', ['rbl-world-safari-plus-page'], '2026-11-28', '₹0.10 on redemptions other than flights and hotels.'),
+      v('travel_value', ['rbl-world-safari-plus-page'], '2026-11-28', '₹1 on flight and hotel bookings.'),
+      v('milestone', ['rbl-world-safari-plus-tnc'], '2026-11-28', 'Club Marriott at ₹7.5 lakh and ₹20,000 voucher at ₹15 lakh per membership year.'),
+      v('transfer_ratio', ['rbl-miles-transfer-programme'], '2026-11-28', '3:1 across all 12 partners; ₹99 plus taxes per transfer.'),
+      { field: 'rate:international', status: 'unverified', sourceIds: ['rbl-world-safari-plus-tnc'], checkedAt: '2026-11-28', reviewerNote: 'No separate international rate or clear zero-earn rule is published; the base rate is used with a result caveat.' },
+    ],
+  },
+  'rbl-iglobe': {
+    priority: 'high', rewardDestination: 'Reward Points',
+    fields: [
+      v('annual_fee', ['rbl-iglobe-page'], '2026-11-28', '₹3,000 plus GST.'),
+      v('base_rate', ['rbl-iglobe-tnc'], '2026-11-28', '5 RP per ₹100 domestically.'),
+      v('rate:international', ['rbl-iglobe-tnc'], '2026-11-28', '10 RP per ₹100 internationally.'),
+      v('exclusions', ['rbl-iglobe-tnc'], '2026-11-28', 'EMI, cash withdrawals, fees, charges and GST.'),
+      v('milestone', ['rbl-iglobe-tnc'], '2026-11-28', '10,000 bonus RP at ₹5 lakh and another 10,000 RP at ₹8 lakh yearly.'),
+      v('transfer_ratio', ['rbl-miles-transfer-programme'], '2026-11-28', '4:1 across all 12 partners.'),
+      { field: 'point_value', status: 'unverified', sourceIds: ['rbl-iglobe-tnc'], checkedAt: '2026-11-28', reviewerNote: 'RBL does not publish a fixed value; ₹0.25 per RP is a catalogue estimate.' },
+    ],
+  },
   // No official source URL stored yet: every field stays missing (Unverified).
   'sbi-bpcl': { priority: 'high', rewardDestination: 'Reward points', fields: [] },
 };

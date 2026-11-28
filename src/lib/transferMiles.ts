@@ -16,8 +16,12 @@ export interface TransferQuote {
   pointsUsed: number;
   /** Partner units received. null when the ratio is not verified data. */
   units: number | null;
-  /** True when a published cap limited the transferable points. */
+  /** True when a published periodic cap limited the transferable points. */
   capped: boolean;
+  /** True when the per-request limit reduced the entered balance. */
+  requestLimited: boolean;
+  /** True when points were rounded down to the required transfer increment. */
+  roundedDown: boolean;
   /** True when the balance is below the published minimum transfer. */
   belowMinimum: boolean;
   /** Estimated rupee range for the transferred points. null when unknown. */
@@ -44,7 +48,12 @@ export function buildTransferQuotes(option: RedemptionOption, points: number): T
 
   const quotes: TransferQuote[] = partners.map(partner => {
     const cap = partner.capPoints ?? option.transferCapPoints;
-    const pointsUsed = cap != null ? Math.min(balance, cap) : balance;
+    const requestCap = partner.maxTransferPointsPerRequest ?? option.maxTransferPointsPerRequest;
+    const multiple = partner.transferMultiple ?? option.transferMultiple;
+    const afterCaps = Math.min(balance, cap ?? balance, requestCap ?? balance);
+    const pointsUsed = multiple != null && multiple > 1
+      ? Math.floor(afterCaps / multiple) * multiple
+      : afterCaps;
     const min = partner.minTransferPoints ?? option.minTransferPoints;
     const belowMinimum = min != null && balance < min;
     const hasRatio = typeof partner.unitsPerPoint === 'number' && partner.unitsPerPoint > 0;
@@ -54,6 +63,8 @@ export function buildTransferQuotes(option: RedemptionOption, points: number): T
       pointsUsed,
       units: hasRatio ? pointsUsed * (partner.unitsPerPoint as number) : null,
       capped: cap != null && balance > cap,
+      requestLimited: requestCap != null && balance > requestCap,
+      roundedDown: pointsUsed < afterCaps,
       belowMinimum,
       valueLow: hasRatio && range ? pointsUsed * range[0] : null,
       valueHigh: hasRatio && range ? pointsUsed * range[1] : null,

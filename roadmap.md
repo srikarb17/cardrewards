@@ -1,6 +1,6 @@
 # Roadmap
-- [x] Check 2026 devaluations (Axis partners, HDFC, ICICI, SBI, Swiggy)
-- [x] Fix stale Infinia overrides and verify prefix-related card pages
-- [x] Update Amex Platinum Travel milestones and milestone provenance
-- [x] Update verified Axis transfer partners, ratios, caps and provenance
-- [x] Run regression tests and verify affected pages
+- [x] Add shared RBL Miles Transfer helper and accurate conversion limits
+- [x] Add Insignia transfers plus Lumière, Nova, World Safari Plus and iGlobe
+- [x] Add official-source provenance and RBL regression tests
+- [x] Verify card pages, catalogue-driven sitemap generation, tests, typecheck, lint and build health
+- [x] Commit the RBL additions without publishing

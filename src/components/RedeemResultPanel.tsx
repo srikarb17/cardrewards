@@ -323,7 +323,8 @@ const RedemptionOptionCard = ({
                 </div>
               )}
 
-              {(option.transferRatio || option.minTransferPoints || option.transferCapPoints ||
+              {(option.transferRatio || option.minTransferPoints || option.transferMultiple ||
+                option.maxTransferPointsPerRequest || option.maxTransferRequestsPerMonth || option.transferCapPoints ||
                 option.redemptionFee || option.cashRedemptionCap || option.travelRedemptionCap) && (
                 <dl className="grid gap-1.5 text-[11px] bg-secondary/20 rounded-xl p-3.5">
                   {option.transferRatio && (
@@ -336,6 +337,24 @@ const RedemptionOptionCard = ({
                     <div className="flex gap-2">
                       <dt className="text-muted-foreground flex-shrink-0">Minimum</dt>
                       <dd className="text-foreground/80 font-mono">{option.minTransferPoints.toLocaleString('en-IN')} points</dd>
+                    </div>
+                  )}
+                  {option.transferMultiple && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Transfer increment</dt>
+                      <dd className="text-foreground/80 font-mono">Multiples of {option.transferMultiple.toLocaleString('en-IN')} points</dd>
+                    </div>
+                  )}
+                  {option.maxTransferPointsPerRequest && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Per-request limit</dt>
+                      <dd className="text-foreground/80 font-mono">{option.maxTransferPointsPerRequest.toLocaleString('en-IN')} points</dd>
+                    </div>
+                  )}
+                  {option.maxTransferRequestsPerMonth && (
+                    <div className="flex gap-2">
+                      <dt className="text-muted-foreground flex-shrink-0">Monthly request limit</dt>
+                      <dd className="text-foreground/80 font-mono">{option.maxTransferRequestsPerMonth} requests</dd>
                     </div>
                   )}
                   {option.transferCapPoints && (

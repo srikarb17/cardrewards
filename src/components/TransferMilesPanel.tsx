@@ -40,7 +40,8 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
           const isOpen = openRow === id;
           const Icon = q.partner.type === 'hotel' ? Hotel : Plane;
           const hasDetail = Boolean(
-            q.partner.note || q.partner.minTransferPoints || q.partner.capPoints || q.partner.fee
+            q.partner.note || q.partner.minTransferPoints || q.partner.capPoints || q.partner.fee ||
+            q.partner.transferMultiple || q.partner.maxTransferPointsPerRequest || q.partner.maxTransferRequestsPerMonth
           );
 
           return (
@@ -92,6 +93,16 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                       {q.partner.capPeriod ?? option.transferCapPeriod ?? 'year'}.
                     </p>
                   )}
+                  {q.requestLimited && (
+                    <p className="text-[11px] text-reward mt-1">
+                      Limited to {fmt(q.partner.maxTransferPointsPerRequest ?? option.maxTransferPointsPerRequest ?? 0)} {currency} per request.
+                    </p>
+                  )}
+                  {q.roundedDown && (
+                    <p className="text-[11px] text-reward mt-1">
+                      Rounded down to a multiple of {q.partner.transferMultiple ?? option.transferMultiple} {currency}.
+                    </p>
+                  )}
                   {q.belowMinimum && (
                     <p className="text-[11px] text-reward mt-1">
                       Below the {fmt(q.partner.minTransferPoints ?? option.minTransferPoints ?? 0)} {currency}{' '}
@@ -111,6 +122,15 @@ const TransferMilesPanel = ({ options, points }: TransferMilesPanelProps) => {
                 <div className="mt-2 ml-7 space-y-1 text-[11px] text-muted-foreground leading-relaxed">
                   {q.partner.minTransferPoints != null && (
                     <p>Minimum transfer: {fmt(q.partner.minTransferPoints)} {currency}.</p>
+                  )}
+                  {q.partner.transferMultiple != null && (
+                    <p>Transfer increment: multiples of {fmt(q.partner.transferMultiple)} {currency}. No separate minimum applies.</p>
+                  )}
+                  {q.partner.maxTransferPointsPerRequest != null && (
+                    <p>Per-request limit: {fmt(q.partner.maxTransferPointsPerRequest)} {currency}.</p>
+                  )}
+                  {q.partner.maxTransferRequestsPerMonth != null && (
+                    <p>Monthly request limit: {q.partner.maxTransferRequestsPerMonth} per cardholder.</p>
                   )}
                   {q.partner.capPoints != null && (
                     <p>
